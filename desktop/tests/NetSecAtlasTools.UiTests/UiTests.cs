@@ -16,6 +16,7 @@ public class UiTests(AppFixture f)
         { "subnet", 20 }, { "vlsm", 20 }, { "range", 20 }, { "ipconvert", 20 }, { "mac", 20 },
         { "rdap", 60 }, { "publicip", 60 }, { "traceroute", 90 },
         { "lockouttracer", 30 }, { "certexpiry", 120 }, { "headeranalyzer", 20 }, { "certdecode", 20 },
+        { "spf-record-analyzer", 20 }, { "dmarc-record-analyzer", 20 },
         { "encoding", 20 }, { "timestamp", 20 }, { "jwt", 20 }, { "regex", 20 },
     };
 
@@ -94,6 +95,26 @@ public class UiTests(AppFixture f)
     }
 
     [Fact]
+    public void T26_SpfAndDmarcExplainSampleRecords()
+    {
+        f.Open("spf-record-analyzer");
+        f.SetText("input", "v=spf1 include:_spf.google.com ip4:192.0.2.0/24 -all");
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("192.0.2.0/24"), TimeSpan.FromSeconds(10));
+        var spf = f.ResultText();
+        Assert.Contains("_spf.google.com", spf);
+        Assert.Contains("Fail", spf);
+
+        f.Open("dmarc-record-analyzer");
+        f.SetText("input", "v=DMARC1; p=reject; rua=mailto:dmarc@example.com; adkim=s");
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("p=reject"), TimeSpan.FromSeconds(10));
+        var dmarc = f.ResultText();
+        Assert.Contains("mailto:dmarc@example.com", dmarc);
+        Assert.Contains("reject", dmarc, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void T21_EncodingDecodesBack()
     {
         f.Open("encoding");
@@ -148,7 +169,7 @@ public class UiTests(AppFixture f)
         f.Click("lang");
         FlaUI.Core.Tools.Retry.WhileFalse(() => f.ToolTitle == "حاسبة الشبكات الفرعية", TimeSpan.FromSeconds(10));
         Assert.Equal("حاسبة الشبكات الفرعية", f.ToolTitle);
-        foreach (var id in new[] { "subnet", "healthcheck", "passwordcheck", "portcheck", "headeranalyzer", "lockouttracer", "hashchecker", "jwt", "wifiqr", "reputation", "home" })
+        foreach (var id in new[] { "subnet", "healthcheck", "passwordcheck", "portcheck", "headeranalyzer", "lockouttracer", "hashchecker", "jwt", "wifiqr", "reputation", "spf-record-analyzer", "dmarc-record-analyzer", "home" })
         {
             f.Open(id);
             if (id != "home") Assert.Equal("done", f.RunSample(120));

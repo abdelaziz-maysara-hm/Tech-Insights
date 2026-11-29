@@ -46,6 +46,8 @@ public static class ToolRegistry
             (Admin, new CertExpiry.CertExpiryPage()),
             (Admin, new HeaderAnalyzer.HeaderAnalyzerPage()),
             (Admin, new CertDecodePage()),
+            (Admin, new SpfAnalyzerPage()),
+            (Admin, new DmarcAnalyzerPage()),
             (Utils, new EncodingPage()),
             (Utils, new TimestampPage()),
             (Utils, new JwtPage()),
