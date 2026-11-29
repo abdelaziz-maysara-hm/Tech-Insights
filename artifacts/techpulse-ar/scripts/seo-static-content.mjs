@@ -281,14 +281,19 @@ function desktopToolAnchor(englishName) {
 function toolLinks(anchors, lang, indexes) {
   const titles = indexes.desktopToolsByAnchor || new Map();
   const byId = indexes.toolsBySlug || new Map();
+  const tools = indexes.desktopTools || [...byId.values()];
   return (anchors || [])
     .filter(Boolean)
     .map((anchor) => {
+      const tool =
+        byId.get(anchor) ||
+        tools.find((item) => item.id === anchor || item.slug === anchor || desktopToolAnchor(item.title?.en || item.en || '') === anchor);
       const byAnchor = titles.get(anchor);
-      const tool = byId.get(anchor) || [...byId.values()].find((item) => item.anchor === anchor);
-      const id = tool?.id || tool?.slug || anchor;
-      const label = tool ? pickLocalized(tool.title, lang) : byAnchor ? pickLocalized(byAnchor, lang) : anchor;
-      return `<li><a href="${escapeAttr(localizedHref(`/tools/${id}`, lang))}">${escapeHtml(label)}</a></li>`;
+      const label = tool ? pickLocalized(tool.title || tool, lang) : byAnchor ? pickLocalized(byAnchor, lang) : anchor;
+      const href = tool?.id || tool?.slug
+        ? localizedHref(`/tools/${tool.id || tool.slug}`, lang)
+        : `${localizedHref('/tools', lang)}#${anchor}`;
+      return `<li><a href="${escapeAttr(href)}">${escapeHtml(label)}</a></li>`;
     })
     .join('');
 }

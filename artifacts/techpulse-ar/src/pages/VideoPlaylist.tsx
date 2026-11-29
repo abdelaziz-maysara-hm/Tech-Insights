@@ -85,7 +85,7 @@ export default function VideoPlaylist() {
                   const tool = desktopToolByAnchor(anchor);
                   return (
                     <li key={anchor}>
-                      <Link href={toolsHref(anchor)} className="text-primary hover:underline">
+                      <Link href={toolsHref(tool ? tool.id : anchor)} className="text-primary hover:underline">
                         {tool ? tool.title[lang] : anchor}
                       </Link>
                       <span className="text-muted-foreground">

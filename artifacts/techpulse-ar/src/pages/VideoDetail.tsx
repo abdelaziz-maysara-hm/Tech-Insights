@@ -133,7 +133,7 @@ export default function VideoDetail() {
                   <ul className="list-disc ps-6 space-y-1">
                     {tools.map((tool) => (
                       <li key={tool.anchor}>
-                        <Link href={toolsHref(tool.anchor)} className="text-primary hover:underline">
+                        <Link href={toolsHref(tool.id)} className="text-primary hover:underline">
                           {tool.title[lang]}
                         </Link>
                         <span className="text-muted-foreground text-sm">
