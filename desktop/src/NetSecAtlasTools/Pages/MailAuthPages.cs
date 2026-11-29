@@ -5,7 +5,7 @@ using NetSecAtlas.Ui;
 
 namespace NetSecAtlasTools.Pages;
 
-abstract class MailAuthPage : ToolPage
+public abstract class MailAuthPage : ToolPage
 {
     string _domain = "", _record = "", _output = "";
 
