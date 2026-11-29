@@ -11,20 +11,21 @@ Live site: [https://netsecatlas.com](https://netsecatlas.com) — practical Arab
 
 ## الحالة الآن / Where things stand
 
-**آخر تحديث لهذا الملف: 28 نوفمبر 2026، 4:15 صباحًا (توقيت القاهرة، UTC+2).**
+**آخر تحديث لهذا الملف: 29 نوفمبر 2026، 11:10 مساءً (توقيت القاهرة، UTC+2).**
 
 - **المحتوى المنشور:** 135 مقالًا و69 مقارنة، لكل منها نسخة عربية ونسخة إنجليزية مكتوبة بشكل مستقل (ليست ترجمة حرفية). لم يراجع أي نص بشريًا بعد (`humanReviewed=0`، و`translationStatus` ليس `reviewed`).
 - **الموقع الحي قبل إصلاح 22 نوفمبر:** المقالات والمقارنات والفيديوهات وصفحة التطبيقات `/tools` تعمل. صفحات **البدائل** `/alternatives` كانت موجودة في `main` منذ 21 نوفمبر لكن **لم تُنشر** لأن عملية البناء فشلت بعد حذف أدوات الويب (تفاصيل الإصلاح أدناه).
-- **أدوات المتصفح داخل هذا الموقع أُزيلت** في 21 نوفمبر (المالك لديه موقع أدوات منفصل: [adawaty.tools](https://adawaty.tools)). الروابط القديمة مثل `/tools/spf-record-analyzer` تُحوَّل الآن إلى صفحة التطبيقات `/tools` حتى لا تظهر 404.
+- **أدوات المتصفح داخل هذا الموقع أُزيلت** في 21 نوفمبر (المالك لديه موقع أدوات منفصل: [adawaty.tools](https://adawaty.tools)). الروابط الأربعة القديمة لم تعد تذهب إلى محور `/tools`: `/tools/vlsm-subnet-calculator` و`/tools/ip-range-to-cidr-wildcard` يحوّلان إلى صفحتي `/tools/vlsm` و`/tools/range`، و`/tools/spf-record-analyzer` و`/tools/dmarc-record-analyzer` هما صفحتا الأداتين (مع الإبقاء على الslug). GitHub Pages لا يُصدر HTTP 301؛ التحويل صفحة 200 مسبقة الرسم مع canonical وتحديث فوري.
 - **برنامج ويندوز واحد: NetSec Atlas Tools 2.0** (22 نوفمبر). دُمج تطبيق WinForms (v1.3، عشر أدوات) مع برامج WPF الأحد عشر في برنامج واحد فيه **18 أداة** بالعربي والإنجليزي، تحت `desktop/`. كل إصدار يمر باختبارات وحدات واختبار تشغيل واختبار واجهة آلي لكل أداة على ويندوز x64 وARM64 قبل النشر. الإصدار: [desktop-v2.0](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.0). التحميل المباشر من الموقع: `https://netsecatlas.com/downloads/NetSecAtlasTools.exe` (و`NetSecAtlasTools-arm64.exe` و`SHA256SUMS.txt`).
 - **برنامج ويندوز: NetSec Atlas Tools 2.1** (27 نوفمبر). تسع أدوات جديدة (المجموع **27**). الإصدار: [desktop-v2.1](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.1). التحميل المباشر: `https://netsecatlas.com/downloads/NetSecAtlasTools.exe` (و`NetSecAtlasTools-arm64.exe` و`SHA256SUMS.txt`). الاختبارات قبل النشر: 79 وحدات و42 واجهة وتشغيل، على x64 وARM64. الخطة المكتملة: [docs/ROADMAP.md#phase-2-1](docs/ROADMAP.md#phase-2-1).
+- **برنامج ويندوز: NetSec Atlas Tools 2.2** (29 نوفمبر، 22:47 القاهرة). أداتا محلل SPF ومحلل DMARC (المجموع **29**). الإصدار: [desktop-v2.2](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.2). التحميل المباشر: `https://netsecatlas.com/downloads/NetSecAtlasTools.exe` (و`NetSecAtlasTools-arm64.exe` و`SHA256SUMS.txt`؛ الملفات تطابق الهاشات المنشورة). الاختبارات قبل النشر: 89 وحدات و45 واجهة وتشغيل، على x64 وARM64. لكل أداة صفحة `/ar/tools/<id>` و`/en/tools/<id>`. الخطة المكتملة: [docs/ROADMAP.md#phase-tool-pages](docs/ROADMAP.md#phase-tool-pages).
 - **صفحة** `/tools` تبدأ الآن بالبرنامج (قائمة الأدوات وأزرار تحميل مباشر)، ثم تطبيقات Atlas (لقطة، حافظة، PDF، تسجيل) من [atlas-recorders](https://github.com/abdelaziz-maysara-hm/atlas-recorders).
 - مستودع [netsecatlas-apps](https://github.com/abdelaziz-maysara-hm/netsecatlas-apps) أصبح **مستبدلًا** (مذكور في ملف README الخاص به) ولم يُحذف. بطلب المالك (23 نوفمبر) يُترك كما هو، **دون أرشفة**.
 - **قاعدة SEO:** مع كل نشر يُحدَّث تلقائيًا `sitemap.xml` و`video-sitemap.xml` وRSS من المحتوى والمسارات الفعلية. لا تُحرَّر خريطة الموقع يدويًا. `<lastmod>` يأتي من تاريخ تحديث العنصر أو آخر commit لمسه في git، وليس من وقت البناء. صفحات noindex مثل `/search` وصفحات التحويل فقط لا تُدرج. اختبار البناء يفشل إذا سقطت صفحة قابلة للفهرسة من الخريطة أو إذا ذكرت الخريطة رابطًا غير 200. بعد كل نشر يُرسل IndexNow لمحركات البحث الشريكة.
 - مولّد المقالات الآلي (generator) **محذوف**. إضافة المحتوى تتم يدويًا كما هو موضّح أدناه.
 - **مكتبة الفيديو (27 نوفمبر مساءً، [PR #29](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/29)):** 82 فيديو في 10 قوائم تشغيل (كانت 60 في 7). أُضيفت قوائم Wi-Fi وTLS/الشهادات وتقسيم الشبكات، مع بحث وتصفية و«شاهد التالي». كل معرّف يوتيوب موثّق عبر oEmbed. الحي: 672 رابطًا في الخريطة، **164** مدخل فيديو، وزحف 682/682 بلا روابط مكسورة. التفاصيل: [docs/ROADMAP.md#phase-perf-videos](docs/ROADMAP.md#phase-perf-videos).
 
-الخطة القادمة كلها في ملف منفصل: **[docs/ROADMAP.md](docs/ROADMAP.md)**. المرحلة الحالية: صفحات هبوط الأدوات وروابط الأدوات القديمة ([docs/ROADMAP.md#phase-tool-pages](docs/ROADMAP.md#phase-tool-pages)). بلا مقالات جديدة، ولا تُعاد بناء أدوات المتصفح. مرحلة الربط الداخلي والصفحات اليتيمة مكتملة ([docs/ROADMAP.md#phase-internal-links](docs/ROADMAP.md#phase-internal-links)، PRs #41 و#42): صفر صفحات يتيمة، عمق النقر ≤3، والخريطة **722** رابطاً بعد 25 محور موضوع. كل الصفحات العشر ما زالت **85+**. مرحلة ترطيب شجرة App الحقيقية مكتملة ([docs/ROADMAP.md#phase-app-ssr](docs/ROADMAP.md#phase-app-ssr)، PRs #37 و#39). مرحلة رفع LCP إلى 85+ السابقة: [docs/ROADMAP.md#phase-lcp-85](docs/ROADMAP.md#phase-lcp-85)، PRs #32–#34. مرحلة أداء الموبايل وتوسيع الفيديو مكتملة ([PR #29](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/29)). مرحلة 2.1 مكتملة: [docs/ROADMAP.md#phase-2-1](docs/ROADMAP.md#phase-2-1).
+الخطة القادمة كلها في ملف منفصل: **[docs/ROADMAP.md](docs/ROADMAP.md)**. لا مرحلة تنفيذ جارية في قائمة حالياً. المتبقي في الخطة: مقال البرنامج المؤجل، رزنامة المحتوى (المقالات ما زالت موقوفة)، حساب Microsoft Store وتوقيع الشيفرة، وSearch Console اختياري. مرحلة صفحات هبوط الأدوات مكتملة ([docs/ROADMAP.md#phase-tool-pages](docs/ROADMAP.md#phase-tool-pages)، PRs #44–#48 ووسم desktop-v2.2): 58 صفحة أداة، البرنامج 2.2.0 / 29 أداة، الخريطة **780**، الترطيب 20/20، وكل الصفحات العشر **85+**. مرحلة الربط الداخلي والصفحات اليتيمة مكتملة ([docs/ROADMAP.md#phase-internal-links](docs/ROADMAP.md#phase-internal-links)، PRs #41 و#42). مرحلة ترطيب شجرة App الحقيقية مكتملة ([docs/ROADMAP.md#phase-app-ssr](docs/ROADMAP.md#phase-app-ssr)، PRs #37 و#39). مرحلة رفع LCP إلى 85+ السابقة: [docs/ROADMAP.md#phase-lcp-85](docs/ROADMAP.md#phase-lcp-85)، PRs #32–#34. مرحلة أداء الموبايل وتوسيع الفيديو مكتملة ([PR #29](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/29)). مرحلة 2.1 مكتملة: [docs/ROADMAP.md#phase-2-1](docs/ROADMAP.md#phase-2-1).
 
 ---
 
@@ -117,6 +118,36 @@ Dates below are Africa/Cairo (UTC+2).
 | البدائل إن | 97 (98 / 96 / 97) | 97 (97 / 98 / 95) | 97 (97 / 97 / 98) | 2.2 ث → 2.1 ث |
 
 الوصول 100 وSEO 100 على كل الصفحات. أفضل ممارسات **100** في هذا الرصد لأن AdSense لا يُحمَّل أثناء اختبار المختبر (ينتظر تفاعلاً أو 30 ث)؛ الزائر الحقيقي الذي يتفاعل ما زال يرى الإعلانات. الخريطة ما زالت 672 رابطاً و164 مدخل فيديو. زحف حي: **690/690 HTTP 200**، صفر روابط مكسورة. اختبار الترطيب 18/18. **كل الصفحات العشر 85+.** الرئيسية ع عادت إلى 91 (كانت 84)، والرئيسية إن إلى 92 (كانت 86). المقال إن والفيديو ع انخفضا نقطتين أو ثلاثاً عن #37 وما زالا فوق 85.
+
+
+### 29 نوفمبر 2026: صفحات هبوط الأدوات وNetSec Atlas Tools 2.2 ([PRs #44](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/44)–[#48](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/48))
+
+| PR | ماذا أُنجز |
+| --- | --- |
+| [#44](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/44) | قائمة المرحلة الحالية في `docs/ROADMAP.md#phase-tool-pages`. |
+| [#45](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/45) | صفحات هبوط قابلة للفهرسة للـ27 أداة، مع لقطات FlaUI وتحميل مباشر وSHA-256 وJSON-LD، وإصلاح تحويلات VLSM/المدى. |
+| [#47](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/47) | حل المراسي التاريخية (`/tools#ad-lockout-tracer` وأمثالها) إلى `/tools/<id>` بعد 24 رابط 404 في الزحف الأول. |
+| [#46](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/46) | أداتا محلل SPF وDMARC في البرنامج، واختبارات وحدات وFlaUI، والوسم [desktop-v2.2](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.2) بعد اخضرار CI على x64 وARM64 (89 وحدات، 45 واجهة، وتشغيل). |
+| [#48](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/48) | صفحات 2.2.0 / 29 أداة، الهاشات واللقطات الجديدة، إزالة تحويلات SPF/DMARC، وتسطير رابط اسم البرنامج لإصلاح وصول صفحات الأدوات. |
+
+رصد Lighthouse موبايل (وسيط 3) بعد #48، 29 نوفمبر ≈ 11:10 القاهرة، مقابل بعد #42 (28 نوفمبر ≈ 04:15):
+
+| الصفحة | بعد #42 (التشغيلات) | بعد #48 (التشغيلات) | LCP #42 → #48 |
+|---|---|---|---|
+| الرئيسية ع | **91** (86 / 91 / 91) | **95** (95 / 93 / 95) | 3.2 ث → 2.9 ث |
+| الرئيسية إن | **88** (95 / 88 / 88) | **93** (97 / 93 / 93) | 3.1 ث → 2.9 ث |
+| المقال ع | **88** (88 / 88 / 87) | **91** (87 / 91 / 96) | 3.5 ث → 3.2 ث |
+| المقال إن | **95** (95 / 96 / 89) | **90** (91 / 90 / 89) | 2.7 ث → 3.2 ث |
+| الفيديو ع | 89 (87 / 93 / 89) | 92 (89 / 92 / 92) | 3.1 ث → 3.2 ث |
+| الفيديو إن | 91 (91 / 91 / 95) | 94 (92 / 94 / 95) | 3.1 ث → 3.0 ث |
+| `/tools` ع | 97 (98 / 96 / 97) | **100** (97 / 100 / 100) | 2.1 ث → 1.1 ث |
+| `/tools` إن | 97 (97 / 97 / 97) | **92** (92 / 92 / 96) | 2.1 ث → 1.0 ث |
+| البدائل ع | 97 (97 / 97 / 98) | **100** (100 / 100 / 99) | 2.1 ث → 1.0 ث |
+| البدائل إن | 97 (97 / 98 / 97) | **99** (99 / 100 / 99) | 2.1 ث → 0.9 ث |
+| `/tools/subnet` ع | — | **100** (98 / 100 / 100)، وصول 100 | LCP 1.1 ث |
+| `/tools/subnet` إن | — | **97** (96 / 100 / 97)، وصول 100 | LCP 0.9 ث |
+
+الوصول 100 وSEO 100 وأفضل ممارسات 100 على الصفحات العشر وصفحتي العيّنة. أفضل ممارسات المختبر 100 لأن AdSense ينتظر تفاعلاً أو 30 ث. **كل الصفحات العشر 85+.** تراجع صادق: المقال إن 95→90 و`/tools` إن 97→92، وكلاهما فوق 85. وصول صفحات الأدوات كان 96 قبل #48 وصار 100 بعد تسطير الرابط. الخريطة **780** رابطاً و`video-sitemap` 164. زحف حي: **846/846 HTTP 200**، صفر روابط مكسورة. رسم الروابط: 390 صفحة لكل لغة، صفر يتيم، عمق نقر أقصى 3. اختبار الترطيب **20/20**.
 
 ### 28 نوفمبر 2026: الربط الداخلي والصفحات اليتيمة ([PR #42](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/42))
 
@@ -289,4 +320,4 @@ pnpm --filter @workspace/techpulse-ar run dev
 
 ## الخطة / Plan
 
-الملف **[docs/ROADMAP.md](docs/ROADMAP.md)** فيه: ما تبقّى من عمل البرامج، رزنامة المحتوى، المراجعة البشرية، حساب Microsoft Store وتوقيع الشيفرة، Search Console/GA، وأفكار لاحقة. المرحلة الحالية (صفحات هبوط الأدوات): [docs/ROADMAP.md#phase-tool-pages](docs/ROADMAP.md#phase-tool-pages). مرحلة الربط الداخلي مكتملة: [docs/ROADMAP.md#phase-internal-links](docs/ROADMAP.md#phase-internal-links). مرحلة ترطيب شجرة App مكتملة: [docs/ROADMAP.md#phase-app-ssr](docs/ROADMAP.md#phase-app-ssr). مرحلة LCP 85+ مكتملة: [docs/ROADMAP.md#phase-lcp-85](docs/ROADMAP.md#phase-lcp-85). مرحلة الفيديو والأداء مكتملة: [docs/ROADMAP.md#phase-perf-videos](docs/ROADMAP.md#phase-perf-videos). مرحلة 2.1 مكتملة: [docs/ROADMAP.md#phase-2-1](docs/ROADMAP.md#phase-2-1).
+الملف **[docs/ROADMAP.md](docs/ROADMAP.md)** فيه: ما تبقّى من عمل البرامج، رزنامة المحتوى، المراجعة البشرية، حساب Microsoft Store وتوقيع الشيفرة، Search Console/GA، وأفكار لاحقة. لا مرحلة تنفيذ جارية في قائمة حالياً. مرحلة صفحات هبوط الأدوات مكتملة: [docs/ROADMAP.md#phase-tool-pages](docs/ROADMAP.md#phase-tool-pages). مرحلة الربط الداخلي مكتملة: [docs/ROADMAP.md#phase-internal-links](docs/ROADMAP.md#phase-internal-links). مرحلة ترطيب شجرة App مكتملة: [docs/ROADMAP.md#phase-app-ssr](docs/ROADMAP.md#phase-app-ssr). مرحلة LCP 85+ مكتملة: [docs/ROADMAP.md#phase-lcp-85](docs/ROADMAP.md#phase-lcp-85). مرحلة الفيديو والأداء مكتملة: [docs/ROADMAP.md#phase-perf-videos](docs/ROADMAP.md#phase-perf-videos). مرحلة 2.1 مكتملة: [docs/ROADMAP.md#phase-2-1](docs/ROADMAP.md#phase-2-1).
