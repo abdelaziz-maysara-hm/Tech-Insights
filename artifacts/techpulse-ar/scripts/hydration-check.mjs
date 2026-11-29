@@ -32,6 +32,8 @@ const SAMPLE_PATHS = [
   '/en/videos/firewalls-vpn',
   '/ar/tools',
   '/en/tools',
+  '/ar/tools/subnet',
+  '/en/tools/subnet',
   '/ar/alternatives',
   '/en/alternatives',
   '/ar/search',

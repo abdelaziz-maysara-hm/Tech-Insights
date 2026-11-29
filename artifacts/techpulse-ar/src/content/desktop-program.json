@@ -26,42 +26,49 @@
       },
       "tools": [
         {
+          "id": "healthcheck",
           "ar": "فحص صحة الأمان",
           "en": "Security Health Check",
           "dar": "فحص للقراءة فقط لمضاد الفيروسات والجدار الناري والتحديثات وBitLocker وSMBv1 وRDP مع درجة من 100.",
           "den": "Read-only check of antivirus, firewall, updates, BitLocker, SMBv1, RDP and more, with a score out of 100."
         },
         {
+          "id": "hashchecker",
           "ar": "فاحص البصمة (Hash)",
           "en": "Hash Checker",
           "dar": "MD5 وSHA-1 وSHA-256 وSHA-512 لأي ملف أو نص، مقارنة مع البصمة المنشورة أو ملف SHA256SUMS، وقائمة الزر الأيمن.",
           "den": "MD5, SHA-1, SHA-256 and SHA-512 for any file or text, compare with a published hash or SHA256SUMS, Explorer right-click menu."
         },
         {
+          "id": "passwordcheck",
           "ar": "كلمات المرور",
           "en": "Passwords",
           "dar": "مولّد كلمات مرور قوية، تقدير القوة على جهازك، وفحص التسريب (يرسل 5 أحرف فقط من البصمة).",
           "den": "Strong password generator, offline strength estimate and breach check that sends only 5 hash characters."
         },
         {
+          "id": "wificheck",
           "ar": "فاحص Wi-Fi",
           "en": "Wi-Fi Checker",
           "dar": "الشبكات القريبة والقنوات وقوة الإشارة وتقييم الحماية.",
           "den": "Nearby networks, channels, signal and a security rating."
         },
         {
+          "id": "reputation",
           "ar": "سمعة ملف أو رابط",
           "en": "File / URL Reputation",
           "dar": "احسب بصمة الملف على جهازك وافتح صفحات VirusTotal أو urlscan في المتصفح. لا يُرفع الملف ولا يُستخدم مفتاح API.",
           "den": "Hash a file on this PC and open public VirusTotal or urlscan pages in your browser. The file is not uploaded and no API key is used."
         },
         {
+          "id": "startup",
           "ar": "بدء التشغيل والثبات",
           "en": "Startup & Persistence",
           "dar": "قائمة للقراءة فقط ببرامج بدء تشغيل ويندوز (مفاتيح Run ومجلدات Startup). بدون حذف.",
           "den": "Read-only list of Windows startup programs (Run keys and Startup folders). Nothing is deleted."
         },
         {
+          "id": "wifiqr",
           "ar": "رمز QR لشبكة Wi-Fi",
           "en": "Wi-Fi QR Code",
           "dar": "أنشئ رمز QR يمسحه الهاتف للانضمام إلى الشبكة.",
@@ -77,72 +84,84 @@
       },
       "tools": [
         {
+          "id": "netdoctor",
           "ar": "مشخّص الشبكة",
           "en": "Network Troubleshooter",
           "dar": "خطوة بخطوة: الكارت، البوابة، DNS، الإنترنت، المنفذ والمسار مع تقرير.",
           "den": "Step by step: adapter, gateway, DNS, internet, port and route, with a report."
         },
         {
+          "id": "pingmonitor",
           "ar": "مراقب Ping",
           "en": "Ping Monitor",
           "dar": "زمن الاستجابة والتذبذب وفقد الحزم مع الوقت وتصدير CSV.",
           "den": "Latency, jitter and packet loss over time, CSV export."
         },
         {
+          "id": "dnsbench",
           "ar": "مقارنة خوادم DNS",
           "en": "DNS Benchmark",
           "dar": "قارن سرعة وثبات خوادم DNS من اتصالك أنت.",
           "den": "Compare DNS resolver speed and reliability from your own connection."
         },
         {
+          "id": "portcheck",
           "ar": "المنافذ والخدمات",
           "en": "Ports & Services",
           "dar": "ما الذي يستمع على جهازك وأي برنامج يملكه، اختبار منافذ جهاز آخر، ومرجع المنافذ الشائعة.",
           "den": "What is listening and which program owns it, remote port tests, and a common-ports reference."
         },
         {
+          "id": "subnet",
           "ar": "حاسبة الشبكات الفرعية",
           "en": "Subnet Calculator",
           "dar": "الشبكة والقناع وWildcard والبث ونطاق العناوين.",
           "den": "Network, mask, wildcard, broadcast and usable range."
         },
         {
+          "id": "vlsm",
           "ar": "مخطط VLSM",
           "en": "VLSM Planner",
           "dar": "قسّم شبكة إلى شبكات فرعية بالحجم المناسب.",
           "den": "Split one block into right-sized subnets."
         },
         {
+          "id": "range",
           "ar": "تحويل المدى إلى CIDR",
           "en": "Range → CIDR",
           "dar": "حوّل مدى عناوين إلى أقل عدد من كتل CIDR.",
           "den": "Turn an IP range into the fewest CIDR blocks."
         },
         {
+          "id": "ipconvert",
           "ar": "محوّل عناوين IP",
           "en": "IP Converter",
           "dar": "IPv4 بين المنقوط والعشري والست عشري والثنائي.",
           "den": "IPv4 between dotted, decimal, hex and binary."
         },
         {
+          "id": "mac",
           "ar": "معرفة مصنّع MAC",
           "en": "MAC Vendor Lookup",
           "dar": "الشركة المصنّعة من عنوان MAC بدون إنترنت.",
           "den": "Vendor from a MAC address, offline."
         },
         {
+          "id": "rdap",
           "ar": "بحث RDAP",
           "en": "RDAP Lookup",
           "dar": "ابحث عن نطاق أو عنوان IP في أدلة RDAP العامة (بديل WHOIS) بدون مفتاح.",
           "den": "Look up a domain or IP in the public RDAP directories (the modern WHOIS), with no API key."
         },
         {
+          "id": "publicip",
           "ar": "عنوان IP العام والموقع",
           "en": "Public IP & Location",
           "dar": "عنوان IP العام لهذا الجهاز وموقع تقريبي من خدمة عامة.",
           "den": "This PC’s public IP and a rough location from a public lookup."
         },
         {
+          "id": "traceroute",
           "ar": "تتبع المسار",
           "en": "Traceroute",
           "dar": "قفزات المسار إلى مضيف مع الأزمنة وعرض بصري.",
@@ -158,24 +177,28 @@
       },
       "tools": [
         {
+          "id": "lockouttracer",
           "ar": "متتبع قفل حسابات AD",
           "en": "AD Lockout Tracer",
           "dar": "ابحث في أحداث 4740 و4625 و4771 على وحدات التحكم لتعرف مصدر قفل الحساب.",
           "den": "Search 4740/4625/4771 events across domain controllers to find what locks an account."
         },
         {
+          "id": "certexpiry",
           "ar": "فاحص انتهاء شهادات TLS",
           "en": "TLS Certificate Checker",
           "dar": "افحص تاريخ الانتهاء والاسم والسلسلة لقائمة مواقع مع تصدير CSV.",
           "den": "Expiry, name and chain checks for a list of hosts, CSV export."
         },
         {
+          "id": "headeranalyzer",
           "ar": "محلل رؤوس البريد",
           "en": "Email Header Analyzer",
           "dar": "SPF وDKIM وDMARC ومسار التسليم وعلامات التصيد، على جهازك.",
           "den": "SPF, DKIM, DMARC, delivery path and phishing signs, analysed on your PC."
         },
         {
+          "id": "certdecode",
           "ar": "فك الشهادة وطلب CSR",
           "en": "Certificate / CSR Decoder",
           "dar": "تفسير شهادة PEM أو طلب CSR على جهازك بدون شبكة.",
@@ -191,24 +214,28 @@
       },
       "tools": [
         {
+          "id": "encoding",
           "ar": "ترميز وفك ترميز",
           "en": "Encode / Decode",
           "dar": "Base64 وHex وURL.",
           "den": "Base64, Hex and URL."
         },
         {
+          "id": "timestamp",
           "ar": "محوّل الطوابع الزمنية",
           "en": "Timestamp Converter",
           "dar": "وقت Unix (ثوانٍ أو ميلي ثانية) إلى تاريخ والعكس.",
           "den": "Unix time (seconds or milliseconds) to a date and back."
         },
         {
+          "id": "jwt",
           "ar": "فك رمز JWT",
           "en": "JWT Decoder",
           "dar": "فك رأس وحمولة JWT على الجهاز. التوقيع يظهر ولا يُتحقق منه.",
           "den": "Decode a JWT header and payload on this PC. The signature is shown but not verified."
         },
         {
+          "id": "regex",
           "ar": "مختبر التعبيرات المنتظمة",
           "en": "Regex Tester",
           "dar": "جرّب تعبيرًا منتظمًا على نص، مع المجموعات، وبدون إنترنت.",
@@ -216,5 +243,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hashes": {
+    "x64": "959ad379806d0cb8c40ae76b726cab82cf11eb35bd4fea85000dbef7eda02c1b",
+    "arm64": "82d2e84a281a1b2e80fb86db3767d3406307e9cac3c05277c80e5369db11d617",
+    "file": "SHA256SUMS.txt",
+    "note": "SHA-256 of the current 2.1.0 files as published in /downloads/SHA256SUMS.txt (fetched 2026-11-29)."
+  }
 }

@@ -284,6 +284,15 @@ export function collectIndexableRoutes() {
   const videos = loadJsonArray('src/content/videos.json');
   const playlists = loadJsonArray('src/content/video-playlists.json');
   const webTools = loadJsonArray('src/content/web-tools.json');
+  let desktopProgram = null;
+  try {
+    desktopProgram = JSON.parse(readFileSync(join(root, 'src/content/desktop-program.json'), 'utf8'));
+  } catch {
+    desktopProgram = null;
+  }
+  const desktopTools = (desktopProgram?.categories || []).flatMap((cat) =>
+    (cat.tools || []).filter((tool) => tool?.id).map((tool) => ({ id: tool.id })),
+  );
 
   const articleGit = gitItemLastmodMap('src/content/articles.json');
   const comparisonGit = gitItemLastmodMap('src/content/comparisons.json');
@@ -292,6 +301,11 @@ export function collectIndexableRoutes() {
   const videoGit = gitItemLastmodMap('src/content/videos.json');
   const playlistGit = gitItemLastmodMap('src/content/video-playlists.json');
   const toolGit = gitItemLastmodMap('src/content/web-tools.json');
+  const desktopToolLastmod = gitLastCommitDate([
+    repoPath('src/content/desktop-program.json'),
+    repoPath('src/content/desktop-tool-pages.json'),
+    repoPath('src/pages/DesktopToolDetail.tsx'),
+  ]);
 
   const routes = [];
   const seen = new Set();
@@ -425,6 +439,16 @@ export function collectIndexableRoutes() {
       lastmod: itemLastmod(item, 'src/content/web-tools.json', toolGit),
       languages: ['ar', 'en'],
       eligible: discoveryEligible(path, { bilingual: true }),
+    });
+  }
+
+  for (const item of desktopTools) {
+    const path = `/tools/${item.id}`;
+    add(path, {
+      ...routeMeta(path),
+      lastmod: desktopToolLastmod,
+      languages: ['ar', 'en'],
+      eligible: true,
     });
   }
 

@@ -91,7 +91,7 @@ for (const lang of ['ar', 'en']) {
 }
 
 test('static listing, page, comparison and tool bodies render', () => {
-  for (const pathname of ['/ar/', '/en/articles', '/ar/page/about', '/en/comparison/iphone-16-vs-galaxy-s25', '/en/tools/vlsm-subnet-calculator', '/ar/vendors/fortinet']) {
+  for (const pathname of ['/ar/', '/en/articles', '/ar/page/about', '/en/comparison/iphone-16-vs-galaxy-s25', '/en/tools/vlsm', '/ar/vendors/fortinet']) {
     const seo = resolveRouteSeo(pathname, indexes);
     const body = renderStaticBody(pathname.replace(/^\/(ar|en)/, '') || '/', seo, indexes);
     assert.match(body, /<h1>/, pathname);

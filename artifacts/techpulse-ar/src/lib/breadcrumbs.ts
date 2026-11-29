@@ -94,6 +94,10 @@ export function breadcrumbTrailFor(identity: string, ctx: BreadcrumbContext): Br
     trail.push({ label: ctx.title, href: null });
     return trail;
   }
+  if (identity.match(/^\/tools\/[^/]+$/)) {
+    trail.push({ label: t('tools'), href: '/tools' }, { label: ctx.title, href: null });
+    return trail;
+  }
 
   const sections: Record<string, keyof typeof UI> = {
     '/articles': 'articles',

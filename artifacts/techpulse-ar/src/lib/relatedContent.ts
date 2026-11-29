@@ -111,7 +111,7 @@ export type RelatedCatalogs = {
   videos?: Array<Topicable & { slug: string; title?: { ar: string; en: string }; playlist?: string; relatedArticles?: string[]; relatedTools?: string[] }>;
   playlists?: Array<Topicable & { slug: string; title?: { ar: string; en: string }; relatedArticles?: string[]; vendors?: string[]; tools?: string[] }>;
   alternatives?: Array<Topicable & { slug: string; title?: { ar: string; en: string }; vendor?: string; product?: string }>;
-  tools?: Array<{ anchor: string; title: { ar: string; en: string } }>;
+  tools?: Array<{ id?: string; slug?: string; anchor: string; title: { ar: string; en: string }; topicIds?: string[] }>;
   vendors?: Array<{ id: string; label: { ar: string; en: string } }>;
 };
 
@@ -252,9 +252,13 @@ export function getRelatedGraph(
 
   const toolScores = (catalogs.tools ?? [])
     .map((tool) => {
-      const tokens = `${tool.anchor} ${tool.title.en} ${tool.title.ar}`.toLowerCase();
+      const toolId = tool.id || tool.slug || tool.anchor;
+      if (toolId === seed.slug) return { tool, score: 0 };
+      const toolTopics = new Set(tool.topicIds ?? []);
+      const tokens = `${toolId} ${tool.anchor} ${tool.title.en} ${tool.title.ar}`.toLowerCase();
       let score = 0;
       for (const id of seedTopics) {
+        if (toolTopics.has(id)) score += 5;
         if (tokens.includes(id.replace(/-/g, ' ')) || tokens.includes(id)) score += 4;
       }
       if (/lockout|4740|active.directory/.test(seedBlob) && /lockout|ad-/.test(tokens)) score += 6;
@@ -271,11 +275,12 @@ export function getRelatedGraph(
     .sort((a, b) => b.score - a.score || a.tool.anchor.localeCompare(b.tool.anchor));
 
   for (const entry of toolScores.slice(0, Math.min(2, limitPerType))) {
+    const toolId = entry.tool.id || entry.tool.slug || entry.tool.anchor;
     groups.tools.push({
-      href: `/tools#${entry.tool.anchor}`,
+      href: `/tools/${toolId}`,
       title: entry.tool.title,
       kind: 'tool',
-      slug: entry.tool.anchor,
+      slug: toolId,
     });
   }
 

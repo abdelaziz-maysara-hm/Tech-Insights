@@ -246,23 +246,45 @@ export function injectSeoIntoShell(shellHtml, seo, extras = {}) {
       `<script type="application/ld+json" id="jsonld-website">${safeJsonLd(jsonLd)}</script>`,
     );
   } else if (seo.source === 'tool' && seo.title) {
+    const program = extras.desktopProgram;
+    const tool = extras.tool;
+    const downloadPath = program?.downloads?.x64 || '/downloads/NetSecAtlasTools.exe';
+    const shot = tool?.screenshot;
+    const shotSrc = shot ? (seo.lang === 'ar' ? shot.ar || shot.en : shot.en) : '';
     const jsonLd = {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: seo.title,
+      '@type': 'SoftwareApplication',
+      name: tool?.title ? (seo.lang === 'ar' ? tool.title.ar : tool.title.en) : seo.title,
       description: desc,
       url: seo.canonical,
       inLanguage: seo.lang === 'ar' ? 'ar' : 'en',
       applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Any (web browser)',
+      operatingSystem: 'Windows 10, Windows 11',
+      processorRequirements: 'x64, ARM64',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      downloadUrl: `${SITE.url}${downloadPath}`,
+      softwareVersion: program?.version,
+      isPartOf: program
+        ? {
+            '@type': 'SoftwareApplication',
+            name: program.name,
+            softwareVersion: program.version,
+            url: `${SITE.url}/${seo.lang}/tools`,
+            downloadUrl: `${SITE.url}${downloadPath}`,
+          }
+        : undefined,
+      screenshot: shotSrc ? `${SITE.url}${shotSrc}` : undefined,
       publisher: {
         '@type': 'Organization',
         name: SITE.organization.name,
         url: SITE.organization.url,
       },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': seo.canonical },
     };
+    for (const key of Object.keys(jsonLd)) {
+      if (jsonLd[key] === undefined) delete jsonLd[key];
+    }
     tags.push(
       `<script type="application/ld+json" id="jsonld-tool">${safeJsonLd(jsonLd)}</script>`,
     );
@@ -437,7 +459,10 @@ export function buildRouteExtras(pathname, seo, indexes) {
     }
   }
   if ((m = identity.match(/^\/tools\/([^/]+)$/))) {
-    extras.jsonLd.push(['jsonld-faq', toolFaqJsonLd(indexes.toolsBySlug?.get(m[1]), seo.lang)]);
+    const tool = indexes.toolsBySlug?.get(m[1]);
+    extras.tool = tool;
+    extras.desktopProgram = indexes.desktopProgram;
+    extras.jsonLd.push(['jsonld-faq', toolFaqJsonLd(tool, seo.lang)]);
   }
   if ((m = identity.match(/^\/video\/([^/]+)$/))) {
     const video = indexes.videosBySlug?.get(m[1]);

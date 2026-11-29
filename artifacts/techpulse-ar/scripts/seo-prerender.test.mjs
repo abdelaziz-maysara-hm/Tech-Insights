@@ -231,7 +231,7 @@ test('escape helpers and json-ld safety', () => {
   assert.equal(pickLocalized({ ar: 'أ', en: 'E' }, 'ar'), 'أ');
 });
 
-test('web tool routes resolve localized metadata, alternates and WebApplication JSON-LD', () => {
+test('desktop tool routes resolve localized metadata, alternates and SoftwareApplication JSON-LD', () => {
   const indexes = makeIndexes({
     toolsBySlug: new Map([
       [
@@ -253,7 +253,7 @@ test('web tool routes resolve localized metadata, alternates and WebApplication 
   assert.equal(en.title, 'Sample Tool');
   assert.equal(en.description, 'Tool description');
   const html = injectSeoIntoShell(shell, en);
-  assert.match(html, /"@type":"WebApplication"/);
+  assert.match(html, /"@type":"SoftwareApplication"/);
   assert.equal(resolveRouteSeo('/ar/tools/missing', indexes).source, 'fallback');
 });
 
