@@ -200,6 +200,34 @@ export function loadContentIndexes() {
   try {
     desktopProgram = JSON.parse(readFileSync(join(root, 'src/content/desktop-program.json'), 'utf8'));
   } catch {}
+  let desktopToolPages = {};
+  try {
+    desktopToolPages = JSON.parse(readFileSync(join(root, 'src/content/desktop-tool-pages.json'), 'utf8')).tools || {};
+  } catch {
+    desktopToolPages = {};
+  }
+  const desktopTools = (desktopProgram?.categories || []).flatMap((cat) =>
+    (cat.tools || [])
+      .filter((tool) => tool?.id)
+      .map((tool) => {
+        const copy = desktopToolPages[tool.id] || {};
+        const about = copy.about || { ar: tool.dar, en: tool.den };
+        return {
+          id: tool.id,
+          slug: tool.id,
+          title: { ar: tool.ar, en: tool.en },
+          summary: { ar: tool.dar, en: tool.den },
+          about,
+          howto: copy.howto || { ar: [], en: [] },
+          metaDescription: about,
+          intro: about,
+          topics: copy.topics || [],
+          screenshot: copy.screenshot,
+          categoryId: cat.id,
+          categoryTitle: cat.title,
+        };
+      }),
+  );
   const videos = loadJson('src/content/videos.json');
   const playlists = loadJson('src/content/video-playlists.json');
   const policy = loadPolicy();
@@ -215,7 +243,11 @@ export function loadContentIndexes() {
     articlesBySlug: new Map(articles.map((a) => [a.slug, a])),
     comparisonsBySlug: new Map(comparisons.map((c) => [c.slug, c])),
     pagesBySlug: new Map(pages.map((p) => [p.slug, p])),
-    toolsBySlug: new Map(webTools.map((t) => [t.slug, t])),
+    toolsBySlug: new Map([
+      ...webTools.filter((t) => t?.slug).map((t) => [t.slug, t]),
+      ...desktopTools.map((t) => [t.slug, t]),
+    ]),
+    desktopTools,
     alternativesBySlug: new Map(alternatives.map((t) => [t.slug, t])),
     desktopProgram,
     desktopToolsByAnchor: new Map(

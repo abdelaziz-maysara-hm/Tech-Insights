@@ -9,6 +9,9 @@ const articles = readJson('../src/content/articles.json');
 const comparisons = readJson('../src/content/comparisons.json');
 const pages = readJson('../src/content/pages.json');
 const webTools = []; // on-site web tools were removed 2026-11-21; calculators live in the desktop app / Adawaty
+const desktopTools = (readJson('../src/content/desktop-program.json').categories || [])
+  .flatMap((cat) => cat.tools || [])
+  .filter((tool) => tool?.id);
 const redirects = new Set(Object.keys(readJson('../src/config/content-redirects.json').redirects || {}));
 const alternatives = readJson('../src/content/alternatives.json');
 
@@ -33,8 +36,8 @@ const topicHubs = indexableTopicIds({
   playlists: JSON.parse(readFileSync(new URL('../src/content/video-playlists.json', import.meta.url), 'utf8')),
   alternatives,
 }).length;
-const expectedAr = BASE_ROUTES + vendorHubs + webTools.length + alternatives.length + contentItems.length + videoRoutes + topicHubs;
-const expectedEn = policy.eligibleDiscoveryRoutes.length + englishContent.length + alternatives.length + videoRoutes + topicHubs;
+const expectedAr = BASE_ROUTES + vendorHubs + webTools.length + desktopTools.length + alternatives.length + contentItems.length + videoRoutes + topicHubs;
+const expectedEn = policy.eligibleDiscoveryRoutes.length + desktopTools.length + englishContent.length + alternatives.length + videoRoutes + topicHubs;
 
 test('emits only unique localized production canonical locations', () => {
   assert.equal(arLocations.length, expectedAr);

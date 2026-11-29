@@ -280,12 +280,15 @@ function desktopToolAnchor(englishName) {
 
 function toolLinks(anchors, lang, indexes) {
   const titles = indexes.desktopToolsByAnchor || new Map();
+  const byId = indexes.toolsBySlug || new Map();
   return (anchors || [])
     .filter(Boolean)
     .map((anchor) => {
-      const title = titles.get(anchor);
-      const label = title ? pickLocalized(title, lang) : anchor;
-      return `<li><a href="${escapeAttr(localizedHref('/tools', lang))}#${escapeAttr(anchor)}">${escapeHtml(label)}</a></li>`;
+      const byAnchor = titles.get(anchor);
+      const tool = byId.get(anchor) || [...byId.values()].find((item) => item.anchor === anchor);
+      const id = tool?.id || tool?.slug || anchor;
+      const label = tool ? pickLocalized(tool.title, lang) : byAnchor ? pickLocalized(byAnchor, lang) : anchor;
+      return `<li><a href="${escapeAttr(localizedHref(`/tools/${id}`, lang))}">${escapeHtml(label)}</a></li>`;
     })
     .join('');
 }
@@ -427,10 +430,14 @@ function renderTool(tool, seo) {
   const parts = [`<h1>${escapeHtml(seo.title)}</h1>`];
   const summary = pickLocalized(tool.summary, lang) || pickLocalized(tool.metaDescription, lang);
   if (summary) parts.push(`<p><strong>${escapeHtml(summary)}</strong></p>`);
-  for (const para of localizedList(tool.intro, lang)) parts.push(`<p>${escapeHtml(para)}</p>`);
-  const howTo = localizedList(tool.howTo, lang);
-  if (howTo.length) {
-    parts.push(`<h2>${lang === 'ar' ? 'طريقة الاستخدام' : 'How to use'}</h2><ol>${howTo.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`);
+  const about = pickLocalized(tool.about, lang);
+  if (about && about !== summary) parts.push(`<p>${escapeHtml(about)}</p>`);
+  for (const para of localizedList(tool.intro, lang)) {
+    if (para && para !== about && para !== summary) parts.push(`<p>${escapeHtml(para)}</p>`);
+  }
+  const steps = Array.isArray(tool.howto?.[lang]) ? tool.howto[lang] : localizedList(tool.howTo, lang);
+  if (steps.length) {
+    parts.push(`<h2>${lang === 'ar' ? 'كيف تفتح الأداة' : 'How to open this tool'}</h2><ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`);
   }
   const notes = localizedList(tool.notes, lang);
   if (notes.length) {
@@ -443,6 +450,13 @@ function renderTool(tool, seo) {
   const refs = Array.isArray(tool.references) ? tool.references.filter((r) => r && /^https:\/\//.test(r.url || '')) : [];
   if (refs.length) {
     parts.push(`<h2>${lang === 'ar' ? 'المراجع' : 'References'}</h2><ul>${refs.map((r) => `<li><a href="${escapeAttr(r.url)}" rel="noopener noreferrer">${escapeHtml(r.label || r.url)}</a></li>`).join('')}</ul>`);
+  }
+  const shot = tool.screenshot;
+  if (shot) {
+    const src = lang === 'ar' ? shot.ar || shot.en : shot.en;
+    if (src) {
+      parts.push(`<p><img src="${escapeAttr(src)}" alt="" width="${shot.width || 960}" height="${shot.height || 699}" loading="lazy" /></p>`);
+    }
   }
   return `<article class="max-w-3xl mx-auto">${parts.join('')}</article>`;
 }
@@ -490,7 +504,13 @@ function renderListing(identity, seo, indexes) {
       .map(
         (c) =>
           `<h2>${escapeHtml(pickLocalized(c.title, lang))}</h2><ul>${c.tools
-            .map((t) => `<li><strong>${escapeHtml(ar ? t.ar : t.en)}</strong> — ${escapeHtml(ar ? t.dar : t.den)}</li>`)
+            .map((tool) => {
+              const name = escapeHtml(ar ? tool.ar : tool.en);
+              const desc = escapeHtml(ar ? tool.dar : tool.den);
+              const href = tool.id ? localizedHref(`/tools/${tool.id}`, lang) : '';
+              const label = href ? `<a href="${escapeAttr(href)}">${name}</a>` : `<strong>${name}</strong>`;
+              return `<li>${label} — ${desc}</li>`;
+            })
             .join('')}</ul>`,
       )
       .join('');

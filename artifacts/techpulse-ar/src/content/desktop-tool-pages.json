@@ -1,0 +1,768 @@
+{
+  "_note": "Per-tool landing page copy for /tools/<id>. about.ar and about.en are written independently from the C# taglines and desktop-program.json dar/den. Do not treat one as a translation of the other. Screenshots are real FlaUI captures; arIsFallback means the Arabic page shows the English UI shot because no Arabic capture exists yet.",
+  "tools": {
+    "healthcheck": {
+      "topics": [
+        "endpoint-security",
+        "windows-server"
+      ],
+      "about": {
+        "en": "A read-only check of the Windows settings that matter most on this PC. It looks at antivirus, the firewall, updates, BitLocker, SMBv1, Remote Desktop and related items, then gives a score out of 100. The tool does not change any setting.",
+        "ar": "فحص للقراءة فقط لأهم إعدادات الأمان على جهاز ويندوز. يراجع مضاد الفيروسات والجدار الناري والتحديثات وBitLocker وSMBv1 وسطح المكتب البعيد وغيرها، ثم يعطي درجة من 100. الأداة لا تغيّر أي إعداد."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/healthcheck-en.webp",
+        "ar": "/images/desktop-tools/healthcheck-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select Security Health Check.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool healthcheck."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «فحص صحة الأمان».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool healthcheck."
+        ]
+      }
+    },
+    "hashchecker": {
+      "topics": [
+        "endpoint-security"
+      ],
+      "about": {
+        "en": "Computes MD5, SHA-1, SHA-256 and SHA-512 for a file or a piece of text so you can compare the result with a published hash or a SHA256SUMS file. It can also add a right-click entry in Explorer. Use it to confirm a download is the file the publisher released.",
+        "ar": "يحسب بصمات MD5 وSHA-1 وSHA-256 وSHA-512 لملف أو لنص، حتى تقارن الناتج ببصمة منشورة أو بملف SHA256SUMS. يمكنه إضافة أمر في الزر الأيمن لمستكشف الملفات. الغرض التحقق أن الملف الذي نزّلته هو نفسه الذي نشره المطوّر."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/hashchecker-en.webp",
+        "ar": "/images/desktop-tools/hashchecker-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select Hash Checker.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool hashchecker."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «فاحص البصمة (Hash)».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool hashchecker."
+        ]
+      }
+    },
+    "passwordcheck": {
+      "topics": [
+        "iam-pam",
+        "endpoint-security"
+      ],
+      "about": {
+        "en": "Generates strong passwords and estimates their strength on this PC. An optional breach check sends only the first five characters of a hash, not the password itself.",
+        "ar": "يولّد كلمات مرور قوية ويقدّر قوتها على جهازك. فحص التسريب اختياري، وإن شغّلته فهو يرسل خمسة أحرف فقط من البصمة وليس كلمة المرور."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/passwordcheck-en.webp",
+        "ar": "/images/desktop-tools/passwordcheck-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select Passwords.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool passwordcheck."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «كلمات المرور».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool passwordcheck."
+        ]
+      }
+    },
+    "wificheck": {
+      "topics": [
+        "wireless",
+        "network-security"
+      ],
+      "about": {
+        "en": "Lists nearby Wi-Fi networks with their channel, signal strength and a security rating for how each one is protected.",
+        "ar": "يعرض الشبكات اللاسلكية القريبة مع القناة وقوة الإشارة وتقييمًا لمستوى حماية كل شبكة."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/wificheck-en.webp",
+        "ar": "/images/desktop-tools/wificheck-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select Wi-Fi Checker.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool wificheck."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «فاحص Wi-Fi».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool wificheck."
+        ]
+      }
+    },
+    "reputation": {
+      "topics": [
+        "threat-detection",
+        "endpoint-security"
+      ],
+      "about": {
+        "en": "Hashes a file on this PC, then opens the public VirusTotal or urlscan page in your browser. The program does not upload the file and does not use an API key.",
+        "ar": "يحسب بصمة الملف على جهازك ثم يفتح صفحة VirusTotal أو urlscan العامة في المتصفح. البرنامج لا يرفع الملف ولا يستخدم مفتاح API."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/reputation-en.webp",
+        "ar": "/images/desktop-tools/reputation-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select File / URL Reputation.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool reputation."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «سمعة ملف أو رابط».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool reputation."
+        ]
+      }
+    },
+    "startup": {
+      "topics": [
+        "endpoint-security",
+        "windows-server"
+      ],
+      "about": {
+        "en": "A read-only list of programs that start with Windows, taken from Run registry keys and Startup folders. Nothing is added, changed or deleted.",
+        "ar": "قائمة للقراءة فقط بالبرامج التي تبدأ مع ويندوز، من مفاتيح Run في السجل ومجلدات بدء التشغيل. لا يُضاف شيء ولا يُعدَّل ولا يُحذف."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/startup-en.webp",
+        "ar": "/images/desktop-tools/startup-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select Startup & Persistence.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool startup."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «بدء التشغيل والثبات».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool startup."
+        ]
+      }
+    },
+    "wifiqr": {
+      "topics": [
+        "wireless"
+      ],
+      "about": {
+        "en": "Builds a Wi-Fi login QR code on this PC so a phone can scan it and join the network. The password is not sent anywhere.",
+        "ar": "ينشئ على جهازك رمز QR للانضمام إلى شبكة Wi-Fi، فيمسحه الهاتف ويتصل. كلمة المرور لا تُرسل إلى أي مكان."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/wifiqr-en.webp",
+        "ar": "/images/desktop-tools/wifiqr-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Everyday security group in the sidebar.",
+          "Select Wi-Fi QR Code.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool wifiqr."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الأمان اليومي».",
+          "اختر «رمز QR لشبكة Wi-Fi».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool wifiqr."
+        ]
+      }
+    },
+    "netdoctor": {
+      "topics": [
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Walks through the path of a broken connection step by step: the adapter, the address, the gateway, DNS, the internet, a port and the route, and can write a report. The aim is to show where the path actually fails.",
+        "ar": "يتبع مسار الاتصال المتعطل خطوة بخطوة: كارت الشبكة، العنوان، البوابة، DNS، الإنترنت، المنفذ والمسار، ويمكنه كتابة تقرير. الهدف أن يبيّن أين ينقطع المسار فعلًا."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/netdoctor-en.webp",
+        "ar": "/images/desktop-tools/netdoctor-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Network Troubleshooter.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool netdoctor."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «مشخّص الشبكة».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool netdoctor."
+        ]
+      }
+    },
+    "pingmonitor": {
+      "topics": [
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Watches latency, jitter and packet loss toward a host over time, so you can show when and where a connection drops rather than relying on a single ping.",
+        "ar": "يراقب زمن الاستجابة والتذبذب وفقد الحزم نحو مضيف مع مرور الوقت، حتى يتضح متى وأين ينقطع الاتصال بدل الاعتماد على ping واحد."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/pingmonitor-en.webp",
+        "ar": "/images/desktop-tools/pingmonitor-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Ping Monitor.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool pingmonitor."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «مراقب Ping».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool pingmonitor."
+        ]
+      }
+    },
+    "dnsbench": {
+      "topics": [
+        "dns",
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Measures how quickly DNS servers answer from your own connection, for names that are already cached and for names that are not.",
+        "ar": "يقيس سرعة رد خوادم DNS من اتصالك أنت، للأسماء المخزّنة في الذاكرة وللأسماء التي تُطلب لأول مرة."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/dnsbench-en.webp",
+        "ar": "/images/desktop-tools/dnsbench-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select DNS Benchmark.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool dnsbench."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «مقارنة خوادم DNS».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool dnsbench."
+        ]
+      }
+    },
+    "portcheck": {
+      "topics": [
+        "network-troubleshooting",
+        "network-security"
+      ],
+      "about": {
+        "en": "Shows what is listening on this PC and which program owns each socket, and can test whether you can reach ports on another host.",
+        "ar": "يعرض ما يستمع على هذا الجهاز وأي برنامج يملك كل منفذ، ويمكنه اختبار الوصول إلى منافذ على جهاز آخر."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/portcheck-en.webp",
+        "ar": "/images/desktop-tools/portcheck-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Ports & Services.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool portcheck."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «المنافذ والخدمات».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool portcheck."
+        ]
+      }
+    },
+    "subnet": {
+      "topics": [
+        "dhcp-ipam",
+        "routing-switching"
+      ],
+      "about": {
+        "en": "For any IPv4 CIDR it calculates the network address, the mask, the wildcard, the broadcast address and the usable host range.",
+        "ar": "لأي بادئة IPv4 بنظام CIDR يحسب عنوان الشبكة والقناع وWildcard وعنوان البث ونطاق العناوين القابلة للاستخدام."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/subnet-en.webp",
+        "ar": "/images/desktop-tools/subnet-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Subnet Calculator.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool subnet."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «حاسبة الشبكات الفرعية».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool subnet."
+        ]
+      }
+    },
+    "vlsm": {
+      "topics": [
+        "dhcp-ipam",
+        "routing-switching"
+      ],
+      "about": {
+        "en": "Takes one IPv4 block and splits it into right-sized subnets, largest first, which is the usual way to plan VLSM inside a single prefix.",
+        "ar": "يأخذ كتلة IPv4 واحدة ويقسّمها إلى شبكات فرعية بالحجم المناسب، مبتدئًا بالأكبر، وهو الأسلوب المعتاد لتخطيط VLSM داخل بادئة واحدة."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/vlsm-en.webp",
+        "ar": "/images/desktop-tools/vlsm-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select VLSM Planner.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool vlsm."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «مخطط VLSM».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool vlsm."
+        ]
+      }
+    },
+    "range": {
+      "topics": [
+        "dhcp-ipam",
+        "firewalls"
+      ],
+      "about": {
+        "en": "Turns an IPv4 address range into the fewest CIDR blocks that cover it, which helps when you write firewall rules or ACLs.",
+        "ar": "يحوّل مدى عناوين IPv4 إلى أقل عدد من كتل CIDR تغطيه، وهذا يفيد عند كتابة قواعد الجدار الناري أو قوائم ACL."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/range-en.webp",
+        "ar": "/images/desktop-tools/range-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Range → CIDR.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool range."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «تحويل المدى إلى CIDR».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool range."
+        ]
+      }
+    },
+    "ipconvert": {
+      "topics": [
+        "dhcp-ipam"
+      ],
+      "about": {
+        "en": "Converts an IPv4 address between dotted decimal, integer, hexadecimal and binary forms.",
+        "ar": "يحوّل عنوان IPv4 بين الصيغة المنقوطة والعشري الصحيح والست عشري والثنائي."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/ipconvert-en.webp",
+        "ar": "/images/desktop-tools/ipconvert-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select IP Converter.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool ipconvert."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «محوّل عناوين IP».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool ipconvert."
+        ]
+      }
+    },
+    "mac": {
+      "topics": [
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Looks up which company made a network interface from its MAC address. The lookup works offline.",
+        "ar": "يستنتج الشركة المصنّعة لواجهة الشبكة من عنوان MAC. البحث يعمل بدون اتصال بالإنترنت."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/mac-en.webp",
+        "ar": "/images/desktop-tools/mac-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select MAC Vendor Lookup.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool mac."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «معرفة مصنّع MAC».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool mac."
+        ]
+      }
+    },
+    "rdap": {
+      "topics": [
+        "dns",
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Looks up a domain or an IP address in the public RDAP directories, the modern replacement for WHOIS. No API key is used.",
+        "ar": "يبحث عن نطاق أو عنوان IP في أدلة RDAP العامة، البديل الحديث لـ WHOIS. لا يُستخدم مفتاح API."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/rdap-en.webp",
+        "ar": "/images/desktop-tools/rdap-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select RDAP Lookup.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool rdap."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «بحث RDAP».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool rdap."
+        ]
+      }
+    },
+    "publicip": {
+      "topics": [
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Shows the public IP address this PC uses to reach the internet, plus a rough location from a public lookup. No API key is used.",
+        "ar": "يعرض عنوان IP العام الذي يخرج به هذا الجهاز إلى الإنترنت، مع موقع تقريبي من خدمة عامة. لا يُستخدم مفتاح API."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/publicip-en.webp",
+        "ar": "/images/desktop-tools/publicip-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Public IP & Location.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool publicip."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «عنوان IP العام والموقع».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool publicip."
+        ]
+      }
+    },
+    "traceroute": {
+      "topics": [
+        "network-troubleshooting",
+        "routing-switching"
+      ],
+      "about": {
+        "en": "Shows the hops a packet takes to a host, with times for each hop. It uses ICMP, in the same way as the Windows tracert command.",
+        "ar": "يعرض القفزات التي يسلكها الرزمة حتى يصل إلى المضيف، مع زمن كل قفزة. يستخدم ICMP مثل أمر tracert في ويندوز."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/traceroute-en.webp",
+        "ar": "/images/desktop-tools/traceroute-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Traceroute.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool traceroute."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «تتبع المسار».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool traceroute."
+        ]
+      }
+    },
+    "lockouttracer": {
+      "topics": [
+        "active-directory",
+        "iam-pam"
+      ],
+      "about": {
+        "en": "Searches events 4740, 4625, 4771 and 4776 on your domain controllers to find which device is locking an Active Directory account.",
+        "ar": "يبحث في أحداث 4740 و4625 و4771 و4776 على وحدات التحكم بالمجال لمعرفة الجهاز الذي يقفل حساب Active Directory."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/lockouttracer-en.webp",
+        "ar": "/images/desktop-tools/lockouttracer-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select AD Lockout Tracer.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool lockouttracer."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «متتبع قفل حسابات AD».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool lockouttracer."
+        ]
+      }
+    },
+    "certexpiry": {
+      "topics": [
+        "pki-certificates"
+      ],
+      "about": {
+        "en": "Checks several HTTPS/TLS endpoints in one pass: days remaining, whether the name matches, the certificate chain and the protocol.",
+        "ar": "يفحص عدة خوادم HTTPS/TLS دفعة واحدة: الأيام المتبقية، ومطابقة الاسم، وسلسلة الشهادة، والبروتوكول."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/certexpiry-en.webp",
+        "ar": "/images/desktop-tools/certexpiry-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select TLS Certificate Checker.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool certexpiry."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «فاحص انتهاء شهادات TLS».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool certexpiry."
+        ]
+      }
+    },
+    "headeranalyzer": {
+      "topics": [
+        "email-security"
+      ],
+      "about": {
+        "en": "You paste the full headers of a suspicious email and the analysis runs entirely on this PC.",
+        "ar": "تلصق الرؤوس الكاملة لرسالة مشبوهة، ويتم التحليل بالكامل على جهازك."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/headeranalyzer-en.webp",
+        "ar": "/images/desktop-tools/headeranalyzer-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select Email Header Analyzer.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool headeranalyzer."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «محلل رؤوس البريد».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool headeranalyzer."
+        ]
+      }
+    },
+    "certdecode": {
+      "topics": [
+        "pki-certificates"
+      ],
+      "about": {
+        "en": "Paste a PEM certificate or a certificate signing request. Parsing happens on this PC and does not use the network.",
+        "ar": "الصق شهادة بصيغة PEM أو طلب توقيع شهادة. التحليل يتم على جهازك ولا يستخدم الشبكة."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/certdecode-en.webp",
+        "ar": "/images/desktop-tools/certdecode-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select Certificate / CSR Decoder.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool certdecode."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «فك الشهادة وطلب CSR».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool certdecode."
+        ]
+      }
+    },
+    "encoding": {
+      "topics": [],
+      "about": {
+        "en": "Encodes or decodes text as Base64, hexadecimal or URL encoding, using UTF-8.",
+        "ar": "يرمّز النص أو يفك ترميزه بصيغ Base64 والست عشري وترميز URL، باستخدام UTF-8."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/encoding-en.webp",
+        "ar": "/images/desktop-tools/encoding-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Utilities group in the sidebar.",
+          "Select Encode / Decode.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool encoding."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «أدوات مساعدة».",
+          "اختر «ترميز وفك ترميز».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool encoding."
+        ]
+      }
+    },
+    "timestamp": {
+      "topics": [],
+      "about": {
+        "en": "Converts Unix time in seconds or milliseconds to a readable date and back, which is useful when you are reading logs.",
+        "ar": "يحوّل وقت Unix بالثواني أو بالميلي ثانية إلى تاريخ مقروء والعكس، وهذا مفيد عند قراءة السجلات."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/timestamp-en.webp",
+        "ar": "/images/desktop-tools/timestamp-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Utilities group in the sidebar.",
+          "Select Timestamp Converter.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool timestamp."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «أدوات مساعدة».",
+          "اختر «محوّل الطوابع الزمنية».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool timestamp."
+        ]
+      }
+    },
+    "jwt": {
+      "topics": [
+        "iam-pam"
+      ],
+      "about": {
+        "en": "Decodes a JSON Web Token on this PC. The signature is displayed but is never verified, and no keys are used.",
+        "ar": "يفك رمز JWT على جهازك. يظهر التوقيع لكن لا يُتحقق منه، ولا تُستخدم أي مفاتيح."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/jwt-en.webp",
+        "ar": "/images/desktop-tools/jwt-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Utilities group in the sidebar.",
+          "Select JWT Decoder.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool jwt."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «أدوات مساعدة».",
+          "اختر «فك رمز JWT».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool jwt."
+        ]
+      }
+    },
+    "regex": {
+      "topics": [],
+      "about": {
+        "en": "Tries a regular expression against text on this PC. Matching stops after two seconds if the pattern is too expensive.",
+        "ar": "يجرّب تعبيرًا منتظمًا على نص موجود على جهازك. يتوقف البحث بعد ثانيتين إذا كان التعبير ثقيلًا."
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/regex-en.webp",
+        "ar": "/images/desktop-tools/regex-en.webp",
+        "arIsFallback": true,
+        "width": 960,
+        "height": 699
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Utilities group in the sidebar.",
+          "Select Regex Tester.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool regex."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «أدوات مساعدة».",
+          "اختر «مختبر التعبيرات المنتظمة».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool regex."
+        ]
+      }
+    }
+  }
+}

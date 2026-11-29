@@ -46,6 +46,7 @@ export default function TopicPage() {
   const playlists = (catalogs.playlists ?? []).filter((p) => inferTopicIds(p).includes(topic.id));
   const videos = (catalogs.videos ?? []).filter((v) => inferTopicIds(v).includes(topic.id) || playlists.some((p) => p.slug === v.playlist));
   const alternatives = (catalogs.alternatives ?? []).filter((a) => inferTopicIds(a).includes(topic.id));
+  const tools = (catalogs.tools ?? []).filter((tool) => (tool.topicIds ?? []).includes(topic.id));
   const siblingTopics = indexableTopicIds({
     articles: allArticles,
     comparisons: catalogs.comparisons,
@@ -157,6 +158,21 @@ export default function TopicPage() {
               <li key={a.slug}>
                 <Link href={`/alternatives/${a.slug}`} className="text-primary hover:underline">
                   {a.title?.[lang] || a.slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {tools.length > 0 && (
+        <section className="mb-12">
+          <h2 className="text-xl font-bold mb-4">{lang === 'ar' ? 'أدوات سطح المكتب' : 'Desktop tools'}</h2>
+          <ul className="space-y-2">
+            {tools.map((tool) => (
+              <li key={tool.id || tool.anchor}>
+                <Link href={`/tools/${tool.id || tool.anchor}`} className="text-primary hover:underline">
+                  {tool.title[lang]}
                 </Link>
               </li>
             ))}

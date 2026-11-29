@@ -132,6 +132,11 @@ test('dist: video pages, playlists, video sitemap and redirect stubs', { skip: !
 test('internal links in article bodies resolve to live content', () => {
   let tools = new Set();
   try { tools = new Set(readJson('../src/content/web-tools.json').map((t) => t.slug)); } catch { /* removed 2026-11-21 */ }
+  try {
+    for (const cat of readJson('../src/content/desktop-program.json').categories || []) {
+      for (const tool of cat.tools || []) if (tool.id) tools.add(tool.id);
+    }
+  } catch { /* optional during early fixtures */ }
   const toolRedirects = readJson('../src/config/content-redirects.json').redirects || {};
   const broken = [];
   for (const a of articles) {

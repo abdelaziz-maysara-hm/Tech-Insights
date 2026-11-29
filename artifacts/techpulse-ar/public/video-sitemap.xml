@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://netsecatlas.com/ar/video/fortigate-firewall-policy-internet-access</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/36wU22YqrGw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إنشاء Firewall Policy على FortiGate للسماح بالوصول للإنترنت</video:title>
@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortigate-firewall-policy-internet-access</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/36wU22YqrGw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Creating a FortiGate firewall policy for internet access</video:title>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortigate-static-route-setup</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/bSVqTERvTeY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إعداد Static Route على FortiGate</video:title>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortigate-static-route-setup</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/bSVqTERvTeY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Setting up a static route on FortiGate</video:title>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortigate-ssl-vpn-full-tunnel</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/L4nP3TiDHoo/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إعداد SSL VPN بوضع Full Tunnel للمستخدمين عن بُعد</video:title>
@@ -72,7 +72,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortigate-ssl-vpn-full-tunnel</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/L4nP3TiDHoo/hqdefault.jpg</video:thumbnail_loc>
       <video:title>SSL VPN full-tunnel setup for remote users</video:title>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortigate-ipsec-vpn-fortios-7-2</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/1pMQGhSbAis/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إعداد IPsec VPN في FortiOS 7.2</video:title>
@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortigate-ipsec-vpn-fortios-7-2</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/1pMQGhSbAis/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Setting up IPsec VPN in FortiOS 7.2</video:title>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortigate-ssl-vpn-to-ipsec-migration</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/U2gX3ff0jnE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>الانتقال من SSL VPN إلى IPsec VPN عند الترقية من FortiOS 7.4 إلى 7.6</video:title>
@@ -128,7 +128,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortigate-ssl-vpn-to-ipsec-migration</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/U2gX3ff0jnE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Migrating from SSL VPN to IPsec VPN when moving from FortiOS 7.4 to 7.6</video:title>
@@ -142,7 +142,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortinet-ztna-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/xqL2LqDP0gw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>نظرة عامة على ZTNA من Fortinet</video:title>
@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortinet-ztna-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/xqL2LqDP0gw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Fortinet ZTNA overview</video:title>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortinet-ztna-getting-started</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LldfWVbC17w/hqdefault.jpg</video:thumbnail_loc>
       <video:title>البدء مع ZTNA على FortiGate</video:title>
@@ -184,7 +184,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortinet-ztna-getting-started</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LldfWVbC17w/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Getting started with ZTNA on FortiGate</video:title>
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/palo-alto-nat-tutorial</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/zLqsSuOVzzU/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح NAT في جدار Palo Alto</video:title>
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/palo-alto-nat-tutorial</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/zLqsSuOVzzU/hqdefault.jpg</video:thumbnail_loc>
       <video:title>NAT on Palo Alto firewalls explained</video:title>
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/palo-alto-nat-security-policy</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Ahrao6kBg8w/hqdefault.jpg</video:thumbnail_loc>
       <video:title>فهم العلاقة بين NAT وSecurity Policy في Palo Alto</video:title>
@@ -240,7 +240,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/palo-alto-nat-security-policy</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Ahrao6kBg8w/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Understanding NAT and security policy together on Palo Alto</video:title>
@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/palo-alto-u-turn-nat</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Bdbn1pbe74o/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إعداد U-Turn NAT في Palo Alto</video:title>
@@ -268,7 +268,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/palo-alto-u-turn-nat</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Bdbn1pbe74o/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Configuring U-turn NAT on Palo Alto</video:title>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/fortigate-arabic-full-course</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/3ycUby-VCoY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح FortiGate بالعربي (دورة كاملة)</video:title>
@@ -296,7 +296,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/fortigate-arabic-full-course</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/3ycUby-VCoY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>FortiGate firewall full course in Arabic</video:title>
@@ -310,7 +310,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/palo-alto-arabic-introduction</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/hvIatX1UpBw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>مقدمة Palo Alto Firewall بالعربي</video:title>
@@ -324,7 +324,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/palo-alto-arabic-introduction</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/hvIatX1UpBw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Palo Alto firewall introduction in Arabic</video:title>
@@ -338,7 +338,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/computer-networks-crash-course</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/3QhU9jd03a0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>كيف تعمل شبكات الحاسوب (Crash Course)</video:title>
@@ -351,7 +351,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/computer-networks-crash-course</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/3QhU9jd03a0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>How computer networks work (Crash Course)</video:title>
@@ -364,7 +364,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/osi-model-network-plus</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/AYgXr1dynKU/hqdefault.jpg</video:thumbnail_loc>
       <video:title>فهم نموذج OSI (Network+ N10-009)</video:title>
@@ -378,7 +378,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/osi-model-network-plus</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/AYgXr1dynKU/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Understanding the OSI model (Network+ N10-009)</video:title>
@@ -392,7 +392,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/what-are-vlans</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/MmwF1oHOvmg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>ما هي VLAN؟ أبسط شرح</video:title>
@@ -406,7 +406,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/what-are-vlans</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/MmwF1oHOvmg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>What are VLANs? The simplest explanation</video:title>
@@ -420,7 +420,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/native-vlan-explained</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Fmq1E1Qr2W4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح Native VLAN بالرسم</video:title>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/native-vlan-explained</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Fmq1E1Qr2W4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>The native VLAN, illustrated</video:title>
@@ -448,7 +448,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/ccna-vlans-part-1</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/cjFzOnm6u1g/hqdefault.jpg</video:thumbnail_loc>
       <video:title>VLAN في منهج CCNA 200-301 (الجزء الأول)</video:title>
@@ -462,7 +462,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/ccna-vlans-part-1</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/cjFzOnm6u1g/hqdefault.jpg</video:thumbnail_loc>
       <video:title>VLANs in the CCNA 200-301 course (part 1)</video:title>
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/vlan-arabic-explained</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/acsfdeJQ3Cs/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح VLAN وأهميتها بالعربي</video:title>
@@ -490,7 +490,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/vlan-arabic-explained</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/acsfdeJQ3Cs/hqdefault.jpg</video:thumbnail_loc>
       <video:title>VLANs and why they matter (Arabic)</video:title>
@@ -504,7 +504,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/how-8021x-works</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/SdC3ppnanAE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>كيف يعمل 802.1X</video:title>
@@ -518,7 +518,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/how-8021x-works</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/SdC3ppnanAE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>How 802.1X works</video:title>
@@ -532,7 +532,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/wireshark-beginners-tutorial</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/OU-A2EmVrKQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تعلّم Wireshark للمبتدئين</video:title>
@@ -546,7 +546,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/wireshark-beginners-tutorial</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/OU-A2EmVrKQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Learn Wireshark for beginners</video:title>
@@ -560,7 +560,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/wireshark-arabic-explained</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/UOsm5fPCPSs/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح Wireshark بالعربي</video:title>
@@ -574,7 +574,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/wireshark-arabic-explained</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/UOsm5fPCPSs/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Wireshark explained in Arabic</video:title>
@@ -588,7 +588,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/nmap-tutorial-vulnerabilities</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/4t4kBkMsDbQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>استخدام Nmap لاكتشاف الثغرات في الشبكة</video:title>
@@ -602,7 +602,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/nmap-tutorial-vulnerabilities</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/4t4kBkMsDbQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Using Nmap to find network vulnerabilities</video:title>
@@ -616,7 +616,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/how-nmap-really-works</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/F2PXe_o7KqM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>كيف يعمل Nmap فعليًا وكيف تكتشفه</video:title>
@@ -630,7 +630,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/how-nmap-really-works</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/F2PXe_o7KqM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>How Nmap really works and how to catch it</video:title>
@@ -700,7 +700,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/soc-explained-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vu2w1_-SjYQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح مركز العمليات الأمنية SOC بالعربي</video:title>
@@ -714,7 +714,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/soc-explained-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vu2w1_-SjYQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Security Operations Center (SOC) explained in Arabic</video:title>
@@ -728,7 +728,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/wazuh-free-security-tool</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/3CaG2GI1kn0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Wazuh: أداة أمن مجانية من NetworkChuck</video:title>
@@ -742,7 +742,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/wazuh-free-security-tool</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/3CaG2GI1kn0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Wazuh: a free security tool (NetworkChuck)</video:title>
@@ -756,7 +756,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/wazuh-visibility-john-hammond</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/7Gn1GY5CIxg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>الرؤية الكاملة مع Wazuh (John Hammond)</video:title>
@@ -770,7 +770,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/wazuh-visibility-john-hammond</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/7Gn1GY5CIxg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Full visibility with Wazuh (John Hammond)</video:title>
@@ -784,7 +784,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/learning-sysmon-what-is-sysmon</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/kESndPO5Fig/hqdefault.jpg</video:thumbnail_loc>
       <video:title>ما هو Sysmon؟ (سلسلة TrustedSec)</video:title>
@@ -798,7 +798,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/learning-sysmon-what-is-sysmon</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/kESndPO5Fig/hqdefault.jpg</video:thumbnail_loc>
       <video:title>What is Sysmon? (TrustedSec series)</video:title>
@@ -812,7 +812,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/learning-sysmon-installation</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/MlGc44dfFBg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تثبيت Sysmon وإعداده</video:title>
@@ -826,7 +826,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/learning-sysmon-installation</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/MlGc44dfFBg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Installing and configuring Sysmon</video:title>
@@ -840,7 +840,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/windows-logon-events-4624</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/EXsKJ9kIc6s/hqdefault.jpg</video:thumbnail_loc>
       <video:title>أين الحدث 4624؟ أحداث الدخول مقابل التحقق من الحساب</video:title>
@@ -854,7 +854,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/windows-logon-events-4624</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/EXsKJ9kIc6s/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Where is 4624? Logon events vs account logon events</video:title>
@@ -868,7 +868,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/mitre-attack-framework-official</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Yxv1suJYMI8/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إطار MITRE ATT&amp;CK (الفيديو الرسمي)</video:title>
@@ -882,7 +882,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/mitre-attack-framework-official</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Yxv1suJYMI8/hqdefault.jpg</video:thumbnail_loc>
       <video:title>The MITRE ATT&amp;CK framework (official)</video:title>
@@ -896,7 +896,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/mitre-attack-introduction-hackersploit</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LCec9K0aAkM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>مقدمة مفصلة في MITRE ATT&amp;CK</video:title>
@@ -910,7 +910,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/mitre-attack-introduction-hackersploit</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LCec9K0aAkM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>A detailed introduction to MITRE ATT&amp;CK</video:title>
@@ -924,7 +924,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/sans-handling-ransomware-incidents</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/0M55onu7mVI/hqdefault.jpg</video:thumbnail_loc>
       <video:title>التعامل مع حوادث الفدية (SANS)</video:title>
@@ -938,7 +938,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/sans-handling-ransomware-incidents</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/0M55onu7mVI/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Handling ransomware incidents (SANS)</video:title>
@@ -952,7 +952,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/first-ransomware-incident-response-story</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/7MFGVyco1yM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>قصة حقيقية للاستجابة لهجوم فدية (FIRST)</video:title>
@@ -966,7 +966,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/first-ransomware-incident-response-story</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/7MFGVyco1yM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>A real-world ransomware response story (FIRST)</video:title>
@@ -980,7 +980,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/windows-server-active-directory-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/VT0BPy2XGvk/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح Windows Server وActive Directory من الصفر بالعربي</video:title>
@@ -994,7 +994,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/windows-server-active-directory-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/VT0BPy2XGvk/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Windows Server and Active Directory from scratch (Arabic)</video:title>
@@ -1008,7 +1008,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/kerberos-authentication-deep-dive</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/5N242XcKAsM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح مصادقة Kerberos بالتفصيل</video:title>
@@ -1022,7 +1022,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/kerberos-authentication-deep-dive</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/5N242XcKAsM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Kerberos authentication, a deep dive</video:title>
@@ -1036,7 +1036,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/learn-kerberoasting</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/tRCvagjqx3c/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح هجوم Kerberoasting</video:title>
@@ -1050,7 +1050,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/learn-kerberoasting</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/tRCvagjqx3c/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Learning the Kerberoasting attack</video:title>
@@ -1064,7 +1064,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/active-directory-tiering</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/OPwR2UFDYR0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تأمين Active Directory بنموذج الطبقات (Tiering)</video:title>
@@ -1078,7 +1078,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/active-directory-tiering</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/OPwR2UFDYR0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Securing Active Directory with tiering</video:title>
@@ -1092,7 +1092,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/what-is-conditional-access</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/ffMAw2IVO7A/hqdefault.jpg</video:thumbnail_loc>
       <video:title>ما هو Conditional Access في Microsoft Entra ID؟</video:title>
@@ -1106,7 +1106,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/what-is-conditional-access</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/ffMAw2IVO7A/hqdefault.jpg</video:thumbnail_loc>
       <video:title>What is Conditional Access in Microsoft Entra ID?</video:title>
@@ -1120,7 +1120,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/conditional-access-policy-plans</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/BUI5LZPoHAs/hqdefault.jpg</video:thumbnail_loc>
       <video:title>خطط سياسات Conditional Access الجديدة في Microsoft Entra</video:title>
@@ -1134,7 +1134,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/conditional-access-policy-plans</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/BUI5LZPoHAs/hqdefault.jpg</video:thumbnail_loc>
       <video:title>New Conditional Access policy plans in Microsoft Entra</video:title>
@@ -1148,7 +1148,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/conditional-access-beginner-guide</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/W8U1Ihi0l54/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Conditional Access للمبتدئين (Andy Malone)</video:title>
@@ -1162,7 +1162,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/conditional-access-beginner-guide</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/W8U1Ihi0l54/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Conditional Access for beginners (Andy Malone)</video:title>
@@ -1260,7 +1260,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/microsoft-defender-for-endpoint-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/YFPyTPDfZeY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>نظرة عامة على Microsoft Defender for Endpoint</video:title>
@@ -1274,7 +1274,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/microsoft-defender-for-endpoint-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/YFPyTPDfZeY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Microsoft Defender for Endpoint overview</video:title>
@@ -1288,7 +1288,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/kaspersky-security-center-install-part-1</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/EtKWayHXMIE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تثبيت Kaspersky Security Center (الجزء الأول)</video:title>
@@ -1302,7 +1302,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/kaspersky-security-center-install-part-1</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/EtKWayHXMIE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Installing Kaspersky Security Center (part 1)</video:title>
@@ -1316,7 +1316,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/kaspersky-security-center-install-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/AKqBH-3dVW4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تنصيب Kaspersky Security Center خطوة بخطوة بالعربي</video:title>
@@ -1330,7 +1330,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/kaspersky-security-center-install-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/AKqBH-3dVW4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Installing Kaspersky Security Center step by step (Arabic)</video:title>
@@ -1344,7 +1344,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/certmike-explains-cvss</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/2zIQSzf7hQk/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح CVSS (CertMike)</video:title>
@@ -1358,7 +1358,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/certmike-explains-cvss</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/2zIQSzf7hQk/hqdefault.jpg</video:thumbnail_loc>
       <video:title>CVSS explained (CertMike)</video:title>
@@ -1372,7 +1372,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/red-hat-cve-and-cvss</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oSyEGkX6sX0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>الفرق بين CVE وCVSS (Red Hat)</video:title>
@@ -1386,7 +1386,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/red-hat-cve-and-cvss</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oSyEGkX6sX0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>CVE vs CVSS (Red Hat)</video:title>
@@ -1400,7 +1400,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/nessus-essentials-running-scans</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/kXecHO6ESqY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تشغيل أول فحص بـ Nessus Essentials</video:title>
@@ -1414,7 +1414,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/nessus-essentials-running-scans</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/kXecHO6ESqY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Running your first scans with Nessus Essentials</video:title>
@@ -1428,7 +1428,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/nessus-vulnerability-management-tutorial</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/lT6Px9zJM3s/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إدارة الثغرات بـ Nessus: دورة عملية للمبتدئين</video:title>
@@ -1442,7 +1442,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/nessus-vulnerability-management-tutorial</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/lT6Px9zJM3s/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Vulnerability management with Nessus for beginners</video:title>
@@ -1456,7 +1456,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/certmike-dmarc-dkim-spf</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Q8NUW3CZRvw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>شرح SPF وDKIM وDMARC (CertMike)</video:title>
@@ -1470,7 +1470,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/certmike-dmarc-dkim-spf</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Q8NUW3CZRvw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>SPF, DKIM and DMARC explained (CertMike)</video:title>
@@ -1484,7 +1484,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/spf-dkim-dmarc-christian-lempa</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Yg3QL8To6uQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>SPF وDKIM وDMARC بشكل عملي (Christian Lempa)</video:title>
@@ -1498,7 +1498,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/spf-dkim-dmarc-christian-lempa</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Yg3QL8To6uQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>SPF, DKIM and DMARC in practice (Christian Lempa)</video:title>
@@ -1512,7 +1512,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/dmarc-policy-none-quarantine-reject</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/RzHxR72Rpk4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>سياسات DMARC: none وquarantine وreject</video:title>
@@ -1526,7 +1526,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/dmarc-policy-none-quarantine-reject</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/RzHxR72Rpk4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>DMARC policies: none, quarantine and reject</video:title>
@@ -1540,7 +1540,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/microsoft-365-spf-dkim-dmarc</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/sJ-5URX19d4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>إعداد SPF وDKIM وDMARC في Microsoft 365</video:title>
@@ -1554,7 +1554,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/microsoft-365-spf-dkim-dmarc</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/sJ-5URX19d4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>SPF, DKIM and DMARC in Microsoft 365</video:title>
@@ -1568,7 +1568,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/phishing-email-header-analysis-soc</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/AzE0K_T1niw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>تحليل ترويسة البريد ونتائج SPF وDKIM وDMARC لمحلل SOC</video:title>
@@ -1582,7 +1582,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/phishing-email-header-analysis-soc</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/AzE0K_T1niw/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Email header analysis and SPF/DKIM/DMARC results for SOC analysts</video:title>
@@ -1596,7 +1596,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/owasp-top-10-2021-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/hryt-rCLJUA/hqdefault.jpg</video:thumbnail_loc>
       <video:title>قائمة OWASP Top 10 2021 وكيف تستخدمها</video:title>
@@ -1610,7 +1610,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/owasp-top-10-2021-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/hryt-rCLJUA/hqdefault.jpg</video:thumbnail_loc>
       <video:title>OWASP Top 10 2021 and how to use it</video:title>
@@ -1624,7 +1624,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/ccna-day-0-what-is-a-network</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/S7MNX_UD7vY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>CCNA مجانًا: ما هي الشبكة؟ (اليوم 0)</video:title>
@@ -1637,7 +1637,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/ccna-day-0-what-is-a-network</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/S7MNX_UD7vY/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Free CCNA: what is a network? (day 0)</video:title>
@@ -1650,7 +1650,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/ccna-osi-model-episode</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oIRkXulqJA4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>نموذج OSI: طبقتا التطبيق والنقل (CCNA)</video:title>
@@ -1663,7 +1663,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/ccna-osi-model-episode</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oIRkXulqJA4/hqdefault.jpg</video:thumbnail_loc>
       <video:title>The OSI model: application and transport layers (CCNA)</video:title>
@@ -1676,7 +1676,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/security-plus-sy0-701-security-controls</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/STM3EUvL7wg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>الضوابط الأمنية (Security+ SY0-701)</video:title>
@@ -1690,7 +1690,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/security-plus-sy0-701-security-controls</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/STM3EUvL7wg/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Security controls (Security+ SY0-701)</video:title>
@@ -1704,7 +1704,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/security-plus-sy0-701-cia-triad</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/SBcDGb9l6yo/hqdefault.jpg</video:thumbnail_loc>
       <video:title>ثالوث CIA: السرية والسلامة والإتاحة (Security+)</video:title>
@@ -1718,7 +1718,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/security-plus-sy0-701-cia-triad</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/SBcDGb9l6yo/hqdefault.jpg</video:thumbnail_loc>
       <video:title>The CIA triad (Security+ SY0-701)</video:title>
@@ -1732,7 +1732,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/netriders-security-plus-sy0-601-intro-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/dyKg_bQOXfU/hqdefault.jpg</video:thumbnail_loc>
       <video:title>مقدمة دورة Security+ بالعربي (Netriders)</video:title>
@@ -1746,7 +1746,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/netriders-security-plus-sy0-601-intro-arabic</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/dyKg_bQOXfU/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Security+ course introduction in Arabic (Netriders)</video:title>
@@ -1760,7 +1760,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/linux-full-course-beginners</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/sWbUDq4S6Y8/hqdefault.jpg</video:thumbnail_loc>
       <video:title>مقدمة في Linux: دورة كاملة للمبتدئين</video:title>
@@ -1773,7 +1773,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/linux-full-course-beginners</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/sWbUDq4S6Y8/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Introduction to Linux: full course for beginners</video:title>
@@ -1786,7 +1786,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/ar/video/practical-ethical-hacking-full-course</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/fNzpcB7ODxQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>دورة الاختراق الأخلاقي (12 ساعة)</video:title>
@@ -1799,7 +1799,7 @@
   </url>
   <url>
     <loc>https://netsecatlas.com/en/video/practical-ethical-hacking-full-course</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/fNzpcB7ODxQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Ethical hacking full course (12 hours)</video:title>

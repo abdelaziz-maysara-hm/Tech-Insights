@@ -1,9 +1,10 @@
+import { Link } from 'wouter';
 import { useLanguage } from '@/context/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
 import { ADAWATY_ORIGIN, ADAWATY_SECURITY } from '@/data/adawaty';
 import { Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import program from '@/content/desktop-program.json';
-import { toolAnchor } from '@/lib/toolAnchors';
+import { toolAnchor, toolsHref } from '@/lib/toolAnchors';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
 
@@ -132,7 +133,13 @@ export default function Tools() {
               <ul className="mt-2 space-y-2 text-sm">
                 {cat.tools.map((tool) => (
                   <li key={tool.en} id={toolAnchor(tool.en)} className="scroll-mt-24">
-                    <span className="font-semibold">{ar ? tool.ar : tool.en}</span>
+                    {'id' in tool && tool.id ? (
+                      <Link href={toolsHref(tool.id)} className="font-semibold text-primary hover:underline">
+                        {ar ? tool.ar : tool.en}
+                      </Link>
+                    ) : (
+                      <span className="font-semibold">{ar ? tool.ar : tool.en}</span>
+                    )}
                     <span className="text-muted-foreground"> — {ar ? tool.dar : tool.den}</span>
                   </li>
                 ))}

@@ -52,7 +52,7 @@ Pick internal ranges that are unlikely to collide with home routers and partner 
 - **Keep summarisation possible.** Give each site a contiguous block, such as a /20 per branch, so the core and the firewalls can route and filter it as one prefix.
 - **Document as you go.** An address plan in a spreadsheet beats one in someone's memory.
 
-Our [VLSM subnet calculator](/tools/vlsm-subnet-calculator) builds a non-overlapping plan from host counts, and the [range to CIDR and wildcard tool](/tools/ip-range-to-cidr-wildcard) turns an arbitrary IP range into the minimal list of CIDR blocks for firewall objects. For why segmentation matters in the first place, read [VLAN basics](/article/vlan-basics-why-segment).
+Our [VLSM subnet calculator](/tools/vlsm) builds a non-overlapping plan from host counts, and the [range to CIDR and wildcard tool](/tools/range) turns an arbitrary IP range into the minimal list of CIDR blocks for firewall objects. For why segmentation matters in the first place, read [VLAN basics](/article/vlan-basics-why-segment).
 
 ## Mistakes that cause real outages
 

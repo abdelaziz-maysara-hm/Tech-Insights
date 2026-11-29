@@ -30,7 +30,7 @@
     "test:bundle-budget": "node scripts/check-bundle-budget.mjs",
     "test:redirects": "node --test scripts/legacy-redirect.test.ts",
     "test:phase4e": "node --test scripts/phase4e-validation.test.mjs",
-    "test:web-tools": "node --test scripts/web-tools.test.mjs",
+    "test:web-tools": "node --test scripts/web-tools.test.mjs scripts/desktop-tools.test.mjs",
     "rss": "node scripts/generate-rss.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "audit:phase3": "node scripts/content-audit-phase3.mjs",
