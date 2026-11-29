@@ -11,7 +11,7 @@ This is the forward plan. Completed work is listed in the README and changelog.
 
 ## مرحلة مكتملة / Completed phase (29 نوفمبر 2026): صفحات هبوط الأدوات وروابط الأدوات القديمة
 
-آخر تحديث لهذه المرحلة: 29 نوفمبر 2026، 11:10 مساءً (توقيت القاهرة، UTC+2). اكتملت بعد [PRs #44](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/44)–[#48](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/48) وتوثيق النتائج في الطلب المرافق.  
+آخر تحديث لهذه المرحلة: 29 نوفمبر 2026، 11:10 مساءً (توقيت القاهرة، UTC+2). اكتملت بعد [PRs #44](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/44)–[#48](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/48) وتوثيق النتائج في [#49](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/49).  
 Started: 29 November 2026, 10:10pm (Africa/Cairo, UTC+2).
 
 **قيود سارية / Constraints**

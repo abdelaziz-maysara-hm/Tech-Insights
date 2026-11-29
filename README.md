@@ -129,6 +129,7 @@ Dates below are Africa/Cairo (UTC+2).
 | [#47](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/47) | حل المراسي التاريخية (`/tools#ad-lockout-tracer` وأمثالها) إلى `/tools/<id>` بعد 24 رابط 404 في الزحف الأول. |
 | [#46](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/46) | أداتا محلل SPF وDMARC في البرنامج، واختبارات وحدات وFlaUI، والوسم [desktop-v2.2](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.2) بعد اخضرار CI على x64 وARM64 (89 وحدات، 45 واجهة، وتشغيل). |
 | [#48](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/48) | صفحات 2.2.0 / 29 أداة، الهاشات واللقطات الجديدة، إزالة تحويلات SPF/DMARC، وتسطير رابط اسم البرنامج لإصلاح وصول صفحات الأدوات. |
+| [#49](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/49) | توثيق النتائج في ROADMAP وREADME وCHANGELOG (أرقام حية، Lighthouse، وسلوك الروابط الأربعة). |
 
 رصد Lighthouse موبايل (وسيط 3) بعد #48، 29 نوفمبر ≈ 11:10 القاهرة، مقابل بعد #42 (28 نوفمبر ≈ 04:15):
 
