@@ -11,13 +11,13 @@ const EXPECTED = [
   'healthcheck', 'hashchecker', 'passwordcheck', 'wificheck', 'reputation', 'startup', 'wifiqr',
   'netdoctor', 'pingmonitor', 'dnsbench', 'portcheck', 'subnet', 'vlsm', 'range', 'ipconvert',
   'mac', 'rdap', 'publicip', 'traceroute', 'lockouttracer', 'certexpiry', 'headeranalyzer',
-  'certdecode', 'encoding', 'timestamp', 'jwt', 'regex',
+  'certdecode', 'spf-record-analyzer', 'dmarc-record-analyzer', 'encoding', 'timestamp', 'jwt', 'regex',
 ];
 
 test('desktop program lists each stable tool id once', () => {
   const ids = program.categories.flatMap((c) => c.tools.map((t) => t.id));
   assert.deepEqual(ids, EXPECTED);
-  assert.equal(new Set(ids).size, 27);
+  assert.equal(new Set(ids).size, 29);
   assert.ok(program.hashes?.x64 && program.hashes.x64.length === 64);
   assert.ok(program.hashes?.arm64 && program.hashes.arm64.length === 64);
 });

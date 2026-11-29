@@ -24,7 +24,6 @@ test('legacy tool URLs point at the matching desktop tool page or stay redirecte
   const { redirects } = JSON.parse(read('../src/config/content-redirects.json'));
   assert.equal(redirects['/tools/vlsm-subnet-calculator'], '/tools/vlsm');
   assert.equal(redirects['/tools/ip-range-to-cidr-wildcard'], '/tools/range');
-  // SPF/DMARC stay on /tools until the desktop tools ship in a tested v2.2 release.
-  assert.equal(redirects['/tools/spf-record-analyzer'], '/tools');
-  assert.equal(redirects['/tools/dmarc-record-analyzer'], '/tools');
+  assert.ok(!redirects['/tools/spf-record-analyzer']);
+  assert.ok(!redirects['/tools/dmarc-record-analyzer']);
 });

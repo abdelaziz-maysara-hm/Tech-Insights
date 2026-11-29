@@ -54,7 +54,7 @@ export default function DesktopToolDetail() {
       <PageBreadcrumbs items={crumbs} />
 
       <p className="mt-4 text-sm text-muted-foreground">
-        <Link href="/tools" className="text-primary hover:underline">
+        <Link href="/tools" className="text-primary underline">
           {desktopProgramMeta.name}
         </Link>
         {' · '}

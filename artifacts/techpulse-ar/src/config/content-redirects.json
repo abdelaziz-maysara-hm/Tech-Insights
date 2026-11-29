@@ -40,8 +40,6 @@
     "/article/forgotten-password-account-recovery": "/article/password-manager-start",
     "/tools/vlsm-subnet-calculator": "/tools/vlsm",
     "/tools/ip-range-to-cidr-wildcard": "/tools/range",
-    "/tools/spf-record-analyzer": "/tools",
-    "/tools/dmarc-record-analyzer": "/tools",
     "/programs": "/tools",
     "/downloads": "/tools"
   }
