@@ -1,5 +1,35 @@
 # Changelog
 
+## 29 November 2026 (Cairo, ≈ 23:10): Tool landing pages and NetSec Atlas Tools 2.2 ([PRs #44](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/44)–[#48](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/48))
+
+- **Goal:** every current NetSec Atlas Tools desktop tool gets an indexable `/ar/tools/<id>` and `/en/tools/<id>` page, and the four old `/tools/...` URLs become useful again. No new articles. Browser tools were not rebuilt. netsecatlas-apps was not archived. Search Console stays skipped.
+- **58** tool landing pages (29 tools × AR/EN). `/tools` stays the program hub; historical `/tools#anchor` bookmarks still work on the hub and resolve to `/tools/<id>` from videos and playlists.
+- [desktop-v2.2](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.2) shipped 29 November 22:47 Cairo after green Windows CI on `windows-latest` and `windows-11-arm`: **89** unit tests, **45** FlaUI UI tests, and a launch smoke test. Tag is on `3873871` (#46). The program on the site is **2.2.0** / 29 tools, with `SoftwareApplication` JSON-LD and direct downloads from `https://netsecatlas.com/downloads/` (SHA-256 on the page; users are not sent to GitHub). Live files match `SHA256SUMS.txt`: x64 `98383a8c10bfa0eebe1f0b8cd0846eb3a91bb5223a929bff016084fb37b9339f` (61,860,576 bytes), arm64 `1068dee2b0cfcb18b093b0aa3bccd6e53e75a338091fcedbdb1010bf09fe8733` (58,012,980 bytes). The `desktop-ci` run on the #48 push to main (46309319675) stayed green and the release job **did not** publish a second release (tag-only).
+- New tools: SPF Record Analyzer and DMARC Record Analyzer (Admin & email). DNS TXT lookup of the domain the user types, plus offline parse-and-explain in Arabic and English; no API key.
+- Sitemap is now **780** URLs (390 AR + 390 EN); video-sitemap stays **164**. Redirect-only URLs stay out of the sitemap. IndexNow ran on the #48 Pages deploy (run 46309319862, 22:59 Cairo).
+- Live crawl after #48: **846/846 HTTP 200**, 0 broken. After #45 a first crawl found 24 404s from historical tool anchors treated as paths; #47 fixed them (recrawl 842/842), and the #48 recrawl is 846/846.
+- After graph (390 indexable URLs per language): 0 orphans, 0 near-orphans, 0 pages below 3 contextual inbound, max click depth **3**, 0 unreachable.
+- Hydration CI is **20/20** (was 18; `/ar/tools/subnet` and `/en/tools/subnet` were added to the sample set). Passed locally and on the Pages deploy.
+- **Four old URLs:** GitHub Pages cannot emit HTTP 301/302. Redirects are prerendered **200** stubs with `rel=canonical`, instant meta refresh, and `location.replace` — not a soft 200 of the wrong page. `/tools/vlsm-subnet-calculator` → `/ar|en/tools/vlsm`; `/tools/ip-range-to-cidr-wildcard` → `/ar|en/tools/range`. `/ar/tools/spf-record-analyzer` and `/en/...` (and the DMARC equivalents) are the real product pages. Unprefixed `/tools/spf-record-analyzer` and `/tools/dmarc-record-analyzer` are locale-default stubs to the Arabic page, the same pattern as other unprefixed routes. In-content article links no longer point at `vlsm-subnet-calculator` or `ip-range-to-cidr-wildcard` (they use `/tools/vlsm` and `/tools/range`); SPF/DMARC articles keep the useful slugs.
+- Lighthouse mobile, median of 3, 29 November ≈ 23:10 Cairo, vs after #42 (≈ 04:15 on 28 November). Accessibility 100, SEO 100 and best-practices 100 on every one of the ten pages and on both sample tool pages. **All ten pages are 85+.** Best-practices is 100 in the lab because AdSense waits for input or 30s; real users who interact still get ads. Honest regressions that stay above 85: Article EN **95→90** (LCP 2.7s → 3.2s) and `/tools` EN **97→92** (LCP improved to ≈1.0s). Tool-page accessibility was 96 in a 22:42 Cairo run before #48 (`link-in-text-block` on the program name); the persistent underline in #48 brought it to 100. That earlier run is not the after score.
+
+| Page | After #42 (runs) | After #48 (runs) | LCP #42 → #48 |
+|---|---|---|---|
+| Home AR | **91** (86 / 91 / 91) | **95** (95 / 93 / 95) | 3.2s → 2.9s |
+| Home EN | **88** (95 / 88 / 88) | **93** (97 / 93 / 93) | 3.1s → 2.9s |
+| Article AR | **88** (88 / 88 / 87) | **91** (87 / 91 / 96) | 3.5s → 3.2s |
+| Article EN | **95** (95 / 96 / 89) | **90** (91 / 90 / 89) | 2.7s → 3.2s |
+| Video AR | 89 (87 / 93 / 89) | 92 (89 / 92 / 92) | 3.1s → 3.2s |
+| Video EN | 91 (91 / 91 / 95) | 94 (92 / 94 / 95) | 3.1s → 3.0s |
+| `/tools` AR | 97 (98 / 96 / 97) | **100** (97 / 100 / 100) | 2.1s → 1.1s |
+| `/tools` EN | 97 (97 / 97 / 97) | **92** (92 / 92 / 96) | 2.1s → 1.0s |
+| Alternatives AR | 97 (97 / 97 / 98) | **100** (100 / 100 / 99) | 2.1s → 1.0s |
+| Alternatives EN | 97 (97 / 98 / 97) | **99** (99 / 100 / 99) | 2.1s → 0.9s |
+| `/tools/subnet` AR | — (did not exist) | **100** (98 / 100 / 100), a11y 100 | LCP 1.1s |
+| `/tools/subnet` EN | — (did not exist) | **97** (96 / 100 / 97), a11y 100 | LCP 0.9s |
+
+
+
 ## 28 November 2026 (Cairo, ≈ 04:15): Internal linking, topic hubs, and orphan CI ([PR #42](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/42))
 
 - **Goal:** every indexable page has ≥3 contextual inbound links (links inside `<main>`, excluding nav/footer/sitemap) and click depth ≤3 from home. No new articles.
