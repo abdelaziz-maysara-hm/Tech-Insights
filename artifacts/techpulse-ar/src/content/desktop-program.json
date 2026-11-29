@@ -1,7 +1,7 @@
 {
   "_note": "NetSec Atlas Tools (desktop/ in this repo). Used by /tools and by the prerender (static body + SoftwareApplication JSON-LD). Downloads are copied from the latest GitHub release into /downloads/ by deploy-pages.yml.",
   "name": "NetSec Atlas Tools",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "repo": "https://github.com/abdelaziz-maysara-hm/Tech-Insights",
   "releasesUrl": "https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases",
   "downloads": {
@@ -14,8 +14,8 @@
     "en": "Windows 10 or 11 (x64 or ARM64). One file, no install, no .NET needed."
   },
   "summary": {
-    "ar": "برنامج واحد فيه 27 أداة للشبكات والأمان: فحص أمان الجهاز، بصمة الملفات، سمعة الملفات، كلمات المرور، الواي فاي، تشخيص الشبكة، تتبع المسار، RDAP، عنوان IP العام، حاسبات الشبكات، شهادات TLS، فك JWT والمزيد. عربي وإنجليزي، ومن غير أي تتبع.",
-    "en": "One program with 27 network and security tools: PC security check, file hashes, file reputation, passwords, Wi-Fi, network troubleshooting, traceroute, RDAP, public IP, subnet calculators, TLS certificates, JWT decoder and more. Arabic and English, no telemetry."
+    "ar": "برنامج واحد فيه 29 أداة للشبكات والأمان: فحص أمان الجهاز، بصمة الملفات، سمعة الملفات، كلمات المرور، الواي فاي، تشخيص الشبكة، تتبع المسار، RDAP، عنوان IP العام، حاسبات الشبكات، شهادات TLS، محلل SPF وDMARC، فك JWT والمزيد. عربي وإنجليزي، ومن غير أي تتبع.",
+    "en": "One program with 29 network and security tools: PC security check, file hashes, file reputation, passwords, Wi-Fi, network troubleshooting, traceroute, RDAP, public IP, subnet calculators, TLS certificates, SPF and DMARC analyzers, JWT decoder and more. Arabic and English, no telemetry."
   },
   "categories": [
     {
@@ -203,6 +203,20 @@
           "en": "Certificate / CSR Decoder",
           "dar": "تفسير شهادة PEM أو طلب CSR على جهازك بدون شبكة.",
           "den": "Parse a PEM certificate or CSR on this PC, with no network."
+        },
+        {
+          "id": "spf-record-analyzer",
+          "ar": "محلل سجل SPF",
+          "en": "SPF Record Analyzer",
+          "dar": "ابحث عن سجل TXT لـ SPF للنطاق الذي تكتبه، أو الصق سجلًا، واشرح كل آلية بالعربية أو الإنجليزية. ما عدا استعلام DNS الذي تطلبه، التحليل على جهازك.",
+          "den": "Look up the domain's SPF TXT record, or paste one, and explain each mechanism in Arabic or English. Besides the DNS query you ask for, analysis runs on this PC."
+        },
+        {
+          "id": "dmarc-record-analyzer",
+          "ar": "محلل سجل DMARC",
+          "en": "DMARC Record Analyzer",
+          "dar": "ابحث عند _dmarc.<نطاق> أو الصق سجل DMARC، واشرح كل وسم بالعربية أو الإنجليزية. بلا مفتاح API.",
+          "den": "Look up TXT at _dmarc.<domain>, or paste a DMARC record, and explain each tag in Arabic or English. No API key."
         }
       ]
     },
@@ -245,9 +259,9 @@
     }
   ],
   "hashes": {
-    "x64": "959ad379806d0cb8c40ae76b726cab82cf11eb35bd4fea85000dbef7eda02c1b",
-    "arm64": "82d2e84a281a1b2e80fb86db3767d3406307e9cac3c05277c80e5369db11d617",
+    "x64": "98383a8c10bfa0eebe1f0b8cd0846eb3a91bb5223a929bff016084fb37b9339f",
+    "arm64": "1068dee2b0cfcb18b093b0aa3bccd6e53e75a338091fcedbdb1010bf09fe8733",
     "file": "SHA256SUMS.txt",
-    "note": "SHA-256 of the current 2.1.0 files as published in /downloads/SHA256SUMS.txt (fetched 2026-11-29)."
+    "note": "SHA-256 of the current 2.2.0 files as published in /downloads/SHA256SUMS.txt (from the desktop-v2.2 GitHub release, 2026-11-29)."
   }
 }

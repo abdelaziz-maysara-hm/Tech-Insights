@@ -763,6 +763,64 @@
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool regex."
         ]
       }
+    },
+    "spf-record-analyzer": {
+      "topics": [
+        "email-security",
+        "dns"
+      ],
+      "about": {
+        "en": "Looks up the SPF TXT record for the domain you type, or you can paste a record and analyze it on this PC. Each mechanism (include, ip4, all, and the rest) is explained, and mechanisms that would cause a DNS lookup are counted against the RFC 7208 limit of 10. Include and redirect domains are not queried automatically. No API key is used.",
+        "ar": "يبحث عن سجل SPF في TXT للنطاق الذي تكتبه، أو يمكنك لصق سجل وتحليله على جهازك. تُشرح كل آلية (include وip4 وall وغيرها)، وتُعدّ الآليات التي تتسبب في استعلام DNS ضمن حد RFC 7208 البالغ 10. لا يُستعلم تلقائيًا عن نطاقات include أو redirect. لا يُستخدم مفتاح API."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select SPF Record Analyzer.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool spf-record-analyzer."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «محلل سجل SPF».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool spf-record-analyzer."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/spf-record-analyzer-en.webp",
+        "ar": "/images/desktop-tools/spf-record-analyzer-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      }
+    },
+    "dmarc-record-analyzer": {
+      "topics": [
+        "email-security",
+        "dns"
+      ],
+      "about": {
+        "en": "Looks up the DMARC TXT record at _dmarc.<domain> for the name you type, or you can paste a record and analyze it on this PC. Each tag (p, rua, adkim, and the rest) is explained. If a pct tag is present, the tool notes that RFC 9989 says pct must not be used to ramp policy. No API key is used.",
+        "ar": "يبحث عن سجل DMARC في TXT عند _dmarc.<نطاق> للاسم الذي تكتبه، أو يمكنك لصق سجل وتحليله على جهازك. يُشرح كل وسم (p وrua وadkim وغيرها). إذا وُجد وسم pct، تذكر الأداة أن RFC 9989 يقول إنه يجب ألا يُستخدم للتدرّج في السياسة. لا يُستخدم مفتاح API."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select DMARC Record Analyzer.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool dmarc-record-analyzer."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «محلل سجل DMARC».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool dmarc-record-analyzer."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/dmarc-record-analyzer-en.webp",
+        "ar": "/images/desktop-tools/dmarc-record-analyzer-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      }
     }
   }
 }

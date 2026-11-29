@@ -1,6 +1,6 @@
 # NetSec Atlas Tools (desktop)
 
-One Windows program with **27 network and security tools**, in Arabic and English. Version **2.0** merged the earlier NetSecAtlasTools 1.x calculators (WinForms) and the 11 NetSec Atlas apps (WPF, previously in [netsecatlas-apps](https://github.com/abdelaziz-maysara-hm/netsecatlas-apps)) into a single WPF app on .NET 10 LTS. Version **2.1** adds nine tools: file/URL reputation (public lookup links only), startup and persistence viewer, Wi-Fi QR codes, RDAP lookup, public IP and location, traceroute, certificate/CSR decoder, JWT decoder and a regex tester.
+One Windows program with **29 network and security tools**, in Arabic and English. Version **2.0** merged the earlier NetSecAtlasTools 1.x calculators (WinForms) and the 11 NetSec Atlas apps (WPF, previously in [netsecatlas-apps](https://github.com/abdelaziz-maysara-hm/netsecatlas-apps)) into a single WPF app on .NET 10 LTS. Version **2.1** added nine tools. Version **2.2** adds an SPF record analyzer and a DMARC record analyzer (DNS TXT lookup of the domain you type, plus offline parse-and-explain; no API key).
 
 **Download:** [netsecatlas.com/en/tools](https://netsecatlas.com/en/tools) (direct `.exe` download) or [Releases](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/latest). One file, no install, no .NET needed. x64 and ARM64. Check the SHA-256 against `SHA256SUMS.txt`:
 
@@ -37,6 +37,8 @@ Get-FileHash .\NetSecAtlasTools.exe -Algorithm SHA256
 | | TLS Certificate Checker | WPF app | the hosts you list |
 | | Email Header Analyzer | WPF app | none |
 | | Certificate / CSR Decoder | 2.1 | none |
+| | SPF Record Analyzer | 2.2 | DNS TXT for the domain you type |
+| | DMARC Record Analyzer | 2.2 | DNS TXT at _dmarc.<domain> |
 | Utilities | Encode / Decode (Base64, Hex, **URL**) | 1.x | none |
 | | Timestamp Converter (seconds **and milliseconds**) | 1.x | none |
 | | JWT Decoder | 2.1 | none |
@@ -83,7 +85,7 @@ Release: push a tag `desktop-vX.Y` (e.g. `git tag desktop-v2.1 && git push origi
 
 ## بالعربي
 
-**NetSec Atlas Tools** برنامج واحد لويندوز فيه 27 أداة شبكات وأمان بالعربي والإنجليزي. الإصدار 2.0 دمج برنامج NetSecAtlasTools 1.x (الحاسبات) مع برامج NetSec Atlas الأحد عشر. الإصدار 2.1 أضاف تسع أدوات: سمعة الملفات (روابط عامة فقط)، بدء التشغيل، QR للواي فاي، RDAP، عنوان IP العام، تتبع المسار، فك الشهادات، فك JWT، ومختبر التعبيرات المنتظمة.
+**NetSec Atlas Tools** برنامج واحد لويندوز فيه 29 أداة شبكات وأمان بالعربي والإنجليزي. الإصدار 2.0 دمج برنامج NetSecAtlasTools 1.x (الحاسبات) مع برامج NetSec Atlas الأحد عشر. الإصدار 2.1 أضاف تسع أدوات. الإصدار 2.2 أضاف محلل سجل SPF ومحلل سجل DMARC (بحث DNS TXT للنطاق الذي تكتبه، ثم تحليل وشرح على الجهاز؛ بلا مفتاح API).
 
 التحميل من [netsecatlas.com/ar/tools](https://netsecatlas.com/ar/tools) مباشرة. ملف واحد من غير تثبيت. كل إصدار بيعدي اختبارات وحدات واختبار تشغيل واختبار واجهة لكل أداة على x64 وARM64 قبل ما يتنشر.
 

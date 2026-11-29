@@ -62,10 +62,8 @@ test('video descriptions are unique and related links resolve', () => {
       assert.ok(toolAnchors.has(anchor), `${v.slug} related tool ${anchor}`);
     }
   }
-  const stale = ['spf-record-analyzer', 'dmarc-record-analyzer'];
   for (const p of playlists) {
     for (const tool of p.tools || []) {
-      assert.ok(!stale.includes(tool), `${p.slug} stale tool ${tool}`);
       assert.ok(toolAnchors.has(tool), `${p.slug} unknown tool ${tool}`);
     }
   }
