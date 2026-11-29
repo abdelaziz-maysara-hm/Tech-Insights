@@ -76,9 +76,11 @@ export function desktopToolByAnchor(anchor: string): DesktopToolRef | undefined 
   return BY_ANCHOR.get(anchor);
 }
 
-/** Canonical path of a tool landing page (language prefix is added by the router). */
-export function toolsHref(id?: string): string {
-  return id ? `/tools/${id}` : '/tools';
+/** Canonical path of a tool landing page. Accepts a --tool id or the historical /tools#anchor. */
+export function toolsHref(idOrAnchor?: string): string {
+  if (!idOrAnchor) return '/tools';
+  const tool = BY_ID.get(idOrAnchor) || BY_ANCHOR.get(idOrAnchor);
+  return tool ? `/tools/${tool.id}` : `/tools#${idOrAnchor}`;
 }
 
 /** Hub URL with the historical #anchor, for bookmarks that still use it. */
