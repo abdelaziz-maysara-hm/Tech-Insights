@@ -1,4 +1,5 @@
-# SHA-256 of Waraq PDF v0.2.1 (tag v0.2.1, Windows-tested frozen exe).
+# SHA-256 of Waraq PDF v0.3.0 (tag v0.3.0, Windows-tested frozen exe).
 # Hosted on /downloads/. Verified during Pages deploy. Separate from
-# SHA256SUMS.txt (NetSec Atlas Tools) and ATLAS_SHA256SUMS.txt.
-2486a9bc22f4f241aafe1c64623a86ea717f60c9a3c1a7e966a51930954b0239  WaraqPDF.exe
+# SHA256SUMS.txt (NetSec Atlas Tools), ATLAS_SHA256SUMS.txt, and
+# ATLAS_BG_SHA256SUMS.txt.
+74018c1cc140368e450a24e3e2f37d160cb84057fa6df775a63c893cae5a17a0  WaraqPDF.exe
