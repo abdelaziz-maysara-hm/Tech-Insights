@@ -26,6 +26,7 @@ import {
   fullDocumentTitle,
 } from './seo-prerender-core.mjs';
 import { renderStaticBody, breadcrumbTrail, localizedHref, toolFaqJsonLd } from './seo-static-content.mjs';
+import { extractArticleFaq, articleFaqJsonLd } from '../src/lib/articleFaq.ts';
 import { countWords } from '../src/lib/markdown.ts';
 import { videoObjectJsonLd, playlistItemListJsonLd, videosForPlaylist } from '../src/lib/videoLibrary.ts';
 import { HERO_SIZES_ARTICLE, HERO_SIZES_FEATURED, heroPreload } from '../src/lib/images.ts';
@@ -46,6 +47,7 @@ export {
   buildHreflangAlternates,
   resolveRouteSeo,
   fullDocumentTitle,
+  contentItemDateModified,
 } from './seo-prerender-core.mjs';
 
 
@@ -299,6 +301,8 @@ export function injectSeoIntoShell(shellHtml, seo, extras = {}) {
   }
   if (seo.type === 'article' && seo.datePublished) {
     tags.push(`<meta property="article:published_time" content="${escapeAttr(seo.datePublished)}" />`);
+    const modified = seo.dateModified || seo.datePublished;
+    tags.push(`<meta property="article:modified_time" content="${escapeAttr(modified)}" />`);
   }
   if (Array.isArray(extras.breadcrumbs) && extras.breadcrumbs.length > 1) {
     const jsonLd = {
@@ -460,6 +464,8 @@ export function buildRouteExtras(pathname, seo, indexes) {
         extras.lcpImage = article.heroImage;
         extras.lcpSizes = HERO_SIZES_ARTICLE;
       }
+      const faq = articleFaqJsonLd(extractArticleFaq(pickLocalized(article.body, seo.lang), seo.lang));
+      if (faq) extras.jsonLd.push(['jsonld-faq', faq]);
     }
   }
   if ((m = identity.match(/^\/tools\/([^/]+)$/))) {

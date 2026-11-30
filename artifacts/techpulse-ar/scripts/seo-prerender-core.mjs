@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gitItemLastmodMap, maxDate, parseIsoDate } from './sitemap-core.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -367,6 +368,21 @@ export function buildHreflangAlternates(identity, eligible) {
   ];
 }
 
+
+/**
+ * dateModified for schema and article:modified_time.
+ * Uses an explicit updated field when present, otherwise the git commit that
+ * last changed that slug — never the build clock, and never the whole-file
+ * date as a stand-in for an item the git map does not know.
+ */
+export function contentItemDateModified(item, relativeFromApp) {
+  if (!item || typeof item !== 'object') return '';
+  const explicit = parseIsoDate(item.dateModified || item.updatedAt || item.lastReviewed);
+  const gitMap = gitItemLastmodMap(relativeFromApp);
+  const git = item.slug ? gitMap.get(item.slug) : null;
+  return maxDate(explicit, git) || '';
+}
+
 export function resolveRouteSeo(pathname, indexes) {
   const lang = detectLocale(pathname);
   const identity = routeIdentityFromPathname(pathname);
@@ -389,6 +405,7 @@ export function resolveRouteSeo(pathname, indexes) {
     description: '',
     image: '',
     datePublished: '',
+    dateModified: '',
     authorName: '',
     source: 'fallback',
     robots: identity === '/search' ? 'noindex, follow' : 'index, follow',
@@ -405,6 +422,7 @@ export function resolveRouteSeo(pathname, indexes) {
         description: pickLocalized(article.excerpt, lang),
         image: typeof article.heroImage === 'string' ? article.heroImage : '',
         datePublished: article.date || '',
+        dateModified: contentItemDateModified(article, 'src/content/articles.json'),
         authorName:
           pickLocalized(article.author?.name, lang) ||
           (lang === 'ar' ? SITE.defaultAuthorAr : SITE.defaultAuthorEn),
@@ -422,6 +440,7 @@ export function resolveRouteSeo(pathname, indexes) {
         description: pickLocalized(item.excerpt, lang),
         image: typeof item.heroImage === 'string' ? item.heroImage : '',
         datePublished: item.date || '',
+        dateModified: contentItemDateModified(item, 'src/content/comparisons.json'),
         authorName: lang === 'ar' ? SITE.defaultAuthorAr : SITE.defaultAuthorEn,
         source: 'comparison',
       };

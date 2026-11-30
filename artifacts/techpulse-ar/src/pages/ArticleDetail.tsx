@@ -5,6 +5,8 @@ import { useAllArticles } from '@/hooks/useAllArticles';
 import { useArticleBody } from '@/hooks/useArticleBody';
 import { Clock } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
+import { useJsonLd } from '@/hooks/useJsonLd';
+import { articleFaqJsonLd, extractArticleFaq } from '@/lib/articleFaq';
 import { HERO_SIZES_ARTICLE, heroSrcSet, sizedHero } from '@/lib/images';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
@@ -28,6 +30,10 @@ export default function ArticleDetail() {
     authorName: display?.author?.name?.[language],
     translationStatus: display?.translationStatus,
   });
+  useJsonLd(
+    'jsonld-faq',
+    articleFaqJsonLd(extractArticleFaq(article?.body?.[language], language)),
+  );
 
   if (!display) {
     if (isLoading) {
