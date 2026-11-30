@@ -389,7 +389,18 @@ test('prerendered sample pages hydrate without mismatches or console errors', as
     if (cdp) cdp.close();
     chrome.kill('SIGKILL');
     await new Promise((resolve) => server.close(resolve));
-    rmSync(profile, { recursive: true, force: true });
+    // Chrome can still be writing the profile after SIGKILL; retry the cleanup
+    // so a successful 20/20 run is not failed by ENOTEMPTY on rmSync.
+    for (let attempt = 0; attempt < 8; attempt++) {
+      try {
+        rmSync(profile, { recursive: true, force: true });
+        break;
+      } catch (error) {
+        const busy = error && (error.code === 'ENOTEMPTY' || error.code === 'EBUSY');
+        if (!busy || attempt === 7) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
+    }
   }
 
   if (failures.length) {
