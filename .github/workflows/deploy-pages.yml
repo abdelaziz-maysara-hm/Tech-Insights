@@ -68,6 +68,36 @@ jobs:
           test -s "$out/NetSecAtlasTools.exe"
           if [ -f "$out/SHA256SUMS.txt" ]; then (cd "$out" && sha256sum -c SHA256SUMS.txt); fi
 
+      # Hosting fix only: copy the already-published atlas-recorders zips.
+      # Newest published tag that contains all five is v2.3. Do not rebuild.
+      # ATLAS_SHA256SUMS.txt is verified separately so the NetSec SHA256SUMS.txt
+      # check above stays NetSec exes only.
+      - name: Add Atlas app downloads (published v2.3 zips)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=artifacts/techpulse-ar/dist/public/downloads
+          mkdir -p "$out"
+          sums=artifacts/techpulse-ar/src/content/ATLAS_SHA256SUMS.txt
+          cp "$sums" "$out/ATLAS_SHA256SUMS.txt"
+          if ! gh release download v2.3 --repo abdelaziz-maysara-hm/atlas-recorders \
+            --pattern 'Atlas_Capture_Win.zip' \
+            --pattern 'Atlas_Clip_Win.zip' \
+            --pattern 'Atlas_PDF_Win.zip' \
+            --pattern 'Atlas_Screen_Recorder_Win.zip' \
+            --pattern 'Atlas_Sound_Recorder_Win.zip' \
+            --dir "$out" --clobber; then
+            base=https://github.com/abdelaziz-maysara-hm/atlas-recorders/releases/download/v2.3
+            for f in Atlas_Capture_Win.zip Atlas_Clip_Win.zip Atlas_PDF_Win.zip Atlas_Screen_Recorder_Win.zip Atlas_Sound_Recorder_Win.zip; do
+              curl -fsSL "$base/$f" -o "$out/$f"
+            done
+          fi
+          ls -la "$out"/Atlas_*.zip "$out"/ATLAS_SHA256SUMS.txt
+          (cd "$out" && sha256sum -c ATLAS_SHA256SUMS.txt)
+          test -s "$out/NetSecAtlasTools.exe"
+          test -f "$out/SHA256SUMS.txt"
+
       - name: Verify built pages (static content, RSS links, sitemap URLs)
         run: pnpm --filter @workspace/techpulse-ar run test:build-output
 

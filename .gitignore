@@ -52,3 +52,7 @@ Thumbs.db
 artifacts/techpulse-ar/content/generated/
 # Per-article body files, written by scripts/generate-article-bodies.mjs at build/dev time
 artifacts/techpulse-ar/public/content/
+
+# Program binaries are copied onto GitHub Pages at deploy time, not committed.
+artifacts/techpulse-ar/public/downloads/*.zip
+artifacts/techpulse-ar/public/downloads/*.exe
