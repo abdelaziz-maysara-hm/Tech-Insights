@@ -1,0 +1,8 @@
+# SHA-256 of the already-published atlas-recorders v2.3 zips
+# (tag v2.3, 2026-08-27). Hosted on /downloads/; not a new build.
+# Hashes computed 2026-11-30 from the public GitHub release assets.
+3b712cbcb793e953991db4ccd4c8f199eb99f906e0b3de3ca6859c21e3bccd35  Atlas_Capture_Win.zip
+f758a55c438c7c7a16ed8abcc1ce6945442b2b6b8d2eaccbe59b8504a5ea9aa7  Atlas_Clip_Win.zip
+dd01271c8ec19686b1bbd27112011a390dfbadbb23aa0120c5c09df87ee129bf  Atlas_PDF_Win.zip
+d36ecdc69f3fd2c933b3a4ccbf735b157c7bd67972b7a360e80612f80102b633  Atlas_Screen_Recorder_Win.zip
+97da41309689bf599c5cdff52831d4c08dcc803ba30de0a7d41e21241ed6bcc9  Atlas_Sound_Recorder_Win.zip

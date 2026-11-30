@@ -19,7 +19,8 @@ const APPS = [
     hotkey: 'Ctrl+Shift+S',
     save: 'Documents\\AtlasRecordings\\Capture',
     download:
-      'https://github.com/abdelaziz-maysara-hm/atlas-recorders/releases/download/v2.0/Atlas_Capture_Win.zip',
+      'https://netsecatlas.com/downloads/Atlas_Capture_Win.zip',
+    sha256: '3b712cbcb793e953991db4ccd4c8f199eb99f906e0b3de3ca6859c21e3bccd35',
   },
   {
     id: 'clip',
@@ -31,7 +32,8 @@ const APPS = [
     hotkey: 'Ctrl+Shift+V',
     save: 'Documents\\AtlasRecordings\\clip_history.json',
     download:
-      'https://github.com/abdelaziz-maysara-hm/atlas-recorders/releases/download/v2.0/Atlas_Clip_Win.zip',
+      'https://netsecatlas.com/downloads/Atlas_Clip_Win.zip',
+    sha256: 'f758a55c438c7c7a16ed8abcc1ce6945442b2b6b8d2eaccbe59b8504a5ea9aa7',
   },
   {
     id: 'pdf',
@@ -43,7 +45,8 @@ const APPS = [
     hotkey: '—',
     save: 'Documents\\AtlasRecordings\\PDF',
     download:
-      'https://github.com/abdelaziz-maysara-hm/atlas-recorders/releases/download/v2.0/Atlas_PDF_Win.zip',
+      'https://netsecatlas.com/downloads/Atlas_PDF_Win.zip',
+    sha256: 'dd01271c8ec19686b1bbd27112011a390dfbadbb23aa0120c5c09df87ee129bf',
   },
   {
     id: 'screen',
@@ -55,7 +58,8 @@ const APPS = [
     hotkey: 'Ctrl+Shift+R',
     save: 'Documents\\AtlasRecordings\\Screen',
     download:
-      'https://github.com/abdelaziz-maysara-hm/atlas-recorders/releases/download/v2.3/Atlas_Screen_Recorder_Win.zip',
+      'https://netsecatlas.com/downloads/Atlas_Screen_Recorder_Win.zip',
+    sha256: 'd36ecdc69f3fd2c933b3a4ccbf735b157c7bd67972b7a360e80612f80102b633',
   },
   {
     id: 'sound',
@@ -67,7 +71,8 @@ const APPS = [
     hotkey: 'Ctrl+Shift+R',
     save: 'Documents\\AtlasRecordings\\Sound',
     download:
-      'https://github.com/abdelaziz-maysara-hm/atlas-recorders/releases/download/v2.0/Atlas_Sound_Recorder_Win.zip',
+      'https://netsecatlas.com/downloads/Atlas_Sound_Recorder_Win.zip',
+    sha256: '97da41309689bf599c5cdff52831d4c08dcc803ba30de0a7d41e21241ed6bcc9',
   },
 ] as const;
 
@@ -177,7 +182,7 @@ export default function Tools() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {APPS.map((app) => (
-          <article key={app.id} className="rounded-xl border border-border bg-card p-6">
+          <article key={app.id} id={app.id} className="scroll-mt-24 rounded-xl border border-border bg-card p-6">
             <h2 className="text-lg font-bold">{app.title}</h2>
             <p className="text-sm text-muted-foreground mt-2">{app.body[language]}</p>
             {app.hotkey !== '—' && (
@@ -192,6 +197,11 @@ export default function Tools() {
             >
               {ar ? 'تحميل ويندوز' : 'Download for Windows'}
             </a>
+            {'sha256' in app && (
+              <p className="mt-3 break-all font-mono text-xs text-muted-foreground">
+                SHA-256: {app.sha256}
+              </p>
+            )}
           </article>
         ))}
       </div>
