@@ -147,6 +147,20 @@ export default function StandaloneProgramDetail() {
         </section>
       )}
 
+      {program.faq?.[lang]?.length ? (
+        <section className="mt-8">
+          <h2 className="text-xl font-bold">{ar ? 'أسئلة شائعة' : 'FAQ'}</h2>
+          <dl className="mt-3 space-y-4 text-sm leading-relaxed">
+            {program.faq[lang].map((item) => (
+              <div key={item.q}>
+                <dt className="font-semibold">{item.q}</dt>
+                <dd className="mt-1">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
       <p className="mt-10 text-sm text-muted-foreground">
         <Link href="/tools" className="text-primary underline">
           {ar ? 'كل البرامج والأدوات' : 'All programs and tools'}
