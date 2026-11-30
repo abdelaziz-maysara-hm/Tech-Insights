@@ -93,6 +93,7 @@ export default function Home() {
             { href: '/guides', ar: 'أدلة عملية', en: 'Practical Guides', desc_ar: 'مسارات تنفيذ واضحة للمحترفين', desc_en: 'Clear implementation paths for professionals' },
             { href: '/tools', ar: 'أدوات', en: 'Tools', desc_ar: 'أدوات شبكات وأمن مهنية', desc_en: 'Professional network and security tools' },
             { href: '/tools/waraq-pdf', ar: 'ورق PDF', en: 'Waraq PDF', desc_ar: 'برنامج ويندوز مجاني لملفات PDF، بدون رفع ولا علامة مائية', desc_en: 'A free Windows PDF program: offline, no watermark' },
+            { href: '/tools/atlas-bg-remover', ar: 'أطلس إزالة الخلفية', en: 'Atlas BG Remover', desc_ar: 'برنامج ويندوز مجاني لإزالة خلفية الصور، بدون رفع ولا علامة مائية', desc_en: 'A free Windows background remover: offline, no watermark' },
             { href: '/alternatives', ar: 'بدائل', en: 'Alternatives', desc_ar: 'أفضل البدائل للمنتجات الشائعة', desc_en: 'Best alternatives to popular products' },
             { href: '/categories', ar: 'الأقسام والمحاور', en: 'Categories and topics', desc_ar: 'تصنيفات المقالات ومحاور الأمن والشبكات', desc_en: 'Article categories and security or networking topics' },
             { href: '/domain/cybersecurity', ar: 'الأمن السيبراني', en: 'Cybersecurity', desc_ar: 'نقاط النهاية، الهوية، وكشف التهديدات', desc_en: 'Endpoint, identity and threat detection' },

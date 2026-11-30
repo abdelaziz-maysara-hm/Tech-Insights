@@ -594,7 +594,7 @@ function renderListing(identity, seo, indexes) {
   const list = articlesForIdentity(identity, articles, indexes);
   const limit = identity === '/articles' ? list.length : 40;
   const guidesExtra = identity === '/guides'
-    ? `<p><a href="${escapeAttr(localizedHref('/tools#manual', lang))}">${escapeHtml(lang === 'ar' ? 'دليل تطبيقات Atlas' : 'Atlas apps setup guide')}</a> · <a href="${escapeAttr(localizedHref('/tools/waraq-pdf', lang))}">${escapeHtml(lang === 'ar' ? 'ورق PDF' : 'Waraq PDF')}</a></p>`
+    ? `<p><a href="${escapeAttr(localizedHref('/tools#manual', lang))}">${escapeHtml(lang === 'ar' ? 'دليل تطبيقات Atlas' : 'Atlas apps setup guide')}</a> · <a href="${escapeAttr(localizedHref('/tools/waraq-pdf', lang))}">${escapeHtml(lang === 'ar' ? 'ورق PDF' : 'Waraq PDF')}</a> · <a href="${escapeAttr(localizedHref('/tools/atlas-bg-remover', lang))}">${escapeHtml(lang === 'ar' ? 'أطلس إزالة الخلفية' : 'Atlas BG Remover')}</a></p>`
     : '';
   return `<section class="max-w-5xl mx-auto">${head}${guidesExtra}${articleList(list.slice(0, limit), lang)}</section>`;
 }
