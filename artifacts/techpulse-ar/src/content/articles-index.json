@@ -3,7 +3,7 @@
     "id": "art-p8-022",
     "slug": "tls-certificate-errors-troubleshooting",
     "title": {
-      "ar": "تشخيص أخطاء شهادات TLS: السلسلة الناقصة والاسم الخاطئ والانتهاء باستخدام openssl",
+      "ar": "تشخيص أخطاء شهادات TLS باستخدام openssl s_client",
       "en": "Troubleshooting TLS Certificate Errors with openssl s_client"
     },
     "excerpt": {
@@ -142,7 +142,7 @@
     "id": "art-p8-019",
     "slug": "ssh-hardening-linux-servers",
     "title": {
-      "ar": "تقوية SSH على خوادم لينكس: المفاتيح والإعدادات الآمنة دون أن تُغلق على نفسك",
+      "ar": "تقوية SSH على لينكس: مفاتيح وإعدادات آمنة دون أن تُغلق خارجًا",
       "en": "SSH Hardening for Linux Servers: Keys, sshd_config and Safe Rollout"
     },
     "excerpt": {
@@ -244,7 +244,7 @@
     },
     "excerpt": {
       "ar": "أهم أوامر PowerShell لتشخيص الشبكة مرتبة حسب السؤال: الإعدادات، الوصول للمنفذ، DNS، المنافذ المستمعة، الجدار الناري، وسكربت فحص سريع.",
-      "en": "The PowerShell cmdlets that answer real network questions: configuration, port reachability, DNS, listening ports, firewall state, and a one-screen health check."
+      "en": "PowerShell cmdlets for network questions: configuration, port reachability, DNS, listening ports, firewall state, and a one-screen health check."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -289,7 +289,7 @@
     "slug": "ip-address-conflict-troubleshooting",
     "title": {
       "ar": "حل تعارض عناوين IP: كيف تجد الجهاز المكرر وتمنع المشكلة",
-      "en": "IP Address Conflict Troubleshooting: Find the Duplicate and Stop Repeats"
+      "en": "IP Address Conflicts: Find the Duplicate and Stop Repeats"
     },
     "excerpt": {
       "ar": "من الحدث 4199 في ويندوز إلى عنوان MAC ومنفذ المحول وسجلات DHCP، ثم الإصلاح بالحجوزات وDHCP Snooping وDynamic ARP Inspection.",
@@ -337,7 +337,7 @@
     "id": "art-p8-008",
     "slug": "fortigate-debug-flow-troubleshooting",
     "title": {
-      "ar": "تشخيص FortiGate بأمر debug flow: لماذا تُسقط الحركة وكيف تقرأ المخرجات",
+      "ar": "تشخيص FortiGate بأمر debug flow: لماذا تُسقط الحركة",
       "en": "FortiGate Debug Flow: Find Why Traffic Is Dropped, Step by Step"
     },
     "excerpt": {
@@ -386,7 +386,7 @@
     "id": "art-p8-005",
     "slug": "email-header-analysis-phishing",
     "title": {
-      "ar": "تحليل رأس البريد الإلكتروني لكشف التصيد: From وReturn-Path وAuthentication-Results",
+      "ar": "تحليل رأس البريد لكشف التصيد: From وReturn-Path ونتائج المصادقة",
       "en": "Email Header Analysis for Phishing: Reading Received and Auth Results"
     },
     "excerpt": {
@@ -574,12 +574,12 @@
     "id": "art-p8-013",
     "slug": "ztna-fortigate-forticlient-ems",
     "title": {
-      "ar": "تطبيق ZTNA باستخدام FortiGate وFortiClient EMS: من التصميم إلى أول سياسة",
+      "ar": "تطبيق ZTNA بـ FortiGate وFortiClient EMS: من التصميم لسياسة أولى",
       "en": "Deploying ZTNA with FortiGate and FortiClient EMS"
     },
     "excerpt": {
       "ar": "كيف يعمل ZTNA عند Fortinet: دور EMS والشهادات ووسوم الحالة الأمنية، إعداد ZTNA Server وسياسة الوصول على FortiGate، وخطة الانتقال من VPN.",
-      "en": "How Fortinet ZTNA fits together: EMS certificates and posture tags, the FortiGate access proxy and policy, a first protected app, and a sane migration path off VPN."
+      "en": "How Fortinet ZTNA fits together: EMS certificates and posture tags, the FortiGate access proxy and policy, a first protected app, and a path off VPN."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -681,7 +681,7 @@
     },
     "excerpt": {
       "ar": "كيف تكتب قاعدة ترابط في Wazuh لكشف محاولات تخمين كلمات المرور على SSH وRDP بعتبة تناسب بيئتك، وتختبرها بـwazuh-logtest، وتربطها بالاستجابة التلقائية.",
-      "en": "Build correlation rules in Wazuh that flag SSH and RDP password guessing at thresholds that fit your environment, test them with wazuh-logtest and wire them to active response."
+      "en": "Build Wazuh correlation rules that flag SSH and RDP password guessing at thresholds that fit your environment, then test them with wazuh-logtest."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -728,7 +728,7 @@
     },
     "excerpt": {
       "ar": "شرح أنواع NAT في PAN-OS بأمثلة: DIPP للإنترنت، Static للخوادم، Destination NAT للنشر، وU-Turn، مع القاعدة الذهبية لربط NAT بسياسة الأمان.",
-      "en": "Worked PAN-OS NAT examples: DIPP for outbound, static and destination NAT for published servers, U-turn hairpinning, and the pre-NAT/post-NAT rule that trips everyone up."
+      "en": "Worked PAN-OS NAT examples: DIPP outbound, static and destination NAT for published servers, U-turn hairpinning, and the pre-NAT versus post-NAT trap."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -779,8 +779,8 @@
       "en": "Network Security Engineer Roadmap for 2027: What to Learn, in Order"
     },
     "excerpt": {
-      "ar": "خطة تعلم عملية على مراحل لمن يريد العمل كمهندس أمن شبكات: الأساسيات، جدار ناري واحد بعمق، VPN والهوية، السجلات، السحابة والأتمتة، مع مختبرات وشهادات اختيارية.",
-      "en": "A staged, lab-first learning plan for aspiring network security engineers: fundamentals, one firewall in depth, VPN and identity, logging, cloud and automation, plus where certifications fit."
+      "ar": "خطة تعلم مرحلية لمهندس أمن شبكات: الأساسيات، جدار ناري بعمق، VPN والهوية، السجلات، السحابة والأتمتة، مع مختبرات وشهادات اختيارية.",
+      "en": "A staged, lab-first plan for network security engineers: fundamentals, one firewall in depth, VPN and identity, logging, cloud, automation, and certifications."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -822,7 +822,7 @@
     "id": "art-p8-008",
     "slug": "nessus-essentials-first-scan",
     "title": {
-      "ar": "أول فحص ثغرات باستخدام Nessus Essentials: من التثبيت إلى قراءة التقرير",
+      "ar": "أول فحص ثغرات بـ Nessus Essentials: من التثبيت إلى التقرير",
       "en": "Your First Vulnerability Scan with Nessus Essentials"
     },
     "excerpt": {
@@ -872,7 +872,7 @@
     },
     "excerpt": {
       "ar": "كيف تختار تقنيات ATT&CK المهمة لبيئتك، وتربطها بمصادر السجلات، وتكتب قاعدة كشف وتختبرها، وتتابع التغطية دون أن تتحول المصفوفة إلى لوحة ألوان بلا معنى.",
-      "en": "Pick the ATT&CK techniques that matter to you, map them to the logs you actually have, write and test detections, and track coverage honestly instead of colouring in a matrix."
+      "en": "Pick ATT&CK techniques that matter, map them to the logs you have, write and test detections, and track coverage honestly instead of colouring in a matrix."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -920,7 +920,7 @@
     },
     "excerpt": {
       "ar": "قائمة عملية بخمسة عشر إعدادًا في Microsoft 365 تغلق أكثر طرق الاختراق شيوعًا: الهوية والمسؤولين، البريد، المشاركة، والتدقيق، مع مكان كل إعداد.",
-      "en": "Fifteen Microsoft 365 settings that shut the most common doors attackers use, grouped by identity, admin roles, email, sharing and auditing, with where to find each one."
+      "en": "Fifteen Microsoft 365 settings that close common attacker doors, grouped by identity, admin roles, email, sharing and auditing, with where to find each one."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -965,11 +965,11 @@
     "slug": "ipsec-site-to-site-fortigate-palo-alto",
     "title": {
       "ar": "نفق IPsec بين FortiGate وPalo Alto: إعداد كامل واستكشاف الأعطال",
-      "en": "Site-to-Site IPsec Between FortiGate and Palo Alto: Build and Troubleshoot"
+      "en": "FortiGate to Palo Alto Site-to-Site IPsec: Build and Fix"
     },
     "excerpt": {
       "ar": "إعداد نفق IPsec IKEv2 قائم على التوجيه بين FortiGate وPalo Alto: جدول المعاملات المشتركة، الإعداد على الطرفين، Proxy-ID، وأوامر التشخيص.",
-      "en": "A route-based IKEv2 tunnel between FortiOS and PAN-OS: a shared parameter sheet, both configurations, proxy-ID pitfalls and the debug commands that find the fault."
+      "en": "A route-based IKEv2 tunnel between FortiOS and PAN-OS: a shared parameter sheet, both configurations, proxy-ID pitfalls, and debug commands that find the fault."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -1074,7 +1074,7 @@
     },
     "excerpt": {
       "ar": "عشرة أخطاء نجدها في مراجعات الجدران النارية: قواعد any-any، قواعد ظل وغير مستخدمة، إدارة مكشوفة، غياب التسجيل وتصفية الخروج، ومنهج مراجعة ربع سنوي عملي.",
-      "en": "Ten firewall mistakes that show up in almost every audit, from any-any rules and exposed admin interfaces to missing egress filtering, plus a quarterly review routine that catches them."
+      "en": "Ten firewall mistakes almost every audit finds, from any-any rules and exposed admin interfaces to missing egress filtering, plus a quarterly review routine."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -1127,7 +1127,7 @@
     },
     "excerpt": {
       "ar": "مجموعة السياسات الأساسية التي تبدأ بها أي مؤسسة في Entra ID: MFA للمسؤولين والجميع، حظر المصادقة القديمة، حسابات الطوارئ، ووضع Report-only قبل التفعيل.",
-      "en": "The Conditional Access policies every Entra ID tenant should start with: MFA for admins and users, legacy auth blocked, Azure management covered, break-glass accounts and a safe rollout."
+      "en": "Conditional Access policies every Entra ID tenant should start with: MFA, blocked legacy auth, Azure management, break-glass accounts and a safe rollout."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -1176,7 +1176,7 @@
     },
     "excerpt": {
       "ar": "طريقة منهجية لمعرفة سبب وصول رسائل شركتك إلى البريد المزعج: قراءة رأس Authentication-Results، فحص SPF وDKIM وDMARC، السمعة، ومتطلبات Gmail وMicrosoft.",
-      "en": "A methodical way to find out why your mail lands in junk: read Authentication-Results, test SPF, DKIM and DMARC alignment, check reputation, and meet Gmail and Outlook sender rules."
+      "en": "Find out why mail lands in junk: read Authentication-Results, test SPF, DKIM and DMARC alignment, check reputation, and meet Gmail and Outlook sender rules."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1225,8 +1225,8 @@
       "en": "The Windows Security Event IDs a SOC Should Actually Watch"
     },
     "excerpt": {
-      "ar": "جدول مرجعي لأحداث Windows الأمنية الأهم: تسجيل الدخول، الحسابات والمجموعات، Kerberos، العمليات والخدمات والمهام المجدولة، ومسح السجلات، مع سياسات التدقيق اللازمة.",
-      "en": "A focused set of Windows and domain controller event IDs that expose real attack steps (password spraying, Kerberoasting, privilege changes, new services, log clearing), the audit settings they depend on, and starter detection rules."
+      "ar": "جدول مرجعي لأحداث Windows الأمنية الأهم: تسجيل الدخول، الحسابات، Kerberos، العمليات والخدمات، ومسح السجلات، مع سياسات التدقيق اللازمة.",
+      "en": "Windows and domain-controller event IDs that expose real attack steps, the audit settings they depend on, and starter detection rules a SOC can use."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1273,11 +1273,11 @@
     "slug": "kes-12-exclusions-kaspersky-security-center",
     "title": {
       "ar": "استثناءات KES 12 في Kaspersky Security Center: إعداد آمن واستيراد XML",
-      "en": "Exclusions in Kaspersky Endpoint Security 12 via KSC: Narrow, Documented and Importable"
+      "en": "KES 12 Exclusions in Kaspersky Security Center: Safe and Importable"
     },
     "excerpt": {
       "ar": "الفرق بين استثناءات الفحص والتطبيقات الموثوقة في KES 12، وكيف تضيفها في السياسة، وتستوردها بصيغة XML، وتتجنب النقاط العمياء الخطيرة.",
-      "en": "When an exclusion is justified, how scan exclusions differ from trusted applications in KES 12 for Windows, how to manage them centrally in a KSC policy, a reliable XML import workflow, and the paths you should never exclude."
+      "en": "When a KES 12 exclusion is justified, how scan exclusions differ from trusted apps, how to manage them in KSC, XML import, and paths you should never exclude."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "endpoint",
@@ -1323,11 +1323,11 @@
     "slug": "kerberoasting-detection-prevention",
     "title": {
       "ar": "هجوم Kerberoasting: كيف يعمل وكيف تكشفه وتمنعه",
-      "en": "Kerberoasting Explained: Spotting Service-Ticket Abuse and Shutting It Down"
+      "en": "Kerberoasting: Spot Service-Ticket Abuse and Shut It Down"
     },
     "excerpt": {
       "ar": "لماذا تستطيع أي حساب في النطاق مهاجمة حسابات الخدمة، وكيف تكشف الهجوم بالحدث 4769، وكيف تمنعه بـgMSA وكلمات مرور طويلة وتشفير AES.",
-      "en": "How any domain user can request service tickets and crack service-account passwords offline, why RC4 makes it easier, how to detect it with event 4769 and honey SPNs, and the fixes that make it impractical (gMSA, long passwords, AES)."
+      "en": "How a domain user can request service tickets and crack them offline, how to detect event 4769, and fixes such as gMSA, long passwords and AES."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -1378,7 +1378,7 @@
     },
     "excerpt": {
       "ar": "ما الذي تغيّر في FortiOS 7.6.3، ولماذا يجب الترحيل قبل الترقية، وكيف تنقل المستخدمين والمجموعات والسياسات إلى IPsec عبر TCP 443 خطوة بخطوة.",
-      "en": "What Fortinet removed in FortiOS 7.6.3, why IPsec over TCP 443 is the replacement, and a step-by-step migration that builds IPsec before the upgrade so remote users never lose access."
+      "en": "What Fortinet removed in FortiOS 7.6.3, why IPsec over TCP 443 replaces it, and a migration that builds IPsec before the upgrade so remote users keep access."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -1424,11 +1424,11 @@
     "slug": "forticlient-error-7200-fix",
     "title": {
       "ar": "خطأ FortiClient ‎-7200 في SSL VPN: الأسباب والحلول",
-      "en": "FortiClient Error -7200 Explained: A Gateway-First Troubleshooting Guide"
+      "en": "FortiClient Error -7200: Gateway-First Troubleshooting"
     },
     "excerpt": {
-      "ar": "الخطأ ‎-7200 نادرًا ما يعني كلمة مرور خاطئة. هذه الأسباب الفعلية بالترتيب، من تعطل Tunnel Mode بعد FortiOS 7.6.3 إلى قوة التشفير والشهادات، مع أوامر التشخيص.",
-      "en": "Error -7200 is rarely about the password. Work through the real causes in order (FortiOS 7.6.3 tunnel-mode removal, portal and IP pool, cipher strength, SAML, certificates) with the FortiGate debug commands that prove each one."
+      "ar": "الخطأ ‎-7200 نادرًا ما يعني كلمة مرور خاطئة. الأسباب الفعلية بالترتيب، من تعطّل Tunnel Mode بعد FortiOS 7.6.3 إلى الشهادات، مع أوامر التشخيص.",
+      "en": "Error -7200 is rarely the password. Work through tunnel-mode removal, portal and IP pool, ciphers, SAML and certificates, with FortiGate debug commands."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -1477,8 +1477,8 @@
       "en": "Summer 2026 Security Roundup: SonicWall, N-central, Azure and Rails"
     },
     "excerpt": {
-      "ar": "خمسة أحداث أمنية من يوليو وأغسطس 2026: ثغرتان مستغلتان في SonicWall وN-central، حملة رش كلمات مرور عبر Azure CLI، وثغرتان أُصلحتا قبل الاستغلال في Cosmos DB وRails.",
-      "en": "Two actively exploited bugs (SonicWall SMA1000, N-able N-central), a huge Azure CLI password spray, and two serious flaws fixed before exploitation (Cosmos DB, Rails), with what to do about each."
+      "ar": "خمسة أحداث من يوليو وأغسطس 2026: ثغرتان مستغلتان في SonicWall وN-central، حملة رش عبر Azure CLI، وثغرتان أُصلحتا قبل الاستغلال.",
+      "en": "Exploited bugs in SonicWall SMA1000 and N-able N-central, a large Azure CLI password spray, and Cosmos DB and Rails flaws fixed before abuse, with what to do."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "news-updates",
@@ -1526,7 +1526,7 @@
     },
     "excerpt": {
       "ar": "خطة عملية من أربع مراحل: الجرد والمراقبة، إصلاح المحاذاة، quarantine بنسبة تدريجية، ثم reject، مع أمثلة سجلات DNS وأخطاء شائعة.",
-      "en": "A phased DMARC rollout under RFC 9989: monitor with aggregate reports, fix every legitimate sender's alignment, test quarantine with t=y, then enforce reject, plus lock down parked domains on day one."
+      "en": "A phased DMARC rollout under RFC 9989: monitor with aggregate reports, fix alignment, test quarantine with t=y, then enforce reject, and lock parked domains."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1570,11 +1570,11 @@
     "slug": "enterprise-email-security-guide",
     "title": {
       "ar": "أمن البريد المؤسسي: الدليل الشامل لـSPF وDKIM وDMARC والتصيد",
-      "en": "Enterprise Email Security: The Complete Guide to SPF, DKIM, DMARC and Inbound Defence"
+      "en": "Enterprise Email Security: The Complete Guide to SPF, DKIM and DMARC"
     },
     "excerpt": {
       "ar": "كيف تحمي نطاقك ومستخدميك: مصادقة البريد بـSPF وDKIM وDMARC، متطلبات Gmail وYahoo وOutlook للمرسلين، MTA-STS، بوابات البريد، والتوعية بالتصيد.",
-      "en": "A working plan for securing corporate email end to end: authenticating your own domain with SPF, DKIM and DMARC, filtering what arrives, protecting mailboxes from takeover and handling a reported phish from first click to closure."
+      "en": "A working plan for corporate email: SPF, DKIM and DMARC on your domain, inbound filtering, mailbox-takeover protection, and handling a reported phish."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1620,11 +1620,11 @@
     "slug": "endpoint-vulnerability-management-guide",
     "title": {
       "ar": "أمن الأجهزة الطرفية وإدارة الثغرات: الدليل الشامل",
-      "en": "Endpoint Security and Vulnerability Management: The Complete Guide to Hardening, EDR and Patching"
+      "en": "Endpoint Security: The Complete Guide to Hardening, EDR and Patching"
     },
     "excerpt": {
       "ar": "كيف تبني برنامجًا متكاملًا: جرد الأصول، حماية الأجهزة الطرفية وEDR، الاستثناءات الآمنة، فحص الثغرات، تحديد الأولويات بـCVSS وEPSS وقائمة KEV، والترقيع.",
-      "en": "How to run endpoint protection and vulnerability management as one programme: building an accurate asset inventory, hardening devices, using EPP and EDR well, prioritising flaws with KEV and EPSS instead of CVSS alone, and patching on deadlines you can actually meet."
+      "en": "Run endpoint protection and vulnerability management as one programme: inventory, hardening, EPP and EDR, KEV and EPSS, and patch deadlines you can meet."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "endpoint",
@@ -1669,11 +1669,11 @@
     "slug": "active-directory-identity-security-guide",
     "title": {
       "ar": "أمن Active Directory والهوية: الدليل الشامل",
-      "en": "Active Directory and Identity Security: The Complete Guide to Protecting Your Domain"
+      "en": "Active Directory Identity Security: The Complete Guide"
     },
     "excerpt": {
       "ar": "لماذا يستهدف المهاجمون Active Directory أولًا، وكيف تحميه: نموذج المستويات، حسابات الخدمة، Kerberos، LAPS، سياسات المجموعات، والمراقبة.",
-      "en": "A defender's plan for Active Directory: how attackers climb from one workstation to Domain Admin, and the controls that stop them, from tiered administration, gMSAs and Windows LAPS to AD CS template reviews, the event IDs worth alerting on and a tested forest recovery."
+      "en": "A defender's plan for Active Directory: how attackers climb to Domain Admin, and the controls that stop them — tiering, gMSAs, LAPS, AD CS and forest recovery."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -1721,11 +1721,11 @@
     "slug": "soc-incident-response-guide",
     "title": {
       "ar": "مركز العمليات الأمنية والاستجابة للحوادث: الدليل الشامل",
-      "en": "SOC and Incident Response: The Complete Guide to Detection, Triage and Recovery"
+      "en": "SOC Incident Response: The Complete Guide to Detection and Recovery"
     },
     "excerpt": {
       "ar": "كيف تبني قدرة رصد واستجابة واقعية: مصادر السجلات، الـSIEM، قواعد الكشف، مراحل الاستجابة وفق NIST، كتيبات التشغيل، والمقاييس التي تهم الإدارة.",
-      "en": "How to build security operations that catch real attacks and an incident response process that holds up under pressure: choosing log sources, writing detections, triaging alerts, running the response lifecycle from NIST SP 800-61 Rev. 3, and measuring whether any of it works."
+      "en": "Security operations that catch real attacks, and a response process that holds up: log sources, detections, triage, NIST SP 800-61 Rev. 3, and useful metrics."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1769,11 +1769,11 @@
     "slug": "enterprise-network-security-guide",
     "title": {
       "ar": "أمن الشبكات المؤسسية: الدليل الشامل للجدران النارية والـVPN",
-      "en": "Enterprise Network Security: The Complete Guide to Segmentation, Access Control and Remote Access"
+      "en": "Enterprise Network Security: The Complete Guide to Segmentation"
     },
     "excerpt": {
       "ar": "مرجع عملي لتصميم شبكة مؤسسية آمنة: طبقات الحماية، سياسات الجدار الناري، الوصول عن بُعد بعد إلغاء SSL VPN Tunnel Mode، التقسيم بالـVLAN، والمراقبة.",
-      "en": "A practical design for securing a corporate network: a hardened perimeter, internal segmentation, 802.1X access control, remote access after the FortiOS SSL VPN tunnel-mode removal, firewall policy you can maintain, the infrastructure services everyone forgets, and a 90-day plan."
+      "en": "A practical corporate network design: hardened perimeter, segmentation, 802.1X, remote access after SSL VPN tunnel-mode removal, and a 90-day plan."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -1823,11 +1823,11 @@
     "slug": "2fa-practical-guide",
     "title": {
       "ar": "المصادقة الثنائية (2FA): دليل عملي لحماية حساباتك وطرقها مقارنة",
-      "en": "Choosing Two-Factor Authentication Methods: SMS, Apps, Push and Security Keys Compared"
+      "en": "Two-Factor Authentication: SMS, Apps, Push and Security Keys"
     },
     "excerpt": {
       "ar": "كل أنواع المصادقة الثنائية، إزاي تفعّلها صح، وأشهر الهجمات اللي بتستهدفها وإزاي تحمي نفسك منها.",
-      "en": "Why passwords need a second factor, how SMS codes, authenticator apps, push approvals and FIDO2 security keys or passkeys compare on phishing resistance and usability, and a rollout order for personal and business accounts."
+      "en": "Why passwords need a second factor, how SMS, apps, push and FIDO2 keys or passkeys compare on phishing resistance, and a sensible rollout order."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1866,7 +1866,7 @@
     },
     "excerpt": {
       "ar": "أنواع التصيد المختلفة، علامات تقنية حقيقية تكتشفها، وخطوات فورية لو ضغطت على رابط مشبوه بالغلط.",
-      "en": "The tells that give phishing away (pressure, mismatched senders, odd links and attachments), what to do with a suspicious message, and how IT makes reporting easy."
+      "en": "Tells that give phishing away — pressure, mismatched senders, odd links and attachments — what to do with a suspicious message, and how IT makes reporting easy."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -1951,11 +1951,11 @@
     "slug": "forcepoint-ssl-vpn-radius",
     "title": {
       "ar": "إعداد Forcepoint SSL VPN مع RADIUS خطوة بخطوة",
-      "en": "Forcepoint NGFW VPN Client Users with RADIUS (NPS): Configuration and Troubleshooting"
+      "en": "Forcepoint NGFW VPN with RADIUS (NPS): Setup and Troubleshooting"
     },
     "excerpt": {
       "ar": "دليل تفصيلي كامل لربط Forcepoint NGFW SSL VPN مع RADIUS من SMC، مع أشهر الأخطاء وخطوات التحقق.",
-      "en": "Connecting Forcepoint NGFW mobile VPN authentication to a RADIUS server such as Microsoft NPS from the SMC: server and method elements, the access rule that ties them to the VPN, and how to troubleshoot failed logins."
+      "en": "Connect Forcepoint NGFW mobile VPN authentication to RADIUS such as Microsoft NPS: server and method elements, the access rule, and failed-login debugging."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -1999,11 +1999,11 @@
     "slug": "fortigate-ssl-vpn-checklist",
     "title": {
       "ar": "إعداد FortiGate SSL VPN خطوة بخطوة (مع تنبيه FortiOS 7.6.3)",
-      "en": "FortiGate SSL VPN Setup Checklist for FortiOS 7.4 and Early 7.6 (Before Tunnel Mode Goes)"
+      "en": "FortiGate SSL VPN Checklist for FortiOS 7.4 and Early 7.6"
     },
     "excerpt": {
       "ar": "الخطوات الخمس المترابطة لإعداد SSL VPN صح من أول مرة، مع تشخيص أشهر الأعطال الشائعة.",
-      "en": "The five pieces a working FortiGate SSL VPN needs on releases that still have tunnel mode, the usual reasons it fails, a hardening list, and what changes from FortiOS 7.6.3 onward."
+      "en": "The five pieces a FortiGate SSL VPN needs on releases that still have tunnel mode, usual failure reasons, hardening steps, and changes from FortiOS 7.6.3."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -2053,7 +2053,7 @@
     },
     "excerpt": {
       "ar": "إزاي مديرو كلمات المرور بيشتغلوا فعليًا، ليه أأمن من الحفظ الذهني، وخطة هجرة عملية من غير ما تتقفل برّه حساباتك.",
-      "en": "Why reused passwords are the real problem, how password managers work, what to look for in a business product, and a rollout plan that people will actually adopt."
+      "en": "Why reused passwords are the real problem, how password managers work, what to look for in a business product, and a rollout plan that people will actually use."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -2094,7 +2094,7 @@
     },
     "excerpt": {
       "ar": "أوامر عملية كاملة للاستعلام والإنشاء والإدارة، سكريبتات دفعية جاهزة، ونصائح أمان أساسية قبل تشغيل أي سكريبت.",
-      "en": "Tested ActiveDirectory module one-liners for the jobs that fill a sysadmin's week: finding and unlocking users, resetting passwords, group membership, stale accounts and quick reports."
+      "en": "Tested ActiveDirectory module one-liners for a sysadmin's week: unlocking users, resetting passwords, group membership, stale accounts and quick reports."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -2141,7 +2141,7 @@
     },
     "excerpt": {
       "ar": "7 خطوات مرتبة حسب الأولوية لتأمين راوترك، وعلامات حقيقية تشير لاحتمال اختراقه.",
-      "en": "A practical hardening list for small-office and home routers: firmware, admin access, Wi-Fi encryption, WPS and UPnP, guest networks, and what to check every few months."
+      "en": "A practical hardening list for small-office and home routers: firmware, admin access, Wi-Fi encryption, WPS and UPnP, guest networks."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -2226,7 +2226,7 @@
     "slug": "windows-disk-cleanup-safe",
     "title": {
       "ar": "تنظيف مساحة القرص في Windows بأمان: ما يُحذف وما لا يُحذف",
-      "en": "Freeing Disk Space on Windows Safely: What You Can Delete and What to Leave"
+      "en": "Freeing Disk Space on Windows Safely: What to Delete or Leave"
     },
     "excerpt": {
       "ar": "الأدوات الرسمية بالتفصيل، إيه اللي آمن تمامًا وإيه اللي محتاج حذر، ونصيحة النقل قبل الحذف.",
@@ -2251,7 +2251,16 @@
     ],
     "isFeatured": false,
     "isTrending": false,
-    "englishEdition": "independent"
+    "englishEdition": "independent",
+    "contentType": "how-to",
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "domainIds": [
+      "infrastructure"
+    ],
+    "topicIds": [],
+    "vendorIds": [],
+    "productIds": []
   },
   {
     "id": "art-gen-0012",
@@ -2262,7 +2271,7 @@
     },
     "excerpt": {
       "ar": "منهج عملي للاستفادة من مساعدات AI في تعلّم الشبكات والأمن وإدارة الأنظمة دون تسريب بيانات أو تنفيذ أوامر غير موثوقة.",
-      "en": "How IT and security staff can use ChatGPT-style assistants to learn faster without leaking data or running commands they don't understand: what to share, how to verify, and where to practise."
+      "en": "How IT and security staff can use ChatGPT-style assistants to learn faster without leaking data: what to share, how to verify answers."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -2304,11 +2313,11 @@
     "slug": "kaspersky-security-center-tagging",
     "title": {
       "ar": "تنظيم الأجهزة في Kaspersky Security Center بالوسوم (Tags)",
-      "en": "Device Tags in Kaspersky Security Center: Auto-Tagging, Profiles and Selections"
+      "en": "Device Tags in Kaspersky Security Center: Auto-Tagging and Profiles"
     },
     "excerpt": {
       "ar": "الفرق بين Administration Groups وTags، خطوات تطبيق عملية كاملة، وأشهر أخطاء التصنيف اللي بتلغي الفايدة.",
-      "en": "How tags complement administration groups in KSC, how to create automatic tagging rules, and how to use tags in policy profile activation, device selections and reports, with a naming scheme that stays clean."
+      "en": "How tags complement administration groups in KSC, how to create automatic tagging rules, and how to use tags in policy profiles, selections and reports."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "endpoint",
@@ -2356,7 +2365,7 @@
     },
     "excerpt": {
       "ar": "الفرق الجوهري بين RDP وRDS، خطوات إعداد تفصيلية، الفرق بين Per User وPer Device، وأشهر أخطاء الترخيص.",
-      "en": "Why Windows Server allows only two admin RDP sessions by default, how to deploy the Remote Desktop Session Host role and licensing, and why patching termsrv.dll is a bad idea."
+      "en": "Why Windows Server allows only two admin RDP sessions by default, how to deploy Remote Desktop Session Host and licensing."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "vpn-remote",
@@ -2399,7 +2408,7 @@
     },
     "excerpt": {
       "ar": "ليه المشكلة دي بتحصل، خطوات DISM التفصيلية كاملة، وأشهر أخطاء التحويل اللي بتسبب مشاكل غير متوقعة.",
-      "en": "How to check whether a server is running an evaluation build, convert it to Standard or Datacenter with DISM and a valid key, and the limits that stop the conversion."
+      "en": "How to check whether a server is running an evaluation build, convert it to Standard or Datacenter with DISM and a valid key."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -2447,7 +2456,7 @@
     },
     "excerpt": {
       "ar": "ليه PTR مهم فعليًا، خطوات إنشاء المنطقة العكسية بالتفصيل، أوامر تحقق حقيقية، وأشهر مشاكل الإعداد وحلولها.",
-      "en": "Why PTR records matter for logs, mail and troubleshooting, how to create an AD-integrated reverse zone for IPv4, and how to keep PTR records populated automatically."
+      "en": "Why PTR records matter for logs, mail and troubleshooting, how to create an AD-integrated IPv4 reverse zone, and how to keep PTR records populated."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -2491,7 +2500,7 @@
     },
     "excerpt": {
       "ar": "ترتيب تطبيق السياسات LSDOU بالتفصيل، Security Filtering وWMI Filtering، أدوات التشخيص الأساسية، وأشهر الأخطاء وحلولها.",
-      "en": "How GPOs apply (LSDOU order, inheritance, enforcement, security filtering), design habits that keep policy readable, and the tools to find out why a setting didn't apply."
+      "en": "How GPOs apply (LSDOU, inheritance, enforcement, security filtering), design habits that keep policy readable."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -2536,7 +2545,7 @@
     },
     "excerpt": {
       "ar": "شرح القاعدة بالتفصيل، تطبيقها بميزانيات مختلفة، أشهر أخطاء النسخ الاحتياطي، وليه اختبار الاستعادة أهم خطوة في الموضوع كله.",
-      "en": "Three copies, two media, one offsite, and why ransomware pushed the rule to 3-2-1-1-0. How to apply it to servers, Microsoft 365 and laptops, and how to prove restores work."
+      "en": "Three copies, two media, one offsite — and why ransomware pushed the rule to 3-2-1-1-0. Apply it to servers, Microsoft 365 and laptops, and prove restores work."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -2619,7 +2628,7 @@
     "slug": "email-security-gateway-basics",
     "title": {
       "ar": "بوابة أمان البريد الإلكتروني: ما الذي تحميه فعليًا",
-      "en": "What an Email Security Gateway Actually Stops (and What Slips Through)"
+      "en": "What an Email Security Gateway Stops — and What Slips Through"
     },
     "excerpt": {
       "ar": "4 وظائف أساسية بتضيفها بوابة أمان متخصصة فوق الحماية المدمجة، ومتى الاستثمار الإضافي يستاهل فعليًا.",
@@ -2667,7 +2676,7 @@
     },
     "excerpt": {
       "ar": "خطوات إعداد VLAN تفصيلية (Access/Trunk، Inter-VLAN Routing)، وأشهر 3 أخطاء بتضيّع فايدة التقسيم بالكامل.",
-      "en": "Why a flat network turns one infected laptop into a company-wide incident, how VLANs and trunks work, a practical segmentation plan, and the mistakes that undo it."
+      "en": "Why a flat network turns one infected laptop into a company-wide incident, how VLANs and trunks work, a practical segmentation plan."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -2711,7 +2720,7 @@
     },
     "excerpt": {
       "ar": "الفرق بين v1/v2c وv3 بالتفصيل، خطوات إعداد كاملة، وأشهر 3 أخطاء بتعرّض بيانات جهازك.",
-      "en": "How SNMP polling and traps work, why v1 and v2c community strings are a liability, and how to configure SNMPv3 with authentication, encryption and restricted access."
+      "en": "How SNMP polling and traps work, why v1 and v2c community strings are a liability, and how to configure SNMPv3 with authentication, encryption."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -2799,7 +2808,7 @@
     },
     "excerpt": {
       "ar": "مدد مقترحة حسب نوع السجل، استراتيجية التخزين المتدرج (ساخن/بارد)، ونصيحة توثيق القرار بدل رقم عشوائي.",
-      "en": "Balancing investigation needs, legal requirements and storage cost: hot versus archive tiers, which logs deserve longer retention, and how to make sure the logs are actually there when you need them."
+      "en": "Balancing investigation needs, legal requirements and storage cost: hot versus archive tiers, which logs deserve longer retention."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -2882,7 +2891,7 @@
     "slug": "dhcp-failover-high-availability",
     "title": {
       "ar": "إعداد DHCP Failover لضمان استمرارية الشبكة",
-      "en": "DHCP Failover on Windows Server: Keeping Addresses Flowing When a Server Fails"
+      "en": "DHCP Failover on Windows Server: Keep Addresses When a Server Fails"
     },
     "excerpt": {
       "ar": "الفرق بين Hot Standby وLoad Balance بالتفصيل، خطوات إعداد كاملة، وأمر PowerShell للتحقق من نجاح الإعداد.",
@@ -2971,7 +2980,7 @@
     "slug": "network-segmentation-compliance",
     "title": {
       "ar": "تقسيم الشبكة لأغراض الامتثال: نظرة عملية مبسطة",
-      "en": "Network Segmentation for Compliance: Shrinking Scope Without Overengineering"
+      "en": "Network Segmentation for Compliance Without Overengineering"
     },
     "excerpt": {
       "ar": "الفرق بين العزل الكامل والمنطقي، خطوات تطبيق عملية موثّقة، وفايدة تقليل نطاق المراجعة غير الامتثال نفسه.",
@@ -3108,7 +3117,7 @@
     },
     "excerpt": {
       "ar": "شرح تفصيلي لأهم 5 Event IDs، ليه 1102 أقوى علامة تحذير على الإطلاق، واستراتيجية مراقبة عملية.",
-      "en": "Cut through the noise of the Windows Security log: the event IDs that matter, filters and custom views that save time, and a short daily routine for admins without a SIEM."
+      "en": "Cut through the noise of the Windows Security log: the event IDs that matter, filters and custom views that save time."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -3190,7 +3199,7 @@
     "slug": "dark-web-monitoring-basics",
     "title": {
       "ar": "مراقبة الدارك ويب لبيانات شركتك: هل تحتاجها فعلًا؟",
-      "en": "Dark Web Monitoring for Business: What It Tells You and What It Doesn't"
+      "en": "Dark Web Monitoring for Business: What It Can Really Tell You"
     },
     "excerpt": {
       "ar": "الفرق الجوهري بين اكتشاف ومنع، 3 معايير لتحديد قيمة الاستثمار، وليه التنبيه بدون خطة استجابة استثمار ضائع.",
@@ -3236,7 +3245,7 @@
     },
     "excerpt": {
       "ar": "4 عوامل مقارنة حقيقية غير السرعة، استراتيجية الهجين (Hybrid) العملية، وسيناريو تطبيقي واضح.",
-      "en": "Where SSDs earn their price (databases, VMs, boot), where HDDs still win (capacity, backups, archives), and the endurance, RAID and data-destruction details that matter in servers."
+      "en": "Where SSDs earn their price (databases, VMs, boot), where HDDs still win (capacity, backups, archives), and the endurance, RAID."
     },
     "categoryId": "howto",
     "subcategoryId": "guides-tips",
@@ -3274,7 +3283,7 @@
     "slug": "least-privilege-principle-practical",
     "title": {
       "ar": "مبدأ أقل الصلاحيات (Least Privilege): تطبيقه دون فوضى",
-      "en": "Least Privilege in Practice: Cutting Access Without Breaking the Business"
+      "en": "Least Privilege in Practice: Cut Access Without Breaking Work"
     },
     "excerpt": {
       "ar": "ليه الصلاحيات بتتراكم مع الوقت، 5 خطوات تطبيق آمن بالتفصيل، وأشهر 3 أخطاء بتخلق مقاومة للمشروع كله.",
@@ -3319,8 +3328,8 @@
       "en": "Ransomware Discovered: What to Do in the First Hour"
     },
     "excerpt": {
-      "ar": "خطوات فورية بالترتيب الصحيح، وأشهر 3 أخطاء بتزود الضرر بدل ما تقلله.",
-      "en": "A first-hour playbook for IT teams: isolate without destroying evidence, protect backups and identity, start communication and logging, and avoid the moves that make recovery harder."
+      "ar": "خطوات الساعة الأولى بالترتيب الصحيح بعد هجوم فدية، وأشهر ثلاثة أخطاء تزيد الضرر بدل أن تقلّله.",
+      "en": "A first-hour playbook for IT teams: isolate without destroying evidence, protect backups and identity, start communication and logging."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -3362,7 +3371,7 @@
     },
     "excerpt": {
       "ar": "4 أسباب شائعة للفاتورة العالية غير المتوقعة، وخطوات تحكم عملية من التنبيهات لخصومات الالتزام طويل المدى.",
-      "en": "Where cloud spend leaks (idle resources, oversized instances, storage and egress), the quick wins, commitment discounts, and the tagging and budget alerts that keep it under control."
+      "en": "Where cloud spend leaks (idle resources, oversized instances, storage and egress), the quick wins, commitment discounts."
     },
     "categoryId": "technology",
     "subcategoryId": "guides-tips",
@@ -3451,7 +3460,7 @@
     },
     "excerpt": {
       "ar": "ليه التقنية دي فعّالة ضد هجمات يوم الصفر غير المكتشفة، و3 معايير لتحديد إذا كان الاستثمار يستاهل.",
-      "en": "How browser isolation keeps web code off the endpoint, the different approaches (pixel streaming, DOM reconstruction, local sandboxes), where it fits, and its trade-offs."
+      "en": "How browser isolation keeps web code off the endpoint, the main approaches (pixel streaming, DOM reconstruction, local sandboxes), where it fits."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "endpoint",
@@ -3495,7 +3504,7 @@
     },
     "excerpt": {
       "ar": "ليه المنع الكامل بيغيّر مكان المخاطرة مش بيلغيها، واستراتيجية عملية من الاكتشاف لتصنيف المخاطر.",
-      "en": "Why staff adopt tools IT didn't approve, the data and access risks that follow, how to discover shadow SaaS and AI use, and a governance approach that doesn't drive it further underground."
+      "en": "Why staff adopt tools IT did not approve, the data and access risks that follow, how to discover shadow SaaS and AI use."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -3537,7 +3546,7 @@
     },
     "excerpt": {
       "ar": "4 مستويات تحكم متدرّج بدل المنع الكامل، وخطوات تطبيق عملية عبر Group Policy.",
-      "en": "The risks removable media still carries, the options from read-only to allow-lists by device ID, how to roll out device control with Intune, Group Policy or your EDR, and how to handle exceptions."
+      "en": "The risks removable media still carries, options from read-only to device-ID allow-lists, how to roll out control with Intune, Group Policy or EDR."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "endpoint",
@@ -3578,11 +3587,11 @@
     "slug": "certificate-expiry-monitoring",
     "title": {
       "ar": "مراقبة انتهاء صلاحية الشهادات: تجنب الانقطاع المحرج",
-      "en": "Never Again Surprised by an Expired Certificate: Monitoring That Works"
+      "en": "Monitor Certificate Expiry Before It Causes an Outage"
     },
     "excerpt": {
       "ar": "ليه التجديد التلقائي (ACME/Let's Encrypt) الحل الأمثل، خطوات بديلة لو التجديد يدوي، وأمر تحقق سريع لأي موقع.",
-      "en": "Why certificate expiry still causes major outages, how to build an inventory, automate renewal with ACME, monitor what can't be automated, and prepare for much shorter TLS lifetimes."
+      "en": "Why certificate expiry still causes major outages, how to build an inventory, automate renewal with ACME, monitor what can't be automated."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -3626,7 +3635,7 @@
     },
     "excerpt": {
       "ar": "5 خطوات تنظيم تفصيلية بدل 4، وليه اكتشاف الفجوة أثناء التمرين أرخص بكثير من اكتشافها وسط أزمة حقيقية.",
-      "en": "How to plan and run a discussion-based incident exercise: picking a scenario, who to invite, writing injects, facilitating honestly, and turning findings into fixes."
+      "en": "How to plan and run a discussion-based incident exercise: picking a scenario, who to invite, writing injects, facilitating honestly."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -3666,7 +3675,7 @@
     },
     "excerpt": {
       "ar": "ليه القواعد القديمة كانت غلط من الأساس، 4 توصيات NIST بالتفصيل، ومثال عملي يوضّح الفرق الحقيقي في القوة.",
-      "en": "What NIST SP 800-63B now says about password length, composition rules, expiry, blocklists and hints, why the old rules backfired, and how to update an organisation's policy."
+      "en": "What NIST SP 800-63B now says about password length, composition rules, expiry, blocklists and hints, why the old rules backfired."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -3708,7 +3717,7 @@
     },
     "excerpt": {
       "ar": "سيناريو عملي يوضّح القيمة الحقيقية، 4 خطوات بداية تفصيلية، وليه التفعيل الصارم المفاجئ أشهر خطأ.",
-      "en": "What NAC adds on top of 802.1X (device profiling, posture checks, dynamic VLANs and quarantine), how it handles printers and IoT, and a rollout path that starts with visibility."
+      "en": "What NAC adds on top of 802.1X (device profiling, posture checks, dynamic VLANs and quarantine), how it handles printers and IoT."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -3753,7 +3762,7 @@
     },
     "excerpt": {
       "ar": "5 عوامل مقارنة تفصيلية (سرعة، سيادة بيانات، اعتماد إنترنت، حماية كارثية، تكلفة كاملة)، واستراتيجية هجينة عملية.",
-      "en": "Comparing cloud and on-premises backup on restore speed, bandwidth, ransomware resilience, sovereignty and operations, and why most organisations end up with a hybrid."
+      "en": "Comparing cloud and on-premises backup on restore speed, bandwidth, ransomware resilience, sovereignty and operations."
     },
     "categoryId": "technology",
     "subcategoryId": "guides-tips",
@@ -3883,7 +3892,7 @@
     "slug": "bitlocker-disk-encryption-basics",
     "title": {
       "ar": "تشفير الأقراص بـ BitLocker: أساسيات لازم تعرفها",
-      "en": "BitLocker Essentials for IT: TPM, Recovery Keys and Central Management"
+      "en": "BitLocker for IT: TPM, Recovery Keys and Central Management"
     },
     "excerpt": {
       "ar": "دور TPM في تأمين العملية بالتفصيل، خطوات تفعيل موسّعة، وليه نسيان حفظ مفتاح الاستعادة كارثة حقيقية مش مجرد إزعاج.",
@@ -3927,7 +3936,7 @@
     "slug": "windows-firewall-advanced-rules",
     "title": {
       "ar": "قواعد Windows Firewall المتقدمة: أكتر من مجرد تشغيل/إيقاف",
-      "en": "Windows Defender Firewall Beyond On and Off: Rules That Limit Lateral Movement"
+      "en": "Windows Defender Firewall Rules That Limit Lateral Movement"
     },
     "excerpt": {
       "ar": "ليه القواعد الصادرة مهمة بنفس قدر الواردة، 4 قواعد عملية تفصيلية، والخطأ الشائع فعليًا (تعطيل مؤقت بينسى تفعيله).",
@@ -3976,7 +3985,7 @@
     },
     "excerpt": {
       "ar": "ليه العقاب بيعكس النتيجة، 4 مبادئ تصميم بالتفصيل، وسيناريو يوضّح ليه قياس النجاح مش بس نسبة الوقوع.",
-      "en": "How to design an ethical, useful phishing simulation programme: baselines, realistic scenarios, instant teachable moments, measuring reports instead of clicks, and what to avoid."
+      "en": "How to design an ethical, useful phishing simulation programme: baselines, realistic scenarios, instant teachable moments, measuring reports instead of clicks."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -4014,11 +4023,11 @@
     "slug": "cross-site-scripting-xss-basics",
     "title": {
       "ar": "ثغرات XSS: كيف يسرق موقع بسيط بيانات المستخدم",
-      "en": "Cross-Site Scripting (XSS): How Injected Scripts Hijack Users, and How to Stop Them"
+      "en": "Cross-Site Scripting (XSS): How Injected Scripts Hijack Users"
     },
     "excerpt": {
       "ar": "3 أنواع XSS بالتفصيل (Stored/Reflected/DOM-based)، 4 طرق حماية عملية، ومثال كامل يوضّح آلية السرقة خطوة بخطوة.",
-      "en": "Reflected, stored and DOM-based XSS explained with simple examples, what an attacker can do with it, and the defences that work: output encoding, safe frameworks, CSP and cookie flags."
+      "en": "Reflected, stored and DOM-based XSS explained with simple examples, what an attacker can do with it, and the defences that work: output encoding."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -4056,11 +4065,11 @@
     "slug": "windows-server-core-vs-desktop-experience",
     "title": {
       "ar": "Windows Server Core مقابل Desktop Experience: أيهما تختار؟",
-      "en": "Server Core or Desktop Experience? Picking the Right Windows Server Install"
+      "en": "Server Core vs Desktop Experience: Choosing a Windows Server Install"
     },
     "excerpt": {
       "ar": "3 مميزات Server Core بالتفصيل، استراتيجية انتقال تدريجي عملية، وأداة Windows Admin Center كجسر بين الاتنين.",
-      "en": "How the two installation options differ in attack surface, patching, resource use and management, which roles suit each, and why the choice must be made at install time."
+      "en": "How the two installation options differ in attack surface, patching, resource use and management, which roles suit each."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -4108,7 +4117,7 @@
     },
     "excerpt": {
       "ar": "ليه مسح المفتاح من الكود مش كافٍ إطلاقًا (طبيعة Git)، 4 ممارسات أساسية بالتفصيل، ونصيحة المراجعة الدورية للمفاتيح النشطة.",
-      "en": "How API keys and tokens leak (Git history, front-end code, logs, CI variables), and the practices that contain the damage: secret managers, scoping, rotation and scanning."
+      "en": "How API keys and tokens leak (Git history, front-end code, logs, CI variables), and the practices that contain the damage: secret managers, scoping."
     },
     "categoryId": "howto",
     "subcategoryId": "guides-tips",
@@ -4189,11 +4198,11 @@
     "slug": "supply-chain-attacks-third-party-risk",
     "title": {
       "ar": "هجمات سلسلة التوريد: عندما يأتي الخطر من مورّد موثوق",
-      "en": "Supply Chain Attacks: Managing the Risk That Arrives Through Trusted Vendors"
+      "en": "Supply Chain Attacks: Managing Risk From Trusted Vendors"
     },
     "excerpt": {
       "ar": "3 أمثلة حقيقية موثّقة لنقاط الخطر بالتفصيل، وليه ثقتك في المورّد نفسها هي السلاح المُستغل.",
-      "en": "How attackers compromise software updates, service providers and open-source packages to reach many victims at once, and the vendor-risk and technical controls that limit the damage."
+      "en": "How attackers compromise software updates, service providers and open-source packages to reach many victims at once."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -4235,7 +4244,7 @@
     },
     "excerpt": {
       "ar": "إزاي أدوات الفحص بتشتغل فعليًا، 4 خطوات عملية تفصيلية، وليه الفحص لمرة واحدة وقت البناء بس مش كافٍ.",
-      "en": "What image scanners look for (vulnerable packages, secrets, misconfigurations), where to scan in the pipeline, how to set sensible gates, and how to keep base images lean and current."
+      "en": "What image scanners look for (vulnerable packages, secrets, misconfigurations), where to scan in the pipeline, how to set sensible gates."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -4277,7 +4286,7 @@
     },
     "excerpt": {
       "ar": "5 خطوات إعداد تفصيلية بدل 4، وليه مشاركة كلمة المرور الداخلية بتلغي الفايدة كاملة بغض النظر عن باقي الإعدادات.",
-      "en": "Why visitors and personal devices must never share the staff network, how to build a guest network with VLAN separation and client isolation, and the settings that keep it from becoming a liability."
+      "en": "Why visitors and personal devices must never share the staff network, how to build a guest network with VLAN separation and client isolation."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -4360,7 +4369,7 @@
     "slug": "cyber-insurance-what-it-covers",
     "title": {
       "ar": "التأمين ضد المخاطر السيبرانية: ما الذي يغطيه فعليًا",
-      "en": "Cyber Insurance Explained: What's Covered, What's Not, and What Insurers Expect"
+      "en": "Cyber Insurance: What It Covers, Excludes, and Insurers Expect"
     },
     "excerpt": {
       "ar": "3 أشياء غالبًا مش مغطاة (وأهمها الفدية نفسها)، والسؤال الأهم عن الحد الأدنى الأمني اللي لازم تسأله قبل الشراء.",
@@ -4402,11 +4411,11 @@
     "slug": "it-change-management-process-basics",
     "title": {
       "ar": "عملية إدارة التغيير في IT: ليه أي تعديل محتاج توثيق",
-      "en": "IT Change Management Without the Bureaucracy: Why Every Change Gets Written Down"
+      "en": "Lightweight IT Change Management: Why Every Change Is Written Down"
     },
     "excerpt": {
       "ar": "4 عناصر أساسية بالتفصيل، ليه المبالغة في التعقيد من أول يوم أخطر من عدم وجود عملية أصلًا، ونصيحة التطبيق التدريجي.",
-      "en": "How a lightweight change process prevents outages and helps investigations: change types, what a change record needs, approvals, rollback plans and post-change review."
+      "en": "How a lightweight change process prevents outages and helps investigations: change types, what a change record needs, approvals, rollback plans."
     },
     "categoryId": "howto",
     "subcategoryId": "guides-tips",
@@ -4428,18 +4437,27 @@
     ],
     "isFeatured": false,
     "isTrending": false,
-    "englishEdition": "independent"
+    "englishEdition": "independent",
+    "contentType": "guide",
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "domainIds": [
+      "infrastructure"
+    ],
+    "topicIds": [],
+    "vendorIds": [],
+    "productIds": []
   },
   {
     "id": "art-gen-0062",
     "slug": "data-classification-basics",
     "title": {
       "ar": "تصنيف البيانات: مش كل الملفات محتاجة نفس مستوى الحماية",
-      "en": "Data Classification Made Practical: Matching Protection to Sensitivity"
+      "en": "Practical Data Classification: Match Protection to Sensitivity"
     },
     "excerpt": {
       "ar": "نظام تصنيف بأربع مستويات بالتفصيل، وليه محاولة تصنيف كل شيء دفعة واحدة من أول يوم أشهر خطأ عملي يفشل المشروع كله.",
-      "en": "How to define a few clear classification levels, label data with minimal friction, tie each level to concrete handling rules, and use labels to drive DLP and access controls."
+      "en": "How to define a few clear classification levels, label data with minimal friction, tie each level to concrete handling rules."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -4479,7 +4497,7 @@
     },
     "excerpt": {
       "ar": "3 استخدامات عملية بالتفصيل، خطوات إنشاء مهمة صحيحة، وليه استخدام حساب المستخدم الشخصي أشهر سبب فشل صامت.",
-      "en": "Building reliable scheduled tasks for scripts and maintenance: triggers, run-as accounts, gMSAs, PowerShell creation, logging, and why attackers also love scheduled tasks."
+      "en": "Building reliable scheduled tasks for scripts and maintenance: triggers, run-as accounts, gMSAs, PowerShell creation, logging."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -4501,7 +4519,16 @@
     ],
     "isFeatured": false,
     "isTrending": false,
-    "englishEdition": "independent"
+    "englishEdition": "independent",
+    "contentType": "how-to",
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "domainIds": [
+      "infrastructure"
+    ],
+    "topicIds": [],
+    "vendorIds": [],
+    "productIds": []
   },
   {
     "id": "art-gen-0066",
@@ -4512,7 +4539,7 @@
     },
     "excerpt": {
       "ar": "الفرق الجوهري بين تهديد متعمد وغير متعمد، 3 علامات تحذيرية سلوكية تستاهل انتباه حقيقي بالتفصيل.",
-      "en": "The three kinds of insider risk (malicious, negligent, compromised), the warning signs in logs and behaviour, and the controls that detect problems while respecting privacy."
+      "en": "The three kinds of insider risk (malicious, negligent, compromised), the warning signs in logs and behaviour, and the controls that detect problems while."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -4554,7 +4581,7 @@
     },
     "excerpt": {
       "ar": "إزاي التوجيه الذكي حسب نوع التطبيق بيشتغل، وليه الخلط بين إدارة الشبكة والأمان غلط شائع خطير.",
-      "en": "How SD-WAN steers traffic across broadband, LTE and MPLS links based on application and link quality, the operational benefits, the security considerations, and how it relates to SASE."
+      "en": "How SD-WAN steers traffic across broadband, LTE and MPLS links based on application and link quality, the operational benefits, the security considerations."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -4595,8 +4622,8 @@
       "en": "Secure Remote Work: A 12-Point Control Checklist for IT Teams"
     },
     "excerpt": {
-      "ar": "اثنا عشر ضابطًا عمليًا لتأمين الموظفين عن بُعد: الوصول الآمن وMFA، حماية الجهاز وتشفيره، التحديثات، الشبكة المنزلية، النسخ الاحتياطي، والاستجابة عند فقدان جهاز.",
-      "en": "Twelve controls that cover identity, devices, access, data and people for staff working from home or on the road, in priority order, with notes on how to verify each one."
+      "ar": "اثنا عشر ضابطًا لتأمين العمل عن بُعد: وصول آمن وMFA، حماية الجهاز، التحديثات، الشبكة المنزلية، النسخ الاحتياطي، والاستجابة لفقدان جهاز.",
+      "en": "Twelve controls that cover identity, devices, access, data and people for staff working from home or on the road, in priority order."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -4640,7 +4667,7 @@
     },
     "excerpt": {
       "ar": "إزاي LAPS بيقفل ثغرة الانتشار الجانبي تقنيًا، وليه صلاحية قراءة كلمات المرور المخزّنة أهم نقطة في التطبيق كله.",
-      "en": "Why one shared local admin password lets attackers hop across a whole fleet, how Windows LAPS fixes it with per-device rotated passwords stored in AD or Entra ID, and how to deploy it safely."
+      "en": "Why one shared local admin password lets attackers hop across a whole fleet, how Windows LAPS fixes it with per-device rotated passwords stored in AD or Entra."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -4677,12 +4704,12 @@
     "id": "art-gen-0075",
     "slug": "honeypot-deception-basics",
     "title": {
-      "ar": "الفخاخ الرقمية (Honeypots): كيف تكتشف المهاجم قبل ما يوصل لأي حاجة حقيقية",
-      "en": "Honeypots and Deception: Catching Intruders with Bait They Can't Resist"
+      "ar": "الفخاخ الرقمية (Honeypots): اكتشاف المهاجم قبل أن يصل للأصول",
+      "en": "Honeypots and Deception: Catching Intruders With Planned Bait"
     },
     "excerpt": {
       "ar": "الفرق بين Low-Interaction وHigh-Interaction بالتفصيل، خطوات بداية عملية، ونصيحة العزل الصارم الأساسية.",
-      "en": "How honeypots, honey accounts and honeytokens produce high-confidence alerts, low versus high interaction options, cheap ways to start, and the isolation rules that keep bait from becoming a risk."
+      "en": "How honeypots, honey accounts and honeytokens produce high-confidence alerts, low versus high interaction options, cheap ways to start."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -4722,7 +4749,7 @@
     },
     "excerpt": {
       "ar": "نسبة اللي وقعوا في محاكاة التصيد مؤشر واحد بس، وممكن يضلّلك لو اعتمدت عليه بس.",
-      "en": "Why completion rates and click rates alone mislead, the behavioural and operational metrics that tell you whether training is working, and how to report them to leadership."
+      "en": "Why completion rates and click rates alone mislead, the behavioural and operational metrics that tell you whether training is working."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -4764,7 +4791,7 @@
     },
     "excerpt": {
       "ar": "متى التعقيد الإضافي يستاهل فعليًا، وليه النقل عبر وسائط فيزيائية (زي Stuxnet) هو نقطة الضعف الحقيقية.",
-      "en": "What a real air gap is, where it's justified (industrial control, classified and backup systems), how air gaps get bridged in practice, and the operational controls that keep isolation meaningful."
+      "en": "What a real air gap is, where it's justified (industrial control, classified and backup systems), how air gaps get bridged in practice."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -4803,11 +4830,11 @@
     "slug": "cloud-storage-misconfiguration-risks",
     "title": {
       "ar": "أخطاء إعداد التخزين السحابي: السبب الأشهر لتسريب البيانات",
-      "en": "Misconfigured Cloud Storage: How Buckets Leak Data and How to Lock Them Down"
+      "en": "Misconfigured Cloud Storage: How Buckets Leak and How to Lock Them"
     },
     "excerpt": {
       "ar": "ليه معظم التسريبات الضخمة مش نتيجة هجوم متطور، و5 خطوات وقاية تفصيلية من الإعداد الافتراضي للمراجعة الدورية.",
-      "en": "The common mistakes behind exposed S3 buckets, Azure blobs and shared drives (public access, broad links, leaked keys), and the guardrails, scans and monitoring that prevent them."
+      "en": "The common mistakes behind exposed S3 buckets, Azure blobs and shared drives (public access, broad links, leaked keys)."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -4852,7 +4879,7 @@
     },
     "excerpt": {
       "ar": "4 استراتيجيات تحديد بالتفصيل (Fixed Window, Token Bucket)، وأين تطبّق التحديد فنيًا (Gateway مقابل التطبيق نفسه).",
-      "en": "Why APIs need request limits, the common algorithms (fixed window, sliding window, token bucket), what to limit by, how to respond with HTTP 429, and where to enforce it."
+      "en": "Why APIs need request limits, the common algorithms (fixed window, sliding window, token bucket), what to limit by, how to respond with HTTP 429."
     },
     "categoryId": "howto",
     "subcategoryId": "guides-tips",
@@ -4889,12 +4916,12 @@
     "id": "art-gen-0080",
     "slug": "dual-control-critical-operations",
     "title": {
-      "ar": "مبدأ الرقابة المزدوجة (Dual Control): ليه عملية حساسة محتاجة موافقة شخصين",
-      "en": "Dual Control: Requiring Two People for Operations That Can't Be Undone"
+      "ar": "الرقابة المزدوجة (Dual Control): عمليتان حساستان تحتاجان شخصين",
+      "en": "Dual Control: Two People for Operations That Cannot Be Undone"
     },
     "excerpt": {
       "ar": "3 زوايا ليه المبدأ ده مهم فعليًا، أمثلة تطبيق واقعية، وليه آلية الموافقة السريعة أساسية لنجاح التطبيق.",
-      "en": "The four-eyes principle applied to IT: which operations deserve a second approver, how it defends against mistakes, insiders and stolen accounts, and how to implement it without slowing everything down."
+      "en": "The four-eyes principle applied to IT: which operations deserve a second approver, how it defends against mistakes, insiders and stolen accounts."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -4934,7 +4961,7 @@
     },
     "excerpt": {
       "ar": "الست فئات بالتفصيل مع أمثلة حقيقية، مثال تطبيقي كامل (نظام تسجيل دخول)، ومتى تطبّق STRIDE عمليًا.",
-      "en": "A practical walkthrough of STRIDE threat modeling: drawing a data-flow diagram, applying the six threat categories, choosing mitigations, and fitting it into normal development and change work."
+      "en": "A practical walkthrough of STRIDE threat modeling: drawing a data-flow diagram, applying the six threat categories, choosing mitigations."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -4970,11 +4997,11 @@
     "slug": "active-directory-complete-setup-guide",
     "title": {
       "ar": "إعداد وإدارة Active Directory من الصفر: خطوة بخطوة",
-      "en": "Building an Active Directory Domain from Scratch: Install, Structure, Secure"
+      "en": "Build an Active Directory Domain: Install, Structure and Secure It"
     },
     "excerpt": {
       "ar": "دليل مرجعي متكامل: من التثبيت الأول لتصميم OU وGroup Policy والأمان وأشهر الأخطاء وحلولها.",
-      "en": "A step-by-step path for a new AD DS domain: planning names and DNS, installing and promoting domain controllers, designing OUs, first Group Policies, day-one security settings and fixes for the classic errors."
+      "en": "A step-by-step path for a new AD DS domain: planning names and DNS, installing and promoting domain controllers, designing OUs, first Group Policies."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -5023,7 +5050,7 @@
     },
     "excerpt": {
       "ar": "من الأوامر الأساسية لكتابة سكريبتات حقيقية للأتمتة، مع أشهر الأخطاء وحلولها.",
-      "en": "The core ideas that make PowerShell different (cmdlets, objects, the pipeline), everyday commands for services, processes, files and AD, a first real script with logging and error handling, and the mistakes to avoid."
+      "en": "The core ideas that make PowerShell different (cmdlets, objects, the pipeline), everyday commands for services, processes, files and AD."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -5061,11 +5088,11 @@
     "slug": "wireshark-network-analysis-complete-guide",
     "title": {
       "ar": "تحليل حركة الشبكة باستخدام Wireshark: الفلاتر وحالات عملية",
-      "en": "Wireshark for Troubleshooting and Security: Capture Smart, Filter Fast"
+      "en": "Wireshark for Troubleshooting and Security: Capture and Filter Well"
     },
     "excerpt": {
       "ar": "فلاتر الالتقاط والعرض بالتفصيل، سيناريوهات تشخيص حقيقية (بطء، DNS مشبوه، فشل TLS)، ونصيحة أمان مهمة قبل الاستخدام.",
-      "en": "Where to capture, capture versus display filters, the filters admins use most, following streams, reading TLS traffic, and real cases from slow applications to suspicious beaconing."
+      "en": "Where to capture, capture versus display filters, the filters admins use most, following streams, reading TLS traffic."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5109,7 +5136,7 @@
     },
     "excerpt": {
       "ar": "تسلسل العملية خطوة بخطوة، ليه مزامنة الوقت حرجة جدًا، وأشهر الهجمات المتقدمة (Pass-the-Ticket وGolden Ticket) للوعي.",
-      "en": "How Kerberos tickets work in Active Directory (AS, TGS and AP exchanges), why clocks and SPNs matter, and which attacks abuse it, with the events and settings that defend it."
+      "en": "How Kerberos tickets work in Active Directory (AS, TGS and AP exchanges), why clocks and SPNs matter, and which attacks abuse it."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -5153,11 +5180,11 @@
     "slug": "pki-certificate-authority-explained",
     "title": {
       "ar": "فهم PKI وسلسلة الثقة: كيف تعرف أن الشهادة حقيقية فعلًا",
-      "en": "PKI and the Chain of Trust: How a Certificate Proves Who's on the Other End"
+      "en": "PKI and the Chain of Trust: How a Certificate Proves Identity"
     },
     "excerpt": {
       "ar": "زوج المفاتيح العام/الخاص، سلسلة الثقة من Root CA للشهادة الوسيطة، أنواع الشهادات (DV/OV/EV)، وليه تحذير الشهادة غير الموثوقة خطير فعلًا.",
-      "en": "How public key infrastructure works: key pairs, certificate authorities, root and intermediate certificates, chain validation, revocation, and the operational basics of running an internal CA."
+      "en": "How public key infrastructure works: key pairs, certificate authorities, root and intermediate certificates, chain validation, revocation."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5197,11 +5224,11 @@
     "slug": "disaster-recovery-plan-basics",
     "title": {
       "ar": "أساسيات خطة التعافي من الكوارث (DRP): RTO وRPO والاختبار",
-      "en": "Disaster Recovery Planning: Setting RTO and RPO and Proving You Can Hit Them"
+      "en": "Disaster Recovery Planning: Setting and Proving RTO and RPO"
     },
     "excerpt": {
       "ar": "الفرق بين النسخ الاحتياطي وخطة DR كاملة، مقياسا RTO/RPO موضّحان بالمثال، ومستويات الاستراتيجية من الأرخص للأسرع.",
-      "en": "How to build a disaster recovery plan that works: business impact analysis, recovery time and recovery point objectives, recovery tiers, runbooks, and the testing that turns a document into a capability."
+      "en": "How to build a disaster recovery plan that works: business impact analysis, recovery time and recovery point objectives, recovery tiers, runbooks."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -5241,11 +5268,11 @@
     "slug": "nmap-network-scanning-complete-guide",
     "title": {
       "ar": "فحص الشبكة باستخدام Nmap: الأوامر الأساسية والاستخدام المسؤول",
-      "en": "Nmap for Network Admins: Core Scans, Useful Options and Staying Authorised"
+      "en": "Nmap for Network Admins: Core Scans, Options and Staying Authorised"
     },
     "excerpt": {
       "ar": "أنواع الفحص الأساسية بأوامر حقيقية، 3 استخدامات عملية شائعة، وتحذير قانوني مهم قبل أي استخدام.",
-      "en": "Practical Nmap usage for inventory and security checks: host discovery, port and service scans, OS detection, NSE scripts, output formats, timing, and the authorisation rules you must follow."
+      "en": "Practical Nmap usage for inventory and security checks: host discovery, port and service scans, OS detection, NSE scripts, output formats, timing."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5286,7 +5313,7 @@
     },
     "excerpt": {
       "ar": "التحليل السلوكي بدل التوقيعات الثابتة، ليه EDR بيكتشف الهجمات بدون ملفات، وقيوده الواقعية.",
-      "en": "What endpoint detection and response records, how it detects attacks that signature antivirus misses, the response actions it gives analysts, and what it takes to run one well."
+      "en": "What endpoint detection and response records, how it detects attacks that signature antivirus misses, the response actions it gives analysts."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "endpoint",
@@ -5330,7 +5357,7 @@
     },
     "excerpt": {
       "ar": "4 مخاطر أساسية مختلفة عن أمان الأجهزة الافتراضية التقليدي، و5 خطوات حماية عملية من فحص الصور لسياسات الشبكة.",
-      "en": "The container security layers that matter: trusted images, least-privilege runtime settings, Kubernetes access control and network policies, secrets handling, and runtime monitoring."
+      "en": "The container security layers that matter: trusted images, least-privilege runtime settings, Kubernetes access control and network policies, secrets handling."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5373,7 +5400,7 @@
     },
     "excerpt": {
       "ar": "3 مخاطر أساسية، الفرق بين MDM وMAM (لماذا الأخير أكثر توازنًا)، وعناصر سياسة عملية موثّقة.",
-      "en": "Deciding what personal phones and laptops may access, MAM versus full MDM enrolment, the minimum security requirements, privacy boundaries, and what happens when a device is lost or an employee leaves."
+      "en": "Deciding what personal phones and laptops may access, MAM versus full MDM enrolment, the minimum security requirements, privacy boundaries."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -5417,7 +5444,7 @@
     },
     "excerpt": {
       "ar": "الستة مراحل ودمج الأمان في كل واحدة، DevSecOps وربط الفحص بـCI/CD، وليه إصلاح الأمان في الآخر مكلف جدًا.",
-      "en": "What a secure software development lifecycle looks like in practice: requirements, design and threat modeling, secure coding, automated testing in CI, release controls, and handling vulnerabilities after launch."
+      "en": "What a secure software development lifecycle looks like in practice: requirements, design and threat modeling, secure coding, automated testing in CI."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -5459,7 +5486,7 @@
     },
     "excerpt": {
       "ar": "5 مكونات أساسية (جمع، تطبيع، ربط، تنبيه، تقارير)، وسيناريو Impossible Travel يوضّح القيمة الحقيقية.",
-      "en": "What a SIEM actually does between collecting logs and paging an analyst: parsing, normalisation, correlation and tuning, with a worked example of a real detection."
+      "en": "What a SIEM actually does between collecting logs and paging an analyst: parsing, normalisation, correlation and tuning."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5499,11 +5526,11 @@
     "slug": "web-application-firewall-waf-guide",
     "title": {
       "ar": "جدار حماية تطبيقات الويب (WAF): كيف يعمل ومتى تحتاجه",
-      "en": "Web Application Firewalls: What a WAF Blocks and When It's Worth Deploying"
+      "en": "Web Application Firewalls: What a WAF Blocks and When to Deploy One"
     },
     "excerpt": {
       "ar": "الفرق الجوهري عن جدار الحماية الشبكي التقليدي، 4 أنواع هجمات بيحميك منها، ووضعي المراقبة والحجب بالتفصيل.",
-      "en": "How WAFs inspect HTTP traffic with signatures, rule sets and anomaly scoring, deployment options from cloud to on-prem, tuning without breaking the app, and why a WAF complements secure code rather than replacing it."
+      "en": "How WAFs inspect HTTP traffic with signatures, rule sets and anomaly scoring, deployment options from cloud to on-prem, tuning without breaking the app."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5544,11 +5571,11 @@
     "slug": "data-loss-prevention-dlp-guide",
     "title": {
       "ar": "منع تسريب البيانات (DLP): القنوات والسياسات والتطبيق",
-      "en": "Data Loss Prevention (DLP): Covering the Channels Without Drowning in Alerts"
+      "en": "Data Loss Prevention (DLP): Cover Channels Without Alert Fatigue"
     },
     "excerpt": {
       "ar": "4 طرق كشف بيانات حساسة بالتفصيل، 3 نقاط تطبيق رئيسية (شبكة/جهاز/سحابة)، وأشهر تحدي عملي (التنبيهات الكاذبة).",
-      "en": "Where data leaves an organisation (email, endpoints, cloud, web), how DLP detects sensitive content, and a phased rollout from audit to enforcement that users will tolerate."
+      "en": "Where data leaves an organisation (email, endpoints, cloud, web), how DLP detects sensitive content, and a phased rollout from audit to enforcement that users."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "network-security",
@@ -5596,7 +5623,7 @@
     },
     "excerpt": {
       "ar": "3 فئات مختلفة للتهديد الداخلي، علامات تحذيرية سلوكية حقيقية، وليه التوازن بين الأمان والثقة حساس جدًا.",
-      "en": "How to set up a formal insider risk programme: governance with HR and legal, risk indicators, the joiner-mover-leaver process, proportionate monitoring, investigation rules and measuring results."
+      "en": "How to set up a formal insider risk programme: governance with HR and legal, risk indicators, the joiner-mover-leaver process, proportionate monitoring."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -5633,12 +5660,12 @@
     "id": "art-gen-0099",
     "slug": "authentication-vs-authorization-explained",
     "title": {
-      "ar": "المصادقة مقابل التفويض (Authentication vs Authorization): الفرق بأمثلة",
+      "ar": "المصادقة مقابل التفويض: الفرق بأمثلة من بيئة IT",
       "en": "Authentication vs Authorization: Who You Are Versus What You May Do"
     },
     "excerpt": {
       "ar": "الفرق الجوهري بين 'مين إنت' و'مسموح لك تعمل إيه'، نماذج RBAC/ABAC/ACL، ومثال عملي يوضّح ليه الخلط بينهم يسبب ثغرات حقيقية.",
-      "en": "A clear explanation of authentication and authorization with everyday IT examples, how protocols like Kerberos, OAuth 2.0, OpenID Connect and SAML fit, and the common bugs when the two are confused."
+      "en": "A clear explanation of authentication and authorization with everyday IT examples, how protocols like Kerberos, OAuth 2.0, OpenID Connect and SAML fit."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "identity",
@@ -5675,12 +5702,12 @@
     "id": "art-gen-0100",
     "slug": "owasp-top-10-overview",
     "title": {
-      "ar": "OWASP Top 10 إصدار 2025: أخطر عشر مخاطر في تطبيقات الويب وإزاي تتعامل معاها",
-      "en": "The OWASP Top 10 (2025) for Busy Teams: What Each Risk Means in Practice"
+      "ar": "OWASP Top 10 لعام 2025: أخطر عشر مخاطر في تطبيقات الويب",
+      "en": "OWASP Top 10 (2025) for Busy Teams: What Each Risk Means"
     },
     "excerpt": {
-      "ar": "شرح عملي لقائمة OWASP Top 10:2025 بالترتيب، من فشل التحكم في الوصول لحد سوء التعامل مع الحالات الاستثنائية، مع مثال حقن SQL وإزاي تستخدم القائمة كأداة أولويات مش كـ Checklist.",
-      "en": "A plain-English tour of the OWASP Top 10:2025, from broken access control to mishandled exceptional conditions, with a worked SQL injection example and advice on using the list without treating it as a checklist."
+      "ar": "شرح عملي لقائمة OWASP Top 10:2025، من فشل التحكم في الوصول إلى سوء التعامل مع الاستثناءات، مع مثال حقن SQL واستخدام القائمة كأولويات لا كقائمة تدقيق.",
+      "en": "A plain-English tour of the OWASP Top 10:2025, from broken access control to mishandled exceptional conditions."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -5722,7 +5749,7 @@
     },
     "excerpt": {
       "ar": "4 مكونات أساسية بتشكّل الدرجة، ليه السياق أهم من الرقم المجرد، ودور قوائم KEV في تحديد الأولوية الحقيقية.",
-      "en": "How CVSS base metrics are built (attack vector, complexity, privileges, user interaction, impact), what changed in CVSS 4.0, and how to combine the score with exploitation data (KEV, EPSS) and your own exposure."
+      "en": "How CVSS base metrics are built, what changed in CVSS 4.0, and how to combine the score with exploitation data (KEV, EPSS) and your own exposure."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -5766,7 +5793,7 @@
     },
     "excerpt": {
       "ar": "ليه المهاجمين بيستهدفون النسخ الاحتياطية نفسها عمدًا، وإزاي القفل التقني على مستوى التخزين مختلف جذريًا عن مجرد صلاحيات الوصول.",
-      "en": "Why attackers target backups first, how immutability works (object lock, WORM, hardened repositories), choosing retention, the compliance-versus-governance trade-off, and testing restores."
+      "en": "Why attackers target backups first, how immutability works (object lock, WORM, hardened repositories), choosing retention, and why restore tests still matter."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -5807,11 +5834,11 @@
     "slug": "tls-handshake-explained",
     "title": {
       "ar": "فهم TLS Handshake: ماذا يحدث فعلًا خلف القفل الأخضر",
-      "en": "The TLS Handshake Step by Step: What Happens Before the Padlock Appears"
+      "en": "The TLS Handshake Step by Step: Before the Padlock Appears"
     },
     "excerpt": {
       "ar": "5 خطوات Handshake بالتفصيل، ليه TLS 1.3 أسرع تقنيًا، وإزاي فهم العملية بيخليك تشخّص مشاكل TLS بثقة.",
-      "en": "How a TLS 1.3 connection is set up (Client Hello, key exchange, certificate verification, Finished), what changed from TLS 1.2, and how to troubleshoot common handshake failures."
+      "en": "How a TLS 1.3 connection is set up (Client Hello, key exchange, certificate, Finished), what changed from TLS 1.2, and how to troubleshoot handshake failures."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -5853,7 +5880,7 @@
     },
     "excerpt": {
       "ar": "دورة الحياة الكاملة من الاكتشاف للتصحيح، ليه الحماية التقليدية عاجزة تمامًا عن اكتشافها، و3 استراتيجيات دفاعية عملية رغم استحالة المنع الكامل.",
-      "en": "What makes a vulnerability a zero-day, how they're found, traded and exploited, why edge devices are frequent targets, and the resilience measures that limit damage before a patch exists."
+      "en": "What makes a vulnerability a zero-day, how they are found and exploited, why edge devices are frequent targets, and what limits damage before a patch exists."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "concepts",
@@ -5893,7 +5920,7 @@
     "slug": "effective-ai-prompting-guide",
     "title": {
       "ar": "صياغة طلبات AI للتشخيص التقني بأمان: قالب عملي للمهندسين",
-      "en": "Writing Safe AI Prompts for Technical Troubleshooting: An Engineer’s Template"
+      "en": "Safe AI Prompts for Technical Troubleshooting: An Engineer Template"
     },
     "excerpt": {
       "ar": "قالب تشخيص منظم يفصل الحقائق عن الافتراضات، يبدأ بفحوص القراءة فقط، ويطلب مخاطر التنفيذ والتحقق وخطة التراجع.",
@@ -5939,7 +5966,7 @@
     "id": "art-gen-0111",
     "slug": "how-large-language-models-work",
     "title": {
-      "ar": "كيف تعمل النماذج اللغوية الكبيرة في بيئات IT: دليل عملي للثقة والمخاطر",
+      "ar": "كيف تعمل النماذج اللغوية الكبيرة في بيئات IT: ثقة ومخاطر",
       "en": "How LLMs Work in Enterprise IT: A Practical Guide to Trust and Risk"
     },
     "excerpt": {
@@ -5986,7 +6013,7 @@
     "id": "art-gen-0115",
     "slug": "how-ai-image-generation-works",
     "title": {
-      "ar": "توليد الصور بالذكاء الاصطناعي في المؤسسات: البيانات والمخاطر وضوابط النشر",
+      "ar": "توليد الصور بالذكاء الاصطناعي في المؤسسات: بيانات ومخاطر وضوابط",
       "en": "Enterprise AI Image Generation: Data, Risk, and Publishing Controls"
     },
     "excerpt": {
@@ -6032,12 +6059,12 @@
     "id": "art-gen-0125",
     "slug": "printer-not-working-fixes",
     "title": {
-      "ar": "استكشاف أعطال الطباعة في الشركات وتأمينها: Spooler والتعريفات والطابعات الشبكية",
-      "en": "Office Printing for IT Teams: Spooler, Drivers, Network Printers and PrintNightmare"
+      "ar": "أعطال الطباعة في الشركات: Spooler والتعريفات والطابعات الشبكية",
+      "en": "Fix Office Printing: Spooler, Drivers, Networks and PrintNightmare"
     },
     "excerpt": {
       "ar": "منهج لمحترفي الدعم: تحديد نطاق العطل، خدمة Print Spooler، الطابعات الشبكية، سياسات Point and Print بعد PrintNightmare، وتعطيل الخدمة حيث لا حاجة لها.",
-      "en": "A support-desk method for office printing problems that also closes the security gaps: spooler fixes, network printers, Point and Print after PrintNightmare, and where to disable the service."
+      "en": "A support-desk method for office printing problems that also closes security gaps: spooler fixes, network printers, Point and Print after PrintNightmare."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",

@@ -16,9 +16,23 @@ interface SEOProps {
   path?: string;
   type?: 'website' | 'article';
   datePublished?: string;
+  dateModified?: string;
   authorName?: string;
   translationStatus?: TranslationStatus;
   indexable?: boolean;
+}
+
+
+function readJsonLdField(id: string, field: string): string | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const el = document.getElementById(id);
+  if (!el?.textContent) return undefined;
+  try {
+    const value = JSON.parse(el.textContent)[field];
+    return typeof value === 'string' && value ? value : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -64,6 +78,7 @@ export function useSEO({
   path,
   type = 'website',
   datePublished,
+  dateModified,
   authorName,
   translationStatus,
   indexable = true,
@@ -136,6 +151,13 @@ export function useSEO({
         image: img,
         url,
         datePublished: datePublished || undefined,
+        dateModified:
+          dateModified ||
+          (readJsonLdField('jsonld-article', 'url') === url
+            ? readJsonLdField('jsonld-article', 'dateModified')
+            : undefined) ||
+          datePublished ||
+          undefined,
         author: {
           '@type': 'Organization',
           name: authorName || (language === 'ar' ? SITE.defaultAuthorAr : SITE.defaultAuthorEn),
@@ -163,5 +185,5 @@ export function useSEO({
         },
       });
     }
-  }, [title, description, image, path, type, language, datePublished, authorName, translationStatus, indexable]);
+  }, [title, description, image, path, type, language, datePublished, dateModified, authorName, translationStatus, indexable]);
 }

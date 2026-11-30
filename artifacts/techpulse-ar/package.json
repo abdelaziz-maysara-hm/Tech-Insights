@@ -21,7 +21,7 @@
     "test:sitemap": "pnpm run sitemap && node --test scripts/sitemap-localization.test.mjs",
     "test:static-routes": "node --test scripts/static-route-fallbacks.test.mjs",
     "build:ssr": "node scripts/build-ssr.mjs",
-    "test:seo-prerender": "node --test scripts/seo-prerender.test.mjs",
+    "test:seo-prerender": "node --test scripts/seo-prerender.test.mjs scripts/article-faq.test.mjs",
     "test:hydration": "node --test scripts/hydration-check.mjs",
     "test:static-content": "node --test scripts/seo-static-content.test.mjs scripts/home-comparisons.test.mjs",
     "test:build-output": "node --test scripts/build-output.test.mjs",

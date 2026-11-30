@@ -287,3 +287,82 @@ test('injectSeoIntoShell marks #root for hydrateRoot and inlines SSR data', () =
   assert.equal(html.includes('<em>x</em>'), false);
   assert.ok(html.includes('<main><h1>مقال</h1></main>'));
 });
+
+test('article dateModified comes from an explicit field, not the whole articles.json file date', () => {
+  const indexes = makeIndexes();
+  const seo = resolveRouteSeo('/en/article/sample-article', indexes);
+  assert.equal(seo.datePublished, '2024-01-15');
+  assert.equal(seo.dateModified, '');
+  const withUpdated = makeIndexes();
+  withUpdated.articlesBySlug.get('sample-article').dateModified = '2026-03-01';
+  const updated = resolveRouteSeo('/en/article/sample-article', withUpdated);
+  assert.equal(updated.dateModified, '2026-03-01');
+});
+
+test('injectSeoIntoShell writes article:modified_time and keeps dateModified in JSON-LD', () => {
+  const html = injectSeoIntoShell(shell, {
+    lang: 'en',
+    dir: 'ltr',
+    title: 'English Title',
+    description: 'English description',
+    canonical: 'https://netsecatlas.com/en/article/sample-article',
+    alternates: [],
+    type: 'article',
+    robots: 'index, follow',
+    source: 'article',
+    datePublished: '2024-01-15',
+    dateModified: '2026-05-20',
+    authorName: 'Author',
+  });
+  assert.match(html, /property="article:published_time" content="2024-01-15"/);
+  assert.match(html, /property="article:modified_time" content="2026-05-20"/);
+  const ld = html.match(/id="jsonld-article">([\s\S]*?)<\/script>/);
+  assert.ok(ld);
+  const data = JSON.parse(ld[1]);
+  assert.equal(data.datePublished, '2024-01-15');
+  assert.equal(data.dateModified, '2026-05-20');
+});
+
+
+test('injectSeoIntoShell emits FAQPage JSON-LD when extras include it, and omits it otherwise', () => {
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why does this happen?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Because the chain is incomplete.' },
+      },
+    ],
+  };
+  const withFaq = injectSeoIntoShell(shell, {
+    lang: 'en',
+    dir: 'ltr',
+    title: 'English Title',
+    description: 'English description',
+    canonical: 'https://netsecatlas.com/en/article/sample-article',
+    alternates: [],
+    type: 'article',
+    robots: 'index, follow',
+    source: 'article',
+    datePublished: '2024-01-15',
+  }, { jsonLd: [['jsonld-faq', faq]] });
+  assert.match(withFaq, /id="jsonld-faq"/);
+  assert.match(withFaq, /"@type":"FAQPage"/);
+  assert.match(withFaq, /Why does this happen\?/);
+
+  const without = injectSeoIntoShell(shell, {
+    lang: 'en',
+    dir: 'ltr',
+    title: 'English Title',
+    description: 'English description',
+    canonical: 'https://netsecatlas.com/en/article/sample-article',
+    alternates: [],
+    type: 'article',
+    robots: 'index, follow',
+    source: 'article',
+    datePublished: '2024-01-15',
+  });
+  assert.doesNotMatch(without, /id="jsonld-faq"/);
+});
