@@ -52,8 +52,8 @@ test('Arabic and English Waraq copy are both present and not identical translati
   assert.ok(waraq.limitations.en.some((l) => l.toLowerCase().includes('redaction')));
 });
 
-test('Waraq 0.5.0 lists only features that exist, and states the limits honestly', () => {
-  assert.equal(waraq.version, '0.5.0');
+test('Waraq 0.6.0 lists only features that exist, and states the limits honestly', () => {
+  assert.equal(waraq.version, '0.6.0');
   const arAbout = waraq.about.ar;
   const enAbout = waraq.about.en;
   assert.ok(arAbout.includes('علامة مائية'));
@@ -66,9 +66,15 @@ test('Waraq 0.5.0 lists only features that exist, and states the limits honestly
   assert.ok(enAbout.toLowerCase().includes('form field'));
   assert.ok(arAbout.includes('فهرس'));
   assert.ok(enAbout.toLowerCase().includes('bookmark'));
+  assert.ok(arAbout.includes('فقرة'));
+  assert.ok(/rewrap|reflow/i.test(enAbout));
   const allLim = `${waraq.limitations.ar.join('\n')}\n${waraq.limitations.en.join('\n')}`;
   assert.equal(/لا يضيف هذا الإصدار: إنشاء حقول/.test(allLim), false);
   assert.equal(/does not add creating new form fields/i.test(allLim), false);
+  assert.equal(/ليس إعادة تدفق للفقرة/.test(allLim), false);
+  assert.equal(/line-based, not a reflowing paragraph/i.test(allLim), false);
+  assert.ok(waraq.limitations.ar.some((l) => l.includes('المستطيل الأصلي') || l.includes('داخل مستطيل')));
+  assert.ok(waraq.limitations.en.some((l) => /original rectangle|original box|original column/i.test(l)));
   assert.ok(waraq.limitations.ar.some((l) => l.includes('توقيعًا رقميًا')));
   assert.ok(waraq.limitations.en.some((l) => /cryptographic digital signature/i.test(l)));
   assert.ok(waraq.limitations.ar.some((l) => l.includes('«إخفاء نهائي»') || l.includes('الإخفاء النهائي')));
