@@ -125,6 +125,36 @@ jobs:
           (cd "$out" && sha256sum -c ATLAS_SHA256SUMS.txt)
           rm -rf "$tmp"
 
+      - name: Add Atlas BG Remover download (v0.1.1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=artifacts/techpulse-ar/dist/public/downloads
+          mkdir -p "$out"
+          sums=artifacts/techpulse-ar/src/content/ATLAS_BG_SHA256SUMS.txt
+          tmp=$(mktemp -d)
+          if ! gh release download v0.1.1 --repo abdelaziz-maysara-hm/atlas-bg-remover \
+            --pattern 'Atlas_BG_Remover_Win.zip' --pattern 'SHA256SUMS.txt' --dir "$tmp" --clobber; then
+            base=https://github.com/abdelaziz-maysara-hm/atlas-bg-remover/releases/download/v0.1.1
+            curl -fsSL "$base/Atlas_BG_Remover_Win.zip" -o "$tmp/Atlas_BG_Remover_Win.zip"
+            curl -fsSL "$base/SHA256SUMS.txt" -o "$tmp/SHA256SUMS.txt"
+          fi
+          (cd "$tmp" && sha256sum -c SHA256SUMS.txt)
+          cp "$sums" "$out/ATLAS_BG_SHA256SUMS.txt"
+          cp "$tmp/Atlas_BG_Remover_Win.zip" "$out/Atlas_BG_Remover_Win.zip"
+          (cd "$out" && sha256sum -c ATLAS_BG_SHA256SUMS.txt)
+          # Do not overwrite or weaken the NetSec, Atlas recorder, or Waraq checks.
+          test -s "$out/NetSecAtlasTools.exe"
+          test -f "$out/SHA256SUMS.txt"
+          (cd "$out" && sha256sum -c SHA256SUMS.txt)
+          test -f "$out/ATLAS_SHA256SUMS.txt"
+          (cd "$out" && sha256sum -c ATLAS_SHA256SUMS.txt)
+          test -s "$out/WaraqPDF.exe"
+          test -f "$out/WARAQ_SHA256SUMS.txt"
+          (cd "$out" && sha256sum -c WARAQ_SHA256SUMS.txt)
+          rm -rf "$tmp"
+
       - name: Verify built pages (static content, RSS links, sitemap URLs)
         run: pnpm --filter @workspace/techpulse-ar run test:build-output
 

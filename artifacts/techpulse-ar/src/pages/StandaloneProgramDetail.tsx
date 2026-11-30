@@ -96,7 +96,7 @@ export default function StandaloneProgramDetail() {
             download
             className="inline-flex min-h-11 items-center px-2 text-sm text-primary hover:underline"
           >
-            WARAQ_SHA256SUMS.txt
+            {program.sums.split('/').pop()}
           </a>
         </div>
         {program.sha256 && program.sha256 !== 'PENDING' && (

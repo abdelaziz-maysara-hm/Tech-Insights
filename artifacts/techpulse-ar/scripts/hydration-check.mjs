@@ -36,6 +36,8 @@ const SAMPLE_PATHS = [
   '/en/tools/subnet',
   '/ar/tools/waraq-pdf',
   '/en/tools/waraq-pdf',
+  '/ar/tools/atlas-bg-remover',
+  '/en/tools/atlas-bg-remover',
   '/ar/alternatives',
   '/en/alternatives',
   '/ar/search',

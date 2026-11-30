@@ -46,6 +46,12 @@ export default function Guides() {
           >
             {language === 'ar' ? 'ورق PDF' : 'Waraq PDF'}
           </Link>
+          <Link
+            href="/tools/atlas-bg-remover"
+            className="inline-flex min-h-10 items-center rounded-md border border-border px-4 text-sm font-medium"
+          >
+            {language === 'ar' ? 'أطلس إزالة الخلفية' : 'Atlas BG Remover'}
+          </Link>
         </div>
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link href="/categories" className="text-primary hover:underline">{t('categories')}</Link>

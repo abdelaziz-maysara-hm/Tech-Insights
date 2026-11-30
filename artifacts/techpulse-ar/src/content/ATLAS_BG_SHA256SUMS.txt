@@ -1,0 +1,5 @@
+# SHA-256 of Atlas BG Remover v0.1.1 (tag v0.1.1, Windows-tested frozen exe).
+# Hosted on /downloads/. Verified during Pages deploy. Separate from
+# SHA256SUMS.txt (NetSec Atlas Tools), ATLAS_SHA256SUMS.txt (recorder zips)
+# and WARAQ_SHA256SUMS.txt.
+9431d8bbe7cef922c1515cc43ac0933d2074f63d2383a1cf677fae0fd2b63837  Atlas_BG_Remover_Win.zip

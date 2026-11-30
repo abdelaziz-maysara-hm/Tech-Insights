@@ -111,6 +111,114 @@
           "enIsFallback": true
         }
       ]
+    },
+    {
+      "id": "atlas-bg-remover",
+      "version": "0.1.1",
+      "filename": "Atlas_BG_Remover_Win.zip",
+      "download": "https://netsecatlas.com/downloads/Atlas_BG_Remover_Win.zip",
+      "sums": "https://netsecatlas.com/downloads/ATLAS_BG_SHA256SUMS.txt",
+      "sha256": "9431d8bbe7cef922c1515cc43ac0933d2074f63d2383a1cf677fae0fd2b63837",
+      "license": "MIT",
+      "repo": "https://github.com/abdelaziz-maysara-hm/atlas-bg-remover",
+      "operatingSystem": "Windows 10, Windows 11",
+      "processorRequirements": "x64",
+      "title": {
+        "ar": "أطلس إزالة الخلفية",
+        "en": "Atlas BG Remover"
+      },
+      "summary": {
+        "ar": "برنامج مجاني لإزالة خلفية الصور على ويندوز. يشتغل على الجهاز بدون إنترنت، ويعالج صورًا كثيرة مرة واحدة، من غير علامة مائية ولا رفع للملفات.",
+        "en": "A free, offline background remover for Windows. It can process a whole batch at once, adds no watermark, and does not upload your files."
+      },
+      "about": {
+        "ar": "أطلس إزالة الخلفية برنامج مجاني لويندوز يزيل خلفية الصور على الجهاز. لا يرفع صورك لأي مكان، ولا يضع علامة مائية، ولا يضع حدًا لعدد الصور. الواجهة عربي وإنجليزي، والبرنامج يحفظ اختيار اللغة.\n\nتضيف الصور أو المجلدات كاملة بالسحب والإفلات أو من أزرار الإضافة، بما في ذلك المجلدات الفرعية. الصيغ المدعومة: JPG وPNG وWebP وBMP وTIFF وGIF. يمكنك إزالة عنصر من القائمة أو مسحها كلها. المعاينة تعرض قبل وبعد على خلفية مربعات بالإعدادات الحالية، ولا تحفظ شيئًا حتى تضغط إزالة الخلفيات.\n\nأربع نماذج تعمل كلها على المعالج المحلي: سريع وجيد (الافتراضي)، وأعلى جودة للشعر والفرو والتفاصيل الدقيقة (أبطأ، ويحتاج ذاكرة كبيرة؛ البرنامج ينبّهك إذا لم تكفِ الذاكرة)، ونموذج كلاسيكي، ونموذج صغير مدمج في البرنامج ويعمل من غير تنزيل. النماذج الأخرى تُنزَّل مرة واحدة عند أول استخدام، مع التحقق من الملف، ثم يعمل البرنامج بدون إنترنت. على جهاز بلا إنترنت يمكن نسخ ملفات onnx إلى مجلد models بجانب البرنامج.\n\nالحفظ: PNG أو WebP بخلفية شفافة، أو JPG بخلفية صلبة (بيضاء أو لون تختاره). يمكن القص حول العنصر، واختيار مقاس جاهز: حد أقصى 1080 أو 2000 بكسل، مربع 1080 أو 2000، ستوري 1080×1920، وباسبور 4×6 سم أو 35×45 مم بدقة 300 نقطة لكل بوصة. للحواف: تنعيم ذكي (مستحسن)، أو إيقاف التنعيم، ومع خيار إزالة الهالة اللونية من أطراف الشعر والفرو. إن كان Alpha matting مثبتًا يظهر كخيار أبطأ.\n\nالبرنامج يصحّح دوران EXIF، ويحوّل صور CMYK إلى sRGB، ويتعامل مع الشفافية الموجودة وأسمائها العربية. يرفض الصور الأكبر من 120 ميغابكسل، ويعرض رسالة واضحة للملف التالف أو غير الصورة. ملف تالف لا يوقف بقية الدفعة. يمكن الإلغاء بعد الصورة الحالية. لا يكتب فوق ملفاتك: الناتج يكون الاسم_nobg.png ثم الاسم_nobg (1).png إن وُجد الملف. المجلد الافتراضي للحفظ هو AtlasRecordings\\BgRemover داخل مجلد المستخدم.",
+        "en": "Atlas BG Remover is a free Windows program that removes image backgrounds on this computer. It does not upload files, adds no watermark, and does not cap how many pictures you can process. The UI is English and Arabic, and the language choice is remembered.\n\nAdd files or whole folders by drag-and-drop or with the Add images and Add folder buttons; subfolders are included. Supported formats are JPG, PNG, WebP, BMP, TIFF and GIF. Remove or Clear takes items off the list. Preview selected (or a double-click) shows before and after on a checkerboard with the current settings and does not save anything.\n\nFour models run locally on the CPU: Fast & good (the default), Best quality for hair, fur and fine detail (slower, and the app warns you if there is not enough free RAM), Classic, and Tiny, which is bundled and works with no download. The other models download once the first time you use them, with a checksum check, and then the app works offline. On a machine with no internet, copy the .onnx files into a models folder next to the exe.\n\nOutput can be a transparent PNG or WebP, or a JPG that always has a solid background (white by default, or a colour you pick). Crop to subject trims empty space. Size presets include a max of 1080 or 2000 px, square 1080 or 2000, a 1080×1920 story, and passport 4×6 cm or 35×45 mm at 300 dpi, with the subject centred and a small margin. Edge options are smart refine (recommended), off, optional alpha matting when that library is installed, and a colour-halo removal for soft edges such as hair.\n\nThe app applies EXIF rotation, converts CMYK/ICC images to sRGB, keeps existing transparency, and accepts Arabic file names. Images over 120 megapixels are rejected. A corrupt or non-image file gets a clear error and does not stop the rest of the batch. Cancel stops after the current image. Outputs are never overwritten: files are named name_nobg.png, then name_nobg (1).png, and so on. The default folder is %USERPROFILE%\\AtlasRecordings\\BgRemover."
+      },
+      "howto": {
+        "ar": [
+          "حمّل Atlas_BG_Remover_Win.zip من هذه الصفحة، وفك الضغط في أي مجلد، ثم شغّل Atlas_BG_Remover.exe من داخل المجلد. أبقِ مجلد _internal وmodels بجانب الملف.",
+          "البرنامج غير موقّع رقميًا حتى الآن، فقد يعرض ويندوز تحذير SmartScreen. اضغط More info ثم Run anyway. قارن بصمة SHA-256 المعروضة هنا مع ناتج Get-FileHash قبل التشغيل.",
+          "بدّل اللغة من الزر في الأعلى إن أردت. أضف صورًا أو مجلدات، عاين إن شئت، اضبط الصيغة والخلفية والمقاس، ثم اضغط إزالة الخلفيات. النتائج تُحفظ افتراضيًا في مجلد AtlasRecordings\\BgRemover داخل مجلد المستخدم."
+        ],
+        "en": [
+          "Download Atlas_BG_Remover_Win.zip from this page, extract it anywhere, and run Atlas_BG_Remover.exe from inside that folder. Keep the _internal and models folders next to the exe.",
+          "The program is not code-signed yet, so Windows may show a SmartScreen warning. Click More info, then Run anyway. Check the SHA-256 hash on this page with Get-FileHash before you run it.",
+          "Use the button at the top to switch language if you want. Add images or folders, preview if you like, set the format, background and size, then start Remove backgrounds. Results are saved by default in AtlasRecordings\\BgRemover in your user folder."
+        ]
+      },
+      "features": {
+        "ar": [
+          "سحب وإفلات للصور والمجلدات، مع معالجة دفعة وإلغاء",
+          "معاينة قبل وبعد على خلفية مربعات",
+          "أربع نماذج محلية؛ النموذج الصغير مدمج ويعمل بدون إنترنت",
+          "حفظ PNG أو WebP شفاف، أو JPG بخلفية بيضاء أو بلون تختاره",
+          "قص حول العنصر ومقاسات جاهزة للمربع والستوري والباسبور",
+          "تنعيم ذكي للحواف وإزالة الهالة اللونية",
+          "أسماء ملفات عربية، وتصحيح دوران EXIF، وصور CMYK",
+          "لا يكتب فوق ملفاتك؛ الملف التالف لا يوقف بقية الدفعة"
+        ],
+        "en": [
+          "Drag-and-drop files or folders, with batch processing and Cancel",
+          "Before and after preview on a checkerboard",
+          "Four local models; the Tiny model is bundled and works offline",
+          "Transparent PNG or WebP, or JPG with a white or custom background",
+          "Crop to subject, plus square, story and passport size presets",
+          "Smart edge refine and colour-halo removal",
+          "Arabic file names, EXIF rotation and CMYK conversion",
+          "Never overwrites your files; one bad file does not stop the batch"
+        ]
+      },
+      "limitations": {
+        "ar": [
+          "المشاهد المزدحمة، مثل المجموعات أو الغرف، قد تُبقي أجزاءً من الخلفية. عاين الصورة أولًا.",
+          "خيار أعلى جودة أبطأ ويحتاج ذاكرة كبيرة؛ البرنامج ينبّهك إذا لم يكن هناك ذاكرة كافية.",
+          "النماذج الأكبر من النموذج الصغير المدمج تُنزَّل مرة واحدة عند أول استخدام، ما لم تنسخ ملفاتها مسبقًا إلى مجلد models.",
+          "البرنامج غير موقّع رقميًا حتى الآن، وقد يظهر تحذير SmartScreen."
+        ],
+        "en": [
+          "Busy scenes such as groups or rooms can leave bits of the background. Check the preview first.",
+          "Best quality is slower and needs a lot of free RAM; the app warns you if there is not enough.",
+          "Models other than the bundled Tiny one download the first time you use them, unless you already copied the .onnx files into the models folder.",
+          "The program is not code-signed yet, so Windows may show a SmartScreen warning."
+        ]
+      },
+      "requirements": {
+        "ar": "ويندوز 10 أو 11، نسخة 64-بت (x64). فك الضغط وشغّل الملف؛ لا يحتاج إلى مثبت.",
+        "en": "Windows 10 or 11, 64-bit (x64). Extract and run; no installer."
+      },
+      "screenshots": [
+        {
+          "ar": "/images/atlas-bg-remover/home-ar.webp",
+          "en": "/images/atlas-bg-remover/home-en.webp",
+          "width": 1040,
+          "height": 749,
+          "alt": {
+            "ar": "لقطة حقيقية للشاشة الرئيسية في أطلس إزالة الخلفية من اختبارات ويندوز.",
+            "en": "Real screenshot of the Atlas BG Remover home screen, taken during Windows tests."
+          }
+        },
+        {
+          "ar": "/images/atlas-bg-remover/preview-ar.webp",
+          "en": "/images/atlas-bg-remover/preview-en.webp",
+          "width": 1040,
+          "height": 749,
+          "alt": {
+            "ar": "لقطة حقيقية لمعاينة قبل وبعد في أطلس إزالة الخلفية من اختبارات ويندوز.",
+            "en": "Real screenshot of the Atlas BG Remover before/after preview, taken during Windows tests."
+          }
+        },
+        {
+          "ar": "/images/atlas-bg-remover/done-ar.webp",
+          "en": "/images/atlas-bg-remover/done-en.webp",
+          "width": 1040,
+          "height": 749,
+          "alt": {
+            "ar": "لقطة حقيقية بعد إنهاء دفعة في أطلس إزالة الخلفية من اختبارات ويندوز.",
+            "en": "Real screenshot of Atlas BG Remover after a finished batch, taken during Windows tests."
+          }
+        }
+      ]
     }
   ]
 }
