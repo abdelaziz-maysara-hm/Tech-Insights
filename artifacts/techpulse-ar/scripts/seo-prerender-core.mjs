@@ -206,6 +206,40 @@ export function loadContentIndexes() {
   } catch {
     desktopToolPages = {};
   }
+  let standalonePrograms = [];
+  try {
+    standalonePrograms = JSON.parse(readFileSync(join(root, 'src/content/standalone-programs.json'), 'utf8')).programs || [];
+  } catch {
+    standalonePrograms = [];
+  }
+  const standaloneTools = standalonePrograms.filter((p) => p?.id).map((p) => {
+    const firstShot = Array.isArray(p.screenshots) ? p.screenshots[0] : undefined;
+    return {
+      id: p.id,
+      slug: p.id,
+      title: p.title,
+      summary: p.summary,
+      about: p.about,
+      howto: p.howto || { ar: [], en: [] },
+      metaDescription: p.summary,
+      intro: p.about,
+      features: p.features,
+      limitations: p.limitations,
+      notes: p.limitations,
+      screenshot: firstShot,
+      download: p.download,
+      sums: p.sums,
+      sha256: p.sha256,
+      filename: p.filename,
+      version: p.version,
+      operatingSystem: p.operatingSystem,
+      processorRequirements: p.processorRequirements,
+      requirements: p.requirements,
+      license: p.license,
+      repo: p.repo,
+      standalone: true,
+    };
+  });
   const desktopTools = (desktopProgram?.categories || []).flatMap((cat) =>
     (cat.tools || [])
       .filter((tool) => tool?.id)
@@ -246,8 +280,11 @@ export function loadContentIndexes() {
     toolsBySlug: new Map([
       ...webTools.filter((t) => t?.slug).map((t) => [t.slug, t]),
       ...desktopTools.map((t) => [t.slug, t]),
+      ...standaloneTools.map((t) => [t.slug, t]),
     ]),
     desktopTools,
+    standalonePrograms,
+    standaloneTools,
     alternativesBySlug: new Map(alternatives.map((t) => [t.slug, t])),
     desktopProgram,
     desktopToolsByAnchor: new Map(

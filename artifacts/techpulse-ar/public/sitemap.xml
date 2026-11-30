@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/" />
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,7 +14,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/" />
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -131,7 +131,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/tools" />
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/tools" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/tools" />
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -140,7 +140,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/tools" />
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/tools" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/tools" />
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1473,6 +1473,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/tools/regex" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/tools/regex" />
     <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/tools/waraq-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/tools/waraq-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/tools/waraq-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/tools/waraq-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/tools/waraq-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/tools/waraq-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/tools/waraq-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/tools/waraq-pdf" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

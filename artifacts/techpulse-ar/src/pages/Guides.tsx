@@ -33,12 +33,20 @@ export default function Guides() {
             ? 'أدلة عملية للتنفيذ والتكوين — ليست مقالات أخبار عامة.'
             : 'Practical implementation and configuration guides — not generic news posts.'}
         </p>
-        <Link
-          href="/tools#manual"
-          className="mt-5 inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
-        >
-          {language === 'ar' ? 'دليل تطبيقات Atlas' : 'Atlas apps setup guide'}
-        </Link>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            href="/tools#manual"
+            className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
+          >
+            {language === 'ar' ? 'دليل تطبيقات Atlas' : 'Atlas apps setup guide'}
+          </Link>
+          <Link
+            href="/tools/waraq-pdf"
+            className="inline-flex min-h-10 items-center rounded-md border border-border px-4 text-sm font-medium"
+          >
+            {language === 'ar' ? 'ورق PDF' : 'Waraq PDF'}
+          </Link>
+        </div>
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link href="/categories" className="text-primary hover:underline">{t('categories')}</Link>
           <Link href="/troubleshooting" className="text-primary hover:underline">{language === 'ar' ? 'استكشاف الأعطال' : 'Troubleshooting'}</Link>

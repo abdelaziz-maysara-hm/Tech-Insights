@@ -246,9 +246,13 @@ export function injectSeoIntoShell(shellHtml, seo, extras = {}) {
       `<script type="application/ld+json" id="jsonld-website">${safeJsonLd(jsonLd)}</script>`,
     );
   } else if (seo.source === 'tool' && seo.title) {
-    const program = extras.desktopProgram;
     const tool = extras.tool;
-    const downloadPath = program?.downloads?.x64 || '/downloads/NetSecAtlasTools.exe';
+    const standalone = Boolean(tool?.standalone);
+    const program = standalone ? null : extras.desktopProgram;
+    const rawDownload = standalone
+      ? (tool?.download || '')
+      : (program?.downloads?.x64 || '/downloads/NetSecAtlasTools.exe');
+    const downloadUrl = rawDownload.startsWith('http') ? rawDownload : `${SITE.url}${rawDownload}`;
     const shot = tool?.screenshot;
     const shotSrc = shot ? (seo.lang === 'ar' ? shot.ar || shot.en : shot.en) : '';
     const jsonLd = {
@@ -259,19 +263,19 @@ export function injectSeoIntoShell(shellHtml, seo, extras = {}) {
       url: seo.canonical,
       inLanguage: seo.lang === 'ar' ? 'ar' : 'en',
       applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Windows 10, Windows 11',
-      processorRequirements: 'x64, ARM64',
+      operatingSystem: tool?.operatingSystem || 'Windows 10, Windows 11',
+      processorRequirements: standalone ? (tool?.processorRequirements || 'x64') : 'x64, ARM64',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      downloadUrl: `${SITE.url}${downloadPath}`,
-      softwareVersion: program?.version,
+      downloadUrl,
+      softwareVersion: standalone ? tool?.version : program?.version,
       isPartOf: program
         ? {
             '@type': 'SoftwareApplication',
             name: program.name,
             softwareVersion: program.version,
             url: `${SITE.url}/${seo.lang}/tools`,
-            downloadUrl: `${SITE.url}${downloadPath}`,
+            downloadUrl: `${SITE.url}${program?.downloads?.x64 || '/downloads/NetSecAtlasTools.exe'}`,
           }
         : undefined,
       screenshot: shotSrc ? `${SITE.url}${shotSrc}` : undefined,
@@ -461,7 +465,7 @@ export function buildRouteExtras(pathname, seo, indexes) {
   if ((m = identity.match(/^\/tools\/([^/]+)$/))) {
     const tool = indexes.toolsBySlug?.get(m[1]);
     extras.tool = tool;
-    extras.desktopProgram = indexes.desktopProgram;
+    extras.desktopProgram = tool?.standalone ? undefined : indexes.desktopProgram;
     extras.jsonLd.push(['jsonld-faq', toolFaqJsonLd(tool, seo.lang)]);
   }
   if ((m = identity.match(/^\/video\/([^/]+)$/))) {

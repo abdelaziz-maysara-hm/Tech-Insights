@@ -442,11 +442,24 @@ function renderTool(tool, seo) {
   }
   const steps = Array.isArray(tool.howto?.[lang]) ? tool.howto[lang] : localizedList(tool.howTo, lang);
   if (steps.length) {
-    parts.push(`<h2>${lang === 'ar' ? 'كيف تفتح الأداة' : 'How to open this tool'}</h2><ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`);
+    const howTitle = tool.standalone
+      ? (lang === 'ar' ? 'كيف تبدأ' : 'Getting started')
+      : (lang === 'ar' ? 'كيف تفتح الأداة' : 'How to open this tool');
+    parts.push(`<h2>${howTitle}</h2><ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`);
+  }
+  const features = localizedList(tool.features, lang);
+  if (features.length) {
+    parts.push(`<h2>${lang === 'ar' ? 'ماذا يفعل البرنامج' : 'What the program does'}</h2><ul>${features.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`);
+  }
+  if (tool.standalone && tool.download) {
+    const sums = tool.sums
+      ? ` · <a href="${escapeAttr(tool.sums)}" download>SHA256SUMS</a>`
+      : '';
+    parts.push(`<h2>${lang === 'ar' ? 'تحميل البرنامج' : 'Download the program'}</h2><p><a href="${escapeAttr(tool.download)}" download>${escapeHtml(lang === 'ar' ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)')}</a>${sums}</p>`);
   }
   const notes = localizedList(tool.notes, lang);
   if (notes.length) {
-    parts.push(`<h2>${lang === 'ar' ? 'ملاحظات' : 'Notes'}</h2><ul>${notes.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`);
+    parts.push(`<h2>${lang === 'ar' ? (tool.standalone ? 'حدود يجب أن تعرفها' : 'ملاحظات') : (tool.standalone ? 'Limits you should know' : 'Notes')}</h2><ul>${notes.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`);
   }
   const faq = localizedList(tool.faq, lang).filter((f) => f && f.q && f.a);
   if (faq.length) {
@@ -493,7 +506,14 @@ function renderListing(identity, seo, indexes) {
     const sections = NAV.map(
       (path) => `<li><a href="${escapeAttr(localizedHref(path, lang))}">${escapeHtml(t(NAV_KEY[path], lang))}</a></li>`,
     ).join('');
-    return `<section class="max-w-5xl mx-auto">${head}<ul>${sections}</ul><h2>${escapeHtml(t('latest', lang))}</h2>${articleList(
+    const standaloneHome = (indexes.standalonePrograms || [])
+      .filter((app) => app?.id)
+      .map((app) => `<li><a href="${escapeAttr(localizedHref(`/tools/${app.id}`, lang))}">${escapeHtml(pickLocalized(app.title, lang))}</a> — ${escapeHtml(pickLocalized(app.summary, lang))}</li>`)
+      .join('');
+    const programs = standaloneHome
+      ? `<h2>${escapeHtml(lang === 'ar' ? 'برامج ويندوز' : 'Windows programs')}</h2><ul>${standaloneHome}</ul>`
+      : '';
+    return `<section class="max-w-5xl mx-auto">${head}<ul>${sections}</ul>${programs}<h2>${escapeHtml(t('latest', lang))}</h2>${articleList(
       articles.slice().sort(byDateDesc).slice(0, 24),
       lang,
     )}<h2>${escapeHtml(t('latestComparisons', lang))}</h2>${comparisonList(comparisons.slice(0, 12), lang)}</section>`;
@@ -524,9 +544,21 @@ function renderListing(identity, seo, indexes) {
     )}</a> · <a href="${escapeAttr(p.downloads.arm64)}" download>${escapeHtml(ar ? 'ويندوز ARM64' : 'Windows ARM64')}</a> · <a href="${escapeAttr(
       p.downloads.sums,
     )}" download>SHA256SUMS.txt</a></p>`;
+    const stand = (indexes.standalonePrograms || [])
+      .filter((app) => app?.id)
+      .map((app) => {
+        const name = escapeHtml(pickLocalized(app.title, lang));
+        const desc = escapeHtml(pickLocalized(app.summary, lang));
+        const href = localizedHref(`/tools/${app.id}`, lang);
+        return `<li><a href="${escapeAttr(href)}">${name}</a> — ${desc}</li>`;
+      })
+      .join('');
+    const standSection = stand
+      ? `<section id="other-windows-programs"><h2>${escapeHtml(ar ? 'برامج ويندوز أخرى' : 'Other Windows programs')}</h2><ul>${stand}</ul></section>`
+      : '';
     return `<section class="max-w-5xl mx-auto">${head}<section id="netsec-atlas-tools"><h2>${escapeHtml(p.name)} ${escapeHtml(
       p.version,
-    )}</h2><p>${escapeHtml(pickLocalized(p.summary, lang))}</p>${downloads}<p>${escapeHtml(pickLocalized(p.requirements, lang))}</p>${cats}</section></section>`;
+    )}</h2><p>${escapeHtml(pickLocalized(p.summary, lang))}</p>${downloads}<p>${escapeHtml(pickLocalized(p.requirements, lang))}</p>${cats}</section>${standSection}</section>`;
   }
   if (identity === '/alternatives') {
     const items = (indexes.alternatives || [])
@@ -561,7 +593,10 @@ function renderListing(identity, seo, indexes) {
   }
   const list = articlesForIdentity(identity, articles, indexes);
   const limit = identity === '/articles' ? list.length : 40;
-  return `<section class="max-w-5xl mx-auto">${head}${articleList(list.slice(0, limit), lang)}</section>`;
+  const guidesExtra = identity === '/guides'
+    ? `<p><a href="${escapeAttr(localizedHref('/tools#manual', lang))}">${escapeHtml(lang === 'ar' ? 'دليل تطبيقات Atlas' : 'Atlas apps setup guide')}</a> · <a href="${escapeAttr(localizedHref('/tools/waraq-pdf', lang))}">${escapeHtml(lang === 'ar' ? 'ورق PDF' : 'Waraq PDF')}</a></p>`
+    : '';
+  return `<section class="max-w-5xl mx-auto">${head}${guidesExtra}${articleList(list.slice(0, limit), lang)}</section>`;
 }
 
 

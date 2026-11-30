@@ -13,10 +13,15 @@ import {
   desktopToolById,
   toolsHref,
 } from '@/lib/toolAnchors';
+import { standaloneProgramById } from '@/lib/standalonePrograms';
+import StandaloneProgramDetail from '@/pages/StandaloneProgramDetail';
 import NotFound from '@/pages/not-found';
 
 export default function DesktopToolDetail() {
   const { id } = useParams<{ id: string }>();
+  if (id && standaloneProgramById(id)) {
+    return <StandaloneProgramDetail />;
+  }
   const { language } = useLanguage();
   const lang = language === 'ar' ? 'ar' : 'en';
   const ar = lang === 'ar';

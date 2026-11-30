@@ -306,6 +306,16 @@ export function collectIndexableRoutes() {
     repoPath('src/content/desktop-tool-pages.json'),
     repoPath('src/pages/DesktopToolDetail.tsx'),
   ]);
+  let standalonePrograms = [];
+  try {
+    standalonePrograms = JSON.parse(readFileSync(join(root, 'src/content/standalone-programs.json'), 'utf8')).programs || [];
+  } catch {
+    standalonePrograms = [];
+  }
+  const standaloneLastmod = gitLastCommitDate([
+    repoPath('src/content/standalone-programs.json'),
+    repoPath('src/pages/StandaloneProgramDetail.tsx'),
+  ]);
 
   const routes = [];
   const seen = new Set();
@@ -447,6 +457,16 @@ export function collectIndexableRoutes() {
     add(path, {
       ...routeMeta(path),
       lastmod: desktopToolLastmod,
+      languages: ['ar', 'en'],
+      eligible: true,
+    });
+  }
+
+  for (const item of standalonePrograms.filter((p) => p?.id)) {
+    const path = `/tools/${item.id}`;
+    add(path, {
+      ...routeMeta(path),
+      lastmod: standaloneLastmod,
       languages: ['ar', 'en'],
       eligible: true,
     });
