@@ -1,6 +1,6 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 30 نوفمبر 2026، 6:15 صباحًا (توقيت القاهرة، UTC+2).  
+آخر تحديث: 30 نوفمبر 2026، 2:18 مساءً (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
@@ -25,11 +25,11 @@ Started: 30 November 2026, 3:55am (Africa/Cairo, UTC+2).
 
 **قيود سارية / Constraints**
 
-- المقالات ما زالت موقوفة: لا تُكتب مقالات جديدة. Articles are still paused; no new articles.
+- عمل المقالات **لم يعد موقوفًا** لتحسين المقالات الحالية (عناوين، وصف، FAQ، ربط داخلي، حداثة). المقالات الجديدة ما زالت تحتاج طلبًا صريحًا. Article work on existing pages is unpaused; new articles still need an explicit ask.
 - لا تُعاد بناء أدوات المتصفح/الويب؛ المالك لديه [adawaty.tools](https://adawaty.tools).
 - مستودع netsecatlas-apps يُترك كما هو، بدون أرشفة.
 - يُترك stash صفحة `/programs` غير المكتملة كما هو.
-- Search Console يبقى متخطى في هذه المرحلة.
+- Search Console غير مربوط هنا بعد، ولا تُخترع أرقام ظهور أو نقرات. المالك راجع Search Console ولاحظ ظهورًا عاليًا على المقالات؛ دفعة [#57](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/57) حسّنت المقالات الحالية. تصدير Pages وQueries لآخر 3 أشهر يفيد الخطوة التالية.
 - التحميل يبدأ مباشرة من الموقع (`https://netsecatlas.com/downloads/...`) ولا يفتح GitHub. الملف حقيقي (Content-Type ليس HTML، ويفضَّل `attachment` / `octet-stream`)، لا 200 ناعم لصفحة `/tools`.
 - لا تُخترع مواصفات أو ميزات. النص العربي والإنجليزي يُكتبان بشكل مستقل من سلوك البرنامج وREADME/واجهة المستخدم، وليسا ترجمة لبعضهما. بلا أسلوب تخويف أو استعجال (مثل «remove.bg يُغلق»).
 - لا تُخترع أرقام قياس. لا تُلتزم ملفات zip في مستودع git.
