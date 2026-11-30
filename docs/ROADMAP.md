@@ -1,6 +1,6 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 30 نوفمبر 2026، 2:18 مساءً (توقيت القاهرة، UTC+2).  
+آخر تحديث: 30 نوفمبر 2026، 7:11 مساءً (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
@@ -39,7 +39,7 @@ Started: 30 November 2026, 3:55am (Africa/Cairo, UTC+2).
 
 استضافة ملفات Atlas الخمسة المنشورة على `/downloads/` وإصلاح أزرار التحميل في `/tools` حتى لا تشير إلى GitHub؛ ثم نشر Waraq PDF وAtlas BG Remover كبرنامجين منفصلين (بعد اختبار ويندوز أخضر) مع صفحات هبوط وروابط تحميل مباشرة. Atlas Subtitles وثلاثة برامج محلية فقط تُؤجَّل وتُسجَّل في الخطة.
 
-**حالة البنود 1–3 (بعد التحقق الحي، 30 نوفمبر 2026 ≈ 16:06 القاهرة):** مكتملة. استضافة زيبات Atlas الخمسة ([PR #51](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/51))، ثم Waraq PDF (الآن v0.5.0 على الموقع، [PR #62](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/62)، بعد [PR #60](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/60) الذي نشر 0.4.0 و[PR #55](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/55) الذي نشر 0.3.0 و[PR #52](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/52) الذي نشر 0.2.1) وAtlas BG Remover v0.1.1 ([PR #53](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/53))، بعد اختبار ويندوز أخضر على الملف المجمّد. نشر Pages لـ 0.5.0: [46434619718](https://github.com/abdelaziz-maysara-hm/Tech-Insights/actions/runs/46434619718). الخريطة الحية **784** رابطًا (392 ع + 392 إن)، فيديو **164**. الزحف 871 رابطًا و`bad` 0. هاشات NetSec (desktop-v2.2) وزيبات Atlas وAtlas BG Remover ما زالت كما هي. المؤجَّل أدناه يبقى بلا علامة، والمرحلة لا تُغلق.
+**حالة البنود 1–3 (بعد التحقق الحي، 30 نوفمبر 2026 ≈ 19:06 القاهرة):** مكتملة. استضافة زيبات Atlas الخمسة ([PR #51](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/51))، ثم Waraq PDF (الآن v0.6.0 على الموقع، [PR #64](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/64)، بعد [PR #62](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/62) الذي نشر 0.5.0 و[PR #60](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/60) الذي نشر 0.4.0 و[PR #55](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/55) الذي نشر 0.3.0 و[PR #52](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/52) الذي نشر 0.2.1) وAtlas BG Remover v0.1.1 ([PR #53](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/53))، بعد اختبار ويندوز أخضر على الملف المجمّد. نشر Pages لـ 0.6.0: [46468952009](https://github.com/abdelaziz-maysara-hm/Tech-Insights/actions/runs/46468952009). الخريطة الحية **784** رابطًا (392 ع + 392 إن)، فيديو **164**. الزحف 871 رابطًا و`bad` 0. هاشات NetSec (desktop-v2.2) وزيبات Atlas وAtlas BG Remover ما زالت كما هي. المؤجَّل أدناه يبقى بلا علامة، والمرحلة لا تُغلق.
 
 ### خط الأساس / Baseline (بعد #49، الرئيسي `469e872`)
 
