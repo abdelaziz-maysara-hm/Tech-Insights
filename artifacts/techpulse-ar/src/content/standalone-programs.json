@@ -1,0 +1,116 @@
+{
+  "_note": "Standalone Windows programs (not inside NetSec Atlas Tools). Copy is written independently in Arabic and English from each program's README and UI. Downloads are copied from that program's GitHub release into /downloads/ by deploy-pages.yml. Do not invent features or measurements.",
+  "programs": [
+    {
+      "id": "waraq-pdf",
+      "version": "0.2.1",
+      "filename": "WaraqPDF.exe",
+      "download": "https://netsecatlas.com/downloads/WaraqPDF.exe",
+      "sums": "https://netsecatlas.com/downloads/WARAQ_SHA256SUMS.txt",
+      "sha256": "2486a9bc22f4f241aafe1c64623a86ea717f60c9a3c1a7e966a51930954b0239",
+      "license": "MIT",
+      "repo": "https://github.com/abdelaziz-maysara-hm/waraq-pdf",
+      "operatingSystem": "Windows 10, Windows 11",
+      "processorRequirements": "x64",
+      "title": {
+        "ar": "ورق PDF",
+        "en": "Waraq PDF"
+      },
+      "summary": {
+        "ar": "برنامج مجاني لملفات PDF على ويندوز. يعمل بدون إنترنت، ولا يرفع ملفاتك، ولا يضع علامة مائية. واجهته عربية أولًا.",
+        "en": "A free, offline PDF program for Windows. It does not upload your files and adds no watermark. The interface is Arabic-first, with English one click away."
+      },
+      "about": {
+        "ar": "«ورق» برنامج مجاني لملفات PDF على ويندوز. يعمل بالكامل على الجهاز، ولا يرفع ملفاتك لأي مكان، ولا يضع علامة مائية. الواجهة عربية أولًا، ويمكن تحويلها إلى الإنجليزية بزر واحد.\n\nيجمع الإصدار 0.2 بين صندوق أدوات وبين عارض ومحرر. من الأدوات: دمج عدة ملفات بالترتيب الذي تختاره؛ تقسيم الصفحات (كل صفحة في ملف، أو كل عدد معيّن، أو حسب نطاقات مثل 1-3 و5 و8-10، أو استخراج صفحات في ملف واحد)؛ ترتيب الصفحات بصور مصغّرة مع التدوير والحذف والتقديم والتأخير؛ تحويل الصور إلى PDF وتصدير صفحات PDF كصور؛ ضغط بثلاث درجات (خفيف ومتوازن وقوي)؛ تحويل PDF إلى Word أو نص مع الحفاظ على ترتيب النص العربي ومعاينة قبل الحفظ؛ تعرّف ضوئي (OCR) عبر محرّك ويندوز المدمج أو Tesseract؛ إضافة صورة توقيع أو ختم أو نص في موضع تختاره؛ وإضافة كلمة مرور أو إزالتها إذا كنت تعرفها (البرنامج لا يكسر كلمات المرور).\n\nالشاشة الرئيسية فيها زر فتح، وسحب وإفلات، وبلاطات الأدوات، وقائمة الملفات الأخيرة. العارض يدعم تبويبات لعدة ملفات، وتمريرًا متصلًا أو صفحة واحدة أو صفحتين (من اليمين لليسار للكتب العربية)، وتكبيرًا وملء العرض وملء الصفحة، وصورًا مصغّرة وفهرسًا، وبحثًا عربيًا يتجاهل التشكيل وأشكال الألف والهمزة، وتحديد النص ونسخه، والانتقال لصفحة، ووضعًا ليليًا، وعرض شرائح، وتمريرًا تلقائيًا، ولقطة لجزء من الصفحة، وطباعة. التعليقات — تظليل وتسطير وشطب وملاحظات لاصقة ومربع نص عربي متصل الحروف ورسم حر ومستطيل وشكل بيضاوي وخط وسهم وأختام — تُحفظ تعليقات PDF حقيقية يراها Acrobat وEdge وغيرهما. من التحرير: تعديل نص موجود، وإضافة صورة، وتوقيع، وتغطية بالأبيض، وإخفاء نهائي. يمكن تعبئة حقول النماذج (AcroForm) بالعربية. التراجع والإعادة حتى 200 خطوة. الحفظ يكتب ملفًا مؤقتًا ويفحصه ثم يحل محل الأصلي، والملف المشفّر يبقى مشفّرًا.\n\nالأدوات نفسها متاحة من سطر الأوامر: WaraqPDF.exe --help.",
+        "en": "Waraq (\"paper\") is a free PDF program for Windows. It works offline, does not upload files, and does not add a watermark. The UI is Arabic-first and can be switched to English.\n\nVersion 0.2 combines a toolbox with a viewer and editor. The toolbox can merge PDFs in the order you choose; split them (one file per page, every N pages, named ranges, or extract pages into one file); organize pages with thumbnails to rotate, delete and reorder; convert images to PDF and PDF pages to images; compress with three presets (light, balanced, strong); export Arabic-safe Word or text with a preview so letters are not reversed or torn; run OCR with the built-in Windows engine or Tesseract; stamp a signature image or text; and add or remove a password you already know — it will not break passwords.\n\nThe home screen opens a file with a button, drag-and-drop, or a command-line argument, shows tool tiles, and lists recent files. The viewer has tabs, continuous or single or two-page reading (right-to-left page order when the UI is Arabic), zoom, fit-width and fit-page, thumbnails, bookmarks, an annotation list, and Arabic-aware search that ignores harakat and alef/hamza variants and highlights every hit. You can select and copy text, jump to a page, use night mode, run a slideshow, auto-scroll, capture a region, and print. Comments such as highlight, underline, strikethrough, sticky notes, a shaped RTL Arabic text box, pen, rectangle, ellipse, line, arrow and stamps are stored as real PDF annotations with appearance streams, and Waraq can edit them again after reopening. The editor can cover-and-replace existing text, add an image or signature, apply a visual whiteout, or perform true redaction. Arabic AcroForm fields can be filled in. Undo and redo cover up to 200 steps. Saving writes a temporary file, checks it, then replaces the original; an encrypted file stays encrypted.\n\nThe same tools are available from the command line: WaraqPDF.exe --help."
+      },
+      "howto": {
+        "ar": [
+          "حمّل WaraqPDF.exe من هذه الصفحة وشغّله. لا يحتاج إلى تثبيت.",
+          "البرنامج غير موقّع رقميًا حتى الآن، فقد يعرض ويندوز تحذير SmartScreen. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال». قبل التشغيل قارن بصمة SHA-256 المعروضة هنا مع ناتج Get-FileHash في PowerShell.",
+          "من الشاشة الرئيسية افتح ملفًا بزر الفتح أو بالسحب والإفلات، أو اختر أداة من البلاطات. يمكنك أيضًا تمرير مسار PDF عند تشغيل البرنامج من سطر الأوامر."
+        ],
+        "en": [
+          "Download WaraqPDF.exe from this page and run it. No installer is required.",
+          "The program is not code-signed yet, so Windows may show a SmartScreen warning. Click More info, then Run anyway. Check the SHA-256 hash on this page with Get-FileHash in PowerShell before you run it.",
+          "On the home screen, open a PDF with the Open button or drag-and-drop, or pick a tool from the tiles. You can also pass a PDF path on the command line."
+        ]
+      },
+      "features": {
+        "ar": [
+          "دمج، تقسيم، ترتيب وتدوير وحذف الصفحات",
+          "صور إلى PDF، وصفحات PDF إلى صور",
+          "ضغط بثلاث درجات: خفيف، متوازن، قوي",
+          "PDF إلى Word أو نص مع ترتيب عربي صحيح ومعاينة",
+          "تعرّف ضوئي (OCR) بمحرّك ويندوز أو Tesseract",
+          "توقيع أو ختم أو نص، مع خيار إزالة الخلفية البيضاء",
+          "إضافة كلمة مرور أو إزالتها إذا كنت تعرفها",
+          "عارض بتبويبات وبحث عربي وتبويبي تعليق وتحرير"
+        ],
+        "en": [
+          "Merge, split, reorder, rotate and delete pages",
+          "Images to PDF, and PDF pages to images",
+          "Compress with light, balanced or strong presets",
+          "Arabic-safe PDF to Word or text, with a preview",
+          "OCR with the Windows engine or Tesseract",
+          "Signature, stamp or text, with optional white-background removal",
+          "Add a password, or remove one you already know",
+          "Tabbed viewer with Arabic-aware search, plus comment and edit tabs"
+        ]
+      },
+      "limitations": {
+        "ar": [
+          "تعديل النص ليس إعادة تدفق للفقرة كما في Word. البرنامج يغطي السطر بمستطيل أبيض ويكتب النص الجديد فوقه. النص القديم يبقى داخل الملف تحت الغطاء؛ إذا كان سرًّا استخدم «إخفاء نهائي».",
+          "التغطية بالأبيض شكلية فقط، ويمكن نسخ النص الذي تحتها.",
+          "الإخفاء النهائي يحذف المحتوى فعلًا، لكنه يحوّل الصفحة كلها إلى صورة بدقة 200 نقطة لكل بوصة، فلا يمكن تحديد نصها أو البحث فيها بعد ذلك.",
+          "التعليقات التي أنشأتها برامج أخرى تُعرض كما هي، لكن لا يمكن تعديلها في ورق.",
+          "الطباعة تُرسل الملف إلى برنامج الطباعة في النظام."
+        ],
+        "en": [
+          "Editing existing text is not like reflowing a paragraph in Word. Waraq covers the line with a white rectangle and writes the new text on top. The old text remains in the file under that cover; if it is sensitive, use redaction.",
+          "Whiteout is visual only; the text underneath can still be copied.",
+          "Redaction does remove the content, but it turns the whole page into a 200 DPI image, so that page can no longer be selected or searched.",
+          "Annotations created in other programs are displayed, but Waraq cannot edit them.",
+          "Print hands the file to the system print dialog."
+        ]
+      },
+      "requirements": {
+        "ar": "ويندوز 10 أو 11، نسخة 64-بت (x64). لا يحتاج إلى تثبيت.",
+        "en": "Windows 10 or 11, 64-bit (x64). No installer."
+      },
+      "screenshots": [
+        {
+          "ar": "/images/waraq-pdf/home-ar.webp",
+          "en": "/images/waraq-pdf/home-en.webp",
+          "width": 1028,
+          "height": 749,
+          "alt": {
+            "ar": "لقطة حقيقية للشاشة الرئيسية في ورق PDF من اختبارات ويندوز.",
+            "en": "Real screenshot of the Waraq PDF home screen, taken during Windows tests."
+          }
+        },
+        {
+          "ar": "/images/waraq-pdf/viewer-ar.webp",
+          "en": "/images/waraq-pdf/viewer-en.webp",
+          "width": 1028,
+          "height": 749,
+          "alt": {
+            "ar": "لقطة حقيقية لعارض ورق PDF من اختبارات ويندوز.",
+            "en": "Real screenshot of the Waraq PDF viewer, taken during Windows tests."
+          }
+        },
+        {
+          "ar": "/images/waraq-pdf/editor-ar.webp",
+          "en": "/images/waraq-pdf/editor-en.webp",
+          "width": 1028,
+          "height": 749,
+          "alt": {
+            "ar": "لقطة حقيقية لمحرر ورق PDF من اختبارات ويندوز.",
+            "en": "Real screenshot of the Waraq PDF editor in the Arabic UI (no English editor capture from the same Windows run)."
+          },
+          "enIsFallback": true
+        }
+      ]
+    }
+  ]
+}

@@ -98,6 +98,33 @@ jobs:
           test -s "$out/NetSecAtlasTools.exe"
           test -f "$out/SHA256SUMS.txt"
 
+      - name: Add Waraq PDF download (v0.2.1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=artifacts/techpulse-ar/dist/public/downloads
+          mkdir -p "$out"
+          sums=artifacts/techpulse-ar/src/content/WARAQ_SHA256SUMS.txt
+          tmp=$(mktemp -d)
+          if ! gh release download v0.2.1 --repo abdelaziz-maysara-hm/waraq-pdf \
+            --pattern 'WaraqPDF.exe' --pattern 'SHA256SUMS.txt' --dir "$tmp" --clobber; then
+            base=https://github.com/abdelaziz-maysara-hm/waraq-pdf/releases/download/v0.2.1
+            curl -fsSL "$base/WaraqPDF.exe" -o "$tmp/WaraqPDF.exe"
+            curl -fsSL "$base/SHA256SUMS.txt" -o "$tmp/SHA256SUMS.txt"
+          fi
+          (cd "$tmp" && sha256sum -c SHA256SUMS.txt)
+          cp "$sums" "$out/WARAQ_SHA256SUMS.txt"
+          cp "$tmp/WaraqPDF.exe" "$out/WaraqPDF.exe"
+          (cd "$out" && sha256sum -c WARAQ_SHA256SUMS.txt)
+          # Do not overwrite or weaken the NetSec and Atlas checks.
+          test -s "$out/NetSecAtlasTools.exe"
+          test -f "$out/SHA256SUMS.txt"
+          (cd "$out" && sha256sum -c SHA256SUMS.txt)
+          test -f "$out/ATLAS_SHA256SUMS.txt"
+          (cd "$out" && sha256sum -c ATLAS_SHA256SUMS.txt)
+          rm -rf "$tmp"
+
       - name: Verify built pages (static content, RSS links, sitemap URLs)
         run: pnpm --filter @workspace/techpulse-ar run test:build-output
 

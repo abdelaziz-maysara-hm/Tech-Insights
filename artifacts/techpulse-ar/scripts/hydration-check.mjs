@@ -34,6 +34,8 @@ const SAMPLE_PATHS = [
   '/en/tools',
   '/ar/tools/subnet',
   '/en/tools/subnet',
+  '/ar/tools/waraq-pdf',
+  '/en/tools/waraq-pdf',
   '/ar/alternatives',
   '/en/alternatives',
   '/ar/search',

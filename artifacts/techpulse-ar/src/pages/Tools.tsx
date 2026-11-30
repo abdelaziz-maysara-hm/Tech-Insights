@@ -5,6 +5,7 @@ import { ADAWATY_ORIGIN, ADAWATY_SECURITY } from '@/data/adawaty';
 import { Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import program from '@/content/desktop-program.json';
 import { toolAnchor, toolsHref } from '@/lib/toolAnchors';
+import { standalonePrograms } from '@/lib/standalonePrograms';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
 
@@ -205,6 +206,44 @@ export default function Tools() {
           </article>
         ))}
       </div>
+
+      {standalonePrograms().length > 0 && (
+        <section id="other-windows-programs" className="mt-16 scroll-mt-24">
+          <h2 className="text-2xl font-bold mb-3">{ar ? 'برامج ويندوز أخرى' : 'Other Windows programs'}</h2>
+          <p className="text-muted-foreground max-w-3xl">
+            {ar
+              ? 'برامج مستقلة، ليست داخل NetSec Atlas Tools. التحميل من هذا الموقع مباشرة.'
+              : 'Standalone programs, not inside NetSec Atlas Tools. Downloads come from this site.'}
+          </p>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {standalonePrograms().map((app) => (
+              <article key={app.id} id={app.id} className="scroll-mt-24 rounded-xl border border-border bg-card p-6">
+                <h2 className="text-lg font-bold">
+                  <Link href={`/tools/${app.id}`} className="text-primary hover:underline">
+                    {app.title[language]}
+                  </Link>
+                </h2>
+                <p className="text-sm text-muted-foreground mt-2">{app.summary[language]}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {ar ? 'الإصدار' : 'Version'} {app.version}
+                </p>
+                <a
+                  href={app.download}
+                  download
+                  className="mt-5 inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
+                >
+                  {ar ? 'تحميل ويندوز' : 'Download for Windows'}
+                </a>
+                {app.sha256 && app.sha256 !== 'PENDING' && (
+                  <p className="mt-3 break-all font-mono text-xs text-muted-foreground">
+                    SHA-256: {app.sha256}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section id="manual" className="mt-16 max-w-3xl scroll-mt-24">
         <h2 className="text-2xl font-bold">{ar ? 'دليل الإعداد والاستخدام' : 'Setup and usage'}</h2>
