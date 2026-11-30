@@ -98,7 +98,7 @@ jobs:
           test -s "$out/NetSecAtlasTools.exe"
           test -f "$out/SHA256SUMS.txt"
 
-      - name: Add Waraq PDF download (v0.3.0)
+      - name: Add Waraq PDF download (v0.4.0)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -107,9 +107,9 @@ jobs:
           mkdir -p "$out"
           sums=artifacts/techpulse-ar/src/content/WARAQ_SHA256SUMS.txt
           tmp=$(mktemp -d)
-          if ! gh release download v0.3.0 --repo abdelaziz-maysara-hm/waraq-pdf \
+          if ! gh release download v0.4.0 --repo abdelaziz-maysara-hm/waraq-pdf \
             --pattern 'WaraqPDF.exe' --pattern 'SHA256SUMS.txt' --dir "$tmp" --clobber; then
-            base=https://github.com/abdelaziz-maysara-hm/waraq-pdf/releases/download/v0.3.0
+            base=https://github.com/abdelaziz-maysara-hm/waraq-pdf/releases/download/v0.4.0
             curl -fsSL "$base/WaraqPDF.exe" -o "$tmp/WaraqPDF.exe"
             curl -fsSL "$base/SHA256SUMS.txt" -o "$tmp/SHA256SUMS.txt"
           fi
