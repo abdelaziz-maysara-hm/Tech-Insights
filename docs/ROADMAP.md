@@ -1,9 +1,79 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 29 نوفمبر 2026، 11:10 مساءً (توقيت القاهرة، UTC+2).  
+آخر تحديث: 30 نوفمبر 2026، 4:00 صباحًا (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
+
+---
+
+<a id="phase-separate-programs"></a>
+
+## المرحلة الحالية / Current phase (30 نوفمبر 2026): برامج ويندوز منفصلة للعادي، وتجميد NetSec Atlas Tools
+
+بدأت: 30 نوفمبر 2026، 3:55 صباحًا (توقيت القاهرة، UTC+2)، بقرار المالك: إيقاف إضافة أدوات الشبكات والأمان إلى البرنامج المجمّع، ومتابعة الأدوات العادية كبرامج ويندوز منفصلة. ضع علامة على الصناديق عند اكتمال كل بند حتى يمكن استكمال العمل من منتصف المرحلة.
+
+Started: 30 November 2026, 3:55am (Africa/Cairo, UTC+2).
+
+**قرار 30 نوفمبر / 30 November decision**
+
+- **NetSec Atlas Tools يُجمَّد عند الإصدار 2.2.0 / 29 أداة.** لا تُضاف أدوات إلى `desktop/`، ولا يُقطع وسم `desktop-v*` جديد، ولا يُغيَّر `NetSecAtlasTools.exe`.
+- البرامج العادية/العامة تبقى **برامج ويندوز منفصلة**، ولا تُضاف أبدًا إلى `NetSecAtlasTools.exe`.
+- البرامج الحالية بايثون/PyInstaller؛ **لا تُعاد كتابتها إلى C# في هذه المرحلة.**
+- كل برنامج يُختبر فعليًا على ويندوز (بناء، تشغيل، تمرين كل ميزة ظاهرة للمستخدم) قبل النشر. لا يُنشر بناء غير مختبر.
+- نقل ملفات zip المنشورة أصلًا إلى `netsecatlas.com/downloads/` هو إصلاح استضافة، وليس نشرًا جديدًا. لا يُستبدل ملف حي ببناء جديد إلا إذا نجحت اختبارات ويندوز.
+
+**قيود سارية / Constraints**
+
+- المقالات ما زالت موقوفة: لا تُكتب مقالات جديدة. Articles are still paused; no new articles.
+- لا تُعاد بناء أدوات المتصفح/الويب؛ المالك لديه [adawaty.tools](https://adawaty.tools).
+- مستودع netsecatlas-apps يُترك كما هو، بدون أرشفة.
+- يُترك stash صفحة `/programs` غير المكتملة كما هو.
+- Search Console يبقى متخطى في هذه المرحلة.
+- التحميل يبدأ مباشرة من الموقع (`https://netsecatlas.com/downloads/...`) ولا يفتح GitHub. الملف حقيقي (Content-Type ليس HTML، ويفضَّل `attachment` / `octet-stream`)، لا 200 ناعم لصفحة `/tools`.
+- لا تُخترع مواصفات أو ميزات. النص العربي والإنجليزي يُكتبان بشكل مستقل من سلوك البرنامج وREADME/واجهة المستخدم، وليسا ترجمة لبعضهما. بلا أسلوب تخويف أو استعجال (مثل «remove.bg يُغلق»).
+- لا تُخترع أرقام قياس. لا تُلتزم ملفات zip في مستودع git.
+- فحص `sha256sum -c SHA256SUMS.txt` الحالي يبقى لملفات NetSec Atlas Tools فقط؛ إن لزم ملف مبالغ منفصل لتطبيقات Atlas يُتحقق منه في النشر دون كسر الفحص الحالي.
+
+**الهدف / Goal**
+
+استضافة ملفات Atlas الخمسة المنشورة على `/downloads/` وإصلاح أزرار التحميل في `/tools` حتى لا تشير إلى GitHub؛ ثم نشر Waraq PDF وAtlas BG Remover كبرنامجين منفصلين (بعد اختبار ويندوز أخضر) مع صفحات هبوط وروابط تحميل مباشرة. Atlas Subtitles وثلاثة برامج محلية فقط تُؤجَّل وتُسجَّل في الخطة.
+
+### خط الأساس / Baseline (بعد #49، الرئيسي `469e872`)
+
+- NetSec Atlas Tools **2.2.0** / **29** أداة، صفحات هبوط 58، التحميل من `/downloads/` مع تطابق SHA-256 لوسم `desktop-v2.2`.
+- الخريطة الحية: **780** رابطًا، **164** مدخل فيديو. الزحف بعد #48: 846/846 HTTP 200. الترطيب 20/20.
+- خمسة تطبيقات Atlas ظاهرة على `/ar/tools` و`/en/tools`، لكن `APPS[].download` يشير إلى زيبات GitHub: Capture وClip وPDF وSound من وسم `v2.0`، وScreen Recorder من `v2.3`. المستودع: [atlas-recorders](https://github.com/abdelaziz-maysara-hm/atlas-recorders) (محليًا `/workspace/atlas-recorders`). وسم `v2.3` (27 أغسطس 2026) يحتوي الملفات الخمسة كلها؛ الأحجام قريبة جدًا من `v2.0` ما عدا Screen. سير `build-windows.yml` يبني وينشر عند الوسوم فقط، ولا يشغّل البرنامج ولا يمرّن الميزات — تُستضاف الزيبات المنشورة كما هي، مع تفضيل أحدث وسم يحتوي الملف، بلا إعادة بناء.
+- **Waraq PDF:** [waraq-pdf](https://github.com/abdelaziz-maysara-hm/waraq-pdf)، محليًا `/workspace/apps/waraq-pdf`. آخر تشغيل أخضر 40859197449 (29 أكتوبر): الأثر `WaraqPDF-windows` ≈49MB (`WaraqPDF.exe`) و`windows-screenshots`. بلا GitHub Release وغير موجود على الموقع. صندوق PDF أوسع من Atlas PDF؛ يُحتفظ بالاثنين ما لم يتبيّن أنهما المنتج نفسه (لا يُحذف Atlas PDF).
+- **Atlas BG Remover:** [atlas-bg-remover](https://github.com/abdelaziz-maysara-hm/atlas-bg-remover)، محليًا `/workspace/apps/atlas-bg-remover`. آخر تشغيل أخضر 40647560814 (28 أكتوبر): أثر ≈51MB. بلا GitHub Release وغير موجود على الموقع.
+- **مؤجَّل هذه المرحلة:** Atlas Subtitles (حجم الزيب ≈243MB، يُترك للاحق). محلي فقط بلا remote: `atlas-image-enhancer` و`atlas-audio-cleaner` و`atlas-voice-typing` تحت `/workspace/apps/` — تُسجَّل في الخطة كالتالي، بلا إنشاء مستودعات أو نشر في هذه المرحلة.
+
+### 1) استضافة زيبات Atlas الخمسة / Host the five existing Atlas zips
+
+- [ ] توسيع `.github/workflows/deploy-pages.yml` لنسخ الزيبات المنشورة من إصدارات `atlas-recorders` العامة إلى `artifacts/techpulse-ar/dist/public/downloads/` (نفس أسلوب `NetSecAtlasTools.exe`). لا تُلتزم الزيبات في git.
+- [ ] اختيار أحدث وسم منشور يحتوي كل ملف (اليوم `v2.3` للخمسة). لا يُستبدل ملف حي ببناء جديد إلا بعد اختبار ويندوز أخضر.
+- [ ] الإبقاء على `sha256sum -c SHA256SUMS.txt` لملفات NetSec فقط. ملف مبالغ منفصل لتطبيقات Atlas إن لزم، والتحقق منه في النشر.
+- [ ] تحديث روابط `APPS` في `Tools.tsx` إلى `https://netsecatlas.com/downloads/<filename>`. الإبقاء على `/tools#anchor`. أي 404: يُصلح إن كان مفيدًا، وإلا يُحذف.
+- [ ] عدم كسر تحميل NetSec Atlas Tools وهاشات `desktop-v2.2`.
+
+### 2) نشر Waraq PDF وAtlas BG Remover / Publish Waraq and BG Remover
+
+- [ ] مراجعة ما يمرّنه CI الحالي فعليًا لكل برنامج. إن وُجدت ميزة ظاهرة للمستخدم بلا تمرين: إضافة اختبارات (pytest و/أو أتمتة واجهة على `windows-latest`) وإعادة التشغيل حتى الاخضرار. لا نشر إن فشلت الاختبارات.
+- [ ] بعد الاخضرار: إنشاء GitHub Release في مستودع كل برنامج من البناء المختبر (zip أو exe كما يُشحن أصلًا) مع SHA-256. ثم نسخ الأصول إلى `/downloads/` عبر `deploy-pages` بنفس الأسلوب.
+- [ ] إضافة بطاقتين على `/tools` خارج قسم NetSec Atlas Tools، مع تحميل مباشر وSHA-256. الإبقاء على Atlas PDF وWaraq معًا.
+- [ ] صفحات هبوط `/ar/...` و`/en/...` بنفس أسلوب صفحات أدوات سطح المكتب: نسخة من السلوك الفعلي وREADME/الواجهة فقط، عربي وإنجليزي مستقلان، JSON-LD (`SoftwareApplication` + `WebPage` + `BreadcrumbList`)، لقطات حقيقية من CI ويندوز إن وُجدت. ربط في الخريطة (يجب أن تتحدث)، ورسم الروابط الداخلية (بلا يتيم جديد، عمق ≤3)، والترطيب إن لزم. لا مقالات.
+- [ ] إن ضاق الوقت: إتمام البند 1 ثم Waraq حتى النهاية، ثم BG Remover. لا تُتخطى اختبارات ويندوز.
+
+### 3) التحقق الحي والتوثيق / Live verify and docs
+
+- [ ] بعد الدمج ونشر Pages: `curl` لكل ملف في `/downloads/` — الحجم وSHA-256 مطابقان، وContent-Type ليس HTML. التأكد أن أزرار `/ar/tools` و`/en/tools` لا تشير إلى `github.com`. التأكد أن تحميل NetSec Atlas Tools وهاشاته ما زالت تطابق `desktop-v2.2`.
+- [ ] زحف بـ `/workspace/audit/crawl.py`. ذكر عدد الخريطة وأي 404.
+- [ ] تحديث ROADMAP (تعليم الصناديق)، README وCHANGELOG، و`AGENT_HANDOFF` إن وُجد. الدمج بعد اخضرار ما يلزم من CI.
+
+### مؤجَّل يُسجَّل في الخطة / Deferred (recorded, not this phase)
+
+- [ ] Atlas Subtitles — مؤجَّل للحجم (~243MB) ويُترك لمرحلة لاحقة.
+- [ ] `atlas-image-enhancer` و`atlas-audio-cleaner` و`atlas-voice-typing` — موجودة محليًا فقط، بلا remote. بلا إنشاء مستودعات أو نشر في هذه المرحلة؛ تُذكر كالتالي في قسم البرامج.
 
 ---
 
@@ -686,6 +756,8 @@ Started: 27 November 2026 (Africa/Cairo, UTC+2). Checkboxes below should be tick
 2د. **ترطيب شجرة App الحقيقية (مكتملة):** الخطة والنتيجة في [#phase-app-ssr](#phase-app-ssr) (PRs #37 و#39). المقالات ما زالت موقوفة.
 2هـ. **الربط الداخلي والصفحات اليتيمة (مكتملة، #41/#42):** [التفاصيل](#phase-internal-links). الخريطة 722 بعد محاور الموضوع. المقالات ما زالت موقوفة.
 2و. **صفحات هبوط الأدوات وروابط الأدوات القديمة (مكتملة، #44–#48، ووسم desktop-v2.2):** [التفاصيل](#phase-tool-pages). الخريطة 780. البرنامج 2.2.0 / 29 أداة.
+2ز. **تجميد NetSec Atlas Tools عند 2.2.0 / 29 أداة (قرار 30 نوفمبر 2026):** لا تُضاف أدوات شبكات أو أمان إلى البرنامج المجمّع، ولا يُقطع وسم desktop جديد. الأدوات العادية تُكمَّل كبرامج ويندوز منفصلة. المرحلة الجارية: [#phase-separate-programs](#phase-separate-programs).
+
 3. **النشر على Microsoft Store** يحتاج حساب المالك (التسجيل للأفراد مجاني عبر [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com)). التغليف المقترح: MSIX، والمتجر يعيد التوقيع فيزيل تحذير SmartScreen لمستخدمي المتجر.
 4. **توقيع الشيفرة للتحميل المباشر:** غير متوفر حاليًا. Azure Artifact Signing للأفراد في الولايات المتحدة وكندا فقط، فالأنسب للمالك في مصر شهادة OV (~150–300 دولار/سنة). شهادات EV منذ 2024 لم تعد تتخطى SmartScreen فورًا. SignPath Foundation قد ترفض أدوات «المسح» مثل فاحص المنافذ. السمعة تُبنى مع الوقت حتى بعد التوقيع.
 5. أدوات أُجِّلت عمدًا لارتفاع خطر الإنذار الكاذب: ضبط الخصوصية، المشفّر/الماحي، ماسح الشبكة المحلية، فاحص التصلب، فرز السجلات. تُعاد بعد التوقيع.
