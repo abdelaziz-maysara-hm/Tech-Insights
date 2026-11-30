@@ -52,6 +52,54 @@ test('Arabic and English Waraq copy are both present and not identical translati
   assert.ok(waraq.limitations.en.some((l) => l.toLowerCase().includes('redaction')));
 });
 
+test('Waraq 0.5.0 lists only features that exist, and states the limits honestly', () => {
+  assert.equal(waraq.version, '0.5.0');
+  const arAbout = waraq.about.ar;
+  const enAbout = waraq.about.en;
+  assert.ok(arAbout.includes('علامة مائية'));
+  assert.ok(enAbout.toLowerCase().includes('watermark'));
+  assert.ok(arAbout.includes('ترويسة') || arAbout.includes('تذييل'));
+  assert.ok(/header|footer|bates/i.test(enAbout));
+  assert.ok(arAbout.includes('روابط'));
+  assert.ok(enAbout.toLowerCase().includes('link'));
+  assert.ok(arAbout.includes('حقول نماذج'));
+  assert.ok(enAbout.toLowerCase().includes('form field'));
+  assert.ok(arAbout.includes('فهرس'));
+  assert.ok(enAbout.toLowerCase().includes('bookmark'));
+  const allLim = `${waraq.limitations.ar.join('\n')}\n${waraq.limitations.en.join('\n')}`;
+  assert.equal(/لا يضيف هذا الإصدار: إنشاء حقول/.test(allLim), false);
+  assert.equal(/does not add creating new form fields/i.test(allLim), false);
+  assert.ok(waraq.limitations.ar.some((l) => l.includes('توقيعًا رقميًا')));
+  assert.ok(waraq.limitations.en.some((l) => /cryptographic digital signature/i.test(l)));
+  assert.ok(waraq.limitations.ar.some((l) => l.includes('«إخفاء نهائي»') || l.includes('الإخفاء النهائي')));
+});
+
+test('Waraq positions itself as a free alternative without affiliation, scare copy, or invented parity', () => {
+  const blob = JSON.stringify(waraq);
+  assert.ok(waraq.about.ar.includes('Adobe Acrobat') || waraq.faq.ar.some((f) => f.q.includes('Acrobat') || f.a.includes('Acrobat')));
+  assert.ok(/Adobe Acrobat/.test(waraq.about.en) || waraq.faq.en.some((f) => /Adobe Acrobat/.test(f.q + f.a)));
+  assert.ok(/ليس تابعًا/.test(waraq.about.ar) || waraq.faq.ar.some((f) => f.a.includes('ليس تابعًا')));
+  assert.ok(/not affiliated/i.test(waraq.about.en) || waraq.faq.en.some((f) => /not affiliated/i.test(f.a)));
+  assert.equal(/أفضل من Acrobat|better than Acrobat|official Adobe|شريك Adobe|Adobe partner/i.test(blob), false);
+  assert.equal(/عرض ينتهي|آخر فرصة|limited time|act now|hurry/i.test(blob), false);
+});
+
+test('Waraq FAQ answers the Arabic Acrobat-alternative question with true limits', () => {
+  assert.ok(Array.isArray(waraq.faq?.ar) && waraq.faq.ar.length >= 3);
+  assert.ok(Array.isArray(waraq.faq?.en) && waraq.faq.en.length >= 3);
+  const arQ = waraq.faq.ar.map((f) => f.q).join(' ');
+  assert.ok(arQ.includes('Acrobat'));
+  const arA = waraq.faq.ar.map((f) => f.a).join('\n');
+  const enA = waraq.faq.en.map((f) => f.a).join('\n');
+  assert.ok(arA.includes('توقيعًا رقميًا') || arA.includes('توقيع رقمي'));
+  assert.ok(/cryptographic/i.test(enA));
+  assert.ok(arA.includes('ليس تابعًا'));
+  assert.ok(/not affiliated/i.test(enA));
+  assert.ok(waraq.faq.ar.every((f) => f.q && f.a));
+  assert.ok(waraq.faq.en.every((f) => f.q && f.a));
+  assert.notEqual(waraq.faq.ar[0].a, waraq.faq.en[0].a);
+});
+
 const bgSums = readFileSync(join(root, 'src/content/ATLAS_BG_SHA256SUMS.txt'), 'utf8');
 const bg = (programs.programs || []).find((p) => p.id === 'atlas-bg-remover');
 

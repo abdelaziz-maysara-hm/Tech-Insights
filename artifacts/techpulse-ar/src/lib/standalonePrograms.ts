@@ -2,6 +2,7 @@ import data from '@/content/standalone-programs.json';
 
 export type Localized = { ar: string; en: string };
 export type LocalizedList = { ar: string[]; en: string[] };
+export type LocalizedFaq = { ar: { q: string; a: string }[]; en: { q: string; a: string }[] };
 
 export type StandaloneScreenshot = {
   ar: string;
@@ -30,6 +31,7 @@ export type StandaloneProgram = {
   howto: LocalizedList;
   features: LocalizedList;
   limitations: LocalizedList;
+  faq?: LocalizedFaq;
   requirements: Localized;
   screenshots: StandaloneScreenshot[];
 };

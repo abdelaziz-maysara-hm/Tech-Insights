@@ -227,6 +227,7 @@ export function loadContentIndexes() {
       features: p.features,
       limitations: p.limitations,
       notes: p.limitations,
+      faq: p.faq || { ar: [], en: [] },
       screenshot: firstShot,
       download: p.download,
       sums: p.sums,
