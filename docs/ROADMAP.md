@@ -1,6 +1,6 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 30 نوفمبر 2026، 4:00 صباحًا (توقيت القاهرة، UTC+2).  
+آخر تحديث: 30 نوفمبر 2026، 6:15 صباحًا (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
@@ -39,6 +39,8 @@ Started: 30 November 2026, 3:55am (Africa/Cairo, UTC+2).
 
 استضافة ملفات Atlas الخمسة المنشورة على `/downloads/` وإصلاح أزرار التحميل في `/tools` حتى لا تشير إلى GitHub؛ ثم نشر Waraq PDF وAtlas BG Remover كبرنامجين منفصلين (بعد اختبار ويندوز أخضر) مع صفحات هبوط وروابط تحميل مباشرة. Atlas Subtitles وثلاثة برامج محلية فقط تُؤجَّل وتُسجَّل في الخطة.
 
+**حالة البنود 1–3 (بعد التحقق الحي، 30 نوفمبر 2026 ≈ 06:15 القاهرة):** مكتملة. استضافة زيبات Atlas الخمسة ([PR #51](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/51))، ثم Waraq PDF v0.2.1 ([PR #52](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/52)) وAtlas BG Remover v0.1.1 ([PR #53](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/53)) على الموقع، بعد اختبار ويندوز أخضر على الملف المجمّد. الخريطة الحية **784** رابطًا (392 ع + 392 إن)، فيديو **164**، الزحف 871/871 بلا 404. هاشات NetSec (desktop-v2.2) وزيبات Atlas ما زالت كما هي. المؤجَّل أدناه يبقى بلا علامة، والمرحلة لا تُغلق.
+
 ### خط الأساس / Baseline (بعد #49، الرئيسي `469e872`)
 
 - NetSec Atlas Tools **2.2.0** / **29** أداة، صفحات هبوط 58، التحميل من `/downloads/` مع تطابق SHA-256 لوسم `desktop-v2.2`.
@@ -50,25 +52,25 @@ Started: 30 November 2026, 3:55am (Africa/Cairo, UTC+2).
 
 ### 1) استضافة زيبات Atlas الخمسة / Host the five existing Atlas zips
 
-- [ ] توسيع `.github/workflows/deploy-pages.yml` لنسخ الزيبات المنشورة من إصدارات `atlas-recorders` العامة إلى `artifacts/techpulse-ar/dist/public/downloads/` (نفس أسلوب `NetSecAtlasTools.exe`). لا تُلتزم الزيبات في git.
-- [ ] اختيار أحدث وسم منشور يحتوي كل ملف (اليوم `v2.3` للخمسة). لا يُستبدل ملف حي ببناء جديد إلا بعد اختبار ويندوز أخضر.
-- [ ] الإبقاء على `sha256sum -c SHA256SUMS.txt` لملفات NetSec فقط. ملف مبالغ منفصل لتطبيقات Atlas إن لزم، والتحقق منه في النشر.
-- [ ] تحديث روابط `APPS` في `Tools.tsx` إلى `https://netsecatlas.com/downloads/<filename>`. الإبقاء على `/tools#anchor`. أي 404: يُصلح إن كان مفيدًا، وإلا يُحذف.
-- [ ] عدم كسر تحميل NetSec Atlas Tools وهاشات `desktop-v2.2`.
+- [x] توسيع `.github/workflows/deploy-pages.yml` لنسخ الزيبات المنشورة من إصدارات `atlas-recorders` العامة إلى `artifacts/techpulse-ar/dist/public/downloads/` (نفس أسلوب `NetSecAtlasTools.exe`). لا تُلتزم الزيبات في git.
+- [x] اختيار أحدث وسم منشور يحتوي كل ملف (اليوم `v2.3` للخمسة). لا يُستبدل ملف حي ببناء جديد إلا بعد اختبار ويندوز أخضر.
+- [x] الإبقاء على `sha256sum -c SHA256SUMS.txt` لملفات NetSec فقط. ملف مبالغ منفصل لتطبيقات Atlas إن لزم، والتحقق منه في النشر.
+- [x] تحديث روابط `APPS` في `Tools.tsx` إلى `https://netsecatlas.com/downloads/<filename>`. الإبقاء على `/tools#anchor`. أي 404: يُصلح إن كان مفيدًا، وإلا يُحذف.
+- [x] عدم كسر تحميل NetSec Atlas Tools وهاشات `desktop-v2.2`.
 
 ### 2) نشر Waraq PDF وAtlas BG Remover / Publish Waraq and BG Remover
 
-- [ ] مراجعة ما يمرّنه CI الحالي فعليًا لكل برنامج. إن وُجدت ميزة ظاهرة للمستخدم بلا تمرين: إضافة اختبارات (pytest و/أو أتمتة واجهة على `windows-latest`) وإعادة التشغيل حتى الاخضرار. لا نشر إن فشلت الاختبارات.
-- [ ] بعد الاخضرار: إنشاء GitHub Release في مستودع كل برنامج من البناء المختبر (zip أو exe كما يُشحن أصلًا) مع SHA-256. ثم نسخ الأصول إلى `/downloads/` عبر `deploy-pages` بنفس الأسلوب.
-- [ ] إضافة بطاقتين على `/tools` خارج قسم NetSec Atlas Tools، مع تحميل مباشر وSHA-256. الإبقاء على Atlas PDF وWaraq معًا.
-- [ ] صفحات هبوط `/ar/...` و`/en/...` بنفس أسلوب صفحات أدوات سطح المكتب: نسخة من السلوك الفعلي وREADME/الواجهة فقط، عربي وإنجليزي مستقلان، JSON-LD (`SoftwareApplication` + `WebPage` + `BreadcrumbList`)، لقطات حقيقية من CI ويندوز إن وُجدت. ربط في الخريطة (يجب أن تتحدث)، ورسم الروابط الداخلية (بلا يتيم جديد، عمق ≤3)، والترطيب إن لزم. لا مقالات.
-- [ ] إن ضاق الوقت: إتمام البند 1 ثم Waraq حتى النهاية، ثم BG Remover. لا تُتخطى اختبارات ويندوز.
+- [x] مراجعة ما يمرّنه CI الحالي فعليًا لكل برنامج. إن وُجدت ميزة ظاهرة للمستخدم بلا تمرين: إضافة اختبارات (pytest و/أو أتمتة واجهة على `windows-latest`) وإعادة التشغيل حتى الاخضرار. لا نشر إن فشلت الاختبارات.
+- [x] بعد الاخضرار: إنشاء GitHub Release في مستودع كل برنامج من البناء المختبر (zip أو exe كما يُشحن أصلًا) مع SHA-256. ثم نسخ الأصول إلى `/downloads/` عبر `deploy-pages` بنفس الأسلوب.
+- [x] إضافة بطاقتين على `/tools` خارج قسم NetSec Atlas Tools، مع تحميل مباشر وSHA-256. الإبقاء على Atlas PDF وWaraq معًا.
+- [x] صفحات هبوط `/ar/...` و`/en/...` بنفس أسلوب صفحات أدوات سطح المكتب: نسخة من السلوك الفعلي وREADME/الواجهة فقط، عربي وإنجليزي مستقلان، JSON-LD (`SoftwareApplication` + `WebPage` + `BreadcrumbList`)، لقطات حقيقية من CI ويندوز إن وُجدت. ربط في الخريطة (يجب أن تتحدث)، ورسم الروابط الداخلية (بلا يتيم جديد، عمق ≤3)، والترطيب إن لزم. لا مقالات.
+- [x] إن ضاق الوقت: إتمام البند 1 ثم Waraq حتى النهاية، ثم BG Remover. لا تُتخطى اختبارات ويندوز.
 
 ### 3) التحقق الحي والتوثيق / Live verify and docs
 
-- [ ] بعد الدمج ونشر Pages: `curl` لكل ملف في `/downloads/` — الحجم وSHA-256 مطابقان، وContent-Type ليس HTML. التأكد أن أزرار `/ar/tools` و`/en/tools` لا تشير إلى `github.com`. التأكد أن تحميل NetSec Atlas Tools وهاشاته ما زالت تطابق `desktop-v2.2`.
-- [ ] زحف بـ `/workspace/audit/crawl.py`. ذكر عدد الخريطة وأي 404.
-- [ ] تحديث ROADMAP (تعليم الصناديق)، README وCHANGELOG، و`AGENT_HANDOFF` إن وُجد. الدمج بعد اخضرار ما يلزم من CI.
+- [x] بعد الدمج ونشر Pages: `curl` لكل ملف في `/downloads/` — الحجم وSHA-256 مطابقان، وContent-Type ليس HTML. التأكد أن أزرار `/ar/tools` و`/en/tools` لا تشير إلى `github.com`. التأكد أن تحميل NetSec Atlas Tools وهاشاته ما زالت تطابق `desktop-v2.2`.
+- [x] زحف بـ `/workspace/audit/crawl.py`. ذكر عدد الخريطة وأي 404.
+- [x] تحديث ROADMAP (تعليم الصناديق)، README وCHANGELOG، و`AGENT_HANDOFF` إن وُجد. الدمج بعد اخضرار ما يلزم من CI.
 
 ### مؤجَّل يُسجَّل في الخطة / Deferred (recorded, not this phase)
 
