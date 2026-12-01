@@ -1,12 +1,11 @@
 {
-  "_note": "Permanent content redirects (identity path -> identity path, language-less). Prerender writes meta-refresh + canonical stubs at /ar, /en and legacy un-prefixed paths; the SPA redirects client-side. Phase 7 (2026-11-19): off-topic consumer content and merged short articles. Phase 8 (2026-11-19): chatgpt-vs-claude (consumer AI comparison) redirected to the professional AI-use guide. Phase 9 (2026-11-19): consumer how-to articles (cloud storage, home Wi-Fi, password recovery) redirected; the three AI articles were already reworked for enterprise IT in phase 5B and stay to the closest IT-security page. Desktop (2026-11-22): /programs (linked from the old netsecatlas-apps README) and /downloads (folder of the exe files) point to /tools, the NetSec Atlas Tools page.",
+  "_note": "Permanent content redirects (identity path -> identity path, language-less). Prerender writes meta-refresh + canonical stubs at /ar, /en and legacy un-prefixed paths; the SPA redirects client-side. Phase 7 (2026-11-19): off-topic consumer content and merged short articles. Phase 8 (2026-11-19): chatgpt-vs-claude (consumer AI comparison) redirected to the professional AI-use guide. Phase 9 (2026-11-19): consumer how-to articles (cloud storage, home Wi-Fi, password recovery) redirected; the three AI articles were already reworked for enterprise IT in phase 5B and stay to the closest IT-security page. Desktop (2026-11-22): /programs (linked from the old netsecatlas-apps README) and /downloads (folder of the exe files) point to /tools, the NetSec Atlas Tools page. December 2026: wifi-vs-mobile-data-when-to-use and wifi-connection-problems-fixes were restored as professional network-admin articles after Search Console showed high impressions at those URLs for queries the previous redirect targets did not answer.",
   "redirects": {
     "/article/ios-vs-android-choosing-guide": "/article/byod-policy-security-guide",
     "/article/phone-storage-full-fixes": "/article/byod-policy-security-guide",
     "/article/mobile-buying-guide-2026": "/article/byod-policy-security-guide",
     "/article/phone-slow-performance-fixes": "/article/byod-policy-security-guide",
     "/article/smartphone-battery-longevity-guide": "/article/byod-policy-security-guide",
-    "/article/wifi-vs-mobile-data-when-to-use": "/article/vpn-basics-what-it-does",
     "/article/student-laptop-specs": "/article/bitlocker-disk-encryption-basics",
     "/article/laptop-buying-guide-2026": "/article/bitlocker-disk-encryption-basics",
     "/article/laptop-battery-health-guide": "/article/bitlocker-disk-encryption-basics",
@@ -36,7 +35,6 @@
     "/comparison/apple-watch-10-vs-galaxy-watch-7": "/comparisons",
     "/comparison/chatgpt-vs-claude": "/article/chatgpt-study-without-harm",
     "/article/how-cloud-storage-actually-works": "/article/cloud-storage-misconfiguration-risks",
-    "/article/wifi-connection-problems-fixes": "/article/wifi-6-vs-wifi-5-practical",
     "/article/forgotten-password-account-recovery": "/article/password-manager-start",
     "/tools/vlsm-subnet-calculator": "/tools/vlsm",
     "/tools/ip-range-to-cidr-wildcard": "/tools/range",

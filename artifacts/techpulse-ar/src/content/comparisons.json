@@ -2018,12 +2018,12 @@
     "id": "cmp-gen-0032",
     "slug": "ansible-vs-powershell-dsc",
     "title": {
-      "ar": "Ansible ضد PowerShell DSC",
-      "en": "Ansible or PowerShell DSC: Automating Configuration Across Your Estate"
+      "ar": "Ansible مقابل PowerShell DSC: أيهما أنسب لإدارة الإعدادات",
+      "en": "Ansible vs PowerShell DSC: Which Configuration Tool Fits Your Estate"
     },
     "excerpt": {
-      "ar": "Ansible أفضل لبيئة مختلطة (Linux + Windows + شبكات). PowerShell DSC أنسب لبيئة Windows/AD خالصة محتاجة تكامل عميق مع منظ",
-      "en": "Both tools let you describe how systems should be configured and keep them that way. Ansible works across Linux, Windows and network devices; PowerShell Desired State Configuration grew up in the Windows world."
+      "ar": "Ansible يناسب بيئة مختلطة من Linux وويندوز وأجهزة الشبكات. PowerShell DSC أنسب لبيئة ويندوز وActive Directory التي تحتاج تكاملًا أعمق مع مايكروسوفت.",
+      "en": "Ansible vs PowerShell DSC for configuration management: Ansible spans Linux, Windows and network devices; DSC fits a Windows and Active Directory estate."
     },
     "device1Name": "Ansible",
     "device2Name": "PowerShell DSC",
@@ -2820,12 +2820,12 @@
     "id": "cmp-gen-0042",
     "slug": "postman-vs-insomnia",
     "title": {
-      "ar": "Postman ضد Insomnia",
-      "en": "Postman or Insomnia: Choosing an API Client"
+      "ar": "Postman مقابل Insomnia: اختيار عميل لاختبار واجهات REST",
+      "en": "Postman vs Insomnia: Choosing a REST API Client"
     },
     "excerpt": {
-      "ar": "Postman أشمل لفريق كبير محتاج ميزات متقدمة وتعاون. Insomnia أفضل لمطوّر فردي أو فريق صغير عايز أداة خفيفة وسريعة بدون تع",
-      "en": "Two popular tools for building and testing APIs. Postman has grown into a full API platform; Insomnia stays lighter and more focused."
+      "ar": "مقارنة بين Postman وInsomnia كأداتي اختبار لواجهات REST وHTTP، للفرق الكبيرة والصغيرة، وليست مقارنة مع Docker أو Cypress أو لغات البرمجة.",
+      "en": "A comparison of Postman and Insomnia as REST and HTTP API clients — not a comparison with Docker, Cypress, or other unrelated tools."
     },
     "device1Name": "Postman",
     "device2Name": "Insomnia",
@@ -2890,8 +2890,8 @@
       }
     },
     "verdict": {
-      "ar": "Postman أشمل لفريق كبير محتاج ميزات متقدمة وتعاون. Insomnia أفضل لمطوّر فردي أو فريق صغير عايز أداة خفيفة وسريعة بدون تعقيد زيادة.",
-      "en": "Postman is the more complete option for larger teams that need automated testing, monitoring, documentation and shared workspaces. Insomnia suits individual developers and small teams who want a fast, lightweight client without the extra complexity."
+      "ar": "الصفحة تقارن أداتي Postman وInsomnia المستخدمتين لتصميم واختبار واجهات REST وHTTP، وليست مقارنة مع Docker أو Cypress أو أدوات أخرى يظهر اسم Insomnia بجانبها في نتائج البحث. Postman أشمل لفريق كبير محتاج ميزات متقدمة وتعاون. Insomnia أفضل لمطوّر فردي أو فريق صغير عايز أداة خفيفة وسريعة بدون تعقيد زيادة.",
+      "en": "This page compares the Postman and Insomnia API clients used to design and test REST and HTTP APIs, not other software that happens to be compared with the word Insomnia. Postman is the more complete option for larger teams that need automated testing, monitoring, documentation and shared workspaces. Insomnia suits individual developers and small teams who want a fast, lightweight client without the extra complexity."
     },
     "englishEdition": "independent"
   },

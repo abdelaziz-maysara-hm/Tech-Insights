@@ -2848,12 +2848,12 @@
     "id": "art-gen-0025",
     "slug": "windows-patch-management-strategy",
     "title": {
-      "ar": "استراتيجية إدارة التحديثات (Patch Management) لبيئة صغيرة",
-      "en": "Patch Management for a Small IT Team: A Strategy That Fits"
+      "ar": "تحديثات ويندوز سيرفر: ما هو الترقيع وكيف تديره لفريق صغير",
+      "en": "Windows Server Patch Management: What Patching Is and How to Do It"
     },
     "excerpt": {
-      "ar": "نظام الحلقات بالتفصيل (اختبار/إنتاج)، استثناء التحديثات الحرجة، ومقارنة أدوات حسب حجم البيئة (WSUS/SaaS/Intune).",
-      "en": "A realistic patching process for small environments: inventory, rings, timelines by severity, handling the systems you can't reboot, and proving it worked."
+      "ar": "ما معنى ترقيع السيرفر، وكيف تحدّث ويندوز سيرفر بحلقات اختبار ثم إنتاج، مع جدولة حسب الخطورة وإثبات أن التحديث اتطبّق فعلًا.",
+      "en": "What server patching is, how to patch Windows Server in test then production rings, set timelines by severity, and prove the update actually landed."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -4744,12 +4744,12 @@
     "id": "art-gen-0076",
     "slug": "security-awareness-training-metrics",
     "title": {
-      "ar": "قياس فعالية تدريب الوعي الأمني: مقاييس أهم من نسبة النقر",
-      "en": "Measuring Security Awareness: Metrics That Show Real Behaviour Change"
+      "ar": "كيف تقيس فعالية تدريب الوعي الأمني: أبعد من نسبة النقر",
+      "en": "How to Measure Security Awareness Training: Metrics Beyond Click Rates"
     },
     "excerpt": {
-      "ar": "نسبة اللي وقعوا في محاكاة التصيد مؤشر واحد بس، وممكن يضلّلك لو اعتمدت عليه بس.",
-      "en": "Why completion rates and click rates alone mislead, the behavioural and operational metrics that tell you whether training is working."
+      "ar": "نسبة إكمال الدورة ونسبة النقر على تصيّد محاكى وحدها تضلل. المقاييس السلوكية والتشغيلية التي تبين إذا كان التدريب يغيّر التصرف فعلًا.",
+      "en": "Completion and phish-click rates alone mislead. The behavioural and operational metrics that show whether awareness training is changing what people do."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",
@@ -6059,12 +6059,12 @@
     "id": "art-gen-0125",
     "slug": "printer-not-working-fixes",
     "title": {
-      "ar": "أعطال الطباعة في الشركات: Spooler والتعريفات والطابعات الشبكية",
-      "en": "Fix Office Printing: Spooler, Drivers, Networks and PrintNightmare"
+      "ar": "الطابعة لا تطبع: إصلاح Spooler والطابعات الشبكية في ويندوز",
+      "en": "Printer Not Printing: Fix the Windows Spooler and Network Printers"
     },
     "excerpt": {
-      "ar": "منهج لمحترفي الدعم: تحديد نطاق العطل، خدمة Print Spooler، الطابعات الشبكية، سياسات Point and Print بعد PrintNightmare، وتعطيل الخدمة حيث لا حاجة لها.",
-      "en": "A support-desk method for office printing problems that also closes security gaps: spooler fixes, network printers, Point and Print after PrintNightmare."
+      "ar": "لو الطابعة لا تطبع، ابدأ من خدمة Spooler والتعريف والطابعة الشبكية، ثم تجميع الطابعات (pooling) عند الحاجة، مع سياسات Point and Print بعد PrintNightmare.",
+      "en": "When a Windows printer will not print, start with the spooler, drivers and network path, then printer pooling and Point and Print after PrintNightmare."
     },
     "categoryId": "windows",
     "subcategoryId": "guides-tips",
@@ -6104,6 +6104,96 @@
       "windows-server"
     ],
     "technicalStatus": "needs-review",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-gen-0110",
+    "slug": "wifi-vs-mobile-data-when-to-use",
+    "title": {
+      "ar": "Wi-Fi مقابل بيانات الموبايل في الشغل: السرعة والأمان ومتى تستخدم كل واحدة",
+      "en": "Wi-Fi vs Mobile Data at Work: Speed, Security and When to Tether"
+    },
+    "excerpt": {
+      "ar": "امتى تستخدم شبكة الشركة أو المنزل، وامتى بيانات الموبايل أأمن على الشبكات العامة، مع سياسة VPN والبطارية والتكلفة في الشغل.",
+      "en": "When office or home Wi-Fi is the right default, when cellular is safer than a public hotspot, and how VPN, battery and policy change the choice at work."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "network-security",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": "https://i.pravatar.cc/150?img=11"
+    },
+    "date": "2026-05-08",
+    "readTime": 6,
+    "heroImage": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "wifi",
+      "mobile-data",
+      "vpn",
+      "troubleshooting"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "cybersecurity",
+      "networking"
+    ],
+    "topicIds": [
+      "routing-switching",
+      "wireless"
+    ],
+    "contentType": "guide",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-gen-0120",
+    "slug": "wifi-connection-problems-fixes",
+    "title": {
+      "ar": "مشاكل الواي فاي: تشخيص الاتصال والمصادقة وويندوز خطوة بخطوة",
+      "en": "Wi-Fi Connection Problems: Diagnose Signal, DHCP, DNS and 802.1X"
+    },
+    "excerpt": {
+      "ar": "إذا الواي فاي متصل ومفيش نت، ابدأ من DHCP وDNS والمصادقة 802.1X وسجلات ويندوز قبل ما تعيد تشغيل الراوتر بدون سبب.",
+      "en": "Scope a Wi-Fi failure before you reboot the access point: DHCP and DNS once associated, 802.1X certificate issues, radios and bands, and Windows checks."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "network-security",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-07-14",
+    "readTime": 7,
+    "heroImage": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "wifi",
+      "troubleshooting",
+      "dhcp",
+      "windows"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "networking"
+    ],
+    "topicIds": [
+      "wireless"
+    ],
+    "contentType": "troubleshooting",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
     "englishEdition": "independent"
   }
 ]

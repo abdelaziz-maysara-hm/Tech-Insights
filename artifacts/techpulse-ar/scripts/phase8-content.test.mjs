@@ -42,7 +42,7 @@ test('25 planned articles (13 Phase 8 + 12 Phase 9 batch) are published, dated, 
 });
 
 test('independent English editions are flagged separately, never as human-reviewed', () => {
-  const independent = new Set([...NEW, ...ENGLISH, 'printer-not-working-fixes', 'exploited-vulnerabilities-roundup-august-2026']);
+  const independent = new Set([...NEW, ...ENGLISH, 'printer-not-working-fixes', 'exploited-vulnerabilities-roundup-august-2026', 'wifi-vs-mobile-data-when-to-use', 'wifi-connection-problems-fixes']);
   for (const a of articles) {
     assert.notEqual(a.translationStatus, 'reviewed', `${a.slug}: only a human may mark a translation reviewed`);
     if (independent.has(a.slug)) assert.equal(a.englishEdition, 'independent', a.slug);
@@ -71,9 +71,13 @@ test('repurposed and redirected off-audience items', () => {
   // Phase 9: consumer how-to articles redirected to the closest IT-security page.
   const phase9 = {
     'how-cloud-storage-actually-works': 'cloud-storage-misconfiguration-risks',
-    'wifi-connection-problems-fixes': 'wifi-6-vs-wifi-5-practical',
     'forgotten-password-account-recovery': 'password-manager-start',
   };
+  // wifi-connection-problems-fixes was restored as a professional troubleshooting article (Search Console, Dec 2026).
+  assert.ok(slugs.has('wifi-connection-problems-fixes'));
+  assert.ok(slugs.has('wifi-vs-mobile-data-when-to-use'));
+  assert.equal(redirects['/article/wifi-connection-problems-fixes'], undefined);
+  assert.equal(redirects['/article/wifi-vs-mobile-data-when-to-use'], undefined);
   for (const [from, to] of Object.entries(phase9)) {
     assert.equal(redirects[`/article/${from}`], `/article/${to}`);
     assert.ok(!slugs.has(from), from);
