@@ -1,6 +1,6 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 1 ديسمبر 2026، 9:40 صباحًا (توقيت القاهرة، UTC+2).  
+آخر تحديث: 1 ديسمبر 2026، 8:24 مساءً (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
@@ -25,11 +25,11 @@ Started: 30 November 2026, 3:55am (Africa/Cairo, UTC+2).
 
 **قيود سارية / Constraints**
 
-- عمل المقالات **لم يعد موقوفًا** لتحسين المقالات الحالية (عناوين، وصف، FAQ، ربط داخلي، حداثة). المقالات الجديدة ما زالت تحتاج طلبًا صريحًا. Article work on existing pages is unpaused; new articles still need an explicit ask.
+- عمل المقالات **لم يعد موقوفًا** لتحسين المقالات الحالية (عناوين، وصف، FAQ، ربط داخلي، حداثة). نُشر بموافقة صريحة في 1 ديسمبر 2026 مقال `free-windows-pdf-editor` ومقارنة `postman-vs-cypress`. أي مقال جديد بعدهما ما زال يحتاج طلبًا صريحًا. Article work on existing pages is unpaused. The two approved 1 December guides are published; further new articles still need an explicit ask.
 - لا تُعاد بناء أدوات المتصفح/الويب؛ المالك لديه [adawaty.tools](https://adawaty.tools).
 - مستودع netsecatlas-apps يُترك كما هو، بدون أرشفة.
 - يُترك stash صفحة `/programs` غير المكتملة كما هو.
-- Search Console مربوط على `sc-domain:netsecatlas.com`. لا تُخترع أرقام: الدفعة الحالية استخدمت بيانات حقيقية لآخر 3 أشهر (18 نقرة / 3122 ظهورًا) وآخر 28 يومًا. أُعيد نشر مقالي الواي فاي ذوي الظهور العالي على نفس عناوينهما بعد أن كان التحويل يذهب لصفحات لا تجيب الاستعلام، وحُسّنت عناوين ووصف وصفحات FAQ لصفحات في مسافة الضرب. المقالات الجديدة ما زالت تحتاج طلبًا صريحًا.
+- Search Console مربوط على `sc-domain:netsecatlas.com`. لا تُخترع أرقام: دفعة الصباح استخدمت بيانات حقيقية لآخر 3 أشهر (18 نقرة / 3122 ظهورًا) وآخر 28 يومًا. أُعيد نشر مقالي الواي فاي ذوي الظهور العالي، وحُسّنت عناوين وFAQ لصفحات في مسافة الضرب. في المساء: stubs للشرطة المائلة، وإصلاح Breadcrumb JSON-LD، وتقديم `video-sitemap.xml` (164 مدخلًا، 0 أخطاء)، ومقال PDF ومقارنة Postman/Cypress بعد طلب صريح. أي مقال جديد إضافي ما زال يحتاج طلبًا صريحًا. بعد النشر الحي تُعاد تقديم `sitemap.xml`.
 - التحميل يبدأ مباشرة من الموقع (`https://netsecatlas.com/downloads/...`) ولا يفتح GitHub. الملف حقيقي (Content-Type ليس HTML، ويفضَّل `attachment` / `octet-stream`)، لا 200 ناعم لصفحة `/tools`.
 - لا تُخترع مواصفات أو ميزات. النص العربي والإنجليزي يُكتبان بشكل مستقل من سلوك البرنامج وREADME/واجهة المستخدم، وليسا ترجمة لبعضهما. بلا أسلوب تخويف أو استعجال (مثل «remove.bg يُغلق»).
 - لا تُخترع أرقام قياس. لا تُلتزم ملفات zip في مستودع git.

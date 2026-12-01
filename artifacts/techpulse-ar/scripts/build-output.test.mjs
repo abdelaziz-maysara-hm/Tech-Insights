@@ -109,9 +109,13 @@ function canonicalHref(html) {
 
 test('search pages exist in both languages and are noindex', () => {
   for (const lang of ['ar', 'en']) {
-    const html = read(`${lang}/search/index.html`);
+    const html = read(`${lang}/search.html`);
     assert.match(robotsContent(html), /noindex/);
     assert.ok(!isRedirectStub(html));
+    const stub = read(`${lang}/search/index.html`);
+    assert.ok(isRedirectStub(stub));
+    assert.match(robotsContent(stub), /noindex/);
+    assert.equal(canonicalHref(stub), `https://netsecatlas.com/${lang}/search`);
   }
 });
 
@@ -149,5 +153,41 @@ test('every sitemap URL is a 200 indexable prerendered page, not a redirect or n
     assert.ok(!isRedirectStub(html), `sitemap lists a redirect-only URL: ${url}`);
     assert.ok(!/\bnoindex\b/.test(robotsContent(html)), `sitemap lists a noindex URL: ${url}`);
     assert.match(html, /<meta name="robots" content="index, follow" \/>/);
+  }
+});
+
+test('trailing-slash variants are lightweight redirect stubs to the canonical URL', () => {
+  const xml = read('sitemap.xml');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const url of urls) {
+    const { pathname } = new URL(url);
+    if (pathname === '/ar/' || pathname === '/en/') {
+      const html = read(`${pathname.slice(1)}index.html`);
+      assert.ok(!isRedirectStub(html), `${pathname} should stay a full page`);
+      assert.ok(textOf(html).length > 150, pathname);
+      continue;
+    }
+    const slashFile = `${pathname.slice(1)}/index.html`;
+    assert.ok(existsSync(join(dist, slashFile)), `missing slash stub for ${url}`);
+    const html = read(slashFile);
+    assert.ok(isRedirectStub(html), slashFile);
+    assert.match(robotsContent(html), /noindex/);
+    assert.equal(canonicalHref(html), url);
+    assert.ok(!/data-hydrate="app"/.test(html), slashFile);
+    assert.match(html, new RegExp(`url=${pathname.replace(/[.?]/g, '\\$&')}`));
+  }
+});
+
+test('indexable pages emit BreadcrumbList items with names and @id objects', () => {
+  const html = read('en/article/2fa-practical-guide.html');
+  const m = html.match(/<script type="application\/ld\+json" id="jsonld-breadcrumbs">([\s\S]*?)<\/script>/);
+  assert.ok(m);
+  const data = JSON.parse(m[1]);
+  assert.ok(data.itemListElement.length > 1);
+  for (const item of data.itemListElement) {
+    assert.ok(String(item.name || '').trim(), `empty breadcrumb name in ${item.position}`);
+    assert.equal(typeof item.item, 'object');
+    assert.ok(item.item['@id']);
+    assert.equal(item.item.name, item.name);
   }
 });

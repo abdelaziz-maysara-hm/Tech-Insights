@@ -6195,5 +6195,48 @@
     "technicalStatus": "needs-review",
     "translationStatus": "unreviewed",
     "englishEdition": "independent"
+  },
+  {
+    "id": "art-gen-0126",
+    "slug": "free-windows-pdf-editor",
+    "title": {
+      "ar": "محرر PDF مجاني لويندوز: تعديل ودمج ونماذج وتوقيع",
+      "en": "Free PDF editor for Windows: edit, merge, forms, signatures"
+    },
+    "excerpt": {
+      "ar": "كيف تعدّل ملفات PDF على ويندوز بدون اشتراك: تصحيح النص، الدمج والتقسيم، تعبئة النماذج، ووضع صورة توقيع، مع حدود ورق 0.6.0 كما هي.",
+      "en": "A practical guide to editing PDFs on Windows for free: text, merge and split, forms, and image signatures, with an honest look at Waraq PDF 0.6.0."
+    },
+    "categoryId": "windows",
+    "subcategoryId": "guides-tips",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-01",
+    "readTime": 9,
+    "heroImage": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "pdf",
+      "windows",
+      "pdf-editor",
+      "waraq",
+      "guide"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "infrastructure"
+    ],
+    "topicIds": [],
+    "contentType": "how-to",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "current",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
   }
 ]

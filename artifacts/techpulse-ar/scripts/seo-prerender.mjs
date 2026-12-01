@@ -305,16 +305,22 @@ export function injectSeoIntoShell(shellHtml, seo, extras = {}) {
     tags.push(`<meta property="article:modified_time" content="${escapeAttr(modified)}" />`);
   }
   if (Array.isArray(extras.breadcrumbs) && extras.breadcrumbs.length > 1) {
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: extras.breadcrumbs.map(([name, url], index) => {
-        const item = { '@type': 'ListItem', position: index + 1, name };
-        if (url) item.item = url;
-        return item;
-      }),
-    };
-    tags.push(`<script type="application/ld+json" id="jsonld-breadcrumbs">${safeJsonLd(jsonLd)}</script>`);
+    const items = [];
+    for (const [name, url] of extras.breadcrumbs) {
+      const label = String(name || '').trim();
+      if (!label) continue;
+      const entry = { '@type': 'ListItem', position: items.length + 1, name: label };
+      if (url) entry.item = { '@id': url, name: label };
+      items.push(entry);
+    }
+    if (items.length > 1) {
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items,
+      };
+      tags.push(`<script type="application/ld+json" id="jsonld-breadcrumbs">${safeJsonLd(jsonLd)}</script>`);
+    }
   }
   for (const [id, data] of extras.jsonLd || []) {
     if (data) tags.push(`<script type="application/ld+json" id="${escapeAttr(id)}">${safeJsonLd(data)}</script>`);
@@ -533,8 +539,9 @@ export function buildRouteExtras(pathname, seo, indexes) {
 /**
  * GitHub Pages answers /x/y with a 301 to /x/y/ when only x/y/index.html
  * exists, but serves x/y.html directly with HTTP 200. Canonical and sitemap
- * URLs have no trailing slash, so also write <route>.html. Language roots
- * (/ar/, /en/) keep their trailing-slash canonical and are skipped.
+ * URLs have no trailing slash (except language roots /ar/ and /en/). Write
+ * the full page at <route>.html. Language roots keep trailing-slash
+ * canonicals and are skipped here.
  */
 export function writeExtensionlessTwin(distPublic, relativeDir, html) {
   if (!relativeDir || /^(ar|en)$/.test(relativeDir)) return false;
@@ -546,6 +553,58 @@ export function writeExtensionlessTwin(distPublic, relativeDir, html) {
   mkdirSync(dirname(twin), { recursive: true });
   writeFileSync(twin, html, 'utf8');
   return true;
+}
+
+/**
+ * Lightweight stub for the trailing-slash URL (/route/). GitHub Pages cannot
+ * send a server 301, so this uses a meta refresh, a canonical to the
+ * no-slash URL, noindex, and a JS location.replace — not a second full copy.
+ */
+export function slashVariantRedirectHtml(canonicalPath) {
+  const target = escapeAttr(canonicalPath);
+  const abs = escapeAttr(`${SITE.url}${canonicalPath}`);
+  const lang = canonicalPath === '/en' || canonicalPath.startsWith('/en/') ? 'en' : 'ar';
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  return `<!DOCTYPE html>
+<html lang="${lang}" dir="${dir}">
+<head>
+<meta charset="UTF-8" />
+<title>NetSec Atlas</title>
+<link rel="canonical" href="${abs}" />
+<meta name="robots" content="noindex, follow" />
+<meta http-equiv="refresh" content="0; url=${target}" />
+<script>location.replace(${JSON.stringify(canonicalPath).replaceAll('<', '\u003c')} + location.search + location.hash);</script>
+</head>
+<body><p><a href="${target}">${abs}</a></p></body>
+</html>
+`;
+}
+
+export function writeSlashRedirectStub(distPublic, relativeDir) {
+  if (!relativeDir || /^(ar|en)$/.test(relativeDir)) return false;
+  const indexPath = resolveRouteIndexPath(distPublic, relativeDir);
+  if (!indexPath) return false;
+  const base = resolve(distPublic);
+  if (!resolve(indexPath).startsWith(`${base}/`)) return false;
+  mkdirSync(dirname(indexPath), { recursive: true });
+  writeFileSync(indexPath, slashVariantRedirectHtml(`/${relativeDir}`), 'utf8');
+  return true;
+}
+
+/** Full HTML at the canonical file, slash stub at index.html (roots unchanged). */
+export function writeCanonicalPage(distPublic, relativeDir, html) {
+  if (!relativeDir || /^(ar|en)$/.test(relativeDir)) {
+    const outPath = relativeDir
+      ? resolveRouteIndexPath(distPublic, relativeDir)
+      : join(distPublic, 'index.html');
+    if (!outPath) return false;
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, html, 'utf8');
+    return true;
+  }
+  const twinOk = writeExtensionlessTwin(distPublic, relativeDir, html);
+  const stubOk = writeSlashRedirectStub(distPublic, relativeDir);
+  return twinOk && stubOk;
 }
 
 /** Tiny HTML page that forwards an un-prefixed legacy URL to its /ar/ canonical. */
@@ -668,8 +727,7 @@ export async function prerenderSeoRoutes({ distPublic, sitemapXml, shellHtml, in
       continue;
     }
     mkdirSync(dirname(outPath), { recursive: true });
-    writeFileSync(outPath, html, 'utf8');
-    writeExtensionlessTwin(distPublic, relativeDir, html);
+    writeCanonicalPage(distPublic, relativeDir, html);
     result.written += 1;
     result.routes.push({ path: relativeDir || '', source: seo.source, canonical: seo.canonical });
     if (seo.source === 'fallback') result.withFallbackMeta += 1;
@@ -705,12 +763,7 @@ async function writeNoindexPage({ distPublic, shellHtml, indexes, renderBody, pa
     /<meta\s+name=["']robots["'][^>]*>/i,
     '<meta name="robots" content="noindex, follow" />',
   );
-  const out = relativeDir
-    ? join(distPublic, ...relativeDir.split('/'), 'index.html')
-    : join(distPublic, 'index.html');
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, html, 'utf8');
-  if (relativeDir) writeExtensionlessTwin(distPublic, relativeDir, html);
+  writeCanonicalPage(distPublic, relativeDir, html);
   return html;
 }
 

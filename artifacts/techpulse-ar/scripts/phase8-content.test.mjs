@@ -42,7 +42,7 @@ test('25 planned articles (13 Phase 8 + 12 Phase 9 batch) are published, dated, 
 });
 
 test('independent English editions are flagged separately, never as human-reviewed', () => {
-  const independent = new Set([...NEW, ...ENGLISH, 'printer-not-working-fixes', 'exploited-vulnerabilities-roundup-august-2026', 'wifi-vs-mobile-data-when-to-use', 'wifi-connection-problems-fixes']);
+  const independent = new Set([...NEW, ...ENGLISH, 'printer-not-working-fixes', 'exploited-vulnerabilities-roundup-august-2026', 'wifi-vs-mobile-data-when-to-use', 'wifi-connection-problems-fixes', 'free-windows-pdf-editor']);
   for (const a of articles) {
     assert.notEqual(a.translationStatus, 'reviewed', `${a.slug}: only a human may mark a translation reviewed`);
     if (independent.has(a.slug)) assert.equal(a.englishEdition, 'independent', a.slug);
@@ -114,7 +114,7 @@ test('dist: per-article body files, default OG image, CNAME', { skip: !existsSyn
   }
   assert.ok(existsSync(`${dist}og-default.png`));
   assert.equal(readFileSync(`${dist}CNAME`, 'utf8').trim(), 'netsecatlas.com');
-  const hub = readFileSync(`${dist}en/articles/index.html`, 'utf8');
+  const hub = readFileSync(`${dist}en/articles.html`, 'utf8');
   assert.match(hub, /property="og:image" content="https:\/\/netsecatlas\.com\/og-default\.png"/);
   for (const slug of NEW) assert.ok(existsSync(`${dist}en/article/${slug}/index.html`), slug);
   const assets = readdirSync(`${dist}assets`);
