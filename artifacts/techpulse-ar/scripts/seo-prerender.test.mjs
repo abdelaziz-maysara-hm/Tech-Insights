@@ -208,16 +208,27 @@ test('prerenderSeoRoutes writes all sitemap paths and keeps unknown out', async 
     assert.equal(result.rejected.length, 1);
     assert.ok(existsSync(join(distPublic, 'ar', 'index.html')));
     assert.ok(existsSync(join(distPublic, 'en', 'index.html')));
+    assert.ok(existsSync(join(distPublic, 'ar', 'articles.html')));
     assert.ok(existsSync(join(distPublic, 'ar', 'articles', 'index.html')));
+    assert.ok(existsSync(join(distPublic, 'ar', 'article', 'sample-article.html')));
     assert.ok(existsSync(join(distPublic, 'ar', 'article', 'sample-article', 'index.html')));
     const articleHtml = readFileSync(
-      join(distPublic, 'ar', 'article', 'sample-article', 'index.html'),
+      join(distPublic, 'ar', 'article', 'sample-article.html'),
       'utf8',
     );
     assert.ok(articleHtml.includes('عنوان عربي'));
     assert.ok(articleHtml.includes('application/ld+json'));
     assert.ok(!articleHtml.includes('data-hydrate="app"'), 'unit tests omit renderBody and must stay on the static body');
     assert.ok(!articleHtml.includes('__NSS_DATA__'));
+    const slashStub = readFileSync(
+      join(distPublic, 'ar', 'article', 'sample-article', 'index.html'),
+      'utf8',
+    );
+    assert.match(slashStub, /http-equiv="refresh"/);
+    assert.match(slashStub, /url=\/ar\/article\/sample-article/);
+    assert.match(slashStub, /rel="canonical" href="https:\/\/netsecatlas\.com\/ar\/article\/sample-article"/);
+    assert.match(slashStub, /name="robots" content="noindex, follow"/);
+    assert.ok(!slashStub.includes('عنوان عربي'));
     assert.ok(!existsSync(join(distPublic, 'unknown', 'index.html')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -365,4 +376,41 @@ test('injectSeoIntoShell emits FAQPage JSON-LD when extras include it, and omits
     datePublished: '2024-01-15',
   });
   assert.doesNotMatch(without, /id="jsonld-faq"/);
+});
+
+test('BreadcrumbList items use an object item with @id and name, and skip blank names', () => {
+  const seo = {
+    lang: 'en',
+    dir: 'ltr',
+    title: 'English Title',
+    description: 'English description that is long enough for quality checks.',
+    canonical: 'https://netsecatlas.com/en/article/sample-article',
+    robots: 'index, follow',
+    image: 'https://cdn.example/img.jpg',
+    type: 'article',
+    alternates: [],
+    source: 'article',
+  };
+  const html = injectSeoIntoShell(shell, seo, {
+    breadcrumbs: [
+      ['Home', 'https://netsecatlas.com/en/'],
+      ['  ', 'https://netsecatlas.com/en/articles'],
+      ['English Title', 'https://netsecatlas.com/en/article/sample-article'],
+    ],
+  });
+  const m = html.match(/<script type="application\/ld\+json" id="jsonld-breadcrumbs">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'missing breadcrumb JSON-LD');
+  const data = JSON.parse(m[1]);
+  assert.equal(data['@type'], 'BreadcrumbList');
+  assert.equal(data.itemListElement.length, 2);
+  assert.equal(data.itemListElement[0].position, 1);
+  assert.equal(data.itemListElement[0].name, 'Home');
+  assert.deepEqual(data.itemListElement[0].item, {
+    '@id': 'https://netsecatlas.com/en/',
+    name: 'Home',
+  });
+  assert.equal(data.itemListElement[1].position, 2);
+  assert.equal(data.itemListElement[1].name, 'English Title');
+  assert.equal(data.itemListElement[1].item['@id'], 'https://netsecatlas.com/en/article/sample-article');
+  assert.ok(!JSON.stringify(data).includes('Unnamed'));
 });

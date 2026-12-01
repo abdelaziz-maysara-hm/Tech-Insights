@@ -2890,8 +2890,8 @@
       }
     },
     "verdict": {
-      "ar": "الصفحة تقارن أداتي Postman وInsomnia المستخدمتين لتصميم واختبار واجهات REST وHTTP، وليست مقارنة مع Docker أو Cypress أو أدوات أخرى يظهر اسم Insomnia بجانبها في نتائج البحث. Postman أشمل لفريق كبير محتاج ميزات متقدمة وتعاون. Insomnia أفضل لمطوّر فردي أو فريق صغير عايز أداة خفيفة وسريعة بدون تعقيد زيادة.",
-      "en": "This page compares the Postman and Insomnia API clients used to design and test REST and HTTP APIs, not other software that happens to be compared with the word Insomnia. Postman is the more complete option for larger teams that need automated testing, monitoring, documentation and shared workspaces. Insomnia suits individual developers and small teams who want a fast, lightweight client without the extra complexity."
+      "ar": "الصفحة تقارن أداتي Postman وInsomnia المستخدمتين لتصميم واختبار واجهات REST وHTTP، وليست مقارنة مع Docker أو Cypress أو أدوات أخرى يظهر اسم Insomnia بجانبها في نتائج البحث. Postman أشمل لفريق كبير محتاج ميزات متقدمة وتعاون. Insomnia أفضل لمطوّر فردي أو فريق صغير عايز أداة خفيفة وسريعة بدون تعقيد زيادة. لو بتدور على الفرق بين عميل الواجهات البرمجية وبين اختبار واجهة المتصفح من طرف إلى طرف، راجع [Postman مقابل Cypress](/comparison/postman-vs-cypress).",
+      "en": "This page compares the Postman and Insomnia API clients used to design and test REST and HTTP APIs, not other software that happens to be compared with the word Insomnia. Postman is the more complete option for larger teams that need automated testing, monitoring, documentation and shared workspaces. Insomnia suits individual developers and small teams who want a fast, lightweight client without the extra complexity. If you are choosing between an API client and end-to-end browser tests, see [Postman vs Cypress](/comparison/postman-vs-cypress)."
     },
     "englishEdition": "independent"
   },
@@ -5497,6 +5497,85 @@
     "verdict": {
       "ar": "Auth0 أقوى وأكثر مرونة لمؤسسة محتاجة تدفقات مصادقة معقدة ومخصصة. Firebase Authentication أسرع وأرخص لتطبيق موبايل أو ويب بسيط محتاج مصادقة جاهزة وسريعة.",
       "en": "Auth0 is the stronger choice for businesses that need complex, customised authentication flows and enterprise identity features. Firebase Authentication is faster and cheaper for simple web and mobile apps that need sign-in working quickly."
+    },
+    "englishEdition": "independent"
+  },
+  {
+    "id": "cmp-gen-0076",
+    "slug": "postman-vs-cypress",
+    "title": {
+      "ar": "Postman مقابل Cypress: عميل واجهات برمجية أم اختبار للمتصفح؟",
+      "en": "Postman vs Cypress: an API client or end-to-end browser tests?"
+    },
+    "excerpt": {
+      "ar": "Postman أداة لإرسال واختبار طلبات HTTP. Cypress أداة لاختبار واجهة المتصفح من طرف إلى طرف. الهدفان مختلفان، ولا تغني إحدى الأداتين عن الأخرى.",
+      "en": "Postman is an API client for HTTP requests. Cypress runs end-to-end tests in a real browser. The two jobs differ, and neither tool replaces the other."
+    },
+    "device1Name": "Postman",
+    "device2Name": "Cypress",
+    "device1Image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=400&h=500&q=80",
+    "device2Image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&h=500&q=80",
+    "date": "2026-12-01",
+    "categoryId": "comparisons",
+    "subcategoryId": "software-services",
+    "heroImage": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&h=450&q=80",
+    "overallWinner": 0,
+    "specs": {
+      "spec1": {
+        "label": {
+          "ar": "الغرض الأساسي",
+          "en": "Primary purpose"
+        },
+        "device1Value": {
+          "ar": "عميل لاختبار وتصميم واجهات HTTP وREST: إرسال الطلبات وفحص الردود وتنظيمها في مجموعات",
+          "en": "An HTTP and REST API client: send requests, inspect responses, and organize them in collections"
+        },
+        "device2Value": {
+          "ar": "أداة لاختبار واجهة المستخدم في متصفح حقيقي من طرف إلى طرف: فتح الصفحات والنقر والتحقق من الصفحة",
+          "en": "An end-to-end browser testing tool: visit pages, click through the UI, and assert on what the page shows"
+        },
+        "device1Score": 9,
+        "device2Score": 9,
+        "winner": 0
+      },
+      "spec2": {
+        "label": {
+          "ar": "طريقة العمل اليومية",
+          "en": "How you work with it"
+        },
+        "device1Value": {
+          "ar": "تبني طلبات HTTP وتحفظها في مجموعات، وتفحص رمز الحالة والجسم والترويسات",
+          "en": "You build HTTP requests, save them in collections, and inspect status codes, bodies, and headers"
+        },
+        "device2Value": {
+          "ar": "تكتب اختبارات تفتح متصفحًا وتتفاعل مع الواجهة كما يفعل المستخدم، ثم تتحقق من النتيجة",
+          "en": "You write tests that open a browser, interact with the interface the way a user would, and check the result"
+        },
+        "device1Score": 9,
+        "device2Score": 9,
+        "winner": 0
+      },
+      "spec3": {
+        "label": {
+          "ar": "ما لا تغطيه كل أداة",
+          "en": "What each tool is not"
+        },
+        "device1Value": {
+          "ar": "ليس مشغّل اختبار لواجهة المتصفح؛ لا ينقر عبر صفحات الويب كما يفعل Cypress",
+          "en": "Not a browser end-to-end runner; it does not click through a web UI the way Cypress does"
+        },
+        "device2Value": {
+          "ar": "قد يرسل طلبات HTTP داخل الاختبار، لكنه ليس مساحة عمل كاملة لعميل واجهات مثل المجموعات والمراقبة وتوثيق الواجهة في Postman",
+          "en": "It can send HTTP requests from inside a test, but it is not a full API-client workspace with collections, monitors, and API docs in the Postman sense"
+        },
+        "device1Score": 8,
+        "device2Score": 8,
+        "winner": 0
+      }
+    },
+    "verdict": {
+      "ar": "المقارنة هنا بين أداتين لغرضين مختلفين، وليست اختيارًا بين بديلين لنفس المهمة. Postman يناسب بناء طلبات HTTP واختبار الواجهات البرمجية وتنظيمها. Cypress يناسب اختبار ما يراه المستخدم في المتصفح خطوة بخطوة. إن كنت تقارن عملاء واجهات REST معًا، راجع [Postman مقابل Insomnia](/comparison/postman-vs-insomnia).",
+      "en": "This is a comparison of two tools built for different jobs, not two substitutes for the same task. Choose Postman when the work is sending HTTP requests and testing an API. Choose Cypress when the work is driving a real browser and checking the interface a person would see. For a comparison of two REST API clients, see [Postman vs Insomnia](/comparison/postman-vs-insomnia)."
     },
     "englishEdition": "independent"
   }

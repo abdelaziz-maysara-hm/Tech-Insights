@@ -1,5 +1,18 @@
 # Changelog
 
+## 1 December 2026 (Cairo, ≈ 20:24): Trailing-slash stubs, breadcrumb JSON-LD, two new guides
+
+Approved follow-up after the Search Console pass (existing-article work stayed in the earlier 1 December entry).
+
+- Canonical URLs stay without a trailing slash except the language roots `/ar/` and `/en/`. GitHub Pages cannot send a server 301, so the trailing-slash variant `/path/` is now a lightweight stub (`canonical` to the no-slash URL, `noindex, follow`, meta refresh, and `location.replace`) instead of a second full HTML copy. The full prerendered page lives at `path.html`. Language roots are unchanged.
+- BreadcrumbList JSON-LD now emits `item` as `{ "@id": url, name }` and skips blank names, so list items are not unnamed.
+- New independent AR/EN article `free-windows-pdf-editor`: a practical Windows PDF-editing guide (text, merge/split, forms, image signatures). Waraq PDF is described from the real v0.6.0 feature set and limits only (reflow stays in the original box, no cryptographic signatures, unsigned exe / SmartScreen, whiteout vs redaction, CropBox). Links to `/tools/waraq-pdf` and `https://netsecatlas.com/downloads/WaraqPDF.exe`. Other free Windows options (Microsoft Print to PDF, Edge as a viewer) are mentioned factually, without invented claims.
+- New independent AR/EN comparison `postman-vs-cypress`: API client vs end-to-end browser testing; `overallWinner` is 0 because they are not substitutes. Cross-linked with `postman-vs-insomnia` (and the Insomnia verdict now points here).
+- `https://netsecatlas.com/video-sitemap.xml` was submitted in Search Console on 1 December 2026, 18:16:21 UTC (8:16pm Cairo). Google downloaded it at 18:16:24 UTC: 164 web + 164 video URLs, 0 errors, 0 warnings. `sitemap.xml` will be resubmitted after the Pages deploy is live.
+
+Local build: 792 sitemap URLs (396+396), qualityFails=0, internal-link CI 0 orphans / depth ≤3, all required post-build tests passed (build-output including slash-stub and breadcrumb assertions, phase7, phase8, seo-prerender, hydration).
+
+
 ## 1 December 2026 (Cairo, ≈ 09:40): Search Console-backed article CTR and restored Wi-Fi URLs
 
 Google Search Console is connected (`sc-domain:netsecatlas.com`). Last 3 months (2026-09-01 to 2026-11-30, dataState=all): 18 clicks, 3,122 impressions, 0.58% CTR, average position 29.5. Last 28 days: 5 clicks, 2,234 impressions, 0.22% CTR, average position 37.7. Arabic pages earned 16 of the 18 clicks (1.39% CTR); English pages had more impressions (2,000) and a 0.10% CTR. Egypt led clicks (3 from 303 impressions at position 6.6). No Waraq PDF, Atlas BG Remover or `/downloads/` URL had Search Console impressions yet; Google does not know `/ar/tools/waraq-pdf`. The submitted sitemap was last sent on 30 August 2026 with 622 URLs (the live map is larger) and had 0 errors.

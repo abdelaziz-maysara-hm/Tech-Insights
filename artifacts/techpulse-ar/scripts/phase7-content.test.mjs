@@ -109,11 +109,11 @@ test('on-page SEO: unique titles/excerpts and no repetitive "complete guide" tit
 test('dist: video pages, playlists, video sitemap and redirect stubs', { skip: !existsSync(dist) }, () => {
   const read = (rel) => readFileSync(join(dist, rel), 'utf8');
   const v = videos[0];
-  const videoHtml = read(`ar/video/${v.slug}/index.html`);
+  const videoHtml = read(`ar/video/${v.slug}.html`);
   assert.match(videoHtml, /"@type":"VideoObject"/);
   assert.match(videoHtml, new RegExp(`i\\.ytimg\\.com/vi/${v.youtubeId}/`));
   assert.doesNotMatch(videoHtml, /<iframe[^>]+youtube\.com\/embed/);
-  const playlistHtml = read(`en/videos/${playlists[0].slug}/index.html`);
+  const playlistHtml = read(`en/videos/${playlists[0].slug}.html`);
   assert.match(playlistHtml, /"@type":"ItemList"/);
   const sitemap = read('video-sitemap.xml');
   assert.equal((sitemap.match(/<video:video>/g) || []).length, videos.length * 2);
@@ -135,6 +135,11 @@ test('internal links in article bodies resolve to live content', () => {
       for (const tool of cat.tools || []) if (tool.id) tools.add(tool.id);
     }
   } catch { /* optional during early fixtures */ }
+  try {
+    for (const program of readJson('../src/content/standalone-programs.json').programs || []) {
+      if (program.id) tools.add(program.id);
+    }
+  } catch { /* optional */ }
   const toolRedirects = readJson('../src/config/content-redirects.json').redirects || {};
   const broken = [];
   for (const a of articles) {
