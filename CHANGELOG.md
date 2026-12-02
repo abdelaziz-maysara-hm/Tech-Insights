@@ -1,5 +1,18 @@
 # Changelog
 
+## 2 December 2026 (Cairo): NetSec Atlas Tools 2.3.0 (desktop)
+
+Owner request (2 December): fix the sidebar jumping to the top on every click, add tools people search for, improve SEO copy and the `/tools` page. This lifts the 2.2.0 freeze for this scope only.
+
+- **Scroll fix.** 2.2 rebuilt the whole window on every navigation, so the sidebar list was recreated and scrolled back to the top. `MainWindow` now builds the sidebar, header and content host once and only swaps the header and the tool when you choose one; a full rebuild (language switch) restores the sidebar offset. `ToolPage.Rebuild()` also keeps a tool page's own scroll position after a button rebuilds it. Covered by UI test `T28`.
+- **New tools (29 → 32), each picked from netsecatlas.com Search Console queries (16 months to 1 Dec 2026):**
+  - **DNS Lookup** (`dnslookup`): A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, PTR via this PC's DNS or Cloudflare / Google / Quad9 / OpenDNS / a custom server, straight over port 53 with TCP fallback; explains NXDOMAIN, SERVFAIL, REFUSED, NODATA, CNAME chains and TTL. Queries: "resolve dns", "resolve-dnsname", "resolve dnsname", "dnsresolve", "nslookup vs dig", "nslookup query refused".
+  - **IP Conflict Checker** (`ipconflict`): Windows' duplicate-address state for this PC's IPv4 addresses, Tcpip 4198/4199 conflict events from the System log with the other device's MAC and vendor, and an ARP + ping "is this IP free?" check on the local subnet. Queries (largest cluster of tool-type queries): "ip address conflict", "duplicate ip address", "ip conflict with another", "duplicate ip address detected", "how to detect ip conflict on network", "ip conflict command", "windows ip conflict", "ipv4 conflict", "ip conflict", "shared ip address problem", "ip address conflict windows 7", "ip adressenkonflikt".
+  - **DKIM Record Checker** (`dkim-record-checker`): looks up `<selector>._domainkey.<domain>`, or tries 30 common selectors, decodes the key on the PC (RSA size or Ed25519), and flags revoked keys, keys under 1024/2048 bits, `t=y` and `h=sha1` (RFC 6376, 8301, 8463). Completes the SPF and DMARC analyzers. Queries: "spf dkim dmarc test", "check spf dkim and dmarc".
+- `Directory.Build.props` version is now 2.3.0 (it still said 2.1.0 during 2.2).
+- Tests: 97 unit tests (8 new), UI tests cover the three new tools (sample + live DNS lookup of example.com A and 8.8.8.8 PTR on the runner) and the scroll fix.
+
+
 ## 1 December 2026 (Cairo, ≈ 20:24): Trailing-slash stubs, breadcrumb JSON-LD, two new guides
 
 Approved follow-up after the Search Console pass (existing-article work stayed in the earlier 1 December entry).

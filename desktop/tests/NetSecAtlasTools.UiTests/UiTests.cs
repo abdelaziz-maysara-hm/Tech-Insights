@@ -14,9 +14,9 @@ public class UiTests(AppFixture f)
         { "reputation", 120 }, { "startup", 30 }, { "wifiqr", 20 },
         { "netdoctor", 180 }, { "pingmonitor", 60 }, { "dnsbench", 240 }, { "portcheck", 90 },
         { "subnet", 20 }, { "vlsm", 20 }, { "range", 20 }, { "ipconvert", 20 }, { "mac", 20 },
-        { "rdap", 60 }, { "publicip", 60 }, { "traceroute", 90 },
+        { "rdap", 60 }, { "publicip", 60 }, { "traceroute", 90 }, { "dnslookup", 90 }, { "ipconflict", 90 },
         { "lockouttracer", 30 }, { "certexpiry", 120 }, { "headeranalyzer", 20 }, { "certdecode", 20 },
-        { "spf-record-analyzer", 20 }, { "dmarc-record-analyzer", 20 },
+        { "spf-record-analyzer", 20 }, { "dmarc-record-analyzer", 20 }, { "dkim-record-checker", 20 },
         { "encoding", 20 }, { "timestamp", 20 }, { "jwt", 20 }, { "regex", 20 },
     };
 
@@ -115,6 +115,79 @@ public class UiTests(AppFixture f)
     }
 
     [Fact]
+    public void T27_DkimDnsLookupAndIpConflict()
+    {
+        f.Open("dkim-record-checker");
+        f.SetText("input", "v=DKIM1; k=rsa; h=sha1; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC/O8tyfDEe7DKMrQ6TmhCX31ab99xJTI9XG5AKtYo8CaLddE/nze4iEQLAGjKIY0aCk/QWbqrOpunKWGwWPeF2qsQ1O7poxBppb8E6lvarcrnhh61mcg18tXiTeNNSBmw+NvE1wvFM/4jQzMUuwVewtRayQbt/ue98ioo/vEFPRwIDAQAB");
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("1024"), TimeSpan.FromSeconds(10));
+        var dkim = f.ResultText();
+        Assert.Contains("RSA 1024-bit", dkim);
+        Assert.Contains("RFC 8301", dkim);
+
+        // Live lookup on the CI runner: example.com A via Cloudflare (the default server) must give NOERROR and an A record.
+        f.Open("dnslookup");
+        f.SetText("input", "example.com");
+        f.Wait("type").AsComboBox().Select(1); // A
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("NOERROR"), TimeSpan.FromSeconds(30));
+        var dns = f.ResultText();
+        Assert.Contains("example.com A @1.1.1.1  NOERROR", dns);
+        Assert.Matches(@"example\.com\t\d+\tA\t\d+\.\d+\.\d+\.\d+", dns);
+
+        f.SetText("input", "8.8.8.8");
+        f.Wait("type").AsComboBox().Select(10); // PTR
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("dns.google"), TimeSpan.FromSeconds(30));
+        Assert.Contains("8.8.8.8.in-addr.arpa", f.ResultText());
+
+        f.Open("ipconflict");
+        f.Click("scan");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.Status.Contains("IPv4 address"), TimeSpan.FromSeconds(30));
+        Assert.Contains("conflict event", f.Status);
+        f.SetText("input", "127.0.0.1");
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("ping:"), TimeSpan.FromSeconds(30));
+        Assert.Contains("127.0.0.1", f.ResultText());
+    }
+
+    [Fact]
+    public void T28_SidebarKeepsItsScrollPositionWhenAToolIsChosen()
+    {
+        // 2.2 bug: every click rebuilt the window and the sidebar jumped back to the top.
+        var nav = f.Wait("nav");
+        var scroll = nav.Patterns.Scroll.Pattern;
+        Assert.True(scroll.VerticallyScrollable.Value, "the sidebar should need scrolling at the default window size");
+        scroll.SetScrollPercent(-1, 100);
+        FlaUI.Core.Tools.Retry.WhileFalse(() => scroll.VerticalScrollPercent.Value > 90, TimeSpan.FromSeconds(5));
+        foreach (var id in new[] { "regex", "jwt", "dkim-record-checker" })
+        {
+            f.Open(id);
+            Thread.Sleep(400);
+            Assert.True(scroll.VerticalScrollPercent.Value > 50, $"after opening {id} the sidebar scrolled back to {scroll.VerticalScrollPercent.Value:0}%");
+        }
+        f.Capture("sidebar-kept");
+
+        // A tool's own page keeps its position after an action rebuilds it (the rebuilt page has a new scroll viewer, so look it up again).
+        f.Open("dkim-record-checker");
+        FlaUI.Core.Patterns.IScrollPattern? PageScroll() =>
+            f.Find("page-dkim-record-checker")?.FindAllDescendants(f.Cf.ByControlType(ControlType.Pane))
+                .Select(p => p.Patterns.Scroll.PatternOrDefault).FirstOrDefault(p => p is { VerticallyScrollable.Value: true });
+        var before = PageScroll();
+        if (before != null)
+        {
+            before.SetScrollPercent(-1, 100);
+            Thread.Sleep(300);
+            f.Click("run");
+            Thread.Sleep(1000);
+            var after = PageScroll();
+            Assert.NotNull(after);
+            Assert.True(after!.VerticalScrollPercent.Value > 50, $"the tool page jumped to {after.VerticalScrollPercent.Value:0}% after an action");
+        }
+        else Console.WriteLine("dkim page fits the window; page-scroll check skipped");
+    }
+
+    [Fact]
     public void T21_EncodingDecodesBack()
     {
         f.Open("encoding");
@@ -169,7 +242,7 @@ public class UiTests(AppFixture f)
         f.Click("lang");
         FlaUI.Core.Tools.Retry.WhileFalse(() => f.ToolTitle == "حاسبة الشبكات الفرعية", TimeSpan.FromSeconds(10));
         Assert.Equal("حاسبة الشبكات الفرعية", f.ToolTitle);
-        foreach (var id in new[] { "subnet", "healthcheck", "passwordcheck", "portcheck", "headeranalyzer", "lockouttracer", "hashchecker", "jwt", "wifiqr", "reputation", "spf-record-analyzer", "dmarc-record-analyzer", "home" })
+        foreach (var id in new[] { "subnet", "healthcheck", "passwordcheck", "portcheck", "headeranalyzer", "lockouttracer", "hashchecker", "jwt", "wifiqr", "reputation", "spf-record-analyzer", "dmarc-record-analyzer", "dkim-record-checker", "dnslookup", "ipconflict", "home" })
         {
             f.Open(id);
             if (id != "home") Assert.Equal("done", f.RunSample(120));
