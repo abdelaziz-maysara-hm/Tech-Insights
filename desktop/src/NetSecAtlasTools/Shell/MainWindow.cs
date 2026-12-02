@@ -68,7 +68,7 @@ public sealed class MainWindow : Window
     public void Navigate(ToolPage page)
     {
         _current = page;
-        Rebuild();
+        ShowCurrent();
         page.Activate();
     }
 
@@ -93,14 +93,98 @@ public sealed class MainWindow : Window
         }
     }
 
+    // The sidebar, header and content host are built once and kept. Choosing a tool only swaps the header text and the
+    // content, so the sidebar keeps its scroll position (2.2 rebuilt the whole window on every click, which jumped the list to the top).
+    ListBox? _nav;
+    readonly Border _header = new() { Background = U.Brand, Padding = new Thickness(18, 10, 18, 10) };
+    readonly Border _host = new() { Padding = new Thickness(16) };
+    bool _syncingNav;
+
+    /// <summary>Full rebuild: first show and language switch. Keeps the sidebar's scroll offset.</summary>
     void Rebuild()
     {
-        Title = $"{_current.PageTitle} — NetSec Atlas Tools";
+        var offset = _nav is null ? 0 : NavScroll()?.VerticalOffset ?? 0;
         FlowDirection = Tr.Ar ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         var root = new DockPanel();
 
-        // Header: product name, current tool, actions.
-        var header = new Border { Background = U.Brand, Padding = new Thickness(18, 10, 18, 10) };
+        if (_header.Parent is Panel hp) hp.Children.Remove(_header);
+        DockPanel.SetDock(_header, Dock.Top);
+        root.Children.Add(_header);
+
+        // Status bar.
+        var sg = new DockPanel();
+        if (_state.Parent is Panel op) op.Children.Remove(_state);
+        if (_status.Parent is Panel os) os.Children.Remove(_status);
+        DockPanel.SetDock(_state, Dock.Right);
+        sg.Children.Add(_state); sg.Children.Add(_status);
+        var footer = new Border { BorderBrush = U.Line, BorderThickness = new Thickness(0, 1, 0, 0), Background = Brushes.White, Child = sg };
+        DockPanel.SetDock(footer, Dock.Bottom);
+        root.Children.Add(footer);
+
+        // Navigation.
+        var nav = new ListBox { Width = 250, BorderThickness = new Thickness(0), Background = Brushes.White, Padding = new Thickness(0, 6, 0, 6) }.Aid("nav");
+        ScrollViewer.SetHorizontalScrollBarVisibility(nav, ScrollBarVisibility.Disabled);
+        VirtualizingPanel.SetIsVirtualizing(nav, false); // keep every item in the UI Automation tree
+        foreach (var group in _pages.GroupBy(p => p.Category))
+        {
+            if (group.Key.Length > 0)
+                nav.Items.Add(new ListBoxItem { Content = ToolRegistry.CategoryName(group.Key), IsEnabled = false, Focusable = false, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = U.Muted, Margin = new Thickness(8, 10, 0, 2) });
+            foreach (var p in group)
+                nav.Items.Add(new ListBoxItem { Content = p.PageTitle, Tag = p, Padding = new Thickness(16, 6, 8, 6), Cursor = Cursors.Hand }.Aid("nav-" + p.Id));
+        }
+        nav.SelectionChanged += (_, _) =>
+        {
+            if (_syncingNav) return;
+            if (nav.SelectedItem is ListBoxItem { Tag: ToolPage p } && p != _current) Dispatcher.BeginInvoke(() => Navigate(p));
+        };
+        _nav = nav;
+        var navBorder = new Border { BorderBrush = U.Line, BorderThickness = Tr.Ar ? new Thickness(0) : new Thickness(0, 0, 1, 0), Child = nav };
+        DockPanel.SetDock(navBorder, Dock.Left);
+        root.Children.Add(navBorder);
+
+        if (_host.Parent is Panel cp) cp.Children.Remove(_host);
+        root.Children.Add(_host);
+        Content = root;
+        ShowCurrent(scrollIntoView: false);
+        if (offset > 0) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => NavScroll()?.ScrollToVerticalOffset(offset));
+        if (string.IsNullOrEmpty(_status.Text))
+            _status.Text = Tr.T("Ready. No telemetry; nothing leaves this PC unless a tool says so.", "جاهز. لا توجد أي قياسات استخدام؛ لا يخرج شيء من جهازك إلا إذا ذكرت الأداة ذلك.");
+    }
+
+    /// <summary>Shows the current tool: header text, content and the sidebar selection. Does not rebuild the sidebar.</summary>
+    void ShowCurrent(bool scrollIntoView = true)
+    {
+        Title = $"{_current.PageTitle} — NetSec Atlas Tools";
+        _header.Child = BuildHeader();
+        if (_current.Parent is Border oldBorder && oldBorder != _host) oldBorder.Child = null;
+        _host.Child = _current;
+        if (_nav is null) return;
+        var item = _nav.Items.OfType<ListBoxItem>().FirstOrDefault(i => i.Tag == _current);
+        _syncingNav = true;
+        try { _nav.SelectedItem = item; } finally { _syncingNav = false; }
+        // Only scrolls if the item is off screen (for example when a tool is opened from the home page cards).
+        if (item != null && scrollIntoView) _nav.ScrollIntoView(item);
+    }
+
+    ScrollViewer? NavScroll()
+    {
+        if (_nav is null || VisualTreeHelper.GetChildrenCount(_nav) == 0) return null;
+        return VisualTreeHelper.GetChild(_nav, 0) is Border b && b.Child is ScrollViewer sv ? sv : FindScroll(_nav);
+    }
+
+    static ScrollViewer? FindScroll(DependencyObject d)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++)
+        {
+            var c = VisualTreeHelper.GetChild(d, i);
+            if (c is ScrollViewer sv) return sv;
+            if (FindScroll(c) is { } found) return found;
+        }
+        return null;
+    }
+
+    UIElement BuildHeader()
+    {
         var hg = new Grid();
         hg.ColumnDefinitions.Add(new ColumnDefinition());
         hg.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -121,48 +205,7 @@ public sealed class MainWindow : Window
         actions.Children.Add(U.HeaderButton(Tr.T("About", "حول"), ShowAbout).Aid("about"));
         Grid.SetColumn(actions, 1);
         hg.Children.Add(actions);
-        header.Child = hg;
-        DockPanel.SetDock(header, Dock.Top);
-        root.Children.Add(header);
-
-        // Status bar.
-        var sg = new DockPanel();
-        if (_state.Parent is Panel op) op.Children.Remove(_state);
-        if (_status.Parent is Panel os) os.Children.Remove(_status);
-        DockPanel.SetDock(_state, Dock.Right);
-        sg.Children.Add(_state); sg.Children.Add(_status);
-        var footer = new Border { BorderBrush = U.Line, BorderThickness = new Thickness(0, 1, 0, 0), Background = Brushes.White, Child = sg };
-        DockPanel.SetDock(footer, Dock.Bottom);
-        root.Children.Add(footer);
-
-        // Navigation.
-        var nav = new ListBox { Width = 250, BorderThickness = new Thickness(0), Background = Brushes.White, Padding = new Thickness(0, 6, 0, 6) }.Aid("nav");
-        ScrollViewer.SetHorizontalScrollBarVisibility(nav, ScrollBarVisibility.Disabled);
-        VirtualizingPanel.SetIsVirtualizing(nav, false); // 19 items: keep all of them in the UI Automation tree
-        foreach (var group in _pages.GroupBy(p => p.Category))
-        {
-            if (group.Key.Length > 0)
-                nav.Items.Add(new ListBoxItem { Content = ToolRegistry.CategoryName(group.Key), IsEnabled = false, Focusable = false, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = U.Muted, Margin = new Thickness(8, 10, 0, 2) });
-            foreach (var p in group)
-            {
-                var item = new ListBoxItem { Content = p.PageTitle, Tag = p, Padding = new Thickness(16, 6, 8, 6), Cursor = Cursors.Hand }.Aid("nav-" + p.Id);
-                nav.Items.Add(item);
-                if (p == _current) nav.SelectedItem = item;
-            }
-        }
-        nav.SelectionChanged += (_, e) =>
-        {
-            if (nav.SelectedItem is ListBoxItem { Tag: ToolPage p } && p != _current) Dispatcher.BeginInvoke(() => Navigate(p));
-        };
-        var navBorder = new Border { BorderBrush = U.Line, BorderThickness = Tr.Ar ? new Thickness(0) : new Thickness(0, 0, 1, 0), Child = nav };
-        DockPanel.SetDock(navBorder, Dock.Left);
-        root.Children.Add(navBorder);
-
-        if (_current.Parent is Border oldBorder) oldBorder.Child = null;
-        root.Children.Add(new Border { Padding = new Thickness(16), Child = _current });
-        Content = root;
-        if (string.IsNullOrEmpty(_status.Text))
-            _status.Text = Tr.T("Ready. No telemetry; nothing leaves this PC unless a tool says so.", "جاهز. لا توجد أي قياسات استخدام؛ لا يخرج شيء من جهازك إلا إذا ذكرت الأداة ذلك.");
+        return hg;
     }
 
     void ShowAbout()

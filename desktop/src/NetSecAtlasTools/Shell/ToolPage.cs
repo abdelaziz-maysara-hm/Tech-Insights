@@ -42,10 +42,17 @@ public abstract class ToolPage : UserControl
     public void SetStatus(string text) => MainWindow.Current?.SetStatus(text);
     public void Close() => MainWindow.Current?.Close();
 
+    /// <summary>
+    /// Rebuilds the page body (after an action or a language switch). The page's scroll position is kept, so pressing a button
+    /// near the bottom of a long tool does not jump back to the top.
+    /// </summary>
     public void Rebuild()
     {
+        var offset = (Content as ScrollViewer)?.VerticalOffset ?? 0;
         FlowDirection = Tr.Ar ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         Content = BuildBody();
+        if (offset > 0 && Content is ScrollViewer sv)
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () => sv.ScrollToVerticalOffset(offset));
     }
 
     internal void Activate()
