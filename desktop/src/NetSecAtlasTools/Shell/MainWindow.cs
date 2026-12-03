@@ -65,10 +65,12 @@ public sealed class MainWindow : Window
     public void SetStatus(string text) => Dispatcher.Invoke(() => _status.Text = text);
     public void SetState(string text) => Dispatcher.Invoke(() => _state.Text = text);
 
-    public void Navigate(ToolPage page)
+    public void Navigate(ToolPage page) => Navigate(page, revealInSidebar: true);
+
+    void Navigate(ToolPage page, bool revealInSidebar)
     {
         _current = page;
-        ShowCurrent();
+        ShowCurrent(scrollIntoView: revealInSidebar);
         page.Activate();
     }
 
@@ -135,7 +137,15 @@ public sealed class MainWindow : Window
         nav.SelectionChanged += (_, _) =>
         {
             if (_syncingNav) return;
-            if (nav.SelectedItem is ListBoxItem { Tag: ToolPage p } && p != _current) Dispatcher.BeginInvoke(() => Navigate(p));
+            if (nav.SelectedItem is not ListBoxItem { Tag: ToolPage p } || p == _current) return;
+            // The list already handles focus and visibility for its own mouse and keyboard selection.
+            // Only navigation from outside the list (e.g. home cards) should request a reveal.
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (ReferenceEquals(_nav, nav) && nav.SelectedItem is ListBoxItem { Tag: ToolPage selected }
+                    && selected == p && p != _current)
+                    Navigate(p, revealInSidebar: false);
+            });
         };
         _nav = nav;
         var navBorder = new Border { BorderBrush = U.Line, BorderThickness = Tr.Ar ? new Thickness(0) : new Thickness(0, 0, 1, 0), Child = nav };

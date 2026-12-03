@@ -159,12 +159,22 @@ public class UiTests(AppFixture f)
         var scroll = nav.Patterns.Scroll.Pattern;
         Assert.True(scroll.VerticallyScrollable.Value, "the sidebar should need scrolling at the default window size");
         scroll.SetScrollPercent(-1, 100);
-        FlaUI.Core.Tools.Retry.WhileFalse(() => scroll.VerticalScrollPercent.Value > 90, TimeSpan.FromSeconds(5));
+        FlaUI.Core.Tools.Retry.WhileFalse(() => scroll.VerticalScrollPercent.Value > 99, TimeSpan.FromSeconds(5));
         foreach (var id in new[] { "regex", "jwt", "dkim-record-checker" })
         {
-            f.Open(id);
-            Thread.Sleep(400);
-            Assert.True(scroll.VerticalScrollPercent.Value > 50, $"after opening {id} the sidebar scrolled back to {scroll.VerticalScrollPercent.Value:0}%");
+            var row = f.Wait("nav-" + id);
+            var bounds = row.BoundingRectangle;
+            var viewport = nav.BoundingRectangle;
+            Assert.True(bounds.Height > 0 && bounds.Top >= viewport.Top && bounds.Bottom <= viewport.Bottom,
+                $"{id} must be visible before the click");
+            var offsetBefore = scroll.VerticalScrollPercent.Value;
+            row.Click();
+            FlaUI.Core.Tools.Retry.WhileFalse(() => f.Find("page-" + id) != null, TimeSpan.FromSeconds(10));
+            Assert.NotNull(f.Find("page-" + id));
+            Thread.Sleep(250); // allow deferred WPF layout/scroll requests to run
+            var offsetAfter = scroll.VerticalScrollPercent.Value;
+            Assert.InRange(Math.Abs(offsetAfter - offsetBefore), 0.0, 0.1);
+            Assert.InRange(Math.Abs(row.BoundingRectangle.Top - bounds.Top), 0, 2);
         }
         f.Capture("sidebar-kept");
 
