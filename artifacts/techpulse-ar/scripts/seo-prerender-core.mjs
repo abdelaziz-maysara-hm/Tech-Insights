@@ -10,6 +10,10 @@ import { gitItemLastmodMap, maxDate, parseIsoDate } from './sitemap-core.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+// Keep the static page title in sync with the Apps catalogue.
+const desktopToolCount = JSON.parse(readFileSync(new URL('../src/content/desktop-program.json', import.meta.url), 'utf8'))
+  .categories.reduce((sum, category) => sum + category.tools.length, 0);
+
 export const SITE = {
   name: 'NetSec Atlas',
   url: 'https://netsecatlas.com',
@@ -58,10 +62,10 @@ const SECTION_META = {
     },
   },
   '/tools': {
-    title: { ar: 'NetSec Atlas Tools: 29 أداة شبكات وأمان لويندوز', en: 'NetSec Atlas Tools: 29 Network & Security Tools for Windows' },
+    title: { ar: `NetSec Atlas Tools: ${desktopToolCount} أداة شبكات وأمان لويندوز`, en: `NetSec Atlas Tools: ${desktopToolCount} Network & Security Tools for Windows` },
     description: {
-      ar: 'برنامج مجاني لويندوز فيه 29 أداة: فحص أمان الجهاز، البصمة، سمعة الملفات، كلمات المرور، DNS، تتبع المسار، RDAP، JWT، الشبكات الفرعية، شهادات TLS، محلل SPF وDMARC ورؤوس البريد. مع تطبيقات Atlas للتصوير والتسجيل وPDF.',
-      en: 'Free Windows program with 29 tools: PC security check, hashes, file reputation, passwords, DNS, traceroute, RDAP, JWT, subnets, TLS certificates, SPF and DMARC analyzers and email headers. Plus Atlas capture, recording and PDF apps.',
+      ar: `برنامج مجاني لويندوز فيه ${desktopToolCount} أداة: فحص أمان الجهاز، البصمة، سمعة الملفات، كلمات المرور، DNS، تتبع المسار، RDAP، JWT، الشبكات الفرعية، شهادات TLS، محلل SPF وDMARC ورؤوس البريد. مع تطبيقات Atlas للتصوير والتسجيل وPDF.`,
+      en: `Free Windows program with ${desktopToolCount} tools: PC security check, hashes, file reputation, passwords, DNS, traceroute, RDAP, JWT, subnets, TLS certificates, SPF and DMARC analyzers and email headers. Plus Atlas capture, recording and PDF apps.`,
     },
   },
   '/alternatives': {

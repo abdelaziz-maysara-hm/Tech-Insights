@@ -1,8 +1,9 @@
+import { useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { useLanguage } from '@/context/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
 import { ADAWATY_ORIGIN, ADAWATY_SECURITY } from '@/data/adawaty';
-import { Download, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Download, ExternalLink, Search, ShieldCheck } from 'lucide-react';
 import program from '@/content/desktop-program.json';
 import { toolAnchor, toolsHref } from '@/lib/toolAnchors';
 import { standalonePrograms } from '@/lib/standalonePrograms';
@@ -77,22 +78,61 @@ const APPS = [
   },
 ] as const;
 
+// Use the same search across both locales, including common Arabic spelling variants.
+function normalizeToolQuery(value: string) {
+  return value.normalize('NFD').toLowerCase()
+    .replace(/\p{M}/gu, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ـ/g, '')
+    .trim();
+}
+
 export default function Tools() {
   const { language } = useLanguage();
   const ar = language === 'ar';
+  const toolCount = program.categories.reduce((sum, category) => sum + category.tools.length, 0);
+  const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+  const keywords = normalizeToolQuery(query).split(/\s+/).filter(Boolean);
+  const toolGroups = keywords.length === 0 ? program.categories : program.categories.map((category) => ({
+    ...category,
+    tools: category.tools.filter((tool) => {
+      const text = normalizeToolQuery([tool.ar, tool.en, tool.dar, tool.den].join(' '));
+      return keywords.every((keyword) => text.includes(keyword));
+    }),
+  })).filter((category) => category.tools.length > 0);
+  const shownCount = toolGroups.reduce((sum, category) => sum + category.tools.length, 0);
+  const standalone = standalonePrograms();
+  const shortcuts = [
+    { href: '#netsec-atlas-tools', label: ar ? 'تحميل الأدوات' : 'Download suite' },
+    { href: '#tool-catalogue', label: ar ? 'الأدوات المدمجة' : 'Included tools' },
+    { href: '#atlas-apps', label: ar ? 'تطبيقات Atlas' : 'Atlas apps' },
+    ...(standalone.length ? [{ href: '#other-windows-programs', label: ar ? 'برامج مستقلة' : 'Standalone apps' }] : []),
+    { href: '#manual', label: ar ? 'دليل الاستخدام' : 'Setup guide' },
+  ];
+
 
   useSEO({
     title: ar ? 'NetSec Atlas Tools وتطبيقات Atlas — تحميل مجاني لويندوز' : 'NetSec Atlas Tools and Atlas apps — free Windows downloads',
     description: ar
-      ? 'حمّل NetSec Atlas Tools: برنامج واحد فيه 29 أداة شبكات وأمان لويندوز (فحص الأمان، البصمة، سمعة الملفات، كلمات المرور، DNS، تتبع المسار، RDAP، JWT، الشبكات الفرعية، شهادات TLS، محلل SPF وDMARC). وتطبيقات Atlas للتصوير والتسجيل وPDF.'
-      : 'Download NetSec Atlas Tools: one Windows program with 29 network and security tools (security check, hashes, file reputation, passwords, DNS, traceroute, RDAP, JWT, subnets, TLS certificates, SPF and DMARC analyzers), plus Atlas capture, recording and PDF apps.',
+      ? `حمّل NetSec Atlas Tools: برنامج واحد فيه ${toolCount} أداة شبكات وأمان لويندوز (فحص الأمان، البصمة، سمعة الملفات، كلمات المرور، DNS، تتبع المسار، RDAP، JWT، الشبكات الفرعية، شهادات TLS، محلل SPF وDMARC). وتطبيقات Atlas للتصوير والتسجيل وPDF.`
+      : `Download NetSec Atlas Tools: one Windows program with ${toolCount} network and security tools (security check, hashes, file reputation, passwords, DNS, traceroute, RDAP, JWT, subnets, TLS certificates, SPF and DMARC analyzers), plus Atlas capture, recording and PDF apps.`,
     path: '/tools',
   });
 
   return (
     <div className="container mx-auto px-4 py-12 min-h-[60vh]">
       <PageBreadcrumbs items={breadcrumbTrailFor('/tools', { lang: ar ? 'ar' : 'en', title: ar ? 'أدوات' : 'Tools' })} />
-      <section id="netsec-atlas-tools" className="mb-14 scroll-mt-24 rounded-2xl border border-border bg-card p-6 md:p-8">
+      <nav aria-label={ar ? 'أقسام صفحة التطبيقات' : 'Apps page sections'} className="mb-6 flex flex-wrap gap-2">
+        {shortcuts.map(({ href, label }) => (
+          <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-medium hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            {label}
+          </a>
+        ))}
+      </nav>
+      <section id="netsec-atlas-tools" className="mb-14 scroll-mt-24 rounded-2xl border border-border bg-card p-4 sm:p-6 md:p-8">
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-primary" aria-hidden />
           <div>
@@ -104,55 +144,94 @@ export default function Tools() {
         </div>
         <p className="mt-4 max-w-3xl text-muted-foreground">{program.summary[language]}</p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={program.downloads.x64}
             download
-            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
           >
             <Download className="h-4 w-4" aria-hidden />
-            {ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)'}
+            {ar ? 'تحميل Windows x64 (لمعظم الأجهزة)' : 'Download Windows x64 (most PCs)'}
           </a>
           <a
             href={program.downloads.arm64}
             download
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-5 text-sm font-medium"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border px-5 text-sm font-medium"
           >
             <Download className="h-4 w-4" aria-hidden />
-            {ar ? 'ويندوز ARM64' : 'Windows ARM64'}
+            {ar ? 'تحميل Windows ARM64' : 'Download Windows ARM64'}
           </a>
-          <a href={program.downloads.sums} download className="inline-flex min-h-11 items-center px-2 text-sm text-primary hover:underline">
-            SHA256SUMS.txt
+          <a href={program.downloads.sums} download className="inline-flex min-h-11 items-center justify-center px-2 text-sm text-primary hover:underline">
+            {ar ? 'ملف بصمات SHA-256' : 'SHA-256 checksums'}
           </a>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
           {program.requirements[language]}{' '}
           {ar
-            ? 'ARM64 لأجهزة Snapdragon. لو مش عارف، اختار x64.'
-            : 'ARM64 is for Snapdragon laptops. If unsure, pick x64.'}
+            ? 'اختار ARM64 لو ويندوز عندك بيشتغل على معالج ARM، زي Snapdragon.'
+            : 'Choose ARM64 only if your PC runs Windows on an ARM processor, such as Snapdragon.'}
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {program.categories.map((cat) => (
-            <div key={cat.id} id={`tools-${cat.id}`} className="scroll-mt-24">
-              <h2 className="text-base font-bold">{cat.title[language]}</h2>
-              <ul className="mt-2 space-y-2 text-sm">
-                {cat.tools.map((tool) => (
-                  <li key={tool.en} id={toolAnchor(tool.en)} className="scroll-mt-24">
-                    {'id' in tool && tool.id ? (
-                      <Link href={toolsHref(tool.id)} className="font-semibold text-primary hover:underline">
-                        {ar ? tool.ar : tool.en}
-                      </Link>
-                    ) : (
-                      <span className="font-semibold">{ar ? tool.ar : tool.en}</span>
-                    )}
-                    <span className="text-muted-foreground"> — {ar ? tool.dar : tool.den}</span>
-                  </li>
-                ))}
-              </ul>
+        <section id="tool-catalogue" aria-labelledby="tool-catalogue-heading" className="mt-8 scroll-mt-24 border-t border-border pt-6">
+          <h2 id="tool-catalogue-heading" className="text-xl font-bold">{ar ? 'الأدوات المدمجة' : 'Included tools'}</h2>
+          <label htmlFor="apps-tool-search" className="mt-4 block text-sm font-medium">
+            {ar ? 'ابحث في الأدوات' : 'Find a tool'}
+          </label>
+          <div className="mt-2 flex max-w-md items-center gap-2">
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute start-3 top-3.5 h-4 w-4 text-muted-foreground" aria-hidden />
+              <input
+                ref={searchRef}
+                id="apps-tool-search"
+                type="search"
+                dir="auto"
+                value={query}
+                onChange={(event) => setQuery(event.currentTarget.value)}
+                placeholder={ar ? 'مثال: DNS أو شهادة TLS' : 'Try DNS or TLS certificate'}
+                className="min-h-11 w-full rounded-md border border-input bg-background pe-3 ps-9 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              />
             </div>
-          ))}
-        </div>
+            {query && (
+              <button type="button" className="min-h-11 rounded-md border border-border px-3 text-sm hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" onClick={() => {
+                searchRef.current?.focus();
+                setQuery('');
+              }}>
+                {ar ? 'مسح' : 'Clear'}
+              </button>
+            )}
+          </div>
+          <p role="status" className="mt-2 text-sm text-muted-foreground">
+            {ar
+              ? (keywords.length ? `النتائج: ${shownCount} من ${toolCount}` : `إجمالي الأدوات: ${toolCount}`)
+              : (keywords.length ? `Showing ${shownCount} of ${toolCount} tools` : `${toolCount} tools`)}
+          </p>
+          {shownCount === 0 && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              {ar ? 'ملقيناش أداة بالبحث ده. جرّب كلمة تانية.' : 'No matching tools. Try a different keyword.'}
+            </p>
+          )}
+          <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {toolGroups.map((cat) => (
+              <div key={cat.id} id={`tools-${cat.id}`} className="scroll-mt-24">
+                <h3 className="text-base font-bold">{cat.title[language]}</h3>
+                <ul className="mt-2 space-y-2 text-sm">
+                  {cat.tools.map((tool) => (
+                    <li key={tool.en} id={toolAnchor(tool.en)} className="scroll-mt-24">
+                      {'id' in tool && tool.id ? (
+                        <Link href={toolsHref(tool.id)} className="font-semibold text-primary hover:underline">
+                          {ar ? tool.ar : tool.en}
+                        </Link>
+                      ) : (
+                        <span className="font-semibold">{ar ? tool.ar : tool.en}</span>
+                      )}
+                      <span className="text-muted-foreground"> — {ar ? tool.dar : tool.den}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="mt-8 rounded-lg bg-muted/50 p-4 text-sm text-muted-foreground leading-relaxed">
           <p>
@@ -169,7 +248,7 @@ export default function Tools() {
         </div>
       </section>
 
-      <div className="max-w-3xl mb-8">
+      <div id="atlas-apps" className="max-w-3xl mb-8 scroll-mt-24">
         <h2 className="text-2xl font-bold mb-3">{ar ? 'تطبيقات Atlas' : 'Atlas Apps'}</h2>
         <p className="text-muted-foreground">
           {ar
@@ -184,7 +263,7 @@ export default function Tools() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {APPS.map((app) => (
           <article key={app.id} id={app.id} className="scroll-mt-24 rounded-xl border border-border bg-card p-6">
-            <h2 className="text-lg font-bold">{app.title}</h2>
+            <h3 className="text-lg font-bold">{app.title}</h3>
             <p className="text-sm text-muted-foreground mt-2">{app.body[language]}</p>
             {app.hotkey !== '—' && (
               <p className="mt-3 text-xs text-muted-foreground">
@@ -207,7 +286,7 @@ export default function Tools() {
         ))}
       </div>
 
-      {standalonePrograms().length > 0 && (
+      {standalone.length > 0 && (
         <section id="other-windows-programs" className="mt-16 scroll-mt-24">
           <h2 className="text-2xl font-bold mb-3">{ar ? 'برامج ويندوز أخرى' : 'Other Windows programs'}</h2>
           <p className="text-muted-foreground max-w-3xl">
@@ -216,13 +295,13 @@ export default function Tools() {
               : 'Standalone programs, not inside NetSec Atlas Tools. Downloads come from this site.'}
           </p>
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {standalonePrograms().map((app) => (
+            {standalone.map((app) => (
               <article key={app.id} id={app.id} className="scroll-mt-24 rounded-xl border border-border bg-card p-6">
-                <h2 className="text-lg font-bold">
+                <h3 className="text-lg font-bold">
                   <Link href={`/tools/${app.id}`} className="text-primary hover:underline">
                     {app.title[language]}
                   </Link>
-                </h2>
+                </h3>
                 <p className="text-sm text-muted-foreground mt-2">{app.summary[language]}</p>
                 <p className="mt-2 text-xs text-muted-foreground">
                   {ar ? 'الإصدار' : 'Version'} {app.version}
@@ -277,8 +356,8 @@ export default function Tools() {
             title="NetSec Atlas Tools"
             body={
               ar
-                ? 'حمّل الملف وشغّله، مفيش تثبيت. 29 أداة في نافذة واحدة مقسمة لأقسام على الجنب. زر "جرّب مثالًا" يملأ مثال ويشغّل الأداة. بيفتكر اللغة.'
-                : 'Download and run, no install. 29 tools in one window, grouped on the left. "Try a sample" fills an example and runs the tool. It remembers your language.'
+                ? `حمّل الملف وشغّله، مفيش تثبيت. ${toolCount} أداة في نافذة واحدة مقسمة لأقسام على الجنب. زر "جرّب مثالًا" يملأ مثال ويشغّل الأداة. بيفتكر اللغة.`
+                : `Download and run, no install. ${toolCount} tools in one window, grouped on the left. "Try a sample" fills an example and runs the tool. It remembers your language.`
             }
           />
           <ManualApp
