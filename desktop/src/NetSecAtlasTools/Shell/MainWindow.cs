@@ -109,10 +109,6 @@ public sealed class MainWindow : Window
         FlowDirection = Tr.Ar ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         var root = new DockPanel();
 
-        if (_header.Parent is Panel hp) hp.Children.Remove(_header);
-        DockPanel.SetDock(_header, Dock.Top);
-        root.Children.Add(_header);
-
         // Status bar.
         var sg = new DockPanel();
         if (_state.Parent is Panel op) op.Children.Remove(_state);
@@ -152,8 +148,15 @@ public sealed class MainWindow : Window
         DockPanel.SetDock(navBorder, Dock.Left);
         root.Children.Add(navBorder);
 
+        // Keep the tool header in the content column: wrapping a tool title or
+        // tagline can resize that column's page area, never the sidebar viewport.
+        var toolPane = new DockPanel();
+        if (_header.Parent is Panel hp) hp.Children.Remove(_header);
+        DockPanel.SetDock(_header, Dock.Top);
+        toolPane.Children.Add(_header);
         if (_host.Parent is Panel cp) cp.Children.Remove(_host);
-        root.Children.Add(_host);
+        toolPane.Children.Add(_host);
+        root.Children.Add(toolPane);
         Content = root;
         ShowCurrent(scrollIntoView: false);
         if (offset > 0) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => NavScroll()?.ScrollToVerticalOffset(offset));
