@@ -539,9 +539,10 @@ function renderListing(identity, seo, indexes) {
             .join('')}</ul>`,
       )
       .join('');
+    const mb = (n) => (n ? ` (${(n / 1048576).toFixed(1)} ${ar ? 'ميجابايت' : 'MB'})` : '');
     const downloads = `<p><a href="${escapeAttr(p.downloads.x64)}" download>${escapeHtml(
-      ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)',
-    )}</a> · <a href="${escapeAttr(p.downloads.arm64)}" download>${escapeHtml(ar ? 'ويندوز ARM64' : 'Windows ARM64')}</a> · <a href="${escapeAttr(
+      (ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)') + mb(p.sizes?.x64),
+    )}</a> · <a href="${escapeAttr(p.downloads.arm64)}" download>${escapeHtml((ar ? 'ويندوز ARM64' : 'Windows ARM64') + mb(p.sizes?.arm64))}</a> · <a href="${escapeAttr(
       p.downloads.sums,
     )}" download>SHA256SUMS.txt</a></p>`;
     const stand = (indexes.standalonePrograms || [])
@@ -553,12 +554,23 @@ function renderListing(identity, seo, indexes) {
         return `<li><a href="${escapeAttr(href)}">${name}</a> — ${desc}</li>`;
       })
       .join('');
+    const changelog = (p.changelog || []).length
+      ? `<section id="changelog"><h2>${escapeHtml(ar ? 'سجل الإصدارات' : 'Release notes')}</h2><ul>${p.changelog
+          .map((c) => `<li><strong>${escapeHtml(c.version)}</strong> (${escapeHtml(c.date)}): ${escapeHtml(pickLocalized(c, lang))}</li>`)
+          .join('')}</ul></section>`
+      : '';
+    const faqItems = localizedList(p.faq, lang).filter((f) => f && f.q && f.a);
+    const faq = faqItems.length
+      ? `<section id="faq"><h2>${escapeHtml(ar ? 'أسئلة شائعة' : 'Frequently asked questions')}</h2>${faqItems
+          .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+          .join('')}</section>`
+      : '';
     const standSection = stand
       ? `<section id="other-windows-programs"><h2>${escapeHtml(ar ? 'برامج ويندوز أخرى' : 'Other Windows programs')}</h2><ul>${stand}</ul></section>`
       : '';
     return `<section class="max-w-5xl mx-auto">${head}<section id="netsec-atlas-tools"><h2>${escapeHtml(p.name)} ${escapeHtml(
       p.version,
-    )}</h2><p>${escapeHtml(pickLocalized(p.summary, lang))}</p>${downloads}<p>${escapeHtml(pickLocalized(p.requirements, lang))}</p>${cats}</section>${standSection}</section>`;
+    )}</h2><p>${escapeHtml(pickLocalized(p.summary, lang))}</p>${downloads}<p>${escapeHtml(pickLocalized(p.requirements, lang))}</p>${cats}</section>${standSection}${changelog}${faq}</section>`;
   }
   if (identity === '/alternatives') {
     const items = (indexes.alternatives || [])

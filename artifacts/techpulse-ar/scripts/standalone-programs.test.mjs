@@ -25,7 +25,7 @@ test('Waraq is not registered as a NetSec Atlas Tools desktop tool', () => {
   const ids = (desktopProgram.categories || []).flatMap((c) => (c.tools || []).map((t) => t.id)).filter(Boolean);
   assert.equal(ids.includes('waraq-pdf'), false);
   assert.equal(Object.prototype.hasOwnProperty.call(desktopPages, 'waraq-pdf'), false);
-  assert.equal(new Set(ids).size, 29);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('WARAQ_SHA256SUMS.txt lists WaraqPDF.exe and matches the landing-page hash', () => {
@@ -124,7 +124,7 @@ test('Atlas BG Remover is not registered as a NetSec Atlas Tools desktop tool', 
   const ids = (desktopProgram.categories || []).flatMap((c) => (c.tools || []).map((t) => t.id)).filter(Boolean);
   assert.equal(ids.includes('atlas-bg-remover'), false);
   assert.equal(Object.prototype.hasOwnProperty.call(desktopPages, 'atlas-bg-remover'), false);
-  assert.equal(new Set(ids).size, 29);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('ATLAS_BG_SHA256SUMS.txt lists Atlas_BG_Remover_Win.zip and matches the landing-page hash', () => {

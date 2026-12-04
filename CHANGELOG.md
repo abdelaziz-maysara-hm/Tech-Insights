@@ -1,5 +1,13 @@
 # Changelog
 
+## 4 December 2026 (Cairo): Apps page (`/tools`) for 2.4.0 (site)
+
+- `desktop-program.json`: version 2.4.0, `releaseTag` `desktop-v2.4`, 35 tools, SHA-256 and exact byte sizes of both exes from the release (x64 61,941,379 bytes, ARM64 58,093,784), changelog 2.0–2.4, FAQ (8, Arabic and English), highlights and a real home screenshot.
+- `/tools` redesign: version, date and file size on the download buttons (`bdi`-isolated so Arabic does not merge "ARM64" with the size), system requirements, search with Arabic spelling normalization and a visible result count, "New in 2.4.0" badges, release notes, FAQ, section shortcuts. Standalone programs show their real sizes (Waraq PDF 141,344,527 bytes, Atlas BG Remover 53,334,581).
+- Tool pages for `tlscheck`, `syslogserver`, `eventid`, and the 2.3 tools (`dnslookup`, `ipconflict`, `dkim-record-checker`) that only had fallback copy: independent Arabic and English about text, how-to, and topics.
+- SEO: `/tools` title and description rewritten per language; every tool has its own meta title (≤55 characters) and description (≤170 EN / ≤175 AR), written for the queries people search, not translated.
+- Screenshots: all 35 tools plus home re-captured from the 2.4 Windows UI tests (`desktop-v2.4` run), 960×699 WebP.
+
 ## 4 December 2026 (Cairo): NetSec Atlas Tools 2.4.0 (desktop)
 
 Continues the owner's 2 December request (sidebar jump, more searched-for tools, SEO, `/tools` page). Includes the open sidebar fix from PR #71.
