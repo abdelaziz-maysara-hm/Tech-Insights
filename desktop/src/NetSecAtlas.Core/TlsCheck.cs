@@ -124,7 +124,7 @@ public static class TlsCheck
         catch (Exception ex)
         {
             report.Error = ex.GetBaseException().Message;
-            report.Findings.Add(ExplainFailure(ex, host, port));
+            report.Findings.Add(ExplainFailure(ex, host, port, tcpConnected: report.RemoteIp.Length > 0));
         }
 
         // Probe versions only when TCP connected: a handshake failure is often a version mismatch, and the table shows it.
@@ -181,10 +181,11 @@ public static class TlsCheck
     }
 
     /// <summary>Plain-language reason for a connection or handshake failure.</summary>
-    public static TlsFinding ExplainFailure(Exception ex, string host, int port)
+    public static TlsFinding ExplainFailure(Exception ex, string host, int port, bool tcpConnected = false)
     {
         var b = ex.GetBaseException();
-        if (b is SocketException se)
+        // After TCP connected, a reset or close is a handshake failure (Windows reports a reset as IOException -> SocketException).
+        if (!tcpConnected && b is SocketException se)
             return se.SocketErrorCode switch
             {
                 SocketError.HostNotFound or SocketError.NoData or SocketError.TryAgain => new(Level.Bad, Tr.T("The name does not resolve", "الاسم لا يُحل"),
@@ -195,7 +196,7 @@ public static class TlsCheck
                     Tr.T("The connection timed out. A firewall may be dropping traffic to this port.", "انتهت مهلة الاتصال. قد يكون جدار ناري يُسقط الاتصال بهذا المنفذ.")),
                 _ => new(Level.Bad, Tr.T("Could not connect", "تعذّر الاتصال"), b.Message),
             };
-        if (ex is AuthenticationException || b is AuthenticationException || ex is IOException || b is IOException)
+        if (tcpConnected || ex is AuthenticationException || b is AuthenticationException || ex is IOException || b is IOException)
             return new(Level.Bad, Tr.T("The TLS handshake failed", "فشلت مصافحة TLS"),
                 Tr.T($"TCP connected, but the TLS handshake did not finish ({b.Message}). Common causes: the port does not speak TLS (for example plain HTTP or SMTP before STARTTLS), "
                      + "the server and this PC share no TLS version or cipher (see the version table), or the server requires a client certificate.",

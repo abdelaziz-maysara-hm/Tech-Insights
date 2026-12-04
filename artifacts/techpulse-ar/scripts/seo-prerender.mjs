@@ -513,9 +513,14 @@ export function buildRouteExtras(pathname, seo, indexes) {
         license: 'https://opensource.org/licenses/MIT',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         featureList: p.categories.flatMap((c) => c.tools.map((t) => (seo.lang === 'ar' ? t.ar : t.en))),
+        ...(p.sizes?.x64 ? { fileSize: `${(p.sizes.x64 / 1048576).toFixed(1)} MB` } : {}),
+        ...(p.released ? { datePublished: p.released } : {}),
+        ...(p.screenshot?.en ? { screenshot: `${SITE.url}${seo.lang === 'ar' ? p.screenshot.ar : p.screenshot.en}` } : {}),
         publisher: { '@type': 'Organization', name: SITE.organization.name, url: SITE.organization.url },
       },
     ]);
+    const faq = toolFaqJsonLd(p, seo.lang);
+    if (faq) extras.jsonLd.push(['jsonld-faq', faq]);
   }
   if (identity === '/videos') {
     extras.jsonLd.push([
