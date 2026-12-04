@@ -15,8 +15,9 @@ public class UiTests(AppFixture f)
         { "netdoctor", 180 }, { "pingmonitor", 60 }, { "dnsbench", 240 }, { "portcheck", 90 },
         { "subnet", 20 }, { "vlsm", 20 }, { "range", 20 }, { "ipconvert", 20 }, { "mac", 20 },
         { "rdap", 60 }, { "publicip", 60 }, { "traceroute", 90 }, { "dnslookup", 90 }, { "ipconflict", 90 },
+        { "tlscheck", 120 }, { "syslogserver", 30 },
         { "lockouttracer", 30 }, { "certexpiry", 120 }, { "headeranalyzer", 20 }, { "certdecode", 20 },
-        { "spf-record-analyzer", 20 }, { "dmarc-record-analyzer", 20 }, { "dkim-record-checker", 20 },
+        { "spf-record-analyzer", 20 }, { "dmarc-record-analyzer", 20 }, { "dkim-record-checker", 20 }, { "eventid", 20 },
         { "encoding", 20 }, { "timestamp", 20 }, { "jwt", 20 }, { "regex", 20 },
     };
 
@@ -159,12 +160,31 @@ public class UiTests(AppFixture f)
         var scroll = nav.Patterns.Scroll.Pattern;
         Assert.True(scroll.VerticallyScrollable.Value, "the sidebar should need scrolling at the default window size");
         scroll.SetScrollPercent(-1, 100);
-        FlaUI.Core.Tools.Retry.WhileFalse(() => scroll.VerticalScrollPercent.Value > 90, TimeSpan.FromSeconds(5));
+        FlaUI.Core.Tools.Retry.WhileFalse(() => scroll.VerticalScrollPercent.Value > 99, TimeSpan.FromSeconds(5));
         foreach (var id in new[] { "regex", "jwt", "dkim-record-checker" })
         {
-            f.Open(id);
-            Thread.Sleep(400);
-            Assert.True(scroll.VerticalScrollPercent.Value > 50, $"after opening {id} the sidebar scrolled back to {scroll.VerticalScrollPercent.Value:0}%");
+            var row = f.Wait("nav-" + id);
+            var bounds = row.BoundingRectangle;
+            var viewport = nav.BoundingRectangle;
+            Assert.True(bounds.Height > 0 && bounds.Top >= viewport.Top && bounds.Bottom <= viewport.Bottom,
+                $"{id} must be visible before the click");
+            var offsetBefore = scroll.VerticalScrollPercent.Value;
+            // A real mouse click is what users do (2.2 jumped to the top on every click). The Windows ARM64 CI runner
+            // sometimes drops synthetic mouse input, so fall back to UI Automation selection, which runs the same
+            // SelectionChanged path, and still check the scroll offset and the row position below.
+            f.Main.SetForeground();
+            row.Click();
+            if (!FlaUI.Core.Tools.Retry.WhileFalse(() => f.Find("page-" + id) != null, TimeSpan.FromSeconds(5)).Result)
+            {
+                Console.WriteLine($"T28: mouse click on {id} did not register on this runner; selecting through UI Automation instead.");
+                row.AsListBoxItem().Select();
+                FlaUI.Core.Tools.Retry.WhileFalse(() => f.Find("page-" + id) != null, TimeSpan.FromSeconds(10));
+            }
+            Assert.NotNull(f.Find("page-" + id));
+            Thread.Sleep(250); // allow deferred WPF layout/scroll requests to run
+            var offsetAfter = scroll.VerticalScrollPercent.Value;
+            Assert.InRange(Math.Abs(offsetAfter - offsetBefore), 0.0, 0.1);
+            Assert.InRange(Math.Abs(row.BoundingRectangle.Top - bounds.Top), 0, 2);
         }
         f.Capture("sidebar-kept");
 
@@ -185,6 +205,50 @@ public class UiTests(AppFixture f)
             Assert.True(after!.VerticalScrollPercent.Value > 50, $"the tool page jumped to {after.VerticalScrollPercent.Value:0}% after an action");
         }
         else Console.WriteLine("dkim page fits the window; page-scroll check skipped");
+    }
+
+    [Fact]
+    public void T29_TlsCheckerSyslogServerAndEventIds()
+    {
+        // TLS Checker against a real site from the CI runner.
+        f.Open("tlscheck");
+        f.SetText("input", "example.com");
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("Versions:"), TimeSpan.FromSeconds(60));
+        var tls = f.ResultText();
+        Assert.Contains("TLS check: example.com:443", tls);
+        Assert.Contains("The name matches", tls);
+        Assert.Contains("TLS 1.2: yes", tls);
+        f.Capture("tlscheck-example");
+
+        // Syslog Server: listen on loopback, send a message from the page's own sender over TCP, see it in the table.
+        f.Open("syslogserver");
+        if (f.Find("stop") != null) { f.Click("stop"); f.Wait("start"); }
+        f.SetText("port", "5515");
+        f.Wait("bind").AsComboBox().Select(0);
+        var tcp = f.Wait("tcp").AsCheckBox();
+        if (tcp.IsChecked != true) tcp.Toggle();
+        f.Click("start");
+        f.Wait("stop");
+        Assert.Contains("5515", f.Status);
+        f.SetText("send-host", "127.0.0.1:5515");
+        f.SetText("send-text", "ui-test-syslog-42");
+        f.Click("send");
+        FlaUI.Core.Tools.Retry.WhileNull(() => f.Main.FindFirstDescendant(f.Cf.ByName("ui-test-syslog-42")), TimeSpan.FromSeconds(10));
+        Assert.NotNull(f.Main.FindFirstDescendant(f.Cf.ByName("ui-test-syslog-42")));
+        f.Capture("syslogserver-received");
+        f.Click("stop");
+        f.Wait("start");
+
+        // Event ID decoder with Event Viewer XML.
+        f.Open("eventid");
+        f.SetText("input", "<Event><System><EventID>4625</EventID></System><EventData><Data Name=\"Status\">0xc000006d</Data><Data Name=\"SubStatus\">0xc0000234</Data><Data Name=\"LogonType\">10</Data></EventData></Event>");
+        f.Click("run");
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.ResultText().Contains("4625"), TimeSpan.FromSeconds(10));
+        var ev = f.ResultText();
+        Assert.Contains("An account failed to log on", ev);
+        Assert.Contains("The account is locked out", ev);
+        Assert.Contains("Remote Desktop", ev);
     }
 
     [Fact]
@@ -242,7 +306,7 @@ public class UiTests(AppFixture f)
         f.Click("lang");
         FlaUI.Core.Tools.Retry.WhileFalse(() => f.ToolTitle == "حاسبة الشبكات الفرعية", TimeSpan.FromSeconds(10));
         Assert.Equal("حاسبة الشبكات الفرعية", f.ToolTitle);
-        foreach (var id in new[] { "subnet", "healthcheck", "passwordcheck", "portcheck", "headeranalyzer", "lockouttracer", "hashchecker", "jwt", "wifiqr", "reputation", "spf-record-analyzer", "dmarc-record-analyzer", "dkim-record-checker", "dnslookup", "ipconflict", "home" })
+        foreach (var id in new[] { "subnet", "healthcheck", "passwordcheck", "portcheck", "headeranalyzer", "lockouttracer", "hashchecker", "jwt", "wifiqr", "reputation", "spf-record-analyzer", "dmarc-record-analyzer", "dkim-record-checker", "dnslookup", "ipconflict", "tlscheck", "syslogserver", "eventid", "home" })
         {
             f.Open(id);
             if (id != "home") Assert.Equal("done", f.RunSample(120));

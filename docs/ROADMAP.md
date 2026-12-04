@@ -1,15 +1,34 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 1 ديسمبر 2026، 8:24 مساءً (توقيت القاهرة، UTC+2).  
+آخر تحديث: 4 ديسمبر 2026، 11:30 مساءً (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
 
 ---
 
+<a id="phase-nsa-tools-2-4"></a>
+
+## المرحلة الحالية / Current phase (2–4 ديسمبر 2026): NetSec Atlas Tools 2.3 → 2.4 وصفحة التطبيقات
+
+بقرار المالك (2 ديسمبر): رُفع تجميد 2.2.0 **لهذا النطاق فقط**: إصلاح رجوع القائمة الجانبية لأعلى، إضافة أدوات عليها بحث، وصف SEO، وتحسين صفحة `/tools`. قاعدة «لا تُضاف أدوات» في مرحلة 30 نوفمبر بالأسفل لم تعد سارية على `desktop/`؛ باقي قواعدها (البرامج العادية منفصلة، اختبار ويندوز قبل النشر، عدم رفع ملفات تنفيذية للمستودع) ما زالت سارية.
+
+The owner lifted the 2.2.0 freeze on 2 December for this scope only. Every build is tested on real Windows (GitHub `windows-latest` x64 and `windows-11-arm`) before a tag.
+
+- [x] 2.3.0 ([PR #69](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/69), وسم `desktop-v2.3`): القائمة لا تُبنى من جديد مع كل ضغطة، و3 أدوات (DNS Lookup، IP Conflict Checker، DKIM Record Checker). 32 أداة.
+- [x] صفحة التطبيقات ومزامنة تحميل 2.3.0 مثبتة بـ `releaseTag` ([PR #70](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/70)).
+- [x] 2.4.0 (فرع `desktop/v2.4`، يضم PR #71): إكمال إصلاح القائمة (الضغط بالماوس لا يحرّك القائمة إطلاقًا؛ رأس الأداة انتقل لعمود المحتوى)، و3 أدوات من بيانات Search Console: **TLS Checker** (`tlscheck`)، **Syslog Server** (`syslogserver`)، **Windows Event ID Lookup** (`eventid`)، ومرجع منافذ 65 منفذًا. 35 أداة.
+- [ ] CI ويندوز أخضر على x64 وARM64 → دمج → وسم `desktop-v2.4` → إصدار GitHub.
+- [ ] PR للموقع: `desktop-program.json` → 2.4.0 و`desktop-v2.4` والهاشات والأحجام، صفحات الأدوات الثلاث بالعربي والإنجليزي بلقطات حقيقية من CI، سجل تغييرات وأسئلة شائعة وأحجام ملفات في `/tools`، وصف SEO لكل أداة. ثم دمج والتحقق الحي من `/downloads/`.
+- [ ] بعد النشر: إرسال `sitemap.xml` في Search Console ومتابعة ظهور الصفحات الجديدة.
+
+**مرشحات لاحقة (غير مبدوءة) من استعلامات Search Console:** أداة Kerberos (استعلامات "kerberos" و"how to audit kerberos authentication services" و"event code 4769")، اختبار DHCP ("windows dhcp" و"dhcp failover")، توقيع الكود، DoH في DNS Lookup، MTA-STS/BIMI.
+
+---
+
 <a id="phase-separate-programs"></a>
 
-## المرحلة الحالية / Current phase (30 نوفمبر 2026): برامج ويندوز منفصلة للعادي، وتجميد NetSec Atlas Tools
+## المرحلة السابقة / Previous phase (30 نوفمبر 2026): برامج ويندوز منفصلة للعادي، وتجميد NetSec Atlas Tools (التجميد رُفع في 2 ديسمبر لنطاق 2.3/2.4)
 
 بدأت: 30 نوفمبر 2026، 3:55 صباحًا (توقيت القاهرة، UTC+2)، بقرار المالك: إيقاف إضافة أدوات الشبكات والأمان إلى البرنامج المجمّع، ومتابعة الأدوات العادية كبرامج ويندوز منفصلة. ضع علامة على الصناديق عند اكتمال كل بند حتى يمكن استكمال العمل من منتصف المرحلة.
 

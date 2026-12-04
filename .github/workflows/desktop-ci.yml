@@ -104,7 +104,7 @@ jobs:
         run: |
           V="${GITHUB_REF_NAME#desktop-v}"
           cat > notes.md <<NOTES
-          **NetSec Atlas Tools ${V}**: one Windows program with 32 network and security tools, in Arabic and English. Version 2.0 merged the 11 NetSec Atlas apps and the 10 NetSecAtlasTools calculators (18 tools). Version 2.1 added nine tools. Version 2.2 added an SPF record analyzer and a DMARC record analyzer. Version 2.3 adds DNS Lookup, IP Conflict Checker and DKIM Record Checker, and keeps the sidebar and tool pages from jumping to the top when you click.
+          **NetSec Atlas Tools ${V}**: one Windows program with 35 network and security tools, in Arabic and English. Version 2.0 merged the 11 NetSec Atlas apps and the 10 NetSecAtlasTools calculators (18 tools). Version 2.1 added nine tools. Version 2.2 added an SPF record analyzer and a DMARC record analyzer. Version 2.3 adds DNS Lookup, IP Conflict Checker and DKIM Record Checker, and keeps the sidebar and tool pages from jumping to the top when you click. Version 2.4 adds TLS Checker, Syslog Server and Windows Event ID Lookup, expands the common ports reference to 65 ports, and keeps the sidebar exactly in place when you click a tool.
 
           - \`NetSecAtlasTools.exe\`: Windows 10/11 x64 (most PCs)
           - \`NetSecAtlasTools-arm64.exe\`: Windows on ARM (Snapdragon laptops)

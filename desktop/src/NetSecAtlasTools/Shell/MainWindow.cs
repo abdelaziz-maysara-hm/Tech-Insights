@@ -65,10 +65,12 @@ public sealed class MainWindow : Window
     public void SetStatus(string text) => Dispatcher.Invoke(() => _status.Text = text);
     public void SetState(string text) => Dispatcher.Invoke(() => _state.Text = text);
 
-    public void Navigate(ToolPage page)
+    public void Navigate(ToolPage page) => Navigate(page, revealInSidebar: true);
+
+    void Navigate(ToolPage page, bool revealInSidebar)
     {
         _current = page;
-        ShowCurrent();
+        ShowCurrent(scrollIntoView: revealInSidebar);
         page.Activate();
     }
 
@@ -107,10 +109,6 @@ public sealed class MainWindow : Window
         FlowDirection = Tr.Ar ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         var root = new DockPanel();
 
-        if (_header.Parent is Panel hp) hp.Children.Remove(_header);
-        DockPanel.SetDock(_header, Dock.Top);
-        root.Children.Add(_header);
-
         // Status bar.
         var sg = new DockPanel();
         if (_state.Parent is Panel op) op.Children.Remove(_state);
@@ -135,15 +133,30 @@ public sealed class MainWindow : Window
         nav.SelectionChanged += (_, _) =>
         {
             if (_syncingNav) return;
-            if (nav.SelectedItem is ListBoxItem { Tag: ToolPage p } && p != _current) Dispatcher.BeginInvoke(() => Navigate(p));
+            if (nav.SelectedItem is not ListBoxItem { Tag: ToolPage p } || p == _current) return;
+            // The list already handles focus and visibility for its own mouse and keyboard selection.
+            // Only navigation from outside the list (e.g. home cards) should request a reveal.
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (ReferenceEquals(_nav, nav) && nav.SelectedItem is ListBoxItem { Tag: ToolPage selected }
+                    && selected == p && p != _current)
+                    Navigate(p, revealInSidebar: false);
+            });
         };
         _nav = nav;
         var navBorder = new Border { BorderBrush = U.Line, BorderThickness = Tr.Ar ? new Thickness(0) : new Thickness(0, 0, 1, 0), Child = nav };
         DockPanel.SetDock(navBorder, Dock.Left);
         root.Children.Add(navBorder);
 
+        // Keep the tool header in the content column: wrapping a tool title or
+        // tagline can resize that column's page area, never the sidebar viewport.
+        var toolPane = new DockPanel();
+        if (_header.Parent is Panel hp) hp.Children.Remove(_header);
+        DockPanel.SetDock(_header, Dock.Top);
+        toolPane.Children.Add(_header);
         if (_host.Parent is Panel cp) cp.Children.Remove(_host);
-        root.Children.Add(_host);
+        toolPane.Children.Add(_host);
+        root.Children.Add(toolPane);
         Content = root;
         ShowCurrent(scrollIntoView: false);
         if (offset > 0) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => NavScroll()?.ScrollToVerticalOffset(offset));
