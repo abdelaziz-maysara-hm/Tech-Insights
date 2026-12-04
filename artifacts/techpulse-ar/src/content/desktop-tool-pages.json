@@ -1,5 +1,5 @@
 {
-  "_note": "Per-tool landing page copy for /tools/<id>. about.ar and about.en are written independently from the C# taglines and desktop-program.json dar/den. Do not treat one as a translation of the other. Screenshots are real FlaUI captures; arIsFallback means the Arabic page shows the English UI shot because no Arabic capture exists yet.",
+  "_note": "Per-tool landing page copy for /tools/<id>. about.ar and about.en are written independently from the C# taglines and desktop-program.json dar/den. Do not treat one as a translation of the other. Screenshots are real FlaUI captures; arIsFallback means the Arabic page shows the English UI shot because no Arabic capture exists yet. seo.title/seo.description are the meta title (the site appends \"| NetSec Atlas\") and meta description, written per language for search intent.",
   "tools": {
     "healthcheck": {
       "topics": [
@@ -28,6 +28,16 @@
           "اختر «فحص صحة الأمان».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool healthcheck."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Windows Security Check: Free PC Security Scan",
+          "ar": "فحص أمان ويندوز مجاني: تقييم حماية جهازك"
+        },
+        "description": {
+          "en": "Free read-only Windows security check: antivirus, firewall, updates, BitLocker, SMBv1, RDP and UAC, with a score out of 100 and clear fixes. No install.",
+          "ar": "افحص أمان جهاز ويندوز مجانًا: مضاد الفيروسات والجدار الناري والتحديثات وBitLocker وSMBv1 وسطح المكتب البعيد، مع درجة من 100 وخطوات الإصلاح. للقراءة فقط."
+        }
       }
     },
     "hashchecker": {
@@ -56,6 +66,16 @@
           "اختر «فاحص البصمة (Hash)».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool hashchecker."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "File Hash Checker for Windows: SHA-256, MD5",
+          "ar": "فحص بصمة الملفات SHA-256 وMD5 على ويندوز"
+        },
+        "description": {
+          "en": "Check a file's SHA-256, SHA-1, MD5 or SHA-512 on Windows, compare it with the published hash or SHA256SUMS, and add a right-click menu. Free, offline.",
+          "ar": "احسب بصمة SHA-256 أو MD5 أو SHA-1 أو SHA-512 لأي ملف أو نص على ويندوز، وقارنها بالبصمة المنشورة أو بملف SHA256SUMS. مجاني ويعمل دون إنترنت."
+        }
       }
     },
     "passwordcheck": {
@@ -85,6 +105,16 @@
           "اختر «كلمات المرور».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool passwordcheck."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Password Generator & Strength Checker (Free)",
+          "ar": "مولد كلمات مرور قوية وفحص قوتها وتسريبها"
+        },
+        "description": {
+          "en": "Generate strong passwords, estimate strength offline, and check if a password appeared in a breach using only a 5-character hash prefix. Free for Windows.",
+          "ar": "أنشئ كلمة مرور قوية، وقدّر قوتها على جهازك، واعرف إن ظهرت في تسريب دون إرسالها (يُرسل أول 5 أحرف من البصمة فقط). برنامج مجاني لويندوز."
+        }
       }
     },
     "wificheck": {
@@ -114,6 +144,16 @@
           "اختر «فاحص Wi-Fi».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool wificheck."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Wi-Fi Analyzer for Windows: Channels & Security",
+          "ar": "محلل شبكات الواي فاي: القنوات والإشارة والحماية"
+        },
+        "description": {
+          "en": "See nearby Wi-Fi networks on Windows with channel, signal and WPA2/WPA3/WEP/open rating, plus advice on the least crowded 2.4 GHz channel. Free.",
+          "ar": "اعرض شبكات Wi-Fi القريبة على ويندوز مع القناة وقوة الإشارة ونوع الحماية WPA2 أو WPA3 أو WEP، واعرف أقل قناة 2.4 جيجاهرتز ازدحامًا. مجاني."
+        }
       }
     },
     "reputation": {
@@ -143,6 +183,16 @@
           "اختر «سمعة ملف أو رابط».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool reputation."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Check a File or URL on VirusTotal Without Uploading",
+          "ar": "فحص سمعة ملف أو رابط على VirusTotal دون رفعه"
+        },
+        "description": {
+          "en": "Hash a suspicious file on your PC and open its VirusTotal page, or check a link on urlscan, without uploading the file and without an API key.",
+          "ar": "احسب بصمة الملف المشبوه على جهازك وافتح صفحته على VirusTotal، أو افحص رابطًا على urlscan، دون رفع الملف ودون مفتاح API."
+        }
       }
     },
     "startup": {
@@ -172,6 +222,16 @@
           "اختر «بدء التشغيل والثبات».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool startup."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Windows Startup Programs Viewer (Read-Only)",
+          "ar": "عرض برامج بدء تشغيل ويندوز وكشف المشبوه منها"
+        },
+        "description": {
+          "en": "List every program that starts with Windows from Run keys and Startup folders, to spot unwanted or suspicious persistence. Read-only, nothing deleted.",
+          "ar": "اعرض كل البرامج التي تبدأ مع ويندوز من مفاتيح Run ومجلدات Startup لتكتشف غير المرغوب أو المشبوه. للقراءة فقط ولا يُحذف شيء."
+        }
       }
     },
     "wifiqr": {
@@ -200,6 +260,16 @@
           "اختر «رمز QR لشبكة Wi-Fi».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool wifiqr."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Wi-Fi QR Code Generator (Offline, Free)",
+          "ar": "إنشاء رمز QR لشبكة الواي فاي للاتصال بدون كتابة"
+        },
+        "description": {
+          "en": "Make a QR code that a phone scans to join your Wi-Fi network, for WPA/WPA2/WPA3 or open networks. Generated on your PC, saved as PNG. Free.",
+          "ar": "أنشئ رمز QR يمسحه الهاتف للاتصال بشبكة Wi-Fi دون كتابة كلمة المرور. يُنشأ على جهازك ويُحفظ صورة PNG. مجاني."
+        }
       }
     },
     "netdoctor": {
@@ -228,6 +298,16 @@
           "اختر «مشخّص الشبكة».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool netdoctor."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Network Troubleshooter: Why Is My Internet Down?",
+          "ar": "تشخيص مشاكل الشبكة والإنترنت خطوة بخطوة"
+        },
+        "description": {
+          "en": "Step-by-step network diagnosis on Windows: adapter, IP, gateway, DNS, internet, a TCP port and the route, with a plain-language result and report.",
+          "ar": "اعرف سبب انقطاع الإنترنت على ويندوز: الكارت وعنوان IP والبوابة وDNS والإنترنت ومنفذ TCP والمسار، مع تشخيص بلغة واضحة وتقرير."
+        }
       }
     },
     "pingmonitor": {
@@ -256,6 +336,16 @@
           "اختر «مراقب Ping».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool pingmonitor."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Ping Monitor: Latency, Jitter & Packet Loss",
+          "ar": "مراقبة Ping: زمن الاستجابة وفقد الحزم"
+        },
+        "description": {
+          "en": "Ping several hosts continuously on Windows and watch latency, jitter and packet loss on a live chart. Export to CSV. Free, no install.",
+          "ar": "راقب عدة أجهزة بـ ping مستمر على ويندوز، وتابع زمن الاستجابة والتذبذب وفقد الحزم على رسم حي، مع تصدير CSV. مجاني ومن غير تثبيت."
+        }
       }
     },
     "dnsbench": {
@@ -285,6 +375,16 @@
           "اختر «مقارنة خوادم DNS».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool dnsbench."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "DNS Benchmark: Find the Fastest DNS Server",
+          "ar": "اختبار سرعة DNS ومعرفة أسرع خادم لاتصالك"
+        },
+        "description": {
+          "en": "Compare Cloudflare, Google, Quad9, OpenDNS and your own DNS from your connection, cached and uncached, to pick the fastest resolver. Free for Windows.",
+          "ar": "قارن سرعة Cloudflare وGoogle وQuad9 وOpenDNS وخادم DNS الحالي من اتصالك أنت، لتختار أسرع خادم. مجاني لويندوز."
+        }
       }
     },
     "portcheck": {
@@ -314,6 +414,16 @@
           "اختر «المنافذ والخدمات».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool portcheck."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Open Port Checker & Listening Ports on Windows",
+          "ar": "فحص المنافذ المفتوحة ومعرفة البرنامج المستخدم لها"
+        },
+        "description": {
+          "en": "See which ports are listening on your PC and which program owns each, test a TCP port on another host, and look up common port numbers. Free.",
+          "ar": "اعرف المنافذ المفتوحة على جهازك وأي برنامج يستخدم كل منفذ، واختبر منفذ TCP على جهاز آخر، وراجع أرقام المنافذ الشائعة. مجاني."
+        }
       }
     },
     "subnet": {
@@ -343,6 +453,16 @@
           "اختر «حاسبة الشبكات الفرعية».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool subnet."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Subnet Calculator: CIDR, Mask, Hosts, Range",
+          "ar": "حاسبة الشبكات الفرعية Subnet وCIDR"
+        },
+        "description": {
+          "en": "Free IPv4 subnet calculator: network address, subnet mask, wildcard, broadcast, first and last host and usable hosts for any CIDR. Works offline.",
+          "ar": "احسب عنوان الشبكة والقناع وWildcard والبث وأول وآخر عنوان وعدد الأجهزة لأي CIDR في IPv4. حاسبة Subnet مجانية تعمل دون إنترنت."
+        }
       }
     },
     "vlsm": {
@@ -372,6 +492,16 @@
           "اختر «مخطط VLSM».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool vlsm."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "VLSM Calculator: Plan Subnets by Host Count",
+          "ar": "حاسبة VLSM لتقسيم الشبكة حسب عدد الأجهزة"
+        },
+        "description": {
+          "en": "Split an IPv4 block into right-sized subnets with VLSM: enter how many hosts each network needs and get networks, masks and ranges. Free, offline.",
+          "ar": "قسّم نطاق IPv4 إلى شبكات بأحجام مناسبة بطريقة VLSM: أدخل عدد الأجهزة لكل شبكة واحصل على العناوين والأقنعة والمدى. مجاني."
+        }
       }
     },
     "range": {
@@ -401,6 +531,16 @@
           "اختر «تحويل المدى إلى CIDR».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool range."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "IP Range to CIDR Converter",
+          "ar": "تحويل مدى عناوين IP إلى CIDR"
+        },
+        "description": {
+          "en": "Convert any IPv4 start–end range into the smallest list of CIDR blocks, for firewall rules and ACLs. Free and offline.",
+          "ar": "حوّل أي مدى عناوين IPv4 من بداية إلى نهاية لأقل عدد من كتل CIDR، لاستخدامه في قواعد الجدار الناري وقوائم ACL. مجاني."
+        }
       }
     },
     "ipconvert": {
@@ -429,6 +569,16 @@
           "اختر «محوّل عناوين IP».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool ipconvert."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "IP Address Converter: Decimal, Hex, Binary",
+          "ar": "تحويل عنوان IP إلى رقم عشري وثنائي وست عشري"
+        },
+        "description": {
+          "en": "Convert an IPv4 address between dotted, decimal, hexadecimal and binary forms. Free, offline, part of NetSec Atlas Tools for Windows.",
+          "ar": "حوّل عنوان IPv4 بين الصيغة العادية والعشرية والست عشرية والثنائية. مجاني ويعمل دون إنترنت."
+        }
       }
     },
     "mac": {
@@ -457,6 +607,16 @@
           "اختر «معرفة مصنّع MAC».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool mac."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "MAC Address Vendor Lookup (Offline)",
+          "ar": "معرفة الشركة المصنعة من عنوان MAC"
+        },
+        "description": {
+          "en": "Find the manufacturer of a network device from its MAC address (OUI), offline on your PC. Free for Windows.",
+          "ar": "اعرف الشركة المصنّعة لأي جهاز شبكة من عنوان MAC (OUI) على جهازك دون إنترنت. مجاني لويندوز."
+        }
       }
     },
     "rdap": {
@@ -486,6 +646,16 @@
           "اختر «بحث RDAP».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool rdap."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "WHOIS / RDAP Lookup for Domains and IPs",
+          "ar": "بحث WHOIS وRDAP عن نطاق أو عنوان IP"
+        },
+        "description": {
+          "en": "Look up who registered a domain or owns an IP block, with dates, status and name servers, from the public RDAP directories that replace WHOIS. No API key.",
+          "ar": "اعرف بيانات تسجيل النطاق أو مالك نطاق عناوين IP مع التواريخ والحالة وخوادم الأسماء، من أدلة RDAP العامة البديلة لـ WHOIS. بدون مفتاح API."
+        }
       }
     },
     "publicip": {
@@ -514,6 +684,16 @@
           "اختر «عنوان IP العام والموقع».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool publicip."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "What Is My Public IP Address and Location",
+          "ar": "ما هو عنوان IP العام الخاص بي وموقعه"
+        },
+        "description": {
+          "en": "See the public IP address your PC uses on the internet and its approximate location and ISP. Free Windows tool, no account and no API key.",
+          "ar": "اعرف عنوان IP العام الذي يخرج به جهازك إلى الإنترنت وموقعه التقريبي ومزوّد الخدمة. أداة مجانية لويندوز بلا حساب."
+        }
       }
     },
     "traceroute": {
@@ -543,6 +723,16 @@
           "اختر «تتبع المسار».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool traceroute."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Visual Traceroute for Windows",
+          "ar": "تتبع مسار الاتصال Traceroute بشكل مرئي"
+        },
+        "description": {
+          "en": "Trace the route to any host hop by hop with response times, like tracert but with a clear visual path. Free for Windows.",
+          "ar": "تتبّع المسار إلى أي جهاز قفزة بقفزة مع زمن كل قفزة، مثل tracert لكن بعرض مرئي واضح. مجاني لويندوز."
+        }
       }
     },
     "lockouttracer": {
@@ -572,6 +762,16 @@
           "اختر «متتبع قفل حسابات AD».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool lockouttracer."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "AD Account Lockout Source Finder (Event 4740)",
+          "ar": "معرفة مصدر قفل حساب Active Directory"
+        },
+        "description": {
+          "en": "Find which computer keeps locking an Active Directory account using events 4740, 4625, 4771 and 4776 on your domain controllers. Free, read-only.",
+          "ar": "حدّد الجهاز الذي يقفل حساب Active Directory باستخدام الأحداث 4740 و4625 و4771 و4776 على وحدات التحكم بالمجال. مجاني وللقراءة فقط."
+        }
       }
     },
     "certexpiry": {
@@ -600,6 +800,16 @@
           "اختر «فاحص انتهاء شهادات TLS».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool certexpiry."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "SSL/TLS Certificate Checker: Expiry & Chain",
+          "ar": "فحص شهادة SSL/TLS وتاريخ انتهائها"
+        },
+        "description": {
+          "en": "Check SSL/TLS certificates for many hosts at once: days until expiry, name match, chain and TLS version, with CSV export. Free for Windows.",
+          "ar": "افحص شهادات SSL/TLS لعدة مواقع دفعة واحدة: الأيام المتبقية على الانتهاء وتطابق الاسم والسلسلة وإصدار TLS، مع تصدير CSV. مجاني."
+        }
       }
     },
     "headeranalyzer": {
@@ -628,6 +838,16 @@
           "اختر «محلل رؤوس البريد».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool headeranalyzer."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Email Header Analyzer: SPF, DKIM, DMARC, Delays",
+          "ar": "تحليل رأس البريد الإلكتروني وكشف الرسائل المزيفة"
+        },
+        "description": {
+          "en": "Paste email headers to see the Received path, delays, SPF/DKIM/DMARC results and spoofing signs like a mismatched Reply-To. Offline and free.",
+          "ar": "الصق رأس الرسالة لترى مسار Received والتأخير ونتائج SPF وDKIM وDMARC وعلامات الانتحال مثل Reply-To مختلف. يعمل دون إنترنت ومجاني."
+        }
       }
     },
     "certdecode": {
@@ -656,6 +876,16 @@
           "اختر «فك الشهادة وطلب CSR».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool certdecode."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Certificate & CSR Decoder (PEM, DER)",
+          "ar": "فك شهادة SSL وطلب CSR وقراءة محتواه"
+        },
+        "description": {
+          "en": "Decode an X.509 certificate or a CSR on your PC: subject, SANs, issuer, validity, key size and fingerprints. Nothing is uploaded. Free.",
+          "ar": "اقرأ محتوى شهادة X.509 أو طلب CSR على جهازك: الاسم والأسماء البديلة والجهة المصدرة والصلاحية وطول المفتاح والبصمات. لا يُرفع شيء."
+        }
       }
     },
     "encoding": {
@@ -682,6 +912,16 @@
           "اختر «ترميز وفك ترميز».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool encoding."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Base64, Hex & URL Encoder / Decoder",
+          "ar": "تحويل Base64 وHex وترميز الروابط وفكها"
+        },
+        "description": {
+          "en": "Encode and decode Base64, hexadecimal and URL text on your PC, with UTF-8 and Arabic support. Free, offline, no data sent anywhere.",
+          "ar": "رمّز النص وفكّه بصيغ Base64 والست عشري وترميز الروابط على جهازك، مع دعم UTF-8 والعربية. مجاني ودون إنترنت."
+        }
       }
     },
     "timestamp": {
@@ -708,6 +948,16 @@
           "اختر «محوّل الطوابع الزمنية».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool timestamp."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Unix Timestamp Converter (Epoch to Date)",
+          "ar": "تحويل Unix Timestamp إلى تاريخ ووقت"
+        },
+        "description": {
+          "en": "Convert Unix epoch time in seconds or milliseconds to a readable date in UTC and your local time, and back. Free and offline.",
+          "ar": "حوّل الطابع الزمني Unix بالثواني أو الملّي ثانية إلى تاريخ مقروء بتوقيت UTC وبتوقيتك المحلي، والعكس. مجاني ودون إنترنت."
+        }
       }
     },
     "jwt": {
@@ -736,6 +986,16 @@
           "اختر «فك رمز JWT».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool jwt."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "JWT Decoder: Read Header, Claims & Expiry",
+          "ar": "فك رمز JWT وقراءة محتواه وتاريخ انتهائه"
+        },
+        "description": {
+          "en": "Decode a JSON Web Token on your PC to read its header, payload claims and expiry. The token never leaves your computer. Free.",
+          "ar": "افكك رمز JWT على جهازك لقراءة الترويسة والبيانات وتاريخ الانتهاء، دون أن يخرج الرمز من جهازك. مجاني."
+        }
       }
     },
     "regex": {
@@ -762,6 +1022,16 @@
           "اختر «مختبر التعبيرات المنتظمة».",
           "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool regex."
         ]
+      },
+      "seo": {
+        "title": {
+          "en": "Regex Tester for .NET Regular Expressions",
+          "ar": "اختبار التعبيرات المنتظمة Regex"
+        },
+        "description": {
+          "en": "Test regular expressions against your text and list every match with its numbered and named groups, using the .NET regex engine. Free and offline.",
+          "ar": "جرّب التعبير المنتظم على نصك واعرض النتائج والمجموعات المسماة بمحرك .NET. مجاني ودون إنترنت."
+        }
       }
     },
     "spf-record-analyzer": {
@@ -791,6 +1061,16 @@
         "arIsFallback": false,
         "width": 960,
         "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "SPF Record Checker: Lookup & Explain",
+          "ar": "فحص سجل SPF وشرح كل جزء فيه"
+        },
+        "description": {
+          "en": "Look up a domain's SPF record and get each mechanism explained, with the 10-DNS-lookup limit counted. Free, no API key.",
+          "ar": "ابحث عن سجل SPF لأي نطاق واحصل على شرح لكل آلية فيه، مع حساب حد العشر استعلامات DNS. مجاني وبدون مفتاح API."
+        }
       }
     },
     "dmarc-record-analyzer": {
@@ -820,6 +1100,250 @@
         "arIsFallback": false,
         "width": 960,
         "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "DMARC Record Checker: Policy & Tags Explained",
+          "ar": "فحص سجل DMARC وشرح السياسة"
+        },
+        "description": {
+          "en": "Look up _dmarc for any domain and see the policy (none, quarantine, reject), reporting addresses and alignment explained. Free, no API key.",
+          "ar": "اعرض سجل DMARC لأي نطاق مع شرح السياسة none أو quarantine أو reject وعناوين التقارير والمحاذاة. مجاني وبدون مفتاح API."
+        }
+      }
+    },
+    "dnslookup": {
+      "topics": [
+        "dns",
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Ask a DNS server for the records of any name: A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV or PTR, or all the common types at once. You choose the server: the one this PC already uses (so internal names work), Cloudflare, Google Public DNS, Quad9, OpenDNS, or any IP you type. The query goes straight to port 53, with TCP when the answer is too large, so there is no web service in between. Results show the TTL of each record, the response time, and what NXDOMAIN, SERVFAIL, REFUSED or an empty answer means. Type an IP address to get its reverse (PTR) name.",
+        "ar": "اسأل خادم DNS عن سجلات أي اسم: A أو AAAA أو CNAME أو MX أو NS أو TXT أو SOA أو CAA أو SRV أو PTR، أو كل الأنواع الشائعة مرة واحدة. أنت تختار الخادم: الخادم الذي يستخدمه جهازك حاليًا (فتعمل الأسماء الداخلية)، أو Cloudflare، أو Google، أو Quad9، أو OpenDNS، أو أي عنوان IP تكتبه. الاستعلام يذهب مباشرة إلى المنفذ 53، وعبر TCP إذا كانت الإجابة كبيرة، دون أي خدمة ويب في المنتصف. تعرض النتيجة TTL لكل سجل وزمن الرد، وتشرح معنى NXDOMAIN وSERVFAIL وREFUSED والإجابة الفارغة. اكتب عنوان IP لتحصل على اسمه العكسي (PTR)."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select DNS Lookup.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool dnslookup."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «استعلام DNS».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool dnslookup."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/dnslookup-en.webp",
+        "ar": "/images/desktop-tools/dnslookup-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "DNS Lookup: A, MX, TXT, CNAME, NS, PTR Records",
+          "ar": "استعلام DNS: سجلات A وMX وTXT وCNAME وPTR"
+        },
+        "description": {
+          "en": "Free DNS lookup for Windows like nslookup and dig: A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV and PTR from your DNS or Cloudflare, Google, Quad9.",
+          "ar": "اعرض سجلات DNS لأي نطاق مثل nslookup وdig: A وAAAA وCNAME وMX وNS وTXT وSOA وCAA وSRV وPTR من خادمك أو من Cloudflare وGoogle وQuad9. مجاني."
+        }
+      }
+    },
+    "ipconflict": {
+      "topics": [
+        "dhcp-ipam",
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "When two devices share one IP address, both lose connection on and off. This tool reads what Windows already knows: the duplicate-address state of each IPv4 address on this PC, and the Tcpip conflict events (4198 and 4199) in the System log, with the hardware (MAC) address and maker of the other device. Before you give a printer, camera or server a fixed IP, type the address and the tool asks the local network who owns it (ARP) and pings it. It only reads; nothing on the PC or network is changed. ARP works only inside your own subnet, and a device that is switched off cannot answer, so check your DHCP leases too.",
+        "ar": "عندما يتشارك جهازان نفس عنوان IP ينقطع الاتصال عن الاثنين بشكل متقطع. هذه الأداة تقرأ ما يعرفه ويندوز بالفعل: حالة «العنوان المكرر» لكل عنوان IPv4 على الجهاز، وأحداث التعارض (4198 و4199) في سجل System مع العنوان الفعلي (MAC) للجهاز الآخر واسم الشركة المصنعة. وقبل أن تعطي طابعة أو كاميرا أو خادمًا عنوانًا ثابتًا، اكتب العنوان وستسأل الأداة الشبكة المحلية عن صاحبه (ARP) وترسل له ping. الأداة للقراءة فقط ولا تغيّر شيئًا. ARP يعمل داخل الشبكة الفرعية فقط، والجهاز المغلق لا يرد، فراجع عقود DHCP أيضًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select IP Conflict Checker.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool ipconflict."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «فاحص تعارض عناوين IP».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool ipconflict."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/ipconflict-en.webp",
+        "ar": "/images/desktop-tools/ipconflict-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "IP Address Conflict Checker for Windows",
+          "ar": "فحص تعارض عناوين IP ومعرفة الجهاز المتعارض"
+        },
+        "description": {
+          "en": "Find out if another device uses your IP, see Windows IP conflict events with the other device's MAC, and check if an address is free before you assign it.",
+          "ar": "اعرف إن كان جهاز آخر يستخدم نفس عنوان IP، واعرض أحداث التعارض في ويندوز مع عنوان MAC للجهاز الآخر، وافحص إن كان العنوان متاحًا قبل استخدامه."
+        }
+      }
+    },
+    "dkim-record-checker": {
+      "topics": [
+        "email-security",
+        "dns"
+      ],
+      "about": {
+        "en": "DKIM is the third email check next to SPF and DMARC. Each sending service publishes a public key at selector._domainkey.yourdomain, and receivers use it to verify signed mail. Enter the domain and selector (the s= value in a message's DKIM-Signature header, which you can paste in), or let the tool try 30 selectors that common mail services use. The key is decoded on your PC to show its type and length, and the tool points out revoked keys, RSA keys under 1024 or 2048 bits, testing mode (t=y) and SHA-1 only (h=sha1). It checks the published key, not a signature on a particular message.",
+        "ar": "DKIM هو الفحص الثالث للبريد بجانب SPF وDMARC. كل خدمة إرسال تنشر مفتاحًا عامًا عند selector._domainkey.نطاقك، ويستخدمه المستقبِل للتحقق من الرسائل الموقّعة. أدخل النطاق والمحدِّد (قيمة s= في ترويسة DKIM-Signature، ويمكنك لصق الترويسة نفسها)، أو دع الأداة تجرّب 30 محدِّدًا تستخدمها خدمات البريد الشائعة. يُفك المفتاح على جهازك لعرض نوعه وطوله، وتنبّه الأداة إلى المفاتيح الملغاة، ومفاتيح RSA الأقل من 1024 أو 2048 بت، ووضع الاختبار t=y، والاقتصار على SHA-1. الأداة تفحص المفتاح المنشور، لا توقيع رسالة بعينها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select DKIM Record Checker.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool dkim-record-checker."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «فاحص سجل DKIM».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool dkim-record-checker."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/dkim-record-checker-en.webp",
+        "ar": "/images/desktop-tools/dkim-record-checker-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "DKIM Record Checker: Selector, Key Length",
+          "ar": "فحص سجل DKIM: المحدد وطول المفتاح"
+        },
+        "description": {
+          "en": "Check a domain's DKIM key by selector, or try common selectors: key type, RSA length, revoked keys, testing mode and SHA-1. Completes SPF and DMARC checks.",
+          "ar": "افحص مفتاح DKIM لنطاق حسب المحدِّد أو جرّب المحدِّدات الشائعة: نوع المفتاح وطول RSA والمفاتيح الملغاة ووضع الاختبار وSHA-1. يكمل فحص SPF وDMARC."
+        }
+      }
+    },
+    "tlscheck": {
+      "topics": [
+        "pki-certificates",
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "When a browser, mail client or script says \"TLS error\", \"SSL handshake failed\" or \"certificate not trusted\", this tool tells you which part is wrong. It connects to the host and port you type (HTTPS, SMTPS, LDAPS, RDP gateways and so on), reads the certificate and chain, and explains each problem in plain words with the fix: the name does not match, the certificate expired, the chain ends at an untrusted or self-signed root, or an intermediate is missing. Windows quietly downloads missing intermediates, so the tool also counts the certificates the server actually sent and warns when it sends only its own, which is what breaks curl, Java and some phones. It then tries TLS 1.3, 1.2, 1.1 and 1.0 one by one and shows the cipher and ALPN. Only handshakes are made; no data is sent. Revocation (OCSP/CRL) is not checked.",
+        "ar": "عندما يظهر في المتصفح أو برنامج البريد أو السكربت خطأ TLS أو فشل مصافحة SSL أو «الشهادة غير موثوقة»، تخبرك هذه الأداة بالجزء الخاطئ تحديدًا. تتصل بالخادم والمنفذ الذي تكتبه (HTTPS أو SMTPS أو LDAPS وغيرها)، وتقرأ الشهادة وسلسلتها، وتشرح كل مشكلة بكلام واضح مع طريقة إصلاحها: الاسم غير مطابق، أو الشهادة منتهية، أو السلسلة تنتهي بجذر غير موثوق أو موقّع ذاتيًا، أو هناك شهادة وسيطة ناقصة. ويندوز ينزّل الشهادة الوسيطة الناقصة من تلقاء نفسه، لذلك تعدّ الأداة الشهادات التي أرسلها الخادم فعلًا وتنبّهك إن أرسل شهادته وحدها، وهذا ما يكسر curl وJava وبعض الهواتف. ثم تجرّب TLS 1.3 و1.2 و1.1 و1.0 واحدًا واحدًا وتعرض التشفير وALPN. الأداة تجري مصافحات فقط ولا ترسل بيانات، ولا تفحص الإلغاء (OCSP/CRL)."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select TLS Checker.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool tlscheck."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «فاحص TLS».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool tlscheck."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/tlscheck-en.webp",
+        "ar": "/images/desktop-tools/tlscheck-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "TLS Checker: Find the Cause of TLS/SSL Errors",
+          "ar": "فحص TLS وSSL: اعرف سبب خطأ الشهادة"
+        },
+        "description": {
+          "en": "Find why a site or mail server shows a TLS or SSL error: wrong name, expired cert, missing intermediate, untrusted root, old TLS 1.0/1.1. Free for Windows.",
+          "ar": "اعرف سبب خطأ TLS أو SSL في موقع أو خادم بريد: اسم غير مطابق، شهادة منتهية، شهادة وسيطة ناقصة، جذر غير موثوق، أو TLS 1.0 قديم. برنامج مجاني لويندوز."
+        }
+      }
+    },
+    "syslogserver": {
+      "topics": [
+        "siem-soc",
+        "network-troubleshooting"
+      ],
+      "about": {
+        "en": "Routers, firewalls, switches, NAS boxes and Linux servers can send their logs over syslog, but Windows has no syslog receiver built in. This tool is one: pick a port (514 is the standard), UDP, TCP or both, and whether to listen only on this PC or on all network interfaces, then point your devices at this PC's IP address. Messages appear newest first with time, source, severity, facility, host, app and text. It understands the classic BSD format (RFC 3164), the newer RFC 5424 format with structured data, and both TCP framings (RFC 6587). Filter by severity or text, export to CSV, and use the built-in sender to check that this or any other syslog server receives messages. It keeps the last 5,000 messages in memory; nothing is sent anywhere.",
+        "ar": "الراوتر والجدار الناري والسويتش وأجهزة NAS وخوادم لينكس تستطيع إرسال سجلاتها عبر Syslog، لكن ويندوز لا يحتوي مستقبِلًا لها. هذه الأداة مستقبِل Syslog: اختر المنفذ (514 هو القياسي)، وUDP أو TCP أو الاثنين، وهل يستمع على هذا الجهاز فقط أم على كل واجهات الشبكة، ثم وجّه أجهزتك إلى عنوان IP لجهازك. تظهر الرسائل الأحدث أولًا مع الوقت والمصدر والخطورة والنوع واسم الجهاز والتطبيق والنص. تفهم الصيغة التقليدية (RFC 3164) والصيغة الأحدث RFC 5424 مع البيانات المنظمة، وطريقتي تقسيم الرسائل في TCP (RFC 6587). صفِّ حسب الخطورة أو النص، وصدّر CSV، واستخدم المرسِل المدمج لتتأكد أن هذا الخادم أو أي خادم Syslog آخر يستقبل الرسائل. تحتفظ بآخر 5000 رسالة في الذاكرة، ولا ترسل شيئًا لأي مكان."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Networking group in the sidebar.",
+          "Select Syslog Server.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool syslogserver."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الشبكات».",
+          "اختر «خادم Syslog».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool syslogserver."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/syslogserver-en.webp",
+        "ar": "/images/desktop-tools/syslogserver-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "Free Syslog Server for Windows (UDP/TCP 514)",
+          "ar": "خادم Syslog مجاني لويندوز لاستقبال السجلات"
+        },
+        "description": {
+          "en": "Receive syslog from routers, firewalls, switches and servers on UDP or TCP 514. Filter by severity, export CSV and send test messages. Free, no install.",
+          "ar": "استقبل رسائل Syslog من الراوتر والجدار الناري والسويتشات والخوادم على المنفذ 514 عبر UDP أو TCP، وصفّها حسب الخطورة وصدّرها CSV. مجاني ومن غير تثبيت."
+        }
+      }
+    },
+    "eventid": {
+      "topics": [
+        "active-directory",
+        "siem-soc"
+      ],
+      "about": {
+        "en": "A reference for the Windows event IDs that matter for security and troubleshooting: logons (4624, 4625, 4634, 4648, 4672), account changes and lockouts (4720 to 4767, 4740), Kerberos (4768, 4769, 4771), NTLM (4776), services and scheduled tasks (4697, 4698, 7045), audit log clearing (1102), restarts (41, 1074, 6008) and PowerShell logging (4103, 4104). Each one says what it means and why it matters. Paste an event from Event Viewer (copied details or the XML view) and the tool decodes the fields that are hard to read: logon type 3 vs 10, Status and Sub Status codes such as 0xC000006A (wrong password) or 0xC0000234 (locked out), Kerberos failure codes such as 0x18, and ticket encryption type, with RC4 (0x17) flagged. It works offline and does not read this PC's logs.",
+        "ar": "مرجع لأرقام أحداث ويندوز المهمة في الأمان وحل المشكلات: تسجيل الدخول (4624 و4625 و4634 و4648 و4672)، وتغييرات الحسابات وقفلها (من 4720 إلى 4767، و4740)، وKerberos (4768 و4769 و4771)، وNTLM (4776)، والخدمات والمهام المجدولة (4697 و4698 و7045)، ومسح سجل التدقيق (1102)، وإعادة التشغيل (41 و1074 و6008)، وسجلات PowerShell (4103 و4104). لكل حدث معناه ولماذا يهم. الصق حدثًا من عارض الأحداث (التفاصيل المنسوخة أو عرض XML) وستفك الأداة الحقول الصعبة: نوع الدخول 3 أو 10، ورموز Status وSub Status مثل 0xC000006A (كلمة مرور خاطئة) و0xC0000234 (حساب مقفل)، ورموز فشل Kerberos مثل 0x18، ونوع تشفير التذكرة مع التنبيه على RC4 (0x17). تعمل دون إنترنت ولا تقرأ سجلات جهازك."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools and go to the Admin & email group in the sidebar.",
+          "Select Windows Event ID Lookup.",
+          "You can also start the program directly on this tool: NetSecAtlasTools.exe --tool eventid."
+        ],
+        "ar": [
+          "شغّل برنامج NetSec Atlas Tools، ثم من القائمة الجانبية افتح قسم «الإدارة والبريد».",
+          "اختر «دليل أرقام أحداث ويندوز».",
+          "وإن أردت فتح الأداة مباشرة من سطر الأوامر: NetSecAtlasTools.exe --tool eventid."
+        ]
+      },
+      "screenshot": {
+        "en": "/images/desktop-tools/eventid-en.webp",
+        "ar": "/images/desktop-tools/eventid-ar.webp",
+        "arIsFallback": false,
+        "width": 960,
+        "height": 699
+      },
+      "seo": {
+        "title": {
+          "en": "Windows Event ID Lookup: 4624, 4625, 4740",
+          "ar": "شرح أرقام أحداث ويندوز 4625 و4740 و4769"
+        },
+        "description": {
+          "en": "What Windows security event IDs mean (4624, 4625, 4740, 4768, 4769, 4771…), and decode a pasted event: logon type, failure status and Kerberos codes.",
+          "ar": "اعرف معنى أحداث الأمان في ويندوز مثل 4624 و4625 و4740 و4769، والصق الحدث لفك نوع الدخول وسبب الفشل ورموز Kerberos. أداة مجانية تعمل دون إنترنت."
+        }
       }
     }
   }

@@ -175,7 +175,8 @@
             "a": "No. If you add a watermark from the Protect tab, that is your choice, and it is written when you save."
           }
         ]
-      }
+      },
+      "size": 141344527
     },
     {
       "id": "atlas-bg-remover",
@@ -283,7 +284,8 @@
             "en": "Real screenshot of Atlas BG Remover after a finished batch, taken during Windows tests."
           }
         }
-      ]
+      ],
+      "size": 53334581
     }
   ]
 }

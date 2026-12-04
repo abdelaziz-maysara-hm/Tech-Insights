@@ -96,7 +96,6 @@ const APPS = [
   },
 ] as const;
 
-type L = { ar: string; en: string };
 type Faq = { q: string; a: string };
 type ProgramJson = typeof program & {
   sizes: { x64: number; arm64: number };
@@ -237,14 +236,14 @@ export default function Tools() {
                 <Download className="h-4 w-4" aria-hidden />
                 <span>
                   {ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)'}
-                  <span className="ms-2 font-normal opacity-90">{formatFileSize(P.sizes.x64, lang)}</span>
+                  <bdi className="ms-2 inline-block font-normal opacity-90">{formatFileSize(P.sizes.x64, lang)}</bdi>
                 </span>
               </a>
               <a href={P.downloads.arm64} download className={secondaryBtn}>
                 <Download className="h-4 w-4" aria-hidden />
                 <span>
-                  {ar ? 'ويندوز ARM64' : 'Windows ARM64'}
-                  <span className="ms-2 text-muted-foreground">{formatFileSize(P.sizes.arm64, lang)}</span>
+                  <bdi>{ar ? 'ويندوز ARM64' : 'Windows ARM64'}</bdi>
+                  <bdi className="ms-2 inline-block text-muted-foreground">{formatFileSize(P.sizes.arm64, lang)}</bdi>
                 </span>
               </a>
             </div>

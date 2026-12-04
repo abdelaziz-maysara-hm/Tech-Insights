@@ -1,8 +1,8 @@
 {
-  "_note": "Feeds the Apps page, localized tool pages, SEO metadata and the pinned Pages download.",
+  "_note": "NetSec Atlas Tools (desktop/ in this repo). Used by /tools and by the prerender (static body + SoftwareApplication and FAQPage JSON-LD). deploy-pages.yml copies the files of the GitHub release named in releaseTag into /downloads/ and checks them against hashes. sizes are the exact byte counts of the published files and hashes their SHA-256; update both with the version after every desktop-v* release.",
   "name": "NetSec Atlas Tools",
-  "version": "2.3.0",
-  "releaseTag": "desktop-v2.3",
+  "version": "2.4.0",
+  "releaseTag": "desktop-v2.4",
   "repo": "https://github.com/abdelaziz-maysara-hm/Tech-Insights",
   "releasesUrl": "https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases",
   "downloads": {
@@ -15,8 +15,8 @@
     "en": "Windows 10 or 11 (x64 or ARM64). One file, no install, no .NET needed."
   },
   "summary": {
-    "ar": "أدوات لتشخيص الشبكات وفحص أمان ويندوز، منها استعلام DNS وكشف تعارض عناوين IP وفحص DKIM. البرنامج مجاني، بواجهة عربية وإنجليزية، ومن غير تتبّع.",
-    "en": "Diagnose network problems and check Windows security with tools for DNS lookup, IP conflicts, DKIM, and more. Free, bilingual, and no telemetry."
+    "ar": "برنامج واحد لويندوز فيه 35 أداة للشبكات والأمان: فحص أمان الجهاز، بصمة الملفات، كلمات المرور، الواي فاي، تشخيص الشبكة، استعلام DNS، فحص TLS وأخطاء الشهادات، خادم Syslog، فحص تعارض عناوين IP، حاسبات الشبكات الفرعية، المنافذ، فحص SPF وDKIM وDMARC، شرح أرقام أحداث ويندوز والمزيد. عربي وإنجليزي، مجاني، ومن غير أي تتبع.",
+    "en": "One Windows program with 35 network and security tools: PC security check, file hashes, passwords, Wi-Fi, network troubleshooting, DNS lookup, a TLS checker for certificate errors, a syslog server, IP conflict checks, subnet calculators, ports, SPF, DKIM and DMARC checks, Windows event ID lookup and more. Arabic and English, free, no telemetry."
   },
   "categories": [
     {
@@ -181,6 +181,20 @@
           "en": "IP Conflict Checker",
           "dar": "افحص حالة عناوين IPv4 وسجل تعارض العناوين في ويندوز، أو تحقّق إن كان عنوان محلي مستخدمًا.",
           "den": "Check Windows for duplicate IPv4 addresses, inspect logged conflicts, or test whether a local address is in use."
+        },
+        {
+          "id": "tlscheck",
+          "ar": "فاحص TLS",
+          "en": "TLS Checker",
+          "dar": "اعرف سبب خطأ TLS أو SSL: الاسم والانتهاء والسلسلة والشهادة الوسيطة الناقصة وإصدارات TLS 1.0 حتى 1.3.",
+          "den": "Find the cause of a TLS or SSL error: certificate name, expiry, chain, missing intermediate, and TLS 1.0 to 1.3 support."
+        },
+        {
+          "id": "syslogserver",
+          "ar": "خادم Syslog",
+          "en": "Syslog Server",
+          "dar": "استقبل Syslog من الراوتر والجدار الناري والخوادم عبر UDP أو TCP، صفِّ حسب الخطورة، صدّر CSV، وأرسل رسائل اختبار.",
+          "den": "Receive syslog from routers, firewalls and servers over UDP or TCP, filter by severity, export CSV and send test messages."
         }
       ]
     },
@@ -239,6 +253,13 @@
           "en": "DKIM Record Checker",
           "dar": "افحص سجل DKIM باستخدام محدد تعرفه، وتحقّق من طول المفتاح وحالته.",
           "den": "Look up a DKIM selector and check the public key for revocation or a weak RSA key length."
+        },
+        {
+          "id": "eventid",
+          "ar": "دليل أرقام أحداث ويندوز",
+          "en": "Windows Event ID Lookup",
+          "dar": "معنى أحداث الأمان مثل 4624 و4625 و4740 و4769، وفك حدث تلصقه: نوع الدخول وسبب الفشل ورموز Kerberos.",
+          "den": "What security events such as 4624, 4625, 4740 and 4769 mean, and decode a pasted event: logon type, failure reason, Kerberos codes."
         }
       ]
     },
@@ -281,9 +302,144 @@
     }
   ],
   "hashes": {
-    "x64": "19f834a688893078b89c902780d45aa0ea6b9b154139b58d613a7eaaa4f0d6cb",
-    "arm64": "ef5231033b4433460e05e3c4fae32a0e2ee0b6aa8d2b380312d2a074192c7ee4",
+    "x64": "a626c299fec3dd74c466cdc4c81b6d90ba7adf9b526c6090a4d6571761774c9c",
+    "arm64": "a38a7f6f97da17d60eae0a109ff258146c7841c861868e379d6e9b6dd1dcb24a",
     "file": "SHA256SUMS.txt",
-    "note": "SHA-256 from the pinned desktop-v2.3 release."
+    "note": "SHA-256 of the 2.4.0 files as published in /downloads/SHA256SUMS.txt (from the desktop-v2.4 GitHub release, 2026-12-04)."
+  },
+  "released": "2026-12-04",
+  "toolCount": 35,
+  "newIn": [
+    "tlscheck",
+    "syslogserver",
+    "eventid"
+  ],
+  "sizes": {
+    "x64": 61941379,
+    "arm64": 58093784
+  },
+  "screenshot": {
+    "en": "/images/desktop-tools/home-en.webp",
+    "ar": "/images/desktop-tools/home-ar.webp",
+    "width": 960,
+    "height": 699
+  },
+  "highlights": {
+    "en": [
+      "Network: DNS lookup, a syslog server, IP conflict check, ping monitor, traceroute, port checks with a 65-port reference, Wi-Fi analysis and a step-by-step troubleshooter.",
+      "Calculators: subnet, VLSM, IP range to CIDR, IP converter and MAC vendor lookup, all offline.",
+      "Certificates, email and Windows logs: a TLS checker that explains certificate errors, SSL/TLS expiry, certificate/CSR decoding, SPF, DKIM and DMARC checks, email headers and Windows event IDs.",
+      "Security on your own PC: a read-only security check, file hashes, startup programs and a password generator.",
+      "Each tool has a \"Try a sample\" button, and everything works in Arabic (right to left) or English."
+    ],
+    "ar": [
+      "شبكات: استعلام DNS، خادم Syslog، فحص تعارض عناوين IP، مراقبة ping، تتبع المسار، فحص المنافذ مع مرجع لـ 65 منفذًا، تحليل الواي فاي، ومشخّص خطوة بخطوة.",
+      "حاسبات تعمل دون إنترنت: الشبكات الفرعية وVLSM وتحويل المدى إلى CIDR ومحوّل IP ومعرفة مصنّع MAC.",
+      "الشهادات والبريد وسجلات ويندوز: فاحص TLS يشرح أخطاء الشهادات، انتهاء شهادات SSL/TLS، فك الشهادة وطلب CSR، فحص SPF وDKIM وDMARC، تحليل رؤوس الرسائل، وشرح أرقام أحداث ويندوز.",
+      "أمان جهازك: فحص أمان للقراءة فقط، بصمة الملفات، برامج بدء التشغيل، ومولّد كلمات مرور.",
+      "في كل أداة زر «جرّب مثالًا»، والواجهة كاملة بالعربية من اليمين لليسار أو بالإنجليزية."
+    ]
+  },
+  "changelog": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-04",
+      "en": "New: TLS Checker (finds the cause of TLS/SSL errors), Syslog Server (UDP/TCP, filter, CSV export, test sender) and Windows Event ID Lookup (57 event IDs, decodes pasted events). The common ports reference grew from 34 to 65 ports. Fixed: clicking a tool no longer moves the sidebar at all.",
+      "ar": "جديد: فاحص TLS (يوضح سبب أخطاء TLS وSSL)، وخادم Syslog (UDP وTCP مع التصفية والتصدير CSV ورسائل الاختبار)، ودليل أرقام أحداث ويندوز (57 حدثًا مع فك الحدث الملصوق). مرجع المنافذ الشائعة صار 65 منفذًا بدل 34. إصلاح: الضغط على أي أداة لم يعد يحرّك القائمة الجانبية إطلاقًا."
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-02",
+      "en": "New: DNS Lookup, IP Conflict Checker and DKIM Record Checker. Fixed: the sidebar no longer rebuilds and jumps back to the top when you choose a tool, and tool pages keep their place after you press a button. The About box now shows the right version.",
+      "ar": "جديد: استعلام DNS، وفاحص تعارض عناوين IP، وفاحص سجل DKIM. إصلاح: القائمة الجانبية لم تعد ترجع لأعلى عند اختيار أداة، وصفحة الأداة تبقى في مكانها بعد الضغط على أي زر. نافذة «حول» تعرض رقم الإصدار الصحيح."
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-11-29",
+      "en": "Added the SPF Record Analyzer and DMARC Record Analyzer.",
+      "ar": "أُضيف محلل سجل SPF ومحلل سجل DMARC."
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-11-27",
+      "en": "Added nine tools, including RDAP lookup, public IP, traceroute, JWT decoder, regex tester, file/URL reputation, startup programs, Wi-Fi QR code and certificate/CSR decoder.",
+      "ar": "أُضيفت تسع أدوات، منها بحث RDAP وعنوان IP العام وتتبع المسار وفك JWT ومختبر Regex وسمعة الملفات والروابط وبرامج بدء التشغيل ورمز QR للواي فاي وفك الشهادات."
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-11-22",
+      "en": "One program: the 11 NetSec Atlas apps and the NetSecAtlasTools calculators merged into a single window.",
+      "ar": "برنامج واحد: دُمجت برامج NetSec Atlas الأحد عشر وحاسبات NetSecAtlasTools في نافذة واحدة."
+    }
+  ],
+  "faq": {
+    "en": [
+      {
+        "q": "Is NetSec Atlas Tools really free?",
+        "a": "Yes. It is free and open source under the MIT license, with no ads, no account, no trial and no paid tier."
+      },
+      {
+        "q": "Do I need to install it or add .NET?",
+        "a": "No. It is one .exe file that runs as it is on Windows 10 and 11. The .NET runtime is built in, so there is nothing else to install."
+      },
+      {
+        "q": "Which file should I download, x64 or ARM64?",
+        "a": "Most Windows PCs need x64. ARM64 is only for Windows on ARM devices, such as laptops with a Snapdragon processor. In Settings > System > About, \"System type\" tells you which one you have."
+      },
+      {
+        "q": "Why does Windows show \"Windows protected your PC\"?",
+        "a": "The program is not code-signed yet, so SmartScreen does not recognize it. Check that the SHA-256 of the file matches the hash on this page, then choose More info and Run anyway."
+      },
+      {
+        "q": "Does it send my data anywhere?",
+        "a": "There is no telemetry. A tool only uses the network when its job needs it, for example a DNS lookup, a ping or a certificate check, and the tool says what it contacts. Only your language choice is saved on the PC."
+      },
+      {
+        "q": "Does it need administrator rights?",
+        "a": "No. It runs as a normal user. Some readings, such as BitLocker status in the security check, may show less detail without admin rights, and the tool says when that happens."
+      },
+      {
+        "q": "How do I update to a new version?",
+        "a": "Download the new .exe from this page and replace the old file. Your settings are kept."
+      },
+      {
+        "q": "Why does Windows Firewall ask about the Syslog Server?",
+        "a": "Only when you choose \"All network interfaces\", because other devices then send messages to this PC. Allow it on private networks. With \"This PC only\" there is no prompt."
+      }
+    ],
+    "ar": [
+      {
+        "q": "هل NetSec Atlas Tools مجاني فعلًا؟",
+        "a": "نعم. البرنامج مجاني ومفتوح المصدر بترخيص MIT، ومن غير إعلانات ولا حساب ولا فترة تجربة ولا نسخة مدفوعة."
+      },
+      {
+        "q": "هل أحتاج إلى تثبيته أو تثبيت .NET؟",
+        "a": "لا. هو ملف exe واحد يعمل مباشرة على ويندوز 10 و11، و.NET مدمج بداخله فلا تحتاج إلى تثبيت أي شيء."
+      },
+      {
+        "q": "أي ملف أحمّل: x64 أم ARM64؟",
+        "a": "معظم أجهزة ويندوز تحتاج x64. أما ARM64 فلأجهزة ويندوز التي تعمل بمعالج ARM مثل لابتوبات Snapdragon. تجد نوع جهازك في الإعدادات > النظام > حول، في خانة «نوع النظام»."
+      },
+      {
+        "q": "لماذا يظهر تحذير «Windows protected your PC»؟",
+        "a": "لأن البرنامج غير موقّع رقميًا بعد، فلا يتعرف عليه SmartScreen. تأكد أن بصمة SHA-256 للملف تطابق البصمة في هذه الصفحة، ثم اضغط More info ثم Run anyway."
+      },
+      {
+        "q": "هل يرسل البرنامج بياناتي إلى أي مكان؟",
+        "a": "لا يوجد أي تتبع. الأداة لا تستخدم الشبكة إلا إذا كان عملها يحتاج ذلك، مثل استعلام DNS أو ping أو فحص شهادة، وتوضح ما الذي تتصل به. الشيء الوحيد المحفوظ على الجهاز هو اختيار اللغة."
+      },
+      {
+        "q": "هل يحتاج صلاحيات المسؤول؟",
+        "a": "لا، يعمل كمستخدم عادي. بعض القراءات مثل حالة BitLocker في فحص الأمان قد تظهر بتفاصيل أقل من غير صلاحيات المسؤول، والأداة تخبرك بذلك."
+      },
+      {
+        "q": "كيف أحدّث البرنامج؟",
+        "a": "حمّل ملف exe الجديد من هذه الصفحة واستبدل به الملف القديم. إعداداتك تبقى كما هي."
+      },
+      {
+        "q": "لماذا يسأل جدار حماية ويندوز عند تشغيل خادم Syslog؟",
+        "a": "يسأل فقط عند اختيار «كل واجهات الشبكة»، لأن الأجهزة الأخرى سترسل رسائلها إلى جهازك. اسمح به على الشبكات الخاصة. مع اختيار «هذا الجهاز فقط» لا يظهر أي سؤال."
+      }
+    ]
   }
 }
