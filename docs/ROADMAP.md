@@ -20,8 +20,9 @@ The owner lifted the 2.2.0 freeze on 2 December for this scope only. Every build
 - [x] 2.4.0 ([PR #72](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/72)، يحل محل #71 المغلق): إكمال إصلاح القائمة (الضغط بالماوس لا يحرّك القائمة إطلاقًا؛ رأس الأداة انتقل لعمود المحتوى)، و3 أدوات من بيانات Search Console: **TLS Checker** (`tlscheck`)، **Syslog Server** (`syslogserver`)، **Windows Event ID Lookup** (`eventid`)، ومرجع منافذ 65 منفذًا. 35 أداة.
 - [x] CI ويندوز أخضر على x64 وARM64 (118 وحدات، 54 واجهة على كل منهما) → دمج `0aa1a49` → وسم [`desktop-v2.4`](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/tag/desktop-v2.4) → إصدار GitHub (4 ديسمبر، 11:27 مساءً القاهرة). على ARM64 لا يصل ضغط الماوس الاصطناعي أحيانًا فيختار T28 الصف عبر UI Automation بنفس الشروط.
 - [x] PR للموقع ([PR #73](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/73)): `desktop-program.json` → 2.4.0 و`desktop-v2.4` والهاشات والأحجام، صفحات الأدوات الثلاث بالعربي والإنجليزي بلقطات حقيقية من CI، سجل تغييرات وأسئلة شائعة وأحجام ملفات في `/tools`، وصف SEO لكل أداة، وإعادة تصميم `/tools` (بحث، أحجام، متطلبات، سجل تغييرات، أسئلة شائعة)، وكل اللقطات أعيد التقاطها من 2.4.
-- [ ] بعد الدمج: التحقق الحي من `/en/tools` و`/ar/tools` وصفحات الأدوات الثلاث و`/downloads/` (الحجم والهاش).
-- [ ] بعد النشر: إرسال `sitemap.xml` في Search Console ومتابعة ظهور الصفحات الجديدة.
+- [x] بعد الدمج (`970c25d`، نشر ناجح): التحقق الحي 4 ديسمبر، 11:45 مساءً القاهرة: `/en/tools` و`/ar/tools` وصفحات الأدوات الثلاث 200 بالعناوين الجديدة؛ `/downloads/NetSecAtlasTools.exe` (61,941,379 بايت) و`NetSecAtlasTools-arm64.exe` (58,093,784 بايت) نُزّلا وطابقا `SHA256SUMS.txt`.
+- [x] إعادة إرسال `sitemap.xml` في Search Console (4 ديسمبر).
+- [ ] متابعة ظهور الصفحات الجديدة واستعلامات TLS/Syslog/Event ID في Search Console بعد أسبوعين.
 
 **مرشحات لاحقة (غير مبدوءة) من استعلامات Search Console:** أداة Kerberos (استعلامات "kerberos" و"how to audit kerberos authentication services" و"event code 4769")، اختبار DHCP ("windows dhcp" و"dhcp failover")، توقيع الكود، DoH في DNS Lookup، MTA-STS/BIMI.
 
