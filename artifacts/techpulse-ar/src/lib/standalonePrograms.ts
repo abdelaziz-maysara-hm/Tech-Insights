@@ -21,8 +21,6 @@ export type StandaloneProgram = {
   download: string;
   sums: string;
   sha256: string;
-  /** Exact byte count of the published download. */
-  size?: number;
   license: string;
   repo: string;
   operatingSystem: string;

@@ -30,7 +30,6 @@ export type DesktopToolRef = {
   howto: { ar: string[]; en: string[] };
   topicIds: string[];
   screenshot?: ToolScreenshot;
-  seo?: { title: { ar: string; en: string }; description: { ar: string; en: string } };
 };
 
 type ProgramTool = { id?: string; ar: string; en: string; dar: string; den: string };
@@ -40,7 +39,6 @@ type PageEntry = {
   about?: { ar: string; en: string };
   howto?: { ar: string[]; en: string[] };
   screenshot?: ToolScreenshot;
-  seo?: { title: { ar: string; en: string }; description: { ar: string; en: string } };
 };
 
 const PAGE_COPY = (pages as { tools: Record<string, PageEntry> }).tools;
@@ -63,7 +61,6 @@ const TOOLS: DesktopToolRef[] = (program.categories as ProgramCategory[]).flatMa
         howto: copy.howto ?? { ar: [], en: [] },
         topicIds: copy.topics ?? [],
         screenshot: copy.screenshot,
-        seo: copy.seo,
       };
     }),
 );
@@ -117,7 +114,5 @@ export const desktopProgramMeta = {
   releasesUrl: program.releasesUrl as string,
   downloads: program.downloads as { x64: string; arm64: string; sums: string },
   hashes: (program as { hashes?: { x64: string; arm64: string } }).hashes,
-  sizes: (program as { sizes?: { x64: number; arm64: number } }).sizes,
-  toolCount: (program as { toolCount?: number }).toolCount,
   requirements: program.requirements as { ar: string; en: string },
 };

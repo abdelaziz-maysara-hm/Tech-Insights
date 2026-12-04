@@ -11,9 +11,8 @@ import { gitItemLastmodMap, maxDate, parseIsoDate } from './sitemap-core.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Keep the static page title in sync with the Apps catalogue.
-const desktopProgramMeta = JSON.parse(readFileSync(new URL('../src/content/desktop-program.json', import.meta.url), 'utf8'));
-const desktopToolCount = desktopProgramMeta.categories.reduce((sum, category) => sum + category.tools.length, 0);
-const desktopVersion = desktopProgramMeta.version;
+const desktopToolCount = JSON.parse(readFileSync(new URL('../src/content/desktop-program.json', import.meta.url), 'utf8'))
+  .categories.reduce((sum, category) => sum + category.tools.length, 0);
 
 export const SITE = {
   name: 'NetSec Atlas',
@@ -63,10 +62,10 @@ const SECTION_META = {
     },
   },
   '/tools': {
-    title: { ar: `برامج ويندوز مجانية: NetSec Atlas Tools (${desktopToolCount} أداة) وورق PDF`, en: `Free Windows Programs: NetSec Atlas Tools (${desktopToolCount} Tools), Waraq PDF` },
+    title: { ar: `NetSec Atlas Tools: ${desktopToolCount} أداة شبكات وأمان لويندوز`, en: `NetSec Atlas Tools: ${desktopToolCount} Network & Security Tools for Windows` },
     description: {
-      ar: `حمّل NetSec Atlas Tools ${desktopVersion} مجانًا: ${desktopToolCount} أداة شبكات وأمان لويندوز، منها فاحص TLS وخادم Syslog واستعلام DNS ودليل أحداث ويندوز وفحص SPF وDKIM وDMARC. مع ورق PDF.`,
-      en: `Free download: NetSec Atlas Tools ${desktopVersion}, ${desktopToolCount} network and security tools for Windows: TLS checker, syslog server, DNS lookup, event IDs, SPF/DKIM/DMARC and subnets. Plus Waraq PDF.`,
+      ar: `برنامج مجاني لويندوز فيه ${desktopToolCount} أداة: فحص أمان الجهاز، البصمة، سمعة الملفات، كلمات المرور، DNS، تتبع المسار، RDAP، JWT، الشبكات الفرعية، شهادات TLS، محلل SPF وDMARC ورؤوس البريد. مع تطبيقات Atlas للتصوير والتسجيل وPDF.`,
+      en: `Free Windows program with ${desktopToolCount} tools: PC security check, hashes, file reputation, passwords, DNS, traceroute, RDAP, JWT, subnets, TLS certificates, SPF and DMARC analyzers and email headers. Plus Atlas capture, recording and PDF apps.`,
     },
   },
   '/alternatives': {
@@ -257,11 +256,10 @@ export function loadContentIndexes() {
           id: tool.id,
           slug: tool.id,
           title: { ar: tool.ar, en: tool.en },
-          metaTitle: copy.seo?.title,
           summary: { ar: tool.dar, en: tool.den },
           about,
           howto: copy.howto || { ar: [], en: [] },
-          metaDescription: copy.seo?.description || about,
+          metaDescription: about,
           intro: about,
           topics: copy.topics || [],
           screenshot: copy.screenshot,
@@ -483,7 +481,7 @@ export function resolveRouteSeo(pathname, indexes) {
     if (tool) {
       return {
         ...base,
-        title: pickLocalized(tool.metaTitle || tool.title, lang),
+        title: pickLocalized(tool.title, lang),
         description: pickLocalized(tool.metaDescription, lang),
         source: 'tool',
       };

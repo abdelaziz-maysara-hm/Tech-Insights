@@ -14,7 +14,6 @@ import {
   toolsHref,
 } from '@/lib/toolAnchors';
 import { standaloneProgramById } from '@/lib/standalonePrograms';
-import { formatFileSize } from '@/lib/fileSize';
 import StandaloneProgramDetail from '@/pages/StandaloneProgramDetail';
 import NotFound from '@/pages/not-found';
 
@@ -30,15 +29,13 @@ export default function DesktopToolDetail() {
 
   useSEO({
     title: tool
-      ? tool.seo
-        ? tool.seo.title[lang]
-        : ar
-          ? `${tool.title.ar} — ${desktopProgramMeta.name}`
-          : `${tool.title.en} — ${desktopProgramMeta.name}`
+      ? ar
+        ? `${tool.title.ar} — ${desktopProgramMeta.name}`
+        : `${tool.title.en} — ${desktopProgramMeta.name}`
       : ar
         ? 'أداة غير موجودة'
         : 'Tool not found',
-    description: tool ? tool.seo?.description[lang] || tool.about[lang] || tool.summary[lang] : undefined,
+    description: tool ? tool.about[lang] || tool.summary[lang] : undefined,
     path: tool ? `/tools/${tool.id}` : '/tools',
     indexable: Boolean(tool),
   });
@@ -101,9 +98,6 @@ export default function DesktopToolDetail() {
           >
             <Download className="h-4 w-4" aria-hidden />
             {ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)'}
-            {desktopProgramMeta.sizes && (
-              <span className="font-normal opacity-90">{formatFileSize(desktopProgramMeta.sizes.x64, lang)}</span>
-            )}
           </a>
           <a
             href={desktopProgramMeta.downloads.arm64}
@@ -112,9 +106,6 @@ export default function DesktopToolDetail() {
           >
             <Download className="h-4 w-4" aria-hidden />
             {ar ? 'ويندوز ARM64' : 'Windows ARM64'}
-            {desktopProgramMeta.sizes && (
-              <span className="text-muted-foreground">{formatFileSize(desktopProgramMeta.sizes.arm64, lang)}</span>
-            )}
           </a>
           <a
             href={desktopProgramMeta.downloads.sums}
