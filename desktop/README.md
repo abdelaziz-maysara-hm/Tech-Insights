@@ -1,6 +1,6 @@
 # NetSec Atlas Tools (desktop)
 
-One Windows program with **32 network and security tools**, in Arabic and English. Version **2.0** merged the earlier NetSecAtlasTools 1.x calculators (WinForms) and the 11 NetSec Atlas apps (WPF, previously in [netsecatlas-apps](https://github.com/abdelaziz-maysara-hm/netsecatlas-apps)) into a single WPF app on .NET 10 LTS. Version **2.1** added nine tools. Version **2.2** added an SPF record analyzer and a DMARC record analyzer. Version **2.3** adds **DNS Lookup**, **IP Conflict Checker** and **DKIM Record Checker**, and fixes the sidebar jumping back to the top every time a tool was clicked (tool pages also keep their scroll position after you press a button).
+One Windows program with **35 network and security tools**, in Arabic and English. Version **2.0** merged the earlier NetSecAtlasTools 1.x calculators (WinForms) and the 11 NetSec Atlas apps (WPF, previously in [netsecatlas-apps](https://github.com/abdelaziz-maysara-hm/netsecatlas-apps)) into a single WPF app on .NET 10 LTS. Version **2.1** added nine tools. Version **2.2** added an SPF record analyzer and a DMARC record analyzer. Version **2.3** adds **DNS Lookup**, **IP Conflict Checker** and **DKIM Record Checker**, and fixes the sidebar jumping back to the top every time a tool was clicked (tool pages also keep their scroll position after you press a button). Version **2.4** adds **TLS Checker**, **Syslog Server** and **Windows Event ID Lookup**, doubles the common-ports reference (34 → 65 ports), and finishes the sidebar fix: a mouse click on a tool now leaves the list exactly where it was.
 
 **Download:** [netsecatlas.com/en/tools](https://netsecatlas.com/en/tools) (direct `.exe` download) or [Releases](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/latest). One file, no install, no .NET needed. x64 and ARM64. Check the SHA-256 against `SHA256SUMS.txt`:
 
@@ -35,6 +35,8 @@ Get-FileHash .\NetSecAtlasTools.exe -Algorithm SHA256
 | | Traceroute | 2.1 | ICMP to the host you enter |
 | | DNS Lookup (A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, PTR; your DNS or a public resolver) | 2.3 | DNS queries (UDP/TCP 53) to the server you pick |
 | | IP Conflict Checker (Windows duplicate-address state, Tcpip 4198/4199 events, ARP + ping "is this IP free?") | 2.3 | ARP and ICMP on the local subnet, only when you press Check address |
+| | TLS Checker (why a TLS/SSL error happens: name, expiry, chain, missing intermediate, TLS 1.0–1.3 support, cipher, ALPN) | 2.4 | TLS handshakes to the host you enter, no data sent |
+| | Syslog Server (receive UDP/TCP syslog, RFC 3164/5424, filter by severity, CSV export, test sender) | 2.4 | listens on the port you choose; sends only test messages you send |
 | Admin & email | AD Lockout Tracer | WPF app | your domain controllers |
 | | TLS Certificate Checker | WPF app | the hosts you list |
 | | Email Header Analyzer | WPF app | none |
@@ -42,6 +44,7 @@ Get-FileHash .\NetSecAtlasTools.exe -Algorithm SHA256
 | | SPF Record Analyzer | 2.2 | DNS TXT for the domain you type |
 | | DMARC Record Analyzer | 2.2 | DNS TXT at _dmarc.<domain> |
 | | DKIM Record Checker (key type and length, t=y, h=sha1, revoked keys; tries 30 common selectors) | 2.3 | DNS TXT at <selector>._domainkey.<domain> |
+| | Windows Event ID Lookup (57 security-relevant event IDs; decodes pasted events: logon type, NTSTATUS, Kerberos codes, ticket encryption) | 2.4 | none |
 | Utilities | Encode / Decode (Base64, Hex, **URL**) | 1.x | none |
 | | Timestamp Converter (seconds **and milliseconds**) | 1.x | none |
 | | JWT Decoder | 2.1 | none |
@@ -51,7 +54,7 @@ Duplicates removed: the 1.x hash, password generator and port list now live insi
 
 Fixes found while porting 1.x: `/0` returned a wrong block size (32-bit shift wrap), a range ending at `255.255.255.255` never finished, and the password generator could leave out a selected character type.
 
-Command line: `NetSecAtlasTools.exe [file] [--lang ar|en] [--tool <id>] [--demo]`. A file path opens it in Hash Checker (used by the Explorer menu). Tool ids: `healthcheck hashchecker passwordcheck wificheck reputation startup wifiqr netdoctor pingmonitor dnsbench portcheck subnet vlsm range ipconvert mac rdap publicip traceroute dnslookup ipconflict lockouttracer certexpiry headeranalyzer certdecode spf-record-analyzer dmarc-record-analyzer dkim-record-checker encoding timestamp jwt regex`.
+Command line: `NetSecAtlasTools.exe [file] [--lang ar|en] [--tool <id>] [--demo]`. A file path opens it in Hash Checker (used by the Explorer menu). Tool ids: `healthcheck hashchecker passwordcheck wificheck reputation startup wifiqr netdoctor pingmonitor dnsbench portcheck subnet vlsm range ipconvert mac rdap publicip traceroute dnslookup ipconflict tlscheck syslogserver lockouttracer certexpiry headeranalyzer certdecode spf-record-analyzer dmarc-record-analyzer dkim-record-checker eventid encoding timestamp jwt regex`.
 
 Privacy: no telemetry, no ads, no accounts. Only the language choice is saved (`%APPDATA%\NetSecAtlas\settings.txt`).
 
@@ -88,12 +91,12 @@ Release: push a tag `desktop-vX.Y` (e.g. `git tag desktop-v2.1 && git push origi
 
 ## Handoff: current state, architecture, known issues, next steps
 
-**State (2 December 2026, Cairo time):** version **2.3.0** in `Directory.Build.props` (it was left at 2.1.0 during 2.2, so the 2.2 About box said 2.1.0; fixed). 32 tools. Released builds are tagged `desktop-vX.Y`; the site serves the latest release from `https://netsecatlas.com/downloads/`.
+**State (4 December 2026, Cairo time):** version **2.4.0** in `Directory.Build.props`. 35 tools. The site pins the release it serves in `artifacts/techpulse-ar/src/content/desktop-program.json` (`releaseTag`), so a new tag is not live on netsecatlas.com until that file is updated in a site PR. Released builds are tagged `desktop-vX.Y`; the site serves the latest release from `https://netsecatlas.com/downloads/`.
 
 **Architecture**
 
 - `NetSecAtlas.Core` (net10.0, no UI, runs on Linux too): all parsing and network logic, unit tested. DNS is spoken directly on the wire (`Dns.cs` query builder, `DnsLookup.cs` full record parser with name compression and TCP fallback, `DnsTxt.cs` TXT helper used by SPF/DMARC/DKIM). No third-party DNS library.
-- `NetSecAtlasTools` (net10.0-windows, WPF, code-only UI, no XAML): `Shell/MainWindow.cs` builds the sidebar, header and content host **once**; choosing a tool calls `ShowCurrent()` which only swaps the header and content (this is the 2.3 scroll fix). A full `Rebuild()` happens only on first show and on language switch, and it restores the sidebar offset. `ToolPage.Rebuild()` keeps the page's own `ScrollViewer` offset when an action rebuilds the body.
+- `NetSecAtlasTools` (net10.0-windows, WPF, code-only UI, no XAML): `Shell/MainWindow.cs` builds the sidebar, header and content host **once**; choosing a tool calls `ShowCurrent()` which only swaps the header and content (this is the 2.3 scroll fix). 2.4 finishes it: a selection made in the sidebar itself navigates with `revealInSidebar: false` (no `ScrollIntoView`), and the tool header now sits in the content column, so a taller or shorter tool header can no longer resize the sidebar viewport and shift the rows under the mouse (2.3 still moved the clicked row by ~14 px on some tools). A full `Rebuild()` happens only on first show and on language switch, and it restores the sidebar offset. `ToolPage.Rebuild()` keeps the page's own `ScrollViewer` offset when an action rebuilds the body.
 - Windows-only pieces live in the WPF project, not Core: Event Log (`System.Diagnostics.Eventing.Reader`), WMI, `iphlpapi!SendARP` (IP Conflict Checker), Wi-Fi native API.
 - Every page sets automation ids (`input`, `run`, `result`, `nav-<id>`, `page-<id>`) used by the FlaUI tests. Keep them when you edit a page.
 
@@ -107,13 +110,16 @@ Release: push a tag `desktop-vX.Y` (e.g. `git tag desktop-v2.1 && git push origi
 - IP Conflict Checker: ARP only sees the local subnet; a device that is switched off is invisible, so "looks free" is not a guarantee (the tool says so). Windows only logs 4198/4199 when it notices the conflict itself.
 - DKIM Record Checker: "Try common selectors" only finds selectors in its list of 30; a domain may use any name. It checks the published key, not a message signature.
 - DNS Lookup: no DNSSEC validation and no DoH/DoT; it shows what the chosen resolver answers.
-- UI test `T28` checks the sidebar scroll position through UI Automation; if the default window size ever fits all items, it will fail on `VerticallyScrollable` by design.
+- UI test `T28` checks the sidebar scroll position through UI Automation; if the default window size ever fits all items, it will fail on `VerticallyScrollable` by design. It clicks rows with the real mouse; the `windows-11-arm` runner sometimes drops synthetic mouse input, so the test falls back to UI Automation selection there (logged) and still asserts the scroll offset and the row's screen position.
+- TLS Checker: version probes use Windows' own TLS stack (SChannel), so "not accepted" can also mean this PC has that version turned off (TLS 1.0/1.1 on recent Windows 11, no TLS 1.3 client on Windows 10). Revocation (OCSP/CRL) is not checked. Windows downloads missing intermediates by itself, so the tool also counts the certificates the server actually sent and warns when only the leaf is sent.
+- Syslog Server: keeps the last 5,000 messages in memory (export to CSV to keep more); no TLS syslog (6514) listener; listening on all interfaces makes Windows Firewall ask once.
+- Event ID Lookup: reference list is built in (57 events); it does not read this PC's logs (Lockout Tracer and IP Conflict Checker do that for their events).
 
-**Next steps (not started):** code signing; DNS-over-HTTPS option in DNS Lookup; MTA-STS / BIMI checks next to SPF/DMARC/DKIM; a search box in the sidebar.
+**Next steps (not started):** code signing; DNS-over-HTTPS option in DNS Lookup; MTA-STS / BIMI checks next to SPF/DMARC/DKIM; a search box in the sidebar; OCSP/CRL revocation in TLS Checker; TLS (6514) listener and file logging in Syslog Server. Search Console queries that could justify further tools are listed in the 4 December CHANGELOG entry.
 
 ## بالعربي
 
-**NetSec Atlas Tools** برنامج واحد لويندوز فيه 32 أداة شبكات وأمان بالعربي والإنجليزي. الإصدار 2.0 دمج برنامج NetSecAtlasTools 1.x (الحاسبات) مع برامج NetSec Atlas الأحد عشر. الإصدار 2.1 أضاف تسع أدوات. الإصدار 2.2 أضاف محلل سجل SPF ومحلل سجل DMARC. الإصدار 2.3 أضاف «استعلام DNS» و«فاحص تعارض عناوين IP» و«فاحص سجل DKIM»، وأصلح رجوع القائمة الجانبية لأعلى عند الضغط على أي أداة.
+**NetSec Atlas Tools** برنامج واحد لويندوز فيه 35 أداة شبكات وأمان بالعربي والإنجليزي. الإصدار 2.0 دمج برنامج NetSecAtlasTools 1.x (الحاسبات) مع برامج NetSec Atlas الأحد عشر. الإصدار 2.1 أضاف تسع أدوات. الإصدار 2.2 أضاف محلل سجل SPF ومحلل سجل DMARC. الإصدار 2.3 أضاف «استعلام DNS» و«فاحص تعارض عناوين IP» و«فاحص سجل DKIM»، وأصلح رجوع القائمة الجانبية لأعلى عند الضغط على أي أداة. الإصدار 2.4 أضاف «فاحص TLS» و«خادم Syslog» و«دليل أرقام أحداث ويندوز»، ووسّع مرجع المنافذ الشائعة إلى 65 منفذًا، وأكمل إصلاح القائمة الجانبية بحيث تبقى ثابتة تمامًا عند الضغط بالماوس.
 
 التحميل من [netsecatlas.com/ar/tools](https://netsecatlas.com/ar/tools) مباشرة. ملف واحد من غير تثبيت. كل إصدار بيعدي اختبارات وحدات واختبار تشغيل واختبار واجهة لكل أداة على x64 وARM64 قبل ما يتنشر.
 
