@@ -1,3 +1,4 @@
+using NetSecAtlas.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
 
@@ -8,7 +9,7 @@ namespace NetSecAtlasTools.UiTests;
 public class UiTests(AppFixture f)
 {
     // id, sample timeout (s). Order = navigation order.
-    public static TheoryData<string, int> Tools => new()
+    static TheoryData<string, int> BaseTools => new()
     {
         { "healthcheck", 90 }, { "hashchecker", 120 }, { "passwordcheck", 60 }, { "wificheck", 30 },
         { "reputation", 120 }, { "startup", 30 }, { "wifiqr", 20 },
@@ -21,6 +22,16 @@ public class UiTests(AppFixture f)
         { "encoding", 20 }, { "timestamp", 20 }, { "jwt", 20 }, { "regex", 20 },
     };
 
+    public static TheoryData<string, int> Tools
+    {
+        get
+        {
+            var all = BaseTools;
+            foreach (var tool in OfflineCatalog.All) all.Add(tool.Id, 20);
+            return all;
+        }
+    }
+
     [Fact]
     public void T00_LaunchesWithAllToolsInNavigation()
     {
@@ -28,6 +39,7 @@ public class UiTests(AppFixture f)
         Assert.Contains("NetSec Atlas Tools", f.Main.Title);
         foreach (var id in Tools.Select(t => (string)t[0])) Assert.NotNull(f.Find("nav-" + id));
         Assert.NotNull(f.Find("open-subnet")); // home page cards
+        Assert.Equal($"{Tools.Count()} tools", f.Wait("catalog-count").Name);
         f.Capture("home-en");
     }
 
@@ -45,6 +57,8 @@ public class UiTests(AppFixture f)
         var grids = page.FindAllDescendants(f.Cf.ByControlType(ControlType.DataGrid));
         bool hasRows = grids.Any(g => g.AsGrid().RowCount > 0);
         Assert.True(result != null || hasRows, $"{id}: no result element or table rows after the sample. Status: {f.Status}");
+        if (OfflineCatalog.All.FirstOrDefault(t => t.Id == id) is { } offline)
+            Assert.Contains(offline.Expected, f.ResultText(), StringComparison.Ordinal);
         f.Capture(id + "-en");
     }
 
@@ -161,7 +175,7 @@ public class UiTests(AppFixture f)
         Assert.True(scroll.VerticallyScrollable.Value, "the sidebar should need scrolling at the default window size");
         scroll.SetScrollPercent(-1, 100);
         FlaUI.Core.Tools.Retry.WhileFalse(() => scroll.VerticalScrollPercent.Value > 99, TimeSpan.FromSeconds(5));
-        foreach (var id in new[] { "regex", "jwt", "dkim-record-checker" })
+        foreach (var id in OfflineCatalog.LocalFiles.TakeLast(3).Reverse().Select(t => t.Id))
         {
             var row = f.Wait("nav-" + id);
             var bounds = row.BoundingRectangle;
@@ -205,6 +219,24 @@ public class UiTests(AppFixture f)
             Assert.True(after!.VerticalScrollPercent.Value > 50, $"the tool page jumped to {after.VerticalScrollPercent.Value:0}% after an action");
         }
         else Console.WriteLine("dkim page fits the window; page-scroll check skipped");
+    }
+
+    [Fact]
+    public void T28b_SearchFindsAUtilityAndRestoresTheFullList()
+    {
+        try
+        {
+            f.SetText("tool-search", "pe-file-architecture");
+            FlaUI.Core.Tools.Retry.WhileFalse(() => f.Wait("tool-search-count").Name == "1 tool", TimeSpan.FromSeconds(5));
+            Assert.Equal("1 tool", f.Wait("tool-search-count").Name);
+            f.Open("pe-file-architecture");
+            Assert.Equal("Windows Executable Architecture", f.ToolTitle);
+            Assert.Equal("done", f.RunSample(20));
+            Assert.Contains("x64", f.ResultText());
+        }
+        finally { f.SetText("tool-search", ""); }
+        FlaUI.Core.Tools.Retry.WhileFalse(() => f.Wait("tool-search-count").Name == $"{Tools.Count()} tools", TimeSpan.FromSeconds(5));
+        Assert.Equal($"{Tools.Count()} tools", f.Wait("tool-search-count").Name);
     }
 
     [Fact]

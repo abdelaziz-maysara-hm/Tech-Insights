@@ -20,6 +20,7 @@ public abstract class ToolPage : UserControl
 
     public string PageTitle => Tr.T(_titleEn, _titleAr);
     public string TitleEn => _titleEn;
+    public string TitleAr => _titleAr;
     public string Tagline => Tr.T(_taglineEn, _taglineAr);
     public bool IsActivated => _activated;
     /// <summary>False for pages whose sample needs nothing (they still get a "Try a sample" button when OnDemoAsync is overridden).</summary>
