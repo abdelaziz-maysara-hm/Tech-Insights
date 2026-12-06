@@ -11,6 +11,7 @@ import { getRelatedGraph } from '@/lib/relatedContent';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { siteCatalogs } from '@/lib/siteCatalogs';
 import NotFound from '@/pages/not-found';
+import { taxonomySeoText } from '@/lib/taxonomySeo';
 
 export default function TopicPage() {
   const [, params] = useRoute('/topic/:topic');
@@ -28,12 +29,8 @@ export default function TopicPage() {
   }).includes(topic.id) : false;
 
   useSEO({
-    title: topic ? topic.label[lang] : lang === 'ar' ? 'موضوع غير موجود' : 'Topic not found',
-    description: topic
-      ? lang === 'ar'
-        ? `مقالات وفيديوهات ومقارنات في محور ${topic.label.ar}`
-        : `Articles, videos and comparisons in the ${topic.label.en} topic`
-      : undefined,
+    title: topic ? taxonomySeoText('topic', 'title', lang, topic.label[lang]) : lang === 'ar' ? 'موضوع غير موجود' : 'Topic not found',
+    description: topic ? taxonomySeoText('topic', 'description', lang, topic.label[lang]) : undefined,
     path: topic ? `/topic/${topic.id}` : '/',
     indexable: Boolean(topic && published),
   });

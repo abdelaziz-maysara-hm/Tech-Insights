@@ -10,6 +10,7 @@ import { siteCatalogs } from '@/lib/siteCatalogs';
 import { useAllArticles } from '@/hooks/useAllArticles';
 import { filterByVendor } from '@/lib/contentDiscovery';
 import { ArticleCard } from '@/components/ArticleCard';
+import { taxonomySeoText } from '@/lib/taxonomySeo';
 
 export default function VendorDetail() {
   const [, params] = useRoute('/vendors/:vendor');
@@ -19,13 +20,16 @@ export default function VendorDetail() {
   const { allArticles } = useAllArticles();
   const related = vendor ? filterByVendor(allArticles, vendor.id) : [];
 
+  const seoLang = language === 'ar' ? 'ar' : 'en';
   useSEO({
     title: vendor
-      ? (vendor.shortLabel ?? vendor.label)[language]
+      ? taxonomySeoText('vendor', 'title', seoLang, vendor.label[seoLang])
       : language === 'ar'
         ? 'مورد غير موجود'
         : 'Vendor not found',
-    description: vendor?.description?.[language],
+    description: vendor
+      ? vendor.description?.[seoLang] || taxonomySeoText('vendor', 'description', seoLang, vendor.label[seoLang])
+      : undefined,
     path: vendor ? `/vendors/${vendor.id}` : '/vendors',
   });
 

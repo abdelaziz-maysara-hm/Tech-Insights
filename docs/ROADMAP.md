@@ -1,15 +1,31 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 4 ديسمبر 2026، 11:30 مساءً (توقيت القاهرة، UTC+2).  
+آخر تحديث: 6 ديسمبر 2026 (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
 
 ---
 
+<a id="phase-indexing-dec6"></a>
+
+## المرحلة الحالية / Current phase (6 ديسمبر 2026): مراجعة الفهرسة وCTR
+
+طلب المالك (6 ديسمبر): مراجعة مشاكل الفهرسة وجلب زيارات أكثر بطرق مشروعة فقط. لا مقالات جديدة بدون موافقة المالك.
+
+- [x] فحص الخريطة كاملة (804 رابط، كلها 200 وcanonical ذاتي) وURL Inspection على 34 رابطًا: 29 مفهرس، 3 «Page with redirect» من زحف قديم قبل إصلاح الشرطة المائلة (كلها 200 الآن)، 2 «Discovered» (`/ar/articles`، `/ar/vendors/cisco`).
+- [x] صفحات المواضيع الخمسون كانت تأخذ عنوان ووصف الرئيسية في HTML المولّد؛ أصلحها [PR #75](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/75) بعناوين وأوصاف خاصة لكل موضوع ومورد (`src/content/taxonomy-seo.json`).
+- [x] عنوانا `postman-vs-insomnia` و`microsoft-365-security-settings`.
+- [ ] بعد النشر: إعادة إرسال `sitemap.xml` و`video-sitemap.xml`، ثم مقارنة أداء صفحات `/topic/` و`/vendors/` بعد 4 أسابيع.
+- [ ] مقترحات تنتظر موافقة المالك: مقالات جديدة مبنية على استعلامات Search Console التي يظهر فيها الموقع في المراتب 50-90 بدون صفحة مخصصة، وأفكار خارج الموقع (أدلة مواقع، يوتيوب) كاقتراحات فقط.
+
+Indexing is healthy. Most queries sit at positions 50-90, so more traffic needs better or new pages for those queries (owner approval required), not snippet tweaks.
+
+---
+
 <a id="phase-nsa-tools-2-4"></a>
 
-## المرحلة الحالية / Current phase (2–4 ديسمبر 2026): NetSec Atlas Tools 2.3 → 2.4 وصفحة التطبيقات
+## المرحلة السابقة / Previous phase (2–4 ديسمبر 2026): NetSec Atlas Tools 2.3 → 2.4 وصفحة التطبيقات
 
 بقرار المالك (2 ديسمبر): رُفع تجميد 2.2.0 **لهذا النطاق فقط**: إصلاح رجوع القائمة الجانبية لأعلى، إضافة أدوات عليها بحث، وصف SEO، وتحسين صفحة `/tools`. قاعدة «لا تُضاف أدوات» في مرحلة 30 نوفمبر بالأسفل لم تعد سارية على `desktop/`؛ باقي قواعدها (البرامج العادية منفصلة، اختبار ويندوز قبل النشر، عدم رفع ملفات تنفيذية للمستودع) ما زالت سارية.
 
