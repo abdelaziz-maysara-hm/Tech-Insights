@@ -5,8 +5,81 @@
     <link>https://netsecatlas.com/en/</link>
     <description>The latest practical articles on networking, cybersecurity and infrastructure from NetSec Atlas.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/en/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Post-Quantum Cryptography Migration: A Practical Plan for IT Teams</title>
+      <link>https://netsecatlas.com/en/article/post-quantum-cryptography-migration-guide</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/post-quantum-cryptography-migration-guide</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What FIPS 203, 204 and 205 changed, why hybrid X25519MLKEM768 key exchange comes before certificates, and a step-by-step inventory and testing plan.</description>
+      <category>post-quantum</category>
+      <category>ml-kem</category>
+      <category>ml-dsa</category>
+      <category>tls</category>
+      <category>pki</category>
+      <category>nist</category>
+    </item>
+    <item>
+      <title>Common PKI Vulnerabilities: AD CS Templates, Weak Mapping and Revocation Gaps</title>
+      <link>https://netsecatlas.com/en/article/pki-vulnerabilities-common-weaknesses</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/pki-vulnerabilities-common-weaknesses</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The PKI weaknesses assessments keep finding: ESC1-style templates, weak certificate mapping, NTLM relay to enrolment, an unprotected CA and broken revocation.</description>
+      <category>pki</category>
+      <category>ad-cs</category>
+      <category>certificates</category>
+      <category>active-directory</category>
+      <category>esc1</category>
+    </item>
+    <item>
+      <title>PKI Health Check: A Quarterly Checklist for AD CS and Internal CAs</title>
+      <link>https://netsecatlas.com/en/article/pki-health-check-checklist</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/pki-health-check-checklist</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Five checks to run every quarter on an internal PKI: chain and CRL reachability, templates, issued certificates, keys and algorithms, and tested backups.</description>
+      <category>pki</category>
+      <category>ad-cs</category>
+      <category>certutil</category>
+      <category>crl</category>
+      <category>health-check</category>
+    </item>
+    <item>
+      <title>Infoblox NetMRI Alternatives: Planning the Move Before End of Life</title>
+      <link>https://netsecatlas.com/en/article/infoblox-netmri-alternatives</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/infoblox-netmri-alternatives</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>NetMRI reaches end of life in April 2027. Map each of its jobs to open-source and commercial replacements, from Oxidized and rConfig to NetBrain and IP Fabric.</description>
+      <category>netmri</category>
+      <category>infoblox</category>
+      <category>ncm</category>
+      <category>network-automation</category>
+      <category>config-backup</category>
+    </item>
+    <item>
+      <title>curl and wget vs Insomnia: Picking the Right Tool for API Testing</title>
+      <link>https://netsecatlas.com/en/article/curl-wget-vs-insomnia-api-testing</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/curl-wget-vs-insomnia-api-testing</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Where wget, curl and Insomnia each fit when testing HTTP APIs, curl timing and JSON patterns worth knowing, and moving requests between CLI and GUI.</description>
+      <category>curl</category>
+      <category>wget</category>
+      <category>insomnia</category>
+      <category>api</category>
+      <category>http</category>
+    </item>
+    <item>
+      <title>Free PDF editor for Windows: edit, merge, forms, signatures</title>
+      <link>https://netsecatlas.com/en/article/free-windows-pdf-editor</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/free-windows-pdf-editor</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical guide to editing PDFs on Windows for free: text, merge and split, forms, and image signatures, with an honest look at Waraq PDF 0.6.0.</description>
+      <category>pdf</category>
+      <category>windows</category>
+      <category>pdf-editor</category>
+      <category>waraq</category>
+      <category>guide</category>
+    </item>
     <item>
       <title>Troubleshooting TLS Certificate Errors with openssl s_client</title>
       <link>https://netsecatlas.com/en/article/tls-certificate-errors-troubleshooting</link>
@@ -72,7 +145,7 @@
       <link>https://netsecatlas.com/en/article/powershell-network-troubleshooting-commands</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/powershell-network-troubleshooting-commands</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The PowerShell cmdlets that answer real network questions: configuration, port reachability, DNS, listening ports, firewall state, and a one-screen health check.</description>
+      <description>PowerShell cmdlets for network questions: configuration, port reachability, DNS, listening ports, firewall state, and a one-screen health check.</description>
       <category>powershell</category>
       <category>test-netconnection</category>
       <category>networking</category>
@@ -80,7 +153,7 @@
       <category>windows</category>
     </item>
     <item>
-      <title>IP Address Conflict Troubleshooting: Find the Duplicate and Stop Repeats</title>
+      <title>IP Address Conflicts: Find the Duplicate and Stop Repeats</title>
       <link>https://netsecatlas.com/en/article/ip-address-conflict-troubleshooting</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/ip-address-conflict-troubleshooting</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -156,7 +229,7 @@
       <link>https://netsecatlas.com/en/article/ztna-fortigate-forticlient-ems</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/ztna-fortigate-forticlient-ems</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>How Fortinet ZTNA fits together: EMS certificates and posture tags, the FortiGate access proxy and policy, a first protected app, and a sane migration path off VPN.</description>
+      <description>How Fortinet ZTNA fits together: EMS certificates and posture tags, the FortiGate access proxy and policy, a first protected app, and a path off VPN.</description>
       <category>ztna</category>
       <category>zero-trust</category>
       <category>fortigate</category>
@@ -181,7 +254,7 @@
       <link>https://netsecatlas.com/en/article/wazuh-custom-rule-brute-force</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/wazuh-custom-rule-brute-force</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Build correlation rules in Wazuh that flag SSH and RDP password guessing at thresholds that fit your environment, test them with wazuh-logtest and wire them to active response.</description>
+      <description>Build Wazuh correlation rules that flag SSH and RDP password guessing at thresholds that fit your environment, then test them with wazuh-logtest.</description>
       <category>wazuh</category>
       <category>detection-engineering</category>
       <category>brute-force</category>
@@ -194,7 +267,7 @@
       <link>https://netsecatlas.com/en/article/palo-alto-nat-types-examples</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/palo-alto-nat-types-examples</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Worked PAN-OS NAT examples: DIPP for outbound, static and destination NAT for published servers, U-turn hairpinning, and the pre-NAT/post-NAT rule that trips everyone up.</description>
+      <description>Worked PAN-OS NAT examples: DIPP outbound, static and destination NAT for published servers, U-turn hairpinning, and the pre-NAT versus post-NAT trap.</description>
       <category>palo-alto</category>
       <category>pan-os</category>
       <category>nat</category>
@@ -207,7 +280,7 @@
       <link>https://netsecatlas.com/en/article/network-security-engineer-roadmap-2027</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/network-security-engineer-roadmap-2027</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A staged, lab-first learning plan for aspiring network security engineers: fundamentals, one firewall in depth, VPN and identity, logging, cloud and automation, plus where certifications fit.</description>
+      <description>A staged, lab-first plan for network security engineers: fundamentals, one firewall in depth, VPN and identity, logging, cloud, automation, and certifications.</description>
       <category>career</category>
       <category>roadmap</category>
       <category>network-security</category>
@@ -231,7 +304,7 @@
       <link>https://netsecatlas.com/en/article/mitre-attack-to-detections</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/mitre-attack-to-detections</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Pick the ATT&amp;CK techniques that matter to you, map them to the logs you actually have, write and test detections, and track coverage honestly instead of colouring in a matrix.</description>
+      <description>Pick ATT&amp;CK techniques that matter, map them to the logs you have, write and test detections, and track coverage honestly instead of colouring in a matrix.</description>
       <category>mitre-attack</category>
       <category>detection-engineering</category>
       <category>soc</category>
@@ -239,11 +312,11 @@
       <category>siem</category>
     </item>
     <item>
-      <title>15 Microsoft 365 Security Settings to Check Today</title>
+      <title>Microsoft 365 Security Configuration: 15 Settings to Check</title>
       <link>https://netsecatlas.com/en/article/microsoft-365-security-settings</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/microsoft-365-security-settings</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Fifteen Microsoft 365 settings that shut the most common doors attackers use, grouped by identity, admin roles, email, sharing and auditing, with where to find each one.</description>
+      <description>Fifteen Microsoft 365 settings that close common attacker doors, grouped by identity, admin roles, email, sharing and auditing, with where to find each one.</description>
       <category>microsoft-365</category>
       <category>entra-id</category>
       <category>exchange-online</category>
@@ -251,11 +324,11 @@
       <category>defender-for-office-365</category>
     </item>
     <item>
-      <title>Site-to-Site IPsec Between FortiGate and Palo Alto: Build and Troubleshoot</title>
+      <title>FortiGate to Palo Alto Site-to-Site IPsec: Build and Fix</title>
       <link>https://netsecatlas.com/en/article/ipsec-site-to-site-fortigate-palo-alto</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/ipsec-site-to-site-fortigate-palo-alto</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A route-based IKEv2 tunnel between FortiOS and PAN-OS: a shared parameter sheet, both configurations, proxy-ID pitfalls and the debug commands that find the fault.</description>
+      <description>A route-based IKEv2 tunnel between FortiOS and PAN-OS: a shared parameter sheet, both configurations, proxy-ID pitfalls, and debug commands that find the fault.</description>
       <category>ipsec</category>
       <category>site-to-site</category>
       <category>fortigate</category>
@@ -280,7 +353,7 @@
       <link>https://netsecatlas.com/en/article/firewall-misconfigurations-audit</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/firewall-misconfigurations-audit</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Ten firewall mistakes that show up in almost every audit, from any-any rules and exposed admin interfaces to missing egress filtering, plus a quarterly review routine that catches them.</description>
+      <description>Ten firewall mistakes almost every audit finds, from any-any rules and exposed admin interfaces to missing egress filtering, plus a quarterly review routine.</description>
       <category>firewall</category>
       <category>audit</category>
       <category>misconfiguration</category>
@@ -292,7 +365,7 @@
       <link>https://netsecatlas.com/en/article/entra-conditional-access-baseline</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/entra-conditional-access-baseline</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The Conditional Access policies every Entra ID tenant should start with: MFA for admins and users, legacy auth blocked, Azure management covered, break-glass accounts and a safe rollout.</description>
+      <description>Conditional Access policies every Entra ID tenant should start with: MFA, blocked legacy auth, Azure management, break-glass accounts and a safe rollout.</description>
       <category>entra-id</category>
       <category>conditional-access</category>
       <category>mfa</category>
@@ -305,7 +378,7 @@
       <link>https://netsecatlas.com/en/article/company-email-spam-spf-dmarc-diagnosis</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/company-email-spam-spf-dmarc-diagnosis</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A methodical way to find out why your mail lands in junk: read Authentication-Results, test SPF, DKIM and DMARC alignment, check reputation, and meet Gmail and Outlook sender rules.</description>
+      <description>Find out why mail lands in junk: read Authentication-Results, test SPF, DKIM and DMARC alignment, check reputation, and meet Gmail and Outlook sender rules.</description>
       <category>email</category>
       <category>spf</category>
       <category>dkim</category>
@@ -318,7 +391,7 @@
       <link>https://netsecatlas.com/en/article/windows-security-event-ids-soc</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/windows-security-event-ids-soc</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A focused set of Windows and domain controller event IDs that expose real attack steps (password spraying, Kerberoasting, privilege changes, new services, log clearing), the audit settings they depend on, and starter detection rules.</description>
+      <description>Windows and domain-controller event IDs that expose real attack steps, the audit settings they depend on, and starter detection rules a SOC can use.</description>
       <category>windows</category>
       <category>event-logs</category>
       <category>soc</category>
@@ -326,11 +399,11 @@
       <category>detection</category>
     </item>
     <item>
-      <title>Exclusions in Kaspersky Endpoint Security 12 via KSC: Narrow, Documented and Importable</title>
+      <title>KES 12 Exclusions in Kaspersky Security Center: Safe and Importable</title>
       <link>https://netsecatlas.com/en/article/kes-12-exclusions-kaspersky-security-center</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/kes-12-exclusions-kaspersky-security-center</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>When an exclusion is justified, how scan exclusions differ from trusted applications in KES 12 for Windows, how to manage them centrally in a KSC policy, a reliable XML import workflow, and the paths you should never exclude.</description>
+      <description>When a KES 12 exclusion is justified, how scan exclusions differ from trusted apps, how to manage them in KSC, XML import, and paths you should never exclude.</description>
       <category>kaspersky</category>
       <category>kes</category>
       <category>kaspersky-security-center</category>
@@ -338,11 +411,11 @@
       <category>endpoint-security</category>
     </item>
     <item>
-      <title>Kerberoasting Explained: Spotting Service-Ticket Abuse and Shutting It Down</title>
+      <title>Kerberoasting: Spot Service-Ticket Abuse and Shut It Down</title>
       <link>https://netsecatlas.com/en/article/kerberoasting-detection-prevention</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/kerberoasting-detection-prevention</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>How any domain user can request service tickets and crack service-account passwords offline, why RC4 makes it easier, how to detect it with event 4769 and honey SPNs, and the fixes that make it impractical (gMSA, long passwords, AES).</description>
+      <description>How a domain user can request service tickets and crack them offline, how to detect event 4769, and fixes such as gMSA, long passwords and AES.</description>
       <category>kerberos</category>
       <category>active-directory</category>
       <category>kerberoasting</category>
@@ -354,7 +427,7 @@
       <link>https://netsecatlas.com/en/article/fortios-ssl-vpn-tunnel-mode-removal-ipsec-migration</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/fortios-ssl-vpn-tunnel-mode-removal-ipsec-migration</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>What Fortinet removed in FortiOS 7.6.3, why IPsec over TCP 443 is the replacement, and a step-by-step migration that builds IPsec before the upgrade so remote users never lose access.</description>
+      <description>What Fortinet removed in FortiOS 7.6.3, why IPsec over TCP 443 replaces it, and a migration that builds IPsec before the upgrade so remote users keep access.</description>
       <category>fortinet</category>
       <category>fortigate</category>
       <category>ipsec</category>
@@ -362,11 +435,11 @@
       <category>migration</category>
     </item>
     <item>
-      <title>FortiClient Error -7200 Explained: A Gateway-First Troubleshooting Guide</title>
+      <title>FortiClient Error -7200: Gateway-First Troubleshooting</title>
       <link>https://netsecatlas.com/en/article/forticlient-error-7200-fix</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/forticlient-error-7200-fix</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Error -7200 is rarely about the password. Work through the real causes in order (FortiOS 7.6.3 tunnel-mode removal, portal and IP pool, cipher strength, SAML, certificates) with the FortiGate debug commands that prove each one.</description>
+      <description>Error -7200 is rarely the password. Work through tunnel-mode removal, portal and IP pool, ciphers, SAML and certificates, with FortiGate debug commands.</description>
       <category>fortinet</category>
       <category>forticlient</category>
       <category>ssl-vpn</category>
@@ -377,7 +450,7 @@
       <link>https://netsecatlas.com/en/article/exploited-vulnerabilities-roundup-august-2026</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/exploited-vulnerabilities-roundup-august-2026</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Two actively exploited bugs (SonicWall SMA1000, N-able N-central), a huge Azure CLI password spray, and two serious flaws fixed before exploitation (Cosmos DB, Rails), with what to do about each.</description>
+      <description>Exploited bugs in SonicWall SMA1000 and N-able N-central, a large Azure CLI password spray, and Cosmos DB and Rails flaws fixed before abuse, with what to do.</description>
       <category>news</category>
       <category>vulnerability</category>
       <category>roundup</category>
@@ -388,7 +461,7 @@
       <link>https://netsecatlas.com/en/article/dmarc-rollout-none-to-reject</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/dmarc-rollout-none-to-reject</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A phased DMARC rollout under RFC 9989: monitor with aggregate reports, fix every legitimate sender&apos;s alignment, test quarantine with t=y, then enforce reject, plus lock down parked domains on day one.</description>
+      <description>A phased DMARC rollout under RFC 9989: monitor with aggregate reports, fix alignment, test quarantine with t=y, then enforce reject, and lock parked domains.</description>
       <category>dmarc</category>
       <category>spf</category>
       <category>dkim</category>
@@ -396,11 +469,11 @@
       <category>dns</category>
     </item>
     <item>
-      <title>Enterprise Email Security: The Complete Guide to SPF, DKIM, DMARC and Inbound Defence</title>
+      <title>Enterprise Email Security: The Complete Guide to SPF, DKIM and DMARC</title>
       <link>https://netsecatlas.com/en/article/enterprise-email-security-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/enterprise-email-security-guide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A working plan for securing corporate email end to end: authenticating your own domain with SPF, DKIM and DMARC, filtering what arrives, protecting mailboxes from takeover and handling a reported phish from first click to closure.</description>
+      <description>A working plan for corporate email: SPF, DKIM and DMARC on your domain, inbound filtering, mailbox-takeover protection, and handling a reported phish.</description>
       <category>email-security</category>
       <category>spf</category>
       <category>dkim</category>
@@ -409,11 +482,11 @@
       <category>pillar</category>
     </item>
     <item>
-      <title>Endpoint Security and Vulnerability Management: The Complete Guide to Hardening, EDR and Patching</title>
+      <title>Endpoint Security: The Complete Guide to Hardening, EDR and Patching</title>
       <link>https://netsecatlas.com/en/article/endpoint-vulnerability-management-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/endpoint-vulnerability-management-guide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>How to run endpoint protection and vulnerability management as one programme: building an accurate asset inventory, hardening devices, using EPP and EDR well, prioritising flaws with KEV and EPSS instead of CVSS alone, and patching on deadlines you can actually meet.</description>
+      <description>Run endpoint protection and vulnerability management as one programme: inventory, hardening, EPP and EDR, KEV and EPSS, and patch deadlines you can meet.</description>
       <category>endpoint-security</category>
       <category>edr</category>
       <category>vulnerability-management</category>
@@ -421,11 +494,11 @@
       <category>pillar</category>
     </item>
     <item>
-      <title>Active Directory and Identity Security: The Complete Guide to Protecting Your Domain</title>
+      <title>Active Directory Identity Security: The Complete Guide</title>
       <link>https://netsecatlas.com/en/article/active-directory-identity-security-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/active-directory-identity-security-guide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A defender&apos;s plan for Active Directory: how attackers climb from one workstation to Domain Admin, and the controls that stop them, from tiered administration, gMSAs and Windows LAPS to AD CS template reviews, the event IDs worth alerting on and a tested forest recovery.</description>
+      <description>A defender&apos;s plan for Active Directory: how attackers climb to Domain Admin, and the controls that stop them — tiering, gMSAs, LAPS, AD CS and forest recovery.</description>
       <category>active-directory</category>
       <category>identity</category>
       <category>kerberos</category>
@@ -433,11 +506,11 @@
       <category>pillar</category>
     </item>
     <item>
-      <title>SOC and Incident Response: The Complete Guide to Detection, Triage and Recovery</title>
+      <title>SOC Incident Response: The Complete Guide to Detection and Recovery</title>
       <link>https://netsecatlas.com/en/article/soc-incident-response-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/soc-incident-response-guide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>How to build security operations that catch real attacks and an incident response process that holds up under pressure: choosing log sources, writing detections, triaging alerts, running the response lifecycle from NIST SP 800-61 Rev. 3, and measuring whether any of it works.</description>
+      <description>Security operations that catch real attacks, and a response process that holds up: log sources, detections, triage, NIST SP 800-61 Rev. 3, and useful metrics.</description>
       <category>soc</category>
       <category>siem</category>
       <category>incident-response</category>
@@ -445,11 +518,11 @@
       <category>pillar</category>
     </item>
     <item>
-      <title>Enterprise Network Security: The Complete Guide to Segmentation, Access Control and Remote Access</title>
+      <title>Enterprise Network Security: The Complete Guide to Segmentation</title>
       <link>https://netsecatlas.com/en/article/enterprise-network-security-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/enterprise-network-security-guide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A practical design for securing a corporate network: a hardened perimeter, internal segmentation, 802.1X access control, remote access after the FortiOS SSL VPN tunnel-mode removal, firewall policy you can maintain, the infrastructure services everyone forgets, and a 90-day plan.</description>
+      <description>A practical corporate network design: hardened perimeter, segmentation, 802.1X, remote access after SSL VPN tunnel-mode removal, and a 90-day plan.</description>
       <category>network-security</category>
       <category>firewall</category>
       <category>vpn</category>
@@ -457,21 +530,21 @@
       <category>pillar</category>
     </item>
     <item>
-      <title>Choosing Two-Factor Authentication Methods: SMS, Apps, Push and Security Keys Compared</title>
+      <title>Two-Factor Authentication: SMS, Apps, Push and Security Keys</title>
       <link>https://netsecatlas.com/en/article/2fa-practical-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/2fa-practical-guide</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Why passwords need a second factor, how SMS codes, authenticator apps, push approvals and FIDO2 security keys or passkeys compare on phishing resistance and usability, and a rollout order for personal and business accounts.</description>
+      <description>Why passwords need a second factor, how SMS, apps, push and FIDO2 keys or passkeys compare on phishing resistance, and a sensible rollout order.</description>
       <category>2fa</category>
       <category>authentication</category>
       <category>guide</category>
     </item>
     <item>
-      <title>FortiGate SSL VPN Setup Checklist for FortiOS 7.4 and Early 7.6 (Before Tunnel Mode Goes)</title>
+      <title>FortiGate SSL VPN Checklist for FortiOS 7.4 and Early 7.6</title>
       <link>https://netsecatlas.com/en/article/fortigate-ssl-vpn-checklist</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/fortigate-ssl-vpn-checklist</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The five pieces a working FortiGate SSL VPN needs on releases that still have tunnel mode, the usual reasons it fails, a hardening list, and what changes from FortiOS 7.6.3 onward.</description>
+      <description>The five pieces a FortiGate SSL VPN needs on releases that still have tunnel mode, usual failure reasons, hardening steps, and changes from FortiOS 7.6.3.</description>
       <category>fortinet</category>
       <category>fortigate</category>
       <category>ssl-vpn</category>
@@ -482,7 +555,7 @@
       <link>https://netsecatlas.com/en/article/password-manager-start</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/password-manager-start</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Why reused passwords are the real problem, how password managers work, what to look for in a business product, and a rollout plan that people will actually adopt.</description>
+      <description>Why reused passwords are the real problem, how password managers work, what to look for in a business product, and a rollout plan that people will actually use.</description>
       <category>password-manager</category>
       <category>passwords</category>
       <category>identity</category>
@@ -492,28 +565,28 @@
       <link>https://netsecatlas.com/en/article/secure-remote-work-checklist</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/secure-remote-work-checklist</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Twelve controls that cover identity, devices, access, data and people for staff working from home or on the road, in priority order, with notes on how to verify each one.</description>
+      <description>Twelve controls that cover identity, devices, access, data and people for staff working from home or on the road, in priority order.</description>
       <category>remote-work</category>
       <category>security-checklist</category>
       <category>vpn</category>
     </item>
     <item>
-      <title>The OWASP Top 10 (2025) for Busy Teams: What Each Risk Means in Practice</title>
+      <title>OWASP Top 10 (2025) for Busy Teams: What Each Risk Means</title>
       <link>https://netsecatlas.com/en/article/owasp-top-10-overview</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/owasp-top-10-overview</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A plain-English tour of the OWASP Top 10:2025, from broken access control to mishandled exceptional conditions, with a worked SQL injection example and advice on using the list without treating it as a checklist.</description>
+      <description>A plain-English tour of the OWASP Top 10:2025, from broken access control to mishandled exceptional conditions.</description>
       <category>owasp</category>
       <category>web-security</category>
       <category>secure-design</category>
       <category>guide</category>
     </item>
     <item>
-      <title>Office Printing for IT Teams: Spooler, Drivers, Network Printers and PrintNightmare</title>
+      <title>Printer Not Printing: Fix the Windows Spooler and Network Printers</title>
       <link>https://netsecatlas.com/en/article/printer-not-working-fixes</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/printer-not-working-fixes</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A support-desk method for office printing problems that also closes the security gaps: spooler fixes, network printers, Point and Print after PrintNightmare, and where to disable the service.</description>
+      <description>When a Windows printer will not print, start with the spooler, drivers and network path, then printer pooling and Point and Print after PrintNightmare.</description>
       <category>printing</category>
       <category>print-spooler</category>
       <category>printnightmare</category>
@@ -521,79 +594,15 @@
       <category>windows-server</category>
     </item>
     <item>
-      <title>Zero-Day Vulnerabilities: What They Are and How to Be Ready</title>
-      <link>https://netsecatlas.com/en/article/zero-day-vulnerabilities-explained</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/zero-day-vulnerabilities-explained</guid>
-      <pubDate>Sat, 27 Jun 2026 00:00:00 GMT</pubDate>
-      <description>What makes a vulnerability a zero-day, how they&apos;re found, traded and exploited, why edge devices are frequent targets, and the resilience measures that limit damage before a patch exists.</description>
-      <category>zero-day</category>
-      <category>vulnerability-management</category>
-      <category>security</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>Reading CVSS Scores Properly: What the Number Hides and What to Add</title>
-      <link>https://netsecatlas.com/en/article/understanding-cvss-score</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/understanding-cvss-score</guid>
-      <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
-      <description>How CVSS base metrics are built (attack vector, complexity, privileges, user interaction, impact), what changed in CVSS 4.0, and how to combine the score with exploitation data (KEV, EPSS) and your own exposure.</description>
-      <category>cvss</category>
-      <category>vulnerability-management</category>
-      <category>security</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>Data Loss Prevention (DLP): Covering the Channels Without Drowning in Alerts</title>
-      <link>https://netsecatlas.com/en/article/data-loss-prevention-dlp-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/data-loss-prevention-dlp-guide</guid>
-      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Where data leaves an organisation (email, endpoints, cloud, web), how DLP detects sensitive content, and a phased rollout from audit to enforcement that users will tolerate.</description>
-      <category>dlp</category>
-      <category>data-security</category>
-      <category>compliance</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>BYOD Without Regret: Policy and Controls for Personal Devices at Work</title>
-      <link>https://netsecatlas.com/en/article/byod-policy-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/byod-policy-security-guide</guid>
-      <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Deciding what personal phones and laptops may access, MAM versus full MDM enrolment, the minimum security requirements, privacy boundaries, and what happens when a device is lost or an employee leaves.</description>
-      <category>byod</category>
-      <category>mdm</category>
-      <category>endpoint-security</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>Nmap for Network Admins: Core Scans, Useful Options and Staying Authorised</title>
-      <link>https://netsecatlas.com/en/article/nmap-network-scanning-complete-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/nmap-network-scanning-complete-guide</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Practical Nmap usage for inventory and security checks: host discovery, port and service scans, OS detection, NSE scripts, output formats, timing, and the authorisation rules you must follow.</description>
-      <category>nmap</category>
-      <category>network-scanning</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>Wireshark for Troubleshooting and Security: Capture Smart, Filter Fast</title>
-      <link>https://netsecatlas.com/en/article/wireshark-network-analysis-complete-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/wireshark-network-analysis-complete-guide</guid>
-      <pubDate>Mon, 22 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Where to capture, capture versus display filters, the filters admins use most, following streams, reading TLS traffic, and real cases from slow applications to suspicious beaconing.</description>
-      <category>wireshark</category>
-      <category>network-analysis</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>Threat Modeling with STRIDE: Finding Design Flaws Before You Build</title>
-      <link>https://netsecatlas.com/en/article/threat-modeling-stride-basics</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/threat-modeling-stride-basics</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 GMT</pubDate>
-      <description>A practical walkthrough of STRIDE threat modeling: drawing a data-flow diagram, applying the six threat categories, choosing mitigations, and fitting it into normal development and change work.</description>
-      <category>threat-modeling</category>
-      <category>stride</category>
-      <category>secure-design</category>
-      <category>guide</category>
+      <title>Wi-Fi Connection Problems: Diagnose Signal, DHCP, DNS and 802.1X</title>
+      <link>https://netsecatlas.com/en/article/wifi-connection-problems-fixes</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/wifi-connection-problems-fixes</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Scope a Wi-Fi failure before you reboot the access point: DHCP and DNS once associated, 802.1X certificate issues, radios and bands, and Windows checks.</description>
+      <category>wifi</category>
+      <category>troubleshooting</category>
+      <category>dhcp</category>
+      <category>windows</category>
     </item>
   </channel>
 </rss>

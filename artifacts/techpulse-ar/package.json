@@ -45,7 +45,8 @@
     "apply:phase5b-4": "node scripts/apply-phase5b-batch4.mjs",
     "test:phase5b-4": "node --test scripts/phase5b-batch4.test.mjs",
     "test:phase7": "node --test scripts/phase7-content.test.mjs",
-    "test:phase8": "node --test scripts/phase8-content.test.mjs"
+    "test:phase8": "node --test scripts/phase8-content.test.mjs",
+    "test:phase10": "node --test scripts/phase10-content.test.mjs"
   },
   "devDependencies": {
     "@fontsource/cairo": "^5.3.0",

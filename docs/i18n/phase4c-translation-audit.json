@@ -8,28 +8,28 @@
     "independentEnglish": "englishEdition: 'independent' marks English written as a separate, native piece on the same topic (AI-assisted). It is not a human review and never produces VALID_PAIR on its own."
   },
   "totals": {
-    "evaluated": 242,
+    "evaluated": 251,
     "VALID_PAIR": 0,
-    "REVIEW_PAIR": 236,
+    "REVIEW_PAIR": 245,
     "INVALID_PAIR": 6,
-    "independentEnglish": 204,
+    "independentEnglish": 213,
     "humanReviewed": 0
   },
   "byType": {
     "articles": {
-      "evaluated": 135,
+      "evaluated": 143,
       "VALID_PAIR": 0,
-      "REVIEW_PAIR": 133,
+      "REVIEW_PAIR": 141,
       "INVALID_PAIR": 2,
-      "independentEnglish": 135,
+      "independentEnglish": 143,
       "humanReviewed": 0
     },
     "comparisons": {
-      "evaluated": 69,
+      "evaluated": 70,
       "VALID_PAIR": 0,
-      "REVIEW_PAIR": 68,
+      "REVIEW_PAIR": 69,
       "INVALID_PAIR": 1,
-      "independentEnglish": 69,
+      "independentEnglish": 70,
       "humanReviewed": 0
     },
     "staticPages": {
@@ -52,6 +52,121 @@
   "records": {
     "articles": [
       {
+        "id": "art-p10-001",
+        "slug": "post-quantum-cryptography-migration-guide",
+        "kind": "article",
+        "route": "/article/post-quantum-cryptography-migration-guide",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 719,
+          "enWords": 984,
+          "lengthRatio": 0.731,
+          "arLanguageShare": 0.75,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-002",
+        "slug": "pki-vulnerabilities-common-weaknesses",
+        "kind": "article",
+        "route": "/article/pki-vulnerabilities-common-weaknesses",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 611,
+          "enWords": 877,
+          "lengthRatio": 0.697,
+          "arLanguageShare": 0.715,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-003",
+        "slug": "pki-health-check-checklist",
+        "kind": "article",
+        "route": "/article/pki-health-check-checklist",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 577,
+          "enWords": 755,
+          "lengthRatio": 0.764,
+          "arLanguageShare": 0.751,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-005",
+        "slug": "infoblox-netmri-alternatives",
+        "kind": "article",
+        "route": "/article/infoblox-netmri-alternatives",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 511,
+          "enWords": 748,
+          "lengthRatio": 0.683,
+          "arLanguageShare": 0.758,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-004",
+        "slug": "curl-wget-vs-insomnia-api-testing",
+        "kind": "article",
+        "route": "/article/curl-wget-vs-insomnia-api-testing",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 532,
+          "enWords": 739,
+          "lengthRatio": 0.72,
+          "arLanguageShare": 0.681,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
         "id": "art-p8-022",
         "slug": "tls-certificate-errors-troubleshooting",
         "kind": "article",
@@ -66,10 +181,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 545,
-          "enWords": 789,
-          "lengthRatio": 0.691,
-          "arLanguageShare": 0.764,
+          "arWords": 576,
+          "enWords": 829,
+          "lengthRatio": 0.695,
+          "arLanguageShare": 0.76,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -181,10 +296,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 544,
-          "enWords": 688,
+          "arWords": 563,
+          "enWords": 712,
           "lengthRatio": 0.791,
-          "arLanguageShare": 0.56,
+          "arLanguageShare": 0.556,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -250,10 +365,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 541,
-          "enWords": 784,
-          "lengthRatio": 0.69,
-          "arLanguageShare": 0.717,
+          "arWords": 557,
+          "enWords": 805,
+          "lengthRatio": 0.692,
+          "arLanguageShare": 0.704,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -273,10 +388,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 511,
-          "enWords": 723,
-          "lengthRatio": 0.707,
-          "arLanguageShare": 0.699,
+          "arWords": 529,
+          "enWords": 744,
+          "lengthRatio": 0.711,
+          "arLanguageShare": 0.697,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -319,10 +434,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 591,
-          "enWords": 882,
-          "lengthRatio": 0.67,
-          "arLanguageShare": 0.668,
+          "arWords": 609,
+          "enWords": 906,
+          "lengthRatio": 0.672,
+          "arLanguageShare": 0.667,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -503,10 +618,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 530,
-          "enWords": 550,
-          "lengthRatio": 0.964,
-          "arLanguageShare": 0.623,
+          "arWords": 550,
+          "enWords": 576,
+          "lengthRatio": 0.955,
+          "arLanguageShare": 0.62,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -618,10 +733,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 592,
-          "enWords": 667,
-          "lengthRatio": 0.888,
-          "arLanguageShare": 0.661,
+          "arWords": 609,
+          "enWords": 694,
+          "lengthRatio": 0.878,
+          "arLanguageShare": 0.653,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -641,10 +756,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 846,
-          "enWords": 828,
-          "lengthRatio": 0.979,
-          "arLanguageShare": 0.684,
+          "arWords": 858,
+          "enWords": 843,
+          "lengthRatio": 0.983,
+          "arLanguageShare": 0.686,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -940,10 +1055,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 382,
+          "arWords": 436,
           "enWords": 473,
-          "lengthRatio": 0.808,
-          "arLanguageShare": 0.867,
+          "lengthRatio": 0.922,
+          "arLanguageShare": 0.884,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -963,10 +1078,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 408,
+          "arWords": 480,
           "enWords": 622,
-          "lengthRatio": 0.656,
-          "arLanguageShare": 0.797,
+          "lengthRatio": 0.772,
+          "arLanguageShare": 0.819,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -986,10 +1101,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 388,
+          "arWords": 418,
           "enWords": 571,
-          "lengthRatio": 0.68,
-          "arLanguageShare": 0.723,
+          "lengthRatio": 0.732,
+          "arLanguageShare": 0.737,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1009,10 +1124,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 556,
+          "arWords": 592,
           "enWords": 564,
-          "lengthRatio": 0.986,
-          "arLanguageShare": 0.74,
+          "lengthRatio": 0.953,
+          "arLanguageShare": 0.749,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1032,10 +1147,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 610,
-          "enWords": 392,
-          "lengthRatio": 0.643,
-          "arLanguageShare": 0.936,
+          "arWords": 693,
+          "enWords": 422,
+          "lengthRatio": 0.609,
+          "arLanguageShare": 0.934,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1055,10 +1170,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": false,
-          "arWords": 360,
+          "arWords": 392,
           "enWords": 480,
-          "lengthRatio": 0.75,
-          "arLanguageShare": 0.492,
+          "lengthRatio": 0.817,
+          "arLanguageShare": 0.517,
           "enLanguageShare": 1,
           "signals": [
             "arabic-side-not-predominantly-arabic"
@@ -1080,10 +1195,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 300,
-          "enWords": 393,
-          "lengthRatio": 0.763,
-          "arLanguageShare": 0.94,
+          "arWords": 367,
+          "enWords": 414,
+          "lengthRatio": 0.886,
+          "arLanguageShare": 0.923,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1103,9 +1218,9 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 388,
+          "arWords": 449,
           "enWords": 421,
-          "lengthRatio": 0.922,
+          "lengthRatio": 0.938,
           "arLanguageShare": 0.901,
           "enLanguageShare": 1,
           "signals": []
@@ -1126,10 +1241,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 306,
+          "arWords": 359,
           "enWords": 379,
-          "lengthRatio": 0.807,
-          "arLanguageShare": 0.829,
+          "lengthRatio": 0.947,
+          "arLanguageShare": 0.854,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1149,10 +1264,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 446,
+          "arWords": 490,
           "enWords": 495,
-          "lengthRatio": 0.901,
-          "arLanguageShare": 0.963,
+          "lengthRatio": 0.99,
+          "arLanguageShare": 0.967,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1172,10 +1287,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 366,
+          "arWords": 388,
           "enWords": 505,
-          "lengthRatio": 0.725,
-          "arLanguageShare": 0.88,
+          "lengthRatio": 0.768,
+          "arLanguageShare": 0.888,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1195,10 +1310,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 430,
+          "arWords": 484,
           "enWords": 472,
-          "lengthRatio": 0.911,
-          "arLanguageShare": 0.787,
+          "lengthRatio": 0.975,
+          "arLanguageShare": 0.797,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1218,10 +1333,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 387,
+          "arWords": 426,
           "enWords": 379,
-          "lengthRatio": 0.979,
-          "arLanguageShare": 0.802,
+          "lengthRatio": 0.89,
+          "arLanguageShare": 0.816,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1241,10 +1356,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 367,
-          "enWords": 451,
-          "lengthRatio": 0.814,
-          "arLanguageShare": 0.757,
+          "arWords": 432,
+          "enWords": 471,
+          "lengthRatio": 0.917,
+          "arLanguageShare": 0.766,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1264,10 +1379,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 461,
+          "arWords": 500,
           "enWords": 462,
-          "lengthRatio": 0.998,
-          "arLanguageShare": 0.8,
+          "lengthRatio": 0.924,
+          "arLanguageShare": 0.806,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1287,10 +1402,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 384,
+          "arWords": 423,
           "enWords": 428,
-          "lengthRatio": 0.897,
-          "arLanguageShare": 0.943,
+          "lengthRatio": 0.988,
+          "arLanguageShare": 0.936,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1310,10 +1425,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 391,
+          "arWords": 448,
           "enWords": 375,
-          "lengthRatio": 0.959,
-          "arLanguageShare": 0.907,
+          "lengthRatio": 0.837,
+          "arLanguageShare": 0.91,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1333,10 +1448,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 326,
-          "enWords": 366,
-          "lengthRatio": 0.891,
-          "arLanguageShare": 0.892,
+          "arWords": 404,
+          "enWords": 391,
+          "lengthRatio": 0.968,
+          "arLanguageShare": 0.874,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1356,10 +1471,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 427,
+          "arWords": 475,
           "enWords": 647,
-          "lengthRatio": 0.66,
-          "arLanguageShare": 0.843,
+          "lengthRatio": 0.734,
+          "arLanguageShare": 0.851,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1379,10 +1494,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 404,
+          "arWords": 443,
           "enWords": 380,
-          "lengthRatio": 0.941,
-          "arLanguageShare": 0.884,
+          "lengthRatio": 0.858,
+          "arLanguageShare": 0.871,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1402,10 +1517,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 375,
-          "enWords": 380,
-          "lengthRatio": 0.987,
-          "arLanguageShare": 0.89,
+          "arWords": 429,
+          "enWords": 403,
+          "lengthRatio": 0.939,
+          "arLanguageShare": 0.883,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1425,10 +1540,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 307,
+          "arWords": 349,
           "enWords": 403,
-          "lengthRatio": 0.762,
-          "arLanguageShare": 0.943,
+          "lengthRatio": 0.866,
+          "arLanguageShare": 0.95,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1448,10 +1563,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 326,
-          "enWords": 357,
-          "lengthRatio": 0.913,
-          "arLanguageShare": 0.937,
+          "arWords": 545,
+          "enWords": 637,
+          "lengthRatio": 0.856,
+          "arLanguageShare": 0.943,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1471,10 +1586,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 350,
+          "arWords": 389,
           "enWords": 408,
-          "lengthRatio": 0.858,
-          "arLanguageShare": 0.813,
+          "lengthRatio": 0.953,
+          "arLanguageShare": 0.808,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1494,10 +1609,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 332,
+          "arWords": 366,
           "enWords": 382,
-          "lengthRatio": 0.869,
-          "arLanguageShare": 0.939,
+          "lengthRatio": 0.958,
+          "arLanguageShare": 0.919,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1517,10 +1632,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 368,
+          "arWords": 407,
           "enWords": 389,
-          "lengthRatio": 0.946,
-          "arLanguageShare": 0.951,
+          "lengthRatio": 0.956,
+          "arLanguageShare": 0.947,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1540,10 +1655,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 314,
+          "arWords": 354,
           "enWords": 378,
-          "lengthRatio": 0.831,
-          "arLanguageShare": 0.877,
+          "lengthRatio": 0.937,
+          "arLanguageShare": 0.891,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1563,10 +1678,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 339,
+          "arWords": 381,
           "enWords": 363,
-          "lengthRatio": 0.934,
-          "arLanguageShare": 0.938,
+          "lengthRatio": 0.953,
+          "arLanguageShare": 0.944,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1586,10 +1701,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 348,
-          "enWords": 539,
-          "lengthRatio": 0.646,
-          "arLanguageShare": 0.915,
+          "arWords": 412,
+          "enWords": 563,
+          "lengthRatio": 0.732,
+          "arLanguageShare": 0.908,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1609,10 +1724,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 344,
-          "enWords": 425,
-          "lengthRatio": 0.809,
-          "arLanguageShare": 0.951,
+          "arWords": 418,
+          "enWords": 450,
+          "lengthRatio": 0.929,
+          "arLanguageShare": 0.934,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1632,9 +1747,9 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 323,
+          "arWords": 365,
           "enWords": 415,
-          "lengthRatio": 0.778,
+          "lengthRatio": 0.88,
           "arLanguageShare": 1,
           "enLanguageShare": 1,
           "signals": []
@@ -1655,10 +1770,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 313,
+          "arWords": 354,
           "enWords": 372,
-          "lengthRatio": 0.841,
-          "arLanguageShare": 0.949,
+          "lengthRatio": 0.952,
+          "arLanguageShare": 0.948,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1678,10 +1793,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 358,
+          "arWords": 399,
           "enWords": 404,
-          "lengthRatio": 0.886,
-          "arLanguageShare": 0.987,
+          "lengthRatio": 0.988,
+          "arLanguageShare": 0.983,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1701,10 +1816,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 325,
+          "arWords": 373,
           "enWords": 443,
-          "lengthRatio": 0.734,
-          "arLanguageShare": 0.997,
+          "lengthRatio": 0.842,
+          "arLanguageShare": 0.998,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1724,10 +1839,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 364,
+          "arWords": 399,
           "enWords": 386,
-          "lengthRatio": 0.943,
-          "arLanguageShare": 0.963,
+          "lengthRatio": 0.967,
+          "arLanguageShare": 0.967,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1747,10 +1862,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 324,
+          "arWords": 360,
           "enWords": 394,
-          "lengthRatio": 0.822,
-          "arLanguageShare": 0.972,
+          "lengthRatio": 0.914,
+          "arLanguageShare": 0.975,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1770,10 +1885,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 318,
+          "arWords": 363,
           "enWords": 372,
-          "lengthRatio": 0.855,
-          "arLanguageShare": 0.957,
+          "lengthRatio": 0.976,
+          "arLanguageShare": 0.962,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1793,10 +1908,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 323,
+          "arWords": 365,
           "enWords": 365,
-          "lengthRatio": 0.885,
-          "arLanguageShare": 0.952,
+          "lengthRatio": 1,
+          "arLanguageShare": 0.954,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1816,10 +1931,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 345,
+          "arWords": 389,
           "enWords": 396,
-          "lengthRatio": 0.871,
-          "arLanguageShare": 0.95,
+          "lengthRatio": 0.982,
+          "arLanguageShare": 0.943,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1839,10 +1954,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 350,
-          "enWords": 397,
-          "lengthRatio": 0.882,
-          "arLanguageShare": 0.798,
+          "arWords": 406,
+          "enWords": 419,
+          "lengthRatio": 0.969,
+          "arLanguageShare": 0.81,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1862,10 +1977,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 379,
+          "arWords": 417,
           "enWords": 385,
-          "lengthRatio": 0.984,
-          "arLanguageShare": 0.989,
+          "lengthRatio": 0.923,
+          "arLanguageShare": 0.99,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1885,10 +2000,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 380,
-          "enWords": 367,
-          "lengthRatio": 0.966,
-          "arLanguageShare": 0.926,
+          "arWords": 441,
+          "enWords": 389,
+          "lengthRatio": 0.882,
+          "arLanguageShare": 0.92,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1908,10 +2023,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 368,
+          "arWords": 410,
           "enWords": 395,
-          "lengthRatio": 0.932,
-          "arLanguageShare": 0.958,
+          "lengthRatio": 0.963,
+          "arLanguageShare": 0.954,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1931,10 +2046,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 321,
+          "arWords": 363,
           "enWords": 382,
-          "lengthRatio": 0.84,
-          "arLanguageShare": 0.976,
+          "lengthRatio": 0.95,
+          "arLanguageShare": 0.978,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1954,10 +2069,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 367,
+          "arWords": 403,
           "enWords": 383,
-          "lengthRatio": 0.958,
-          "arLanguageShare": 0.977,
+          "lengthRatio": 0.95,
+          "arLanguageShare": 0.98,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -1977,10 +2092,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 418,
-          "enWords": 419,
-          "lengthRatio": 0.998,
-          "arLanguageShare": 0.914,
+          "arWords": 478,
+          "enWords": 437,
+          "lengthRatio": 0.914,
+          "arLanguageShare": 0.911,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2000,10 +2115,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 397,
+          "arWords": 443,
           "enWords": 365,
-          "lengthRatio": 0.919,
-          "arLanguageShare": 0.862,
+          "lengthRatio": 0.824,
+          "arLanguageShare": 0.87,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2023,10 +2138,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 394,
+          "arWords": 433,
           "enWords": 346,
-          "lengthRatio": 0.878,
-          "arLanguageShare": 0.931,
+          "lengthRatio": 0.799,
+          "arLanguageShare": 0.938,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2046,9 +2161,9 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 369,
+          "arWords": 406,
           "enWords": 350,
-          "lengthRatio": 0.949,
+          "lengthRatio": 0.862,
           "arLanguageShare": 1,
           "enLanguageShare": 1,
           "signals": []
@@ -2069,10 +2184,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 416,
+          "arWords": 463,
           "enWords": 382,
-          "lengthRatio": 0.918,
-          "arLanguageShare": 0.885,
+          "lengthRatio": 0.825,
+          "arLanguageShare": 0.896,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2092,10 +2207,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 378,
+          "arWords": 418,
           "enWords": 338,
-          "lengthRatio": 0.894,
-          "arLanguageShare": 0.857,
+          "lengthRatio": 0.809,
+          "arLanguageShare": 0.861,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2115,10 +2230,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 402,
+          "arWords": 438,
           "enWords": 385,
-          "lengthRatio": 0.958,
-          "arLanguageShare": 0.921,
+          "lengthRatio": 0.879,
+          "arLanguageShare": 0.926,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2138,9 +2253,9 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 312,
+          "arWords": 348,
           "enWords": 362,
-          "lengthRatio": 0.862,
+          "lengthRatio": 0.961,
           "arLanguageShare": 0.999,
           "enLanguageShare": 1,
           "signals": []
@@ -2161,10 +2276,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 382,
+          "arWords": 426,
           "enWords": 383,
-          "lengthRatio": 0.997,
-          "arLanguageShare": 0.954,
+          "lengthRatio": 0.899,
+          "arLanguageShare": 0.959,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2184,10 +2299,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 396,
+          "arWords": 435,
           "enWords": 358,
-          "lengthRatio": 0.904,
-          "arLanguageShare": 0.948,
+          "lengthRatio": 0.823,
+          "arLanguageShare": 0.953,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2207,10 +2322,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 333,
-          "enWords": 359,
-          "lengthRatio": 0.928,
-          "arLanguageShare": 0.98,
+          "arWords": 396,
+          "enWords": 375,
+          "lengthRatio": 0.947,
+          "arLanguageShare": 0.964,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2230,10 +2345,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 398,
-          "enWords": 558,
-          "lengthRatio": 0.713,
-          "arLanguageShare": 0.875,
+          "arWords": 454,
+          "enWords": 577,
+          "lengthRatio": 0.787,
+          "arLanguageShare": 0.851,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2253,10 +2368,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 400,
+          "arWords": 443,
           "enWords": 333,
-          "lengthRatio": 0.833,
-          "arLanguageShare": 0.994,
+          "lengthRatio": 0.752,
+          "arLanguageShare": 0.995,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2276,10 +2391,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 373,
+          "arWords": 415,
           "enWords": 361,
-          "lengthRatio": 0.968,
-          "arLanguageShare": 0.985,
+          "lengthRatio": 0.87,
+          "arLanguageShare": 0.982,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2299,10 +2414,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 388,
+          "arWords": 425,
           "enWords": 394,
-          "lengthRatio": 0.985,
-          "arLanguageShare": 0.958,
+          "lengthRatio": 0.927,
+          "arLanguageShare": 0.96,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2322,10 +2437,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 408,
+          "arWords": 452,
           "enWords": 377,
-          "lengthRatio": 0.924,
-          "arLanguageShare": 0.932,
+          "lengthRatio": 0.834,
+          "arLanguageShare": 0.938,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2345,10 +2460,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 435,
+          "arWords": 478,
           "enWords": 357,
-          "lengthRatio": 0.821,
-          "arLanguageShare": 0.998,
+          "lengthRatio": 0.747,
+          "arLanguageShare": 0.999,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2368,9 +2483,9 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 382,
+          "arWords": 430,
           "enWords": 369,
-          "lengthRatio": 0.966,
+          "lengthRatio": 0.858,
           "arLanguageShare": 0.939,
           "enLanguageShare": 1,
           "signals": []
@@ -2414,10 +2529,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 394,
+          "arWords": 439,
           "enWords": 407,
-          "lengthRatio": 0.968,
-          "arLanguageShare": 0.902,
+          "lengthRatio": 0.927,
+          "arLanguageShare": 0.901,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2437,10 +2552,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 401,
+          "arWords": 447,
           "enWords": 397,
-          "lengthRatio": 0.99,
-          "arLanguageShare": 0.933,
+          "lengthRatio": 0.888,
+          "arLanguageShare": 0.939,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2460,10 +2575,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 321,
-          "enWords": 378,
-          "lengthRatio": 0.849,
-          "arLanguageShare": 0.974,
+          "arWords": 406,
+          "enWords": 471,
+          "lengthRatio": 0.862,
+          "arLanguageShare": 0.98,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2483,10 +2598,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 318,
+          "arWords": 356,
           "enWords": 349,
-          "lengthRatio": 0.911,
-          "arLanguageShare": 0.965,
+          "lengthRatio": 0.98,
+          "arLanguageShare": 0.97,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2506,10 +2621,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 325,
+          "arWords": 371,
           "enWords": 395,
-          "lengthRatio": 0.823,
-          "arLanguageShare": 0.978,
+          "lengthRatio": 0.939,
+          "arLanguageShare": 0.981,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2529,10 +2644,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 336,
+          "arWords": 376,
           "enWords": 395,
-          "lengthRatio": 0.851,
-          "arLanguageShare": 0.925,
+          "lengthRatio": 0.952,
+          "arLanguageShare": 0.933,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2552,10 +2667,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 361,
+          "arWords": 403,
           "enWords": 406,
-          "lengthRatio": 0.889,
-          "arLanguageShare": 0.992,
+          "lengthRatio": 0.993,
+          "arLanguageShare": 0.993,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2575,10 +2690,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 372,
+          "arWords": 411,
           "enWords": 408,
-          "lengthRatio": 0.912,
-          "arLanguageShare": 0.912,
+          "lengthRatio": 0.993,
+          "arLanguageShare": 0.917,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2611,24 +2726,22 @@
         "slug": "powershell-sysadmin-complete-guide",
         "kind": "article",
         "route": "/article/powershell-sysadmin-complete-guide",
-        "status": "INVALID_PAIR",
-        "reason": "Structural or language validation failed: arabic-side-not-predominantly-arabic.",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
         "confidence": "high",
         "fieldComplete": true,
-        "automatedCandidate": false,
+        "automatedCandidate": true,
         "humanReviewed": false,
         "independentEnglish": true,
         "metrics": {
           "fieldComplete": true,
-          "automatedCandidate": false,
-          "arWords": 534,
+          "automatedCandidate": true,
+          "arWords": 575,
           "enWords": 479,
-          "lengthRatio": 0.897,
-          "arLanguageShare": 0.542,
+          "lengthRatio": 0.833,
+          "arLanguageShare": 0.572,
           "enLanguageShare": 1,
-          "signals": [
-            "arabic-side-not-predominantly-arabic"
-          ]
+          "signals": []
         }
       },
       {
@@ -2646,10 +2759,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 425,
+          "arWords": 468,
           "enWords": 425,
-          "lengthRatio": 1,
-          "arLanguageShare": 0.797,
+          "lengthRatio": 0.908,
+          "arLanguageShare": 0.814,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2669,10 +2782,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 475,
+          "arWords": 526,
           "enWords": 697,
-          "lengthRatio": 0.681,
-          "arLanguageShare": 0.818,
+          "lengthRatio": 0.755,
+          "arLanguageShare": 0.827,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2692,10 +2805,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 444,
-          "enWords": 475,
-          "lengthRatio": 0.935,
-          "arLanguageShare": 0.85,
+          "arWords": 505,
+          "enWords": 497,
+          "lengthRatio": 0.984,
+          "arLanguageShare": 0.855,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2715,10 +2828,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 443,
+          "arWords": 485,
           "enWords": 462,
-          "lengthRatio": 0.959,
-          "arLanguageShare": 0.915,
+          "lengthRatio": 0.953,
+          "arLanguageShare": 0.916,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2738,10 +2851,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 396,
+          "arWords": 434,
           "enWords": 426,
-          "lengthRatio": 0.93,
-          "arLanguageShare": 0.89,
+          "lengthRatio": 0.982,
+          "arLanguageShare": 0.9,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2761,10 +2874,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 414,
+          "arWords": 452,
           "enWords": 372,
-          "lengthRatio": 0.899,
-          "arLanguageShare": 0.898,
+          "lengthRatio": 0.823,
+          "arLanguageShare": 0.906,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2784,10 +2897,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 402,
+          "arWords": 441,
           "enWords": 349,
-          "lengthRatio": 0.868,
-          "arLanguageShare": 0.907,
+          "lengthRatio": 0.791,
+          "arLanguageShare": 0.915,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2807,10 +2920,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 396,
+          "arWords": 441,
           "enWords": 383,
-          "lengthRatio": 0.967,
-          "arLanguageShare": 0.936,
+          "lengthRatio": 0.868,
+          "arLanguageShare": 0.943,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2830,10 +2943,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 377,
+          "arWords": 414,
           "enWords": 377,
-          "lengthRatio": 1,
-          "arLanguageShare": 0.799,
+          "lengthRatio": 0.911,
+          "arLanguageShare": 0.817,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2853,10 +2966,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 397,
+          "arWords": 436,
           "enWords": 637,
-          "lengthRatio": 0.623,
-          "arLanguageShare": 0.867,
+          "lengthRatio": 0.684,
+          "arLanguageShare": 0.878,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2876,10 +2989,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 397,
+          "arWords": 436,
           "enWords": 382,
-          "lengthRatio": 0.962,
-          "arLanguageShare": 0.888,
+          "lengthRatio": 0.876,
+          "arLanguageShare": 0.897,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2899,10 +3012,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 405,
+          "arWords": 448,
           "enWords": 358,
-          "lengthRatio": 0.884,
-          "arLanguageShare": 0.912,
+          "lengthRatio": 0.799,
+          "arLanguageShare": 0.918,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2922,10 +3035,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 467,
+          "arWords": 505,
           "enWords": 440,
-          "lengthRatio": 0.942,
-          "arLanguageShare": 0.967,
+          "lengthRatio": 0.871,
+          "arLanguageShare": 0.969,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2945,10 +3058,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 394,
+          "arWords": 416,
           "enWords": 400,
-          "lengthRatio": 0.985,
-          "arLanguageShare": 0.825,
+          "lengthRatio": 0.962,
+          "arLanguageShare": 0.833,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -2991,10 +3104,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 418,
-          "enWords": 425,
-          "lengthRatio": 0.984,
-          "arLanguageShare": 0.912,
+          "arWords": 478,
+          "enWords": 473,
+          "lengthRatio": 0.99,
+          "arLanguageShare": 0.9,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3014,10 +3127,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 467,
+          "arWords": 498,
           "enWords": 436,
-          "lengthRatio": 0.934,
-          "arLanguageShare": 0.962,
+          "lengthRatio": 0.876,
+          "arLanguageShare": 0.96,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3037,10 +3150,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 486,
+          "arWords": 509,
           "enWords": 528,
-          "lengthRatio": 0.92,
-          "arLanguageShare": 0.89,
+          "lengthRatio": 0.964,
+          "arLanguageShare": 0.894,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3060,10 +3173,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 461,
+          "arWords": 488,
           "enWords": 353,
-          "lengthRatio": 0.766,
-          "arLanguageShare": 0.949,
+          "lengthRatio": 0.723,
+          "arLanguageShare": 0.952,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3083,10 +3196,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 403,
+          "arWords": 441,
           "enWords": 488,
-          "lengthRatio": 0.826,
-          "arLanguageShare": 0.946,
+          "lengthRatio": 0.904,
+          "arLanguageShare": 0.95,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3106,10 +3219,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 483,
+          "arWords": 517,
           "enWords": 579,
-          "lengthRatio": 0.834,
-          "arLanguageShare": 0.942,
+          "lengthRatio": 0.893,
+          "arLanguageShare": 0.946,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3129,10 +3242,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 527,
+          "arWords": 551,
           "enWords": 540,
-          "lengthRatio": 0.976,
-          "arLanguageShare": 0.969,
+          "lengthRatio": 0.98,
+          "arLanguageShare": 0.97,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -3152,12 +3265,83 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 483,
-          "enWords": 513,
-          "lengthRatio": 0.942,
-          "arLanguageShare": 0.664,
+          "arWords": 722,
+          "enWords": 830,
+          "lengthRatio": 0.87,
+          "arLanguageShare": 0.731,
           "enLanguageShare": 1,
           "signals": []
+        }
+      },
+      {
+        "id": "art-gen-0110",
+        "slug": "wifi-vs-mobile-data-when-to-use",
+        "kind": "article",
+        "route": "/article/wifi-vs-mobile-data-when-to-use",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 635,
+          "enWords": 727,
+          "lengthRatio": 0.873,
+          "arLanguageShare": 0.831,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-gen-0120",
+        "slug": "wifi-connection-problems-fixes",
+        "kind": "article",
+        "route": "/article/wifi-connection-problems-fixes",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 631,
+          "enWords": 757,
+          "lengthRatio": 0.834,
+          "arLanguageShare": 0.785,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-gen-0126",
+        "slug": "free-windows-pdf-editor",
+        "kind": "article",
+        "route": "/article/free-windows-pdf-editor",
+        "status": "INVALID_PAIR",
+        "reason": "Structural or language validation failed: placeholder-language.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": false,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": false,
+          "arWords": 1091,
+          "enWords": 1396,
+          "lengthRatio": 0.782,
+          "arLanguageShare": 0.909,
+          "enLanguageShare": 1,
+          "signals": [
+            "placeholder-language"
+          ]
         }
       }
     ],
@@ -3984,10 +4168,10 @@
         "metrics": {
           "fieldComplete": true,
           "automatedCandidate": true,
-          "arWords": 22,
-          "enWords": 35,
-          "lengthRatio": 0.629,
-          "arLanguageShare": 0.86,
+          "arWords": 69,
+          "enWords": 81,
+          "lengthRatio": 0.852,
+          "arLanguageShare": 0.735,
           "enLanguageShare": 1,
           "signals": []
         }
@@ -4747,6 +4931,29 @@
           "enWords": 34,
           "lengthRatio": 0.676,
           "arLanguageShare": 0.795,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "cmp-gen-0076",
+        "slug": "postman-vs-cypress",
+        "kind": "comparison",
+        "route": "/comparison/postman-vs-cypress",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 42,
+          "enWords": 61,
+          "lengthRatio": 0.689,
+          "arLanguageShare": 0.747,
           "enLanguageShare": 1,
           "signals": []
         }

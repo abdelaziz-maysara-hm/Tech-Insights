@@ -5,10 +5,83 @@
     <link>https://netsecatlas.com/ar/</link>
     <description>أحدث المقالات العملية في الشبكات والأمن السيبراني والبنية التحتية من NetSec Atlas.</description>
     <language>ar</language>
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/ar/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>تشخيص أخطاء شهادات TLS: السلسلة الناقصة والاسم الخاطئ والانتهاء باستخدام openssl</title>
+      <title>التشفير ما بعد الكمّي: خطة انتقال عملية مع ML-KEM وTLS الهجين</title>
+      <link>https://netsecatlas.com/ar/article/post-quantum-cryptography-migration-guide</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/post-quantum-cryptography-migration-guide</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ما الذي غيّرته معايير NIST FIPS 203 و204 و205، ولماذا نبدأ بتبادل المفاتيح الهجين X25519MLKEM768 في TLS، وخطة من خمس خطوات للجرد والاختبار.</description>
+      <category>post-quantum</category>
+      <category>ml-kem</category>
+      <category>ml-dsa</category>
+      <category>tls</category>
+      <category>pki</category>
+      <category>nist</category>
+    </item>
+    <item>
+      <title>ثغرات PKI الشائعة: من قوالب AD CS إلى قوائم الإبطال المنسية</title>
+      <link>https://netsecatlas.com/ar/article/pki-vulnerabilities-common-weaknesses</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/pki-vulnerabilities-common-weaknesses</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>أشهر نقاط الضعف في البنية التحتية للشهادات وخدمات AD CS: قوالب ESC1، والربط الضعيف، وتمرير NTLM، وحماية جهة الإصدار، مع أدوات الفحص والعلاج.</description>
+      <category>pki</category>
+      <category>ad-cs</category>
+      <category>certificates</category>
+      <category>active-directory</category>
+      <category>esc1</category>
+    </item>
+    <item>
+      <title>فحص صحة PKI: قائمة مراجعة دورية لخدمات شهادات AD CS</title>
+      <link>https://netsecatlas.com/ar/article/pki-health-check-checklist</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/pki-health-check-checklist</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>خمسة فحوصات دورية للبنية التحتية للشهادات: السلسلة وقوائم الإبطال، والقوالب، والشهادات الصادرة، والمفاتيح، والنسخ الاحتياطي، مع أوامر certutil جاهزة.</description>
+      <category>pki</category>
+      <category>ad-cs</category>
+      <category>certutil</category>
+      <category>crl</category>
+      <category>health-check</category>
+    </item>
+    <item>
+      <title>بدائل Infoblox NetMRI بعد إعلان نهاية العمر: كيف تختار</title>
+      <link>https://netsecatlas.com/ar/article/infoblox-netmri-alternatives</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/infoblox-netmri-alternatives</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>NetMRI يقترب من نهاية عمره في 2027. نقسّم وظائفه ونطابق كل وظيفة ببدائل مفتوحة المصدر وتجارية مثل Oxidized وrConfig وNetBrain وIP Fabric، مع خطوات الترحيل.</description>
+      <category>netmri</category>
+      <category>infoblox</category>
+      <category>ncm</category>
+      <category>network-automation</category>
+      <category>config-backup</category>
+    </item>
+    <item>
+      <title>curl وwget أم Insomnia؟ متى تستخدم كل أداة لاختبار واجهات API</title>
+      <link>https://netsecatlas.com/ar/article/curl-wget-vs-insomnia-api-testing</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/curl-wget-vs-insomnia-api-testing</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>مقارنة عملية بين curl وwget وبرنامج Insomnia: ما تتميز به كل أداة، وأوامر curl المفيدة لقياس زمن الطلب، وكيف تنقل الطلبات بين سطر الأوامر والواجهة.</description>
+      <category>curl</category>
+      <category>wget</category>
+      <category>insomnia</category>
+      <category>api</category>
+      <category>http</category>
+    </item>
+    <item>
+      <title>محرر PDF مجاني لويندوز: تعديل ودمج ونماذج وتوقيع</title>
+      <link>https://netsecatlas.com/ar/article/free-windows-pdf-editor</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/free-windows-pdf-editor</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>كيف تعدّل ملفات PDF على ويندوز بدون اشتراك: تصحيح النص، الدمج والتقسيم، تعبئة النماذج، ووضع صورة توقيع، مع حدود ورق 0.6.0 كما هي.</description>
+      <category>pdf</category>
+      <category>windows</category>
+      <category>pdf-editor</category>
+      <category>waraq</category>
+      <category>guide</category>
+    </item>
+    <item>
+      <title>تشخيص أخطاء شهادات TLS باستخدام openssl s_client</title>
       <link>https://netsecatlas.com/ar/article/tls-certificate-errors-troubleshooting</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/tls-certificate-errors-troubleshooting</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -44,7 +117,7 @@
       <category>switching</category>
     </item>
     <item>
-      <title>تقوية SSH على خوادم لينكس: المفاتيح والإعدادات الآمنة دون أن تُغلق على نفسك</title>
+      <title>تقوية SSH على لينكس: مفاتيح وإعدادات آمنة دون أن تُغلق خارجًا</title>
       <link>https://netsecatlas.com/ar/article/ssh-hardening-linux-servers</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/ssh-hardening-linux-servers</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -92,7 +165,7 @@
       <category>troubleshooting</category>
     </item>
     <item>
-      <title>تشخيص FortiGate بأمر debug flow: لماذا تُسقط الحركة وكيف تقرأ المخرجات</title>
+      <title>تشخيص FortiGate بأمر debug flow: لماذا تُسقط الحركة</title>
       <link>https://netsecatlas.com/ar/article/fortigate-debug-flow-troubleshooting</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/fortigate-debug-flow-troubleshooting</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -104,7 +177,7 @@
       <category>sniffer</category>
     </item>
     <item>
-      <title>تحليل رأس البريد الإلكتروني لكشف التصيد: From وReturn-Path وAuthentication-Results</title>
+      <title>تحليل رأس البريد لكشف التصيد: From وReturn-Path ونتائج المصادقة</title>
       <link>https://netsecatlas.com/ar/article/email-header-analysis-phishing</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/email-header-analysis-phishing</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -152,7 +225,7 @@
       <category>troubleshooting</category>
     </item>
     <item>
-      <title>تطبيق ZTNA باستخدام FortiGate وFortiClient EMS: من التصميم إلى أول سياسة</title>
+      <title>تطبيق ZTNA بـ FortiGate وFortiClient EMS: من التصميم لسياسة أولى</title>
       <link>https://netsecatlas.com/ar/article/ztna-fortigate-forticlient-ems</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/ztna-fortigate-forticlient-ems</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -207,7 +280,7 @@
       <link>https://netsecatlas.com/ar/article/network-security-engineer-roadmap-2027</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/network-security-engineer-roadmap-2027</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>خطة تعلم عملية على مراحل لمن يريد العمل كمهندس أمن شبكات: الأساسيات، جدار ناري واحد بعمق، VPN والهوية، السجلات، السحابة والأتمتة، مع مختبرات وشهادات اختيارية.</description>
+      <description>خطة تعلم مرحلية لمهندس أمن شبكات: الأساسيات، جدار ناري بعمق، VPN والهوية، السجلات، السحابة والأتمتة، مع مختبرات وشهادات اختيارية.</description>
       <category>career</category>
       <category>roadmap</category>
       <category>network-security</category>
@@ -215,7 +288,7 @@
       <category>learning-path</category>
     </item>
     <item>
-      <title>أول فحص ثغرات باستخدام Nessus Essentials: من التثبيت إلى قراءة التقرير</title>
+      <title>أول فحص ثغرات بـ Nessus Essentials: من التثبيت إلى التقرير</title>
       <link>https://netsecatlas.com/ar/article/nessus-essentials-first-scan</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/nessus-essentials-first-scan</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -318,7 +391,7 @@
       <link>https://netsecatlas.com/ar/article/windows-security-event-ids-soc</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/windows-security-event-ids-soc</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>جدول مرجعي لأحداث Windows الأمنية الأهم: تسجيل الدخول، الحسابات والمجموعات، Kerberos، العمليات والخدمات والمهام المجدولة، ومسح السجلات، مع سياسات التدقيق اللازمة.</description>
+      <description>جدول مرجعي لأحداث Windows الأمنية الأهم: تسجيل الدخول، الحسابات، Kerberos، العمليات والخدمات، ومسح السجلات، مع سياسات التدقيق اللازمة.</description>
       <category>windows</category>
       <category>event-logs</category>
       <category>soc</category>
@@ -366,7 +439,7 @@
       <link>https://netsecatlas.com/ar/article/forticlient-error-7200-fix</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/forticlient-error-7200-fix</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>الخطأ ‎-7200 نادرًا ما يعني كلمة مرور خاطئة. هذه الأسباب الفعلية بالترتيب، من تعطل Tunnel Mode بعد FortiOS 7.6.3 إلى قوة التشفير والشهادات، مع أوامر التشخيص.</description>
+      <description>الخطأ ‎-7200 نادرًا ما يعني كلمة مرور خاطئة. الأسباب الفعلية بالترتيب، من تعطّل Tunnel Mode بعد FortiOS 7.6.3 إلى الشهادات، مع أوامر التشخيص.</description>
       <category>fortinet</category>
       <category>forticlient</category>
       <category>ssl-vpn</category>
@@ -377,7 +450,7 @@
       <link>https://netsecatlas.com/ar/article/exploited-vulnerabilities-roundup-august-2026</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/exploited-vulnerabilities-roundup-august-2026</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>خمسة أحداث أمنية من يوليو وأغسطس 2026: ثغرتان مستغلتان في SonicWall وN-central، حملة رش كلمات مرور عبر Azure CLI، وثغرتان أُصلحتا قبل الاستغلال في Cosmos DB وRails.</description>
+      <description>خمسة أحداث من يوليو وأغسطس 2026: ثغرتان مستغلتان في SonicWall وN-central، حملة رش عبر Azure CLI، وثغرتان أُصلحتا قبل الاستغلال.</description>
       <category>news</category>
       <category>vulnerability</category>
       <category>roundup</category>
@@ -492,28 +565,28 @@
       <link>https://netsecatlas.com/ar/article/secure-remote-work-checklist</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/secure-remote-work-checklist</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>اثنا عشر ضابطًا عمليًا لتأمين الموظفين عن بُعد: الوصول الآمن وMFA، حماية الجهاز وتشفيره، التحديثات، الشبكة المنزلية، النسخ الاحتياطي، والاستجابة عند فقدان جهاز.</description>
+      <description>اثنا عشر ضابطًا لتأمين العمل عن بُعد: وصول آمن وMFA، حماية الجهاز، التحديثات، الشبكة المنزلية، النسخ الاحتياطي، والاستجابة لفقدان جهاز.</description>
       <category>remote-work</category>
       <category>security-checklist</category>
       <category>vpn</category>
     </item>
     <item>
-      <title>OWASP Top 10 إصدار 2025: أخطر عشر مخاطر في تطبيقات الويب وإزاي تتعامل معاها</title>
+      <title>OWASP Top 10 لعام 2025: أخطر عشر مخاطر في تطبيقات الويب</title>
       <link>https://netsecatlas.com/ar/article/owasp-top-10-overview</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/owasp-top-10-overview</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>شرح عملي لقائمة OWASP Top 10:2025 بالترتيب، من فشل التحكم في الوصول لحد سوء التعامل مع الحالات الاستثنائية، مع مثال حقن SQL وإزاي تستخدم القائمة كأداة أولويات مش كـ Checklist.</description>
+      <description>شرح عملي لقائمة OWASP Top 10:2025، من فشل التحكم في الوصول إلى سوء التعامل مع الاستثناءات، مع مثال حقن SQL واستخدام القائمة كأولويات لا كقائمة تدقيق.</description>
       <category>owasp</category>
       <category>web-security</category>
       <category>secure-design</category>
       <category>guide</category>
     </item>
     <item>
-      <title>استكشاف أعطال الطباعة في الشركات وتأمينها: Spooler والتعريفات والطابعات الشبكية</title>
+      <title>الطابعة لا تطبع: إصلاح Spooler والطابعات الشبكية في ويندوز</title>
       <link>https://netsecatlas.com/ar/article/printer-not-working-fixes</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/printer-not-working-fixes</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>منهج لمحترفي الدعم: تحديد نطاق العطل، خدمة Print Spooler، الطابعات الشبكية، سياسات Point and Print بعد PrintNightmare، وتعطيل الخدمة حيث لا حاجة لها.</description>
+      <description>لو الطابعة لا تطبع، ابدأ من خدمة Spooler والتعريف والطابعة الشبكية، ثم تجميع الطابعات (pooling) عند الحاجة، مع سياسات Point and Print بعد PrintNightmare.</description>
       <category>printing</category>
       <category>print-spooler</category>
       <category>printnightmare</category>
@@ -521,79 +594,15 @@
       <category>windows-server</category>
     </item>
     <item>
-      <title>ثغرات يوم الصفر (Zero-Day): ما هي وكيف تستعد لها</title>
-      <link>https://netsecatlas.com/ar/article/zero-day-vulnerabilities-explained</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/zero-day-vulnerabilities-explained</guid>
-      <pubDate>Sat, 27 Jun 2026 00:00:00 GMT</pubDate>
-      <description>دورة الحياة الكاملة من الاكتشاف للتصحيح، ليه الحماية التقليدية عاجزة تمامًا عن اكتشافها، و3 استراتيجيات دفاعية عملية رغم استحالة المنع الكامل.</description>
-      <category>zero-day</category>
-      <category>vulnerability-management</category>
-      <category>security</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>فهم درجة CVSS: كيف تقرأ خطورة الثغرة صح</title>
-      <link>https://netsecatlas.com/ar/article/understanding-cvss-score</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/understanding-cvss-score</guid>
-      <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
-      <description>4 مكونات أساسية بتشكّل الدرجة، ليه السياق أهم من الرقم المجرد، ودور قوائم KEV في تحديد الأولوية الحقيقية.</description>
-      <category>cvss</category>
-      <category>vulnerability-management</category>
-      <category>security</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>منع تسريب البيانات (DLP): القنوات والسياسات والتطبيق</title>
-      <link>https://netsecatlas.com/ar/article/data-loss-prevention-dlp-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/data-loss-prevention-dlp-guide</guid>
-      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
-      <description>4 طرق كشف بيانات حساسة بالتفصيل، 3 نقاط تطبيق رئيسية (شبكة/جهاز/سحابة)، وأشهر تحدي عملي (التنبيهات الكاذبة).</description>
-      <category>dlp</category>
-      <category>data-security</category>
-      <category>compliance</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>سياسة BYOD (استخدام الأجهزة الشخصية للعمل): الضوابط والأمان</title>
-      <link>https://netsecatlas.com/ar/article/byod-policy-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/byod-policy-security-guide</guid>
-      <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
-      <description>3 مخاطر أساسية، الفرق بين MDM وMAM (لماذا الأخير أكثر توازنًا)، وعناصر سياسة عملية موثّقة.</description>
-      <category>byod</category>
-      <category>mdm</category>
-      <category>endpoint-security</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>فحص الشبكة باستخدام Nmap: الأوامر الأساسية والاستخدام المسؤول</title>
-      <link>https://netsecatlas.com/ar/article/nmap-network-scanning-complete-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/nmap-network-scanning-complete-guide</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
-      <description>أنواع الفحص الأساسية بأوامر حقيقية، 3 استخدامات عملية شائعة، وتحذير قانوني مهم قبل أي استخدام.</description>
-      <category>nmap</category>
-      <category>network-scanning</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>تحليل حركة الشبكة باستخدام Wireshark: الفلاتر وحالات عملية</title>
-      <link>https://netsecatlas.com/ar/article/wireshark-network-analysis-complete-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/wireshark-network-analysis-complete-guide</guid>
-      <pubDate>Mon, 22 Jun 2026 00:00:00 GMT</pubDate>
-      <description>فلاتر الالتقاط والعرض بالتفصيل، سيناريوهات تشخيص حقيقية (بطء، DNS مشبوه، فشل TLS)، ونصيحة أمان مهمة قبل الاستخدام.</description>
-      <category>wireshark</category>
-      <category>network-analysis</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>نمذجة التهديدات بطريقة STRIDE: فكّر زي المهاجم قبل ما تبني</title>
-      <link>https://netsecatlas.com/ar/article/threat-modeling-stride-basics</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/threat-modeling-stride-basics</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 GMT</pubDate>
-      <description>الست فئات بالتفصيل مع أمثلة حقيقية، مثال تطبيقي كامل (نظام تسجيل دخول)، ومتى تطبّق STRIDE عمليًا.</description>
-      <category>threat-modeling</category>
-      <category>stride</category>
-      <category>secure-design</category>
-      <category>guide</category>
+      <title>مشاكل الواي فاي: تشخيص الاتصال والمصادقة وويندوز خطوة بخطوة</title>
+      <link>https://netsecatlas.com/ar/article/wifi-connection-problems-fixes</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/wifi-connection-problems-fixes</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>إذا الواي فاي متصل ومفيش نت، ابدأ من DHCP وDNS والمصادقة 802.1X وسجلات ويندوز قبل ما تعيد تشغيل الراوتر بدون سبب.</description>
+      <category>wifi</category>
+      <category>troubleshooting</category>
+      <category>dhcp</category>
+      <category>windows</category>
     </item>
   </channel>
 </rss>

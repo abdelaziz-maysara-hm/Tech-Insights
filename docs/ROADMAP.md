@@ -11,14 +11,19 @@ This is the forward plan. Completed work is listed in the README and changelog.
 
 ## المرحلة الحالية / Current phase (6 ديسمبر 2026): مراجعة الفهرسة وCTR
 
-طلب المالك (6 ديسمبر): مراجعة مشاكل الفهرسة وجلب زيارات أكثر بطرق مشروعة فقط. لا مقالات جديدة بدون موافقة المالك.
+طلب المالك (6 ديسمبر): مراجعة مشاكل الفهرسة وجلب زيارات أكثر بطرق مشروعة فقط. وافق المالك في 6 ديسمبر على كتابة المقالات الأكثر بحثاً من القائمة مع موضوعات حديثة (مثل التشفير ما بعد الكمّي).
 
 - [x] فحص الخريطة كاملة (804 رابط، كلها 200 وcanonical ذاتي) وURL Inspection على 34 رابطًا: 29 مفهرس، 3 «Page with redirect» من زحف قديم قبل إصلاح الشرطة المائلة (كلها 200 الآن)، 2 «Discovered» (`/ar/articles`، `/ar/vendors/cisco`).
 - [x] صفحات المواضيع الخمسون كانت تأخذ عنوان ووصف الرئيسية في HTML المولّد؛ أصلحها [PR #75](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/75) بعناوين وأوصاف خاصة لكل موضوع ومورد (`src/content/taxonomy-seo.json`).
 - [x] عنوانا `postman-vs-insomnia` و`microsoft-365-security-settings`.
 - [ ] بعد النشر: إعادة إرسال `sitemap.xml` و`video-sitemap.xml`، ثم مقارنة أداء صفحات `/topic/` و`/vendors/` بعد 4 أسابيع.
 - [x] قائمة مقترحات مقالات (6 ديسمبر): [docs/ARTICLE-PROPOSALS-2026-12.md](ARTICLE-PROPOSALS-2026-12.md) — 15 موضوعًا من Search Console (`sc-domain:netsecatlas.com`، كامل التاريخ 29 أغسطس–5 ديسمبر 2026 وآخر 3 أشهر) و5 موضوعات من الطلب العام فقط (إكمال جوجل، بلا بيانات Search Console). **لا يُكتب ولا يُنشر مقال إلا بعد موافقة المالك على الموضوع.**
-- [ ] انتظار موافقة المالك على موضوعات محددة من قائمة المقترحات قبل أي كتابة.
+- [x] موافقة المالك (6 ديسمبر): اكتبوا الأكثر قراءة وبحثاً، قديم وحديث. خط إنتاج جديد `artifacts/techpulse-ar/scripts/phase10/` (معرّف ثابت `art-p10-NNN` وتاريخ حقيقي لكل مقال، واختبار `test:phase10` في CI). يُشغَّل وحده: إعادة تشغيل phase7/phase8 تُرجع تعديلات SEO اللاحقة.
+- [x] الدفعة 1 (6 ديسمبر): التشفير ما بعد الكمّي، ثغرات PKI، فحص صحة PKI، curl/wget مقابل Insomnia، بدائل NetMRI.
+- [ ] الدفعة 2: بدائل CatTools، بدائل NetScaler، Postman مقابل Selenium، Sentinel مقابل SentinelOne، Tailscale/ZeroTier/NetBird.
+- [ ] الدفعة 3: Meshnet مقابل Tailscale، Trusted Thin Client (Everfox)، تقسيم الشبكات في 7 ثوانٍ، تعطيل NTLM، Passkeys/FIDO2 للمؤسسات.
+- [ ] الدفعة 4: NIS2، مخاطر أمان IPv6، WPA3-Enterprise، حقن الأوامر في LLM لفرق SOC.
+- [ ] منشورات LinkedIn جاهزة لكل مقال (عربي وإنجليزي) في [docs/LINKEDIN-POSTS-2026-12.md](LINKEDIN-POSTS-2026-12.md)؛ ينشرها بوت آخر، لا ننشر شيئاً من هنا.
 
 Indexing is healthy. Most queries sit at positions 50-90, so more traffic needs better or new pages for those queries (owner approval required), not snippet tweaks. The ranked proposal list is in [ARTICLE-PROPOSALS-2026-12.md](ARTICLE-PROPOSALS-2026-12.md).
 

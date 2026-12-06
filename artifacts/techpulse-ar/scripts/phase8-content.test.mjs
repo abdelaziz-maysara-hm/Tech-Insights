@@ -19,6 +19,8 @@ const dist = fileURLToPath(new URL('../dist/public/', import.meta.url));
 const slugs = new Set(articles.map((a) => a.slug));
 const NEW = readdirSync(new URL('./phase8/content/', import.meta.url)).filter((f) => f.endsWith('.mjs')).map((f) => f.replace(/\.mjs$/, ''));
 const ENGLISH = readdirSync(new URL('./phase8/english/', import.meta.url)).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
+// Phase 10 (December 2026) articles are independent editions too.
+const PHASE10 = existsSync(new URL('./phase10/content/', import.meta.url)) ? readdirSync(new URL('./phase10/content/', import.meta.url)).filter((f) => f.endsWith('.mjs')).map((f) => f.replace(/\.mjs$/, '')) : [];
 const COMPARISONS_EN = (existsSync(new URL('./phase8/comparisons-en/', import.meta.url)) ? readdirSync(new URL('./phase8/comparisons-en/', import.meta.url)) : []).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
 
 test('25 planned articles (13 Phase 8 + 12 Phase 9 batch) are published, dated, referenced and bilingual', () => {
@@ -42,7 +44,7 @@ test('25 planned articles (13 Phase 8 + 12 Phase 9 batch) are published, dated, 
 });
 
 test('independent English editions are flagged separately, never as human-reviewed', () => {
-  const independent = new Set([...NEW, ...ENGLISH, 'printer-not-working-fixes', 'exploited-vulnerabilities-roundup-august-2026', 'wifi-vs-mobile-data-when-to-use', 'wifi-connection-problems-fixes', 'free-windows-pdf-editor']);
+  const independent = new Set([...NEW, ...ENGLISH, ...PHASE10, 'printer-not-working-fixes', 'exploited-vulnerabilities-roundup-august-2026', 'wifi-vs-mobile-data-when-to-use', 'wifi-connection-problems-fixes', 'free-windows-pdf-editor']);
   for (const a of articles) {
     assert.notEqual(a.translationStatus, 'reviewed', `${a.slug}: only a human may mark a translation reviewed`);
     if (independent.has(a.slug)) assert.equal(a.englishEdition, 'independent', a.slug);
