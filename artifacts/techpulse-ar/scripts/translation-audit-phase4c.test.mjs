@@ -22,7 +22,7 @@ test('records the owner translation-quality finding', () => {
 });
 
 test('preserves the complete known content inventory', () => {
-  assert.equal(report.byType.articles.evaluated, 148); // Phase 7: +12 new, -28 merged/retired; Phase 8: +13 new; Phase 9: -3 redirected, +12 new; Nov: +3 new (138); Phase 10 (Dec 2026): +5 batch 1, +5 batch 2
+  assert.equal(report.byType.articles.evaluated, 153); // Phase 7: +12 new, -28 merged/retired; Phase 8: +13 new; Phase 9: -3 redirected, +12 new; Nov: +3 new (138); Phase 10 (Dec 2026): +5 batch 1, +5 batch 2, +5 batch 3
   assert.equal(report.byType.comparisons.evaluated, 70); // Phase 8: chatgpt-vs-claude redirected; Nov 2026: +1
   assert.equal(report.byType.staticPages.evaluated, 10);
 });

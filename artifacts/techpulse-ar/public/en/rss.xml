@@ -8,6 +8,66 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/en/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Seven-Second Subnetting: The Table Method with Worked Examples</title>
+      <link>https://netsecatlas.com/en/article/seven-second-subnetting-method</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/seven-second-subnetting-method</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A quick mental method for IPv4 subnetting: one small table, block sizes and simple subtraction, with worked examples and the cases where you still need binary.</description>
+      <category>subnetting</category>
+      <category>cidr</category>
+      <category>ipv4</category>
+      <category>network-plus</category>
+      <category>ccna</category>
+    </item>
+    <item>
+      <title>Passkeys and FIDO2 at Work: Synced vs Device-Bound and a Safe Rollout</title>
+      <link>https://netsecatlas.com/en/article/passkeys-fido2-enterprise-rollout</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/passkeys-fido2-enterprise-rollout</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Passkeys resist phishing because they are bound to the real site. Synced vs device-bound, what NIST SP 800-63B-4 allows, and a rollout built on recovery.</description>
+      <category>passkeys</category>
+      <category>fido2</category>
+      <category>webauthn</category>
+      <category>mfa</category>
+      <category>entra-id</category>
+    </item>
+    <item>
+      <title>NordVPN Meshnet vs Tailscale: Home Convenience or Team-Grade Control</title>
+      <link>https://netsecatlas.com/en/article/nordvpn-meshnet-vs-tailscale</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/nordvpn-meshnet-vs-tailscale</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Meshnet stayed after NordVPN reversed its 2025 shutdown. How it compares with Tailscale on identity, access rules and routing, and who each one suits.</description>
+      <category>meshnet</category>
+      <category>nordvpn</category>
+      <category>tailscale</category>
+      <category>wireguard</category>
+      <category>mesh-vpn</category>
+    </item>
+    <item>
+      <title>Forcepoint Trusted Thin Client, Now Everfox: Cross-Domain Access Explained</title>
+      <link>https://netsecatlas.com/en/article/forcepoint-trusted-thin-client-everfox</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/forcepoint-trusted-thin-client-everfox</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Once sold by Forcepoint, now Everfox Trusted Thin Client: how cross-domain access works, its 2026 Azure approval, and what to check if you inherit one.</description>
+      <category>trusted-thin-client</category>
+      <category>everfox</category>
+      <category>forcepoint</category>
+      <category>cross-domain</category>
+      <category>vdi</category>
+    </item>
+    <item>
+      <title>Disabling NTLM: An Audit-First Migration Plan Before Windows Turns It Off</title>
+      <link>https://netsecatlas.com/en/article/disable-ntlm-windows-migration-guide</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/disable-ntlm-windows-migration-guide</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Microsoft plans to disable NTLM by default in the next major Windows release. Find who still uses it and why, fix the root causes, then block it in rings.</description>
+      <category>ntlm</category>
+      <category>kerberos</category>
+      <category>active-directory</category>
+      <category>windows-server</category>
+      <category>authentication</category>
+    </item>
+    <item>
       <title>Tailscale vs ZeroTier vs NetBird: Protocols, Self-Hosting and Licences</title>
       <link>https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird</guid>
@@ -552,63 +612,6 @@
       <category>vulnerability-management</category>
       <category>patching</category>
       <category>pillar</category>
-    </item>
-    <item>
-      <title>Active Directory Identity Security: The Complete Guide</title>
-      <link>https://netsecatlas.com/en/article/active-directory-identity-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/active-directory-identity-security-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A defender&apos;s plan for Active Directory: how attackers climb to Domain Admin, and the controls that stop them — tiering, gMSAs, LAPS, AD CS and forest recovery.</description>
-      <category>active-directory</category>
-      <category>identity</category>
-      <category>kerberos</category>
-      <category>privileged-access</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>SOC Incident Response: The Complete Guide to Detection and Recovery</title>
-      <link>https://netsecatlas.com/en/article/soc-incident-response-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/soc-incident-response-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Security operations that catch real attacks, and a response process that holds up: log sources, detections, triage, NIST SP 800-61 Rev. 3, and useful metrics.</description>
-      <category>soc</category>
-      <category>siem</category>
-      <category>incident-response</category>
-      <category>detection</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>Enterprise Network Security: The Complete Guide to Segmentation</title>
-      <link>https://netsecatlas.com/en/article/enterprise-network-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/enterprise-network-security-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A practical corporate network design: hardened perimeter, segmentation, 802.1X, remote access after SSL VPN tunnel-mode removal, and a 90-day plan.</description>
-      <category>network-security</category>
-      <category>firewall</category>
-      <category>vpn</category>
-      <category>segmentation</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>Two-Factor Authentication: SMS, Apps, Push and Security Keys</title>
-      <link>https://netsecatlas.com/en/article/2fa-practical-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/2fa-practical-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Why passwords need a second factor, how SMS, apps, push and FIDO2 keys or passkeys compare on phishing resistance, and a sensible rollout order.</description>
-      <category>2fa</category>
-      <category>authentication</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>FortiGate SSL VPN Checklist for FortiOS 7.4 and Early 7.6</title>
-      <link>https://netsecatlas.com/en/article/fortigate-ssl-vpn-checklist</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/fortigate-ssl-vpn-checklist</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The five pieces a FortiGate SSL VPN needs on releases that still have tunnel mode, usual failure reasons, hardening steps, and changes from FortiOS 7.6.3.</description>
-      <category>fortinet</category>
-      <category>fortigate</category>
-      <category>ssl-vpn</category>
-      <category>guide</category>
     </item>
   </channel>
 </rss>
