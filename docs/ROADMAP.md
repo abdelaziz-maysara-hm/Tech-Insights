@@ -17,9 +17,10 @@ This is the forward plan. Completed work is listed in the README and changelog.
 - [x] صفحات المواضيع الخمسون كانت تأخذ عنوان ووصف الرئيسية في HTML المولّد؛ أصلحها [PR #75](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/75) بعناوين وأوصاف خاصة لكل موضوع ومورد (`src/content/taxonomy-seo.json`).
 - [x] عنوانا `postman-vs-insomnia` و`microsoft-365-security-settings`.
 - [ ] بعد النشر: إعادة إرسال `sitemap.xml` و`video-sitemap.xml`، ثم مقارنة أداء صفحات `/topic/` و`/vendors/` بعد 4 أسابيع.
-- [ ] مقترحات تنتظر موافقة المالك: مقالات جديدة مبنية على استعلامات Search Console التي يظهر فيها الموقع في المراتب 50-90 بدون صفحة مخصصة، وأفكار خارج الموقع (أدلة مواقع، يوتيوب) كاقتراحات فقط.
+- [x] قائمة مقترحات مقالات (6 ديسمبر): [docs/ARTICLE-PROPOSALS-2026-12.md](ARTICLE-PROPOSALS-2026-12.md) — 15 موضوعًا من Search Console (`sc-domain:netsecatlas.com`، كامل التاريخ 29 أغسطس–5 ديسمبر 2026 وآخر 3 أشهر) و5 موضوعات من الطلب العام فقط (إكمال جوجل، بلا بيانات Search Console). **لا يُكتب ولا يُنشر مقال إلا بعد موافقة المالك على الموضوع.**
+- [ ] انتظار موافقة المالك على موضوعات محددة من قائمة المقترحات قبل أي كتابة.
 
-Indexing is healthy. Most queries sit at positions 50-90, so more traffic needs better or new pages for those queries (owner approval required), not snippet tweaks.
+Indexing is healthy. Most queries sit at positions 50-90, so more traffic needs better or new pages for those queries (owner approval required), not snippet tweaks. The ranked proposal list is in [ARTICLE-PROPOSALS-2026-12.md](ARTICLE-PROPOSALS-2026-12.md).
 
 ---
 
