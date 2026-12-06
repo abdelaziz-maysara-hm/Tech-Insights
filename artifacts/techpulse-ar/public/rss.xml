@@ -8,6 +8,66 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Tailscale وZeroTier وNetBird: مقارنة شبكات VPN الشبكية والاستضافة الذاتية</title>
+      <link>https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ثلاث أدوات لبناء شبكة خاصة بين الأجهزة: الفرق في البروتوكول والطبقة وخادم التحكم والرخص، ومتى تختار كل واحدة، مع نقاط أمان مشتركة.</description>
+      <category>tailscale</category>
+      <category>zerotier</category>
+      <category>netbird</category>
+      <category>wireguard</category>
+      <category>mesh-vpn</category>
+    </item>
+    <item>
+      <title>Postman أم Selenium؟ الفرق بين اختبار الواجهة البرمجية واختبار المتصفح</title>
+      <link>https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Postman يختبر واجهات API وSelenium يتحكم في المتصفح. متى تستخدم كلاً منهما، وكيف تجمعهما في هرم الاختبارات داخل CI، مع أمثلة كود لكل أداة.</description>
+      <category>postman</category>
+      <category>selenium</category>
+      <category>api-testing</category>
+      <category>test-automation</category>
+      <category>qa</category>
+    </item>
+    <item>
+      <title>بدائل NetScaler: كيف تستبدل موازن الأحمال والبوابة دور بدور</title>
+      <link>https://netsecatlas.com/ar/article/netscaler-adc-alternatives</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/netscaler-adc-alternatives</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>NetScaler يجمع موازنة الأحمال وTLS وGSLB وWAF والبوابة. نفصل الأدوار ونقارن F5 وHAProxy وNGINX وKemp والخيارات السحابية، مع خطوات ترحيل عملية.</description>
+      <category>netscaler</category>
+      <category>citrix-adc</category>
+      <category>load-balancer</category>
+      <category>haproxy</category>
+      <category>f5</category>
+    </item>
+    <item>
+      <title>Microsoft Sentinel مقابل SentinelOne: نظام SIEM أم حماية أجهزة؟</title>
+      <link>https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>تشابه الاسمين يسبب لبساً: Sentinel خدمة SIEM وSOAR من مايكروسوفت، وSentinelOne منصة حماية أجهزة EDR. الفرق ومتى تحتاج كلاً منهما وكيف يعملان معاً.</description>
+      <category>microsoft-sentinel</category>
+      <category>sentinelone</category>
+      <category>siem</category>
+      <category>edr</category>
+      <category>soc</category>
+    </item>
+    <item>
+      <title>بدائل Kiwi CatTools: نسخ إعدادات الشبكة في Git وأتمتة الأوامر</title>
+      <link>https://netsecatlas.com/ar/article/kiwi-cattools-alternatives</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/kiwi-cattools-alternatives</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>متى يكفي تحديث CatTools ومتى يستحق الانتقال؟ مقارنة Oxidized وRANCID وrConfig وUnimus وNetmiko مع مثال Python لتنفيذ الأوامر وخطوات انتقال آمنة.</description>
+      <category>cattools</category>
+      <category>network-automation</category>
+      <category>config-backup</category>
+      <category>oxidized</category>
+      <category>netmiko</category>
+    </item>
+    <item>
       <title>التشفير ما بعد الكمّي: خطة انتقال عملية مع ML-KEM وTLS الهجين</title>
       <link>https://netsecatlas.com/ar/article/post-quantum-cryptography-migration-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/post-quantum-cryptography-migration-guide</guid>
@@ -549,60 +609,6 @@
       <category>fortigate</category>
       <category>ssl-vpn</category>
       <category>guide</category>
-    </item>
-    <item>
-      <title>مديرو كلمات المرور: لماذا تحتاجه وكيف تبدأ</title>
-      <link>https://netsecatlas.com/ar/article/password-manager-start</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/password-manager-start</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>إزاي مديرو كلمات المرور بيشتغلوا فعليًا، ليه أأمن من الحفظ الذهني، وخطة هجرة عملية من غير ما تتقفل برّه حساباتك.</description>
-      <category>password-manager</category>
-      <category>passwords</category>
-      <category>identity</category>
-    </item>
-    <item>
-      <title>قائمة تحقق للعمل عن بُعد الآمن: 12 ضابطًا لفرق تقنية المعلومات</title>
-      <link>https://netsecatlas.com/ar/article/secure-remote-work-checklist</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/secure-remote-work-checklist</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>اثنا عشر ضابطًا لتأمين العمل عن بُعد: وصول آمن وMFA، حماية الجهاز، التحديثات، الشبكة المنزلية، النسخ الاحتياطي، والاستجابة لفقدان جهاز.</description>
-      <category>remote-work</category>
-      <category>security-checklist</category>
-      <category>vpn</category>
-    </item>
-    <item>
-      <title>OWASP Top 10 لعام 2025: أخطر عشر مخاطر في تطبيقات الويب</title>
-      <link>https://netsecatlas.com/ar/article/owasp-top-10-overview</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/owasp-top-10-overview</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>شرح عملي لقائمة OWASP Top 10:2025، من فشل التحكم في الوصول إلى سوء التعامل مع الاستثناءات، مع مثال حقن SQL واستخدام القائمة كأولويات لا كقائمة تدقيق.</description>
-      <category>owasp</category>
-      <category>web-security</category>
-      <category>secure-design</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>الطابعة لا تطبع: إصلاح Spooler والطابعات الشبكية في ويندوز</title>
-      <link>https://netsecatlas.com/ar/article/printer-not-working-fixes</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/printer-not-working-fixes</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>لو الطابعة لا تطبع، ابدأ من خدمة Spooler والتعريف والطابعة الشبكية، ثم تجميع الطابعات (pooling) عند الحاجة، مع سياسات Point and Print بعد PrintNightmare.</description>
-      <category>printing</category>
-      <category>print-spooler</category>
-      <category>printnightmare</category>
-      <category>troubleshooting</category>
-      <category>windows-server</category>
-    </item>
-    <item>
-      <title>مشاكل الواي فاي: تشخيص الاتصال والمصادقة وويندوز خطوة بخطوة</title>
-      <link>https://netsecatlas.com/ar/article/wifi-connection-problems-fixes</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/wifi-connection-problems-fixes</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>إذا الواي فاي متصل ومفيش نت، ابدأ من DHCP وDNS والمصادقة 802.1X وسجلات ويندوز قبل ما تعيد تشغيل الراوتر بدون سبب.</description>
-      <category>wifi</category>
-      <category>troubleshooting</category>
-      <category>dhcp</category>
-      <category>windows</category>
     </item>
   </channel>
 </rss>

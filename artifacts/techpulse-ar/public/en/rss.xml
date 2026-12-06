@@ -8,6 +8,66 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/en/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Tailscale vs ZeroTier vs NetBird: Protocols, Self-Hosting and Licences</title>
+      <link>https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Three ways to build a private overlay network: WireGuard or Layer 2, hosted or self-hosted control, open-source licences, and access rules compared.</description>
+      <category>tailscale</category>
+      <category>zerotier</category>
+      <category>netbird</category>
+      <category>wireguard</category>
+      <category>mesh-vpn</category>
+    </item>
+    <item>
+      <title>Postman vs Selenium: API Testing and Browser Testing Are Different Jobs</title>
+      <link>https://netsecatlas.com/en/article/postman-vs-selenium-api-vs-ui-testing</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/postman-vs-selenium-api-vs-ui-testing</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Postman checks APIs over HTTP; Selenium drives a real browser. Where each belongs in the test pyramid, how they run in CI, and short examples of both.</description>
+      <category>postman</category>
+      <category>selenium</category>
+      <category>api-testing</category>
+      <category>test-automation</category>
+      <category>qa</category>
+    </item>
+    <item>
+      <title>NetScaler Alternatives: Replacing the ADC, WAF and Gateway Role by Role</title>
+      <link>https://netsecatlas.com/en/article/netscaler-adc-alternatives</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/netscaler-adc-alternatives</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>NetScaler bundles load balancing, TLS offload, GSLB, WAF and the Citrix Gateway. Split the roles and compare F5, HAProxy, NGINX, Kemp and cloud options.</description>
+      <category>netscaler</category>
+      <category>citrix-adc</category>
+      <category>load-balancer</category>
+      <category>haproxy</category>
+      <category>f5</category>
+    </item>
+    <item>
+      <title>Microsoft Sentinel vs SentinelOne: A SIEM and an EDR, Not Rivals</title>
+      <link>https://netsecatlas.com/en/article/microsoft-sentinel-vs-sentinelone</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/microsoft-sentinel-vs-sentinelone</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Similar names, different jobs: Microsoft Sentinel is a cloud SIEM and SOAR, SentinelOne is endpoint protection and EDR. When you need each, and using both.</description>
+      <category>microsoft-sentinel</category>
+      <category>sentinelone</category>
+      <category>siem</category>
+      <category>edr</category>
+      <category>soc</category>
+    </item>
+    <item>
+      <title>Kiwi CatTools Alternatives: Config Backups in Git and Scripted Changes</title>
+      <link>https://netsecatlas.com/en/article/kiwi-cattools-alternatives</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/kiwi-cattools-alternatives</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>When upgrading CatTools is enough and when to move: Oxidized, RANCID, rConfig, Unimus and Python/Netmiko compared, with a Git-backed backup example.</description>
+      <category>cattools</category>
+      <category>network-automation</category>
+      <category>config-backup</category>
+      <category>oxidized</category>
+      <category>netmiko</category>
+    </item>
+    <item>
       <title>Post-Quantum Cryptography Migration: A Practical Plan for IT Teams</title>
       <link>https://netsecatlas.com/en/article/post-quantum-cryptography-migration-guide</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/post-quantum-cryptography-migration-guide</guid>
@@ -549,60 +609,6 @@
       <category>fortigate</category>
       <category>ssl-vpn</category>
       <category>guide</category>
-    </item>
-    <item>
-      <title>Password Managers at Work: Why They Matter and How to Roll One Out</title>
-      <link>https://netsecatlas.com/en/article/password-manager-start</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/password-manager-start</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Why reused passwords are the real problem, how password managers work, what to look for in a business product, and a rollout plan that people will actually use.</description>
-      <category>password-manager</category>
-      <category>passwords</category>
-      <category>identity</category>
-    </item>
-    <item>
-      <title>Secure Remote Work: A 12-Point Control Checklist for IT Teams</title>
-      <link>https://netsecatlas.com/en/article/secure-remote-work-checklist</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/secure-remote-work-checklist</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Twelve controls that cover identity, devices, access, data and people for staff working from home or on the road, in priority order.</description>
-      <category>remote-work</category>
-      <category>security-checklist</category>
-      <category>vpn</category>
-    </item>
-    <item>
-      <title>OWASP Top 10 (2025) for Busy Teams: What Each Risk Means</title>
-      <link>https://netsecatlas.com/en/article/owasp-top-10-overview</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/owasp-top-10-overview</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A plain-English tour of the OWASP Top 10:2025, from broken access control to mishandled exceptional conditions.</description>
-      <category>owasp</category>
-      <category>web-security</category>
-      <category>secure-design</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>Printer Not Printing: Fix the Windows Spooler and Network Printers</title>
-      <link>https://netsecatlas.com/en/article/printer-not-working-fixes</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/printer-not-working-fixes</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>When a Windows printer will not print, start with the spooler, drivers and network path, then printer pooling and Point and Print after PrintNightmare.</description>
-      <category>printing</category>
-      <category>print-spooler</category>
-      <category>printnightmare</category>
-      <category>troubleshooting</category>
-      <category>windows-server</category>
-    </item>
-    <item>
-      <title>Wi-Fi Connection Problems: Diagnose Signal, DHCP, DNS and 802.1X</title>
-      <link>https://netsecatlas.com/en/article/wifi-connection-problems-fixes</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/wifi-connection-problems-fixes</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Scope a Wi-Fi failure before you reboot the access point: DHCP and DNS once associated, 802.1X certificate issues, radios and bands, and Windows checks.</description>
-      <category>wifi</category>
-      <category>troubleshooting</category>
-      <category>dhcp</category>
-      <category>windows</category>
     </item>
   </channel>
 </rss>
