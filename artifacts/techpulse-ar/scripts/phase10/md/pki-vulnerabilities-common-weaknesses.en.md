@@ -69,7 +69,6 @@ The same templates are often used for [802.1X certificate authentication](/artic
 - [SpecterOps: Certified Pre-Owned (AD CS research)](https://posts.specterops.io/certified-pre-owned-d95910965cd2)
 - [Microsoft KB5014754: Certificate-based authentication changes on Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [Microsoft ADV210003: Mitigating NTLM relay attacks on AD CS](https://msrc.microsoft.com/update-guide/vulnerability/ADV210003)
-- [Microsoft Learn: Securing PKI](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786443(v=ws.11))
 - [RFC 5280: Internet X.509 PKI Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280)
 - [CA/Browser Forum Ballot SC-081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)
 - [Let's Encrypt: OCSP service has reached end of life](https://letsencrypt.org/2025/08/06/ocsp-service-has-reached-end-of-life)
