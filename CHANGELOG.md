@@ -1,5 +1,15 @@
 # Changelog
 
+## 6 December 2026 (Cairo): Waraq PDF 0.7.1 published
+
+Owner feedback (4 December): PDF conversion was not as good as iLovePDF, and the edit-text box opened too small.
+
+- `/tools/waraq-pdf` (AR and EN), `WARAQ_SHA256SUMS.txt`, and the Pages deploy step now point at the **v0.7.1** release of `abdelaziz-maysara-hm/waraq-pdf` (tag run [47648069422](https://github.com/abdelaziz-maysara-hm/waraq-pdf/actions/runs/47648069422), Windows tests green on the frozen exe: pytest 124 passed / 6 skipped, CLI 19/19, editor drive 101/101, viewer 40/40, toolbox 37/37).
+- SHA-256 of `WaraqPDF.exe`: `a7acb45e65b4ecbfd323aebe57050920584c4a08384bbd69135a27ada24ff7b5` (190,831,395 bytes, built by the tag run; not committed to this repo).
+- Copy: PDF to Word now keeps the page layout (real Word tables, pictures in place, columns, fonts) with right-to-left Arabic paragraphs; a limitation line states what the layout mode cannot do (vector-drawn charts can become tables, sideways margin text is left out, scanned pages stay pictures). Nothing is claimed about iLovePDF.
+- Waraq repo: [PR #7](https://github.com/abdelaziz-maysara-hm/waraq-pdf/pull/7) (0.7.0, `d68082e`) and [PR #8](https://github.com/abdelaziz-maysara-hm/waraq-pdf/pull/8) (0.7.1, `bcab770`, fixes the Extract button being cut off that the 0.7.0 Windows screenshots showed). The 0.7.0 release exists on GitHub but the site skips it and goes straight to 0.7.1.
+- The exe is still unsigned; the owner signs it himself later.
+
 ## 6 December 2026 (Cairo): December articles, batch 4 (site)
 
 Phase 10 batch 4, dated 2026-12-06: `nis2-directive-practical-guide`, `ipv6-security-risks-enterprise`, `wpa3-enterprise-vs-wpa2-enterprise`, `prompt-injection-llm-security-soc`. That completes 19 articles from the owner's 6 December approval (15 from Search Console demand, plus current topics: post-quantum, passkeys, NIS2, NTLM retirement, IPv6, WPA3, prompt injection). LinkedIn drafts for all 19 are in `docs/LINKEDIN-POSTS-2026-12.md` (not posted). `test:i18n` count now 157. Batch 3 went live via PR #79 (69814c0) and the sitemap was resubmitted.

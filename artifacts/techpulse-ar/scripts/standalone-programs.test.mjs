@@ -52,8 +52,11 @@ test('Arabic and English Waraq copy are both present and not identical translati
   assert.ok(waraq.limitations.en.some((l) => l.toLowerCase().includes('redaction')));
 });
 
-test('Waraq 0.6.0 lists only features that exist, and states the limits honestly', () => {
-  assert.equal(waraq.version, '0.6.0');
+test('Waraq 0.7.1 lists only features that exist, and states the limits honestly', () => {
+  assert.equal(waraq.version, '0.7.1');
+  assert.ok(waraq.about.ar.includes('الجداول كجداول Word'));
+  assert.ok(waraq.about.en.includes('real Word tables'));
+  assert.ok(waraq.limitations.en.some((l) => l.includes('pdf2docx')));
   const arAbout = waraq.about.ar;
   const enAbout = waraq.about.en;
   assert.ok(arAbout.includes('علامة مائية'));
