@@ -24,8 +24,11 @@ This is the forward plan. Completed work is listed in the README and changelog.
 - [x] الدفعة 2 (6 ديسمبر): بدائل CatTools، بدائل NetScaler، Postman مقابل Selenium، Sentinel مقابل SentinelOne، Tailscale/ZeroTier/NetBird.
 - [x] الدفعة 2 نُشرت: [PR #78](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/78)، وأُعيد إرسال sitemap.xml.
 - [x] الدفعة 3 (6 ديسمبر): Meshnet مقابل Tailscale، Trusted Thin Client (Everfox)، تقسيم الشبكات في 7 ثوانٍ، تعطيل NTLM، Passkeys/FIDO2 للمؤسسات.
-- [ ] الدفعة 4: NIS2، مخاطر أمان IPv6، WPA3-Enterprise، حقن الأوامر في LLM لفرق SOC.
-- [ ] منشورات LinkedIn جاهزة لكل مقال (عربي وإنجليزي) في [docs/LINKEDIN-POSTS-2026-12.md](LINKEDIN-POSTS-2026-12.md)؛ ينشرها بوت آخر، لا ننشر شيئاً من هنا.
+- [x] الدفعة 3 نُشرت: [PR #79](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/79)، وأُعيد إرسال sitemap.xml.
+- [x] الدفعة 4 (6 ديسمبر): NIS2، مخاطر أمان IPv6، WPA3-Enterprise، حقن الأوامر في LLM لفرق SOC.
+- [ ] بعد 4–6 أسابيع: مقارنة ظهور مقالات phase10 في Search Console (الانطباعات والترتيب لكل استعلام مستهدف في ARTICLE-PROPOSALS-2026-12.md)، ومراجعة تقنية بشرية للمقالات (technicalStatus ما زال needs-review).
+- [ ] لاحقاً (غير منفذ): إصلاح عدّاد `test:sitemap` (يتوقع رابطين أقل لكل لغة منذ صفحات البرامج في #73)، وموضوعات المقترحات المتبقية.
+- [x] منشورات LinkedIn جاهزة لكل المقالات الـ19 (عربي وإنجليزي) في [docs/LINKEDIN-POSTS-2026-12.md](LINKEDIN-POSTS-2026-12.md)؛ ينشرها بوت آخر، لم يُنشر شيء من هنا.
 
 Indexing is healthy. Most queries sit at positions 50-90, so more traffic needs better or new pages for those queries (owner approval required), not snippet tweaks. The ranked proposal list is in [ARTICLE-PROPOSALS-2026-12.md](ARTICLE-PROPOSALS-2026-12.md).
 

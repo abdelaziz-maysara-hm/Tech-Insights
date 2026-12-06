@@ -1,5 +1,9 @@
 # Changelog
 
+## 6 December 2026 (Cairo): December articles, batch 4 (site)
+
+Phase 10 batch 4, dated 2026-12-06: `nis2-directive-practical-guide`, `ipv6-security-risks-enterprise`, `wpa3-enterprise-vs-wpa2-enterprise`, `prompt-injection-llm-security-soc`. That completes 19 articles from the owner's 6 December approval (15 from Search Console demand, plus current topics: post-quantum, passkeys, NIS2, NTLM retirement, IPv6, WPA3, prompt injection). LinkedIn drafts for all 19 are in `docs/LINKEDIN-POSTS-2026-12.md` (not posted). `test:i18n` count now 157. Batch 3 went live via PR #79 (69814c0) and the sitemap was resubmitted.
+
 ## 6 December 2026 (Cairo): December articles, batch 3 (site)
 
 Phase 10 batch 3, dated 2026-12-06: `disable-ntlm-windows-migration-guide` (based on Microsoft's "Retiring NTLM" FAQ, September/October 2026), `passkeys-fido2-enterprise-rollout`, `nordvpn-meshnet-vs-tailscale` (Meshnet shutdown was reversed on 29 September 2025), `forcepoint-trusted-thin-client-everfox` (Forcepoint Federal is Everfox since January 2024), `seven-second-subnetting-method` (credits Professor Messer). LinkedIn drafts added (not posted). `test:i18n` count now 153. Batch 2 went live via PR #78 (1be225e) and the sitemap was resubmitted.

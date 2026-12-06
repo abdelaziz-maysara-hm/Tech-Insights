@@ -8,20 +8,20 @@
     "independentEnglish": "englishEdition: 'independent' marks English written as a separate, native piece on the same topic (AI-assisted). It is not a human review and never produces VALID_PAIR on its own."
   },
   "totals": {
-    "evaluated": 261,
+    "evaluated": 265,
     "VALID_PAIR": 0,
-    "REVIEW_PAIR": 255,
+    "REVIEW_PAIR": 259,
     "INVALID_PAIR": 6,
-    "independentEnglish": 223,
+    "independentEnglish": 227,
     "humanReviewed": 0
   },
   "byType": {
     "articles": {
-      "evaluated": 153,
+      "evaluated": 157,
       "VALID_PAIR": 0,
-      "REVIEW_PAIR": 151,
+      "REVIEW_PAIR": 155,
       "INVALID_PAIR": 2,
-      "independentEnglish": 153,
+      "independentEnglish": 157,
       "humanReviewed": 0
     },
     "comparisons": {
@@ -51,6 +51,98 @@
   },
   "records": {
     "articles": [
+      {
+        "id": "art-p10-018",
+        "slug": "wpa3-enterprise-vs-wpa2-enterprise",
+        "kind": "article",
+        "route": "/article/wpa3-enterprise-vs-wpa2-enterprise",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 554,
+          "enWords": 747,
+          "lengthRatio": 0.742,
+          "arLanguageShare": 0.706,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-019",
+        "slug": "prompt-injection-llm-security-soc",
+        "kind": "article",
+        "route": "/article/prompt-injection-llm-security-soc",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 600,
+          "enWords": 862,
+          "lengthRatio": 0.696,
+          "arLanguageShare": 0.878,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-016",
+        "slug": "nis2-directive-practical-guide",
+        "kind": "article",
+        "route": "/article/nis2-directive-practical-guide",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 596,
+          "enWords": 780,
+          "lengthRatio": 0.764,
+          "arLanguageShare": 0.897,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-017",
+        "slug": "ipv6-security-risks-enterprise",
+        "kind": "article",
+        "route": "/article/ipv6-security-risks-enterprise",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 584,
+          "enWords": 893,
+          "lengthRatio": 0.654,
+          "arLanguageShare": 0.746,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
       {
         "id": "art-p10-015",
         "slug": "seven-second-subnetting-method",
