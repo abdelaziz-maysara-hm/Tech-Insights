@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 December 2026 (Cairo): article proposals from Search Console (docs)
+
+Proposal only; no new article was written or published. [docs/ARTICLE-PROPOSALS-2026-12.md](docs/ARTICLE-PROPOSALS-2026-12.md), linked from [docs/ROADMAP.md](docs/ROADMAP.md#phase-indexing-dec6) and the README.
+
+- Read-only Search Console on `sc-domain:netsecatlas.com`, full available history (29 August–5 December 2026; 5,978 impressions, 20 clicks) and the last 3 months (6 September–5 December; 5,907 impressions). Revealed queries cover 2,504 impressions; the rest are anonymized.
+- 15 proposed topics for queries with real impressions where the site ranks around 20–100, or the ranking page is only loosely related, and no dedicated page exists (checked against the content catalog and the 804-URL sitemap). Ranked by expected gain. English and Arabic titles written independently.
+- 5 further topics from public demand only (Google autocomplete on 6 December 2026), labelled as having no Search Console data.
+- Existing high-impression pages that already target the query, and thin “X vs Insomnia” pairings that are not real comparisons, are listed as not-proposed.
+
 ## 6 December 2026 (Cairo): indexing audit, topic and vendor hub meta (site)
 
 Owner request (6 December): look at the indexing problems and bring in more traffic, white-hat only. [PR #75](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/75).
