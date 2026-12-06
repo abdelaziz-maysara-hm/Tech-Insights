@@ -1,5 +1,15 @@
 # Changelog
 
+## 6 December 2026 (Cairo): indexing audit, topic and vendor hub meta (site)
+
+Owner request (6 December): look at the indexing problems and bring in more traffic, white-hat only. [PR #75](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/75).
+
+- **Audit.** Sitemap crawl of all 804 URLs: HTTP 200, self canonical, no `noindex`. URL Inspection API on 34 URLs (`sc-domain:netsecatlas.com`): 29 indexed, 3 "Page with redirect" (`/en/articles`, `/en/troubleshooting`, `/ar/article/wifi-vs-mobile-data-when-to-use`, last crawled 19 Oct to 15 Nov, before the trailing-slash stubs; all return 200 now, so this clears on the next crawl), 2 "Discovered - currently not indexed" (`/ar/articles`, `/ar/vendors/cisco`). Indexing is healthy; low CTR comes from positions 50-90, not from snippets.
+- **Topic hubs had the home page's title and description.** The prerender could not read `topics.ts` (its entries carry `domainId`, which the vendor parser does not expect), so all 50 `/ar|en/topic/:id` pages fell back to the site defaults (`fallback=50`). New `parseTopicDefs()` and a `/topic/:id` branch; now `fallback=0`.
+- **Topic and vendor titles and descriptions.** New `src/content/taxonomy-seo.json`, one template per kind and language (Arabic and English written separately), used by the prerender (`taxonomySeoText`) and by `Topic.tsx` / `VendorDetail.tsx` (`src/lib/taxonomySeo.ts`). A vendor's own description still wins. Example: "Active Directory Guides, Troubleshooting and Comparisons | NetSec Atlas", "DNS: شروحات وحلول أعطال ومقارنات".
+- **Two pages with impressions and weak titles:** `postman-vs-insomnia` (EN title "Postman vs Insomnia: Which API Client Fits Your Team?", new EN and AR excerpts) and `microsoft-365-security-settings` (EN title "Microsoft 365 Security Configuration: 15 Settings to Check").
+- Known, not in CI: `test:sitemap` expects 400 URLs per language and the generated sitemap has 402 (the desktop tool pages added in #73). Left as is.
+
 ## 4 December 2026 (Cairo): Apps page (`/tools`) for 2.4.0 (site)
 
 - `desktop-program.json`: version 2.4.0, `releaseTag` `desktop-v2.4`, 35 tools, SHA-256 and exact byte sizes of both exes from the release (x64 61,941,379 bytes, ARM64 58,093,784), changelog 2.0–2.4, FAQ (8, Arabic and English), highlights and a real home screenshot.
