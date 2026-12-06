@@ -163,3 +163,160 @@ https://netsecatlas.com/en/article/infoblox-netmri-alternatives
 https://netsecatlas.com/ar/article/infoblox-netmri-alternatives
 
 #أتمتة_الشبكات #هندسة_الشبكات #NetMRI #Infoblox
+
+---
+
+## Batch 2 (6 December 2026)
+
+### 6. Kiwi CatTools alternatives
+
+**English**
+
+Kiwi CatTools still works, and SolarWinds still maintains it. So why do so many network teams search for alternatives?
+
+- If the only problem is an old version, upgrading (legacy 3.12.7 or the newer KCT NG line) is the cheapest fix.
+- Move when you need what it wasn't built for: Git history, Linux or containers, an API, multi-user web access.
+- Oxidized turns every config change into a Git commit; `git log -p` becomes your change report.
+- Simple "command-run" jobs translate to a few lines of Python with Netmiko; Nornir or Ansible for anything larger.
+- Run old and new side by side for a few backup cycles before switching off.
+
+https://netsecatlas.com/en/article/kiwi-cattools-alternatives
+
+#NetworkAutomation #NetDevOps #NetworkEngineering #Python #Git
+
+**العربية**
+
+Kiwi CatTools ما زال يعمل وما زالت SolarWinds تطوره، فلماذا تبحث فرق كثيرة عن بديل؟
+
+- إذا كانت المشكلة إصداراً قديماً فقط، فالترقية هي الحل الأرخص.
+- الانتقال منطقي عندما تحتاج Git أو لينكس أو API أو وصول ويب لعدة مستخدمين.
+- Oxidized يحوّل كل تغيير في الإعدادات إلى commit في Git.
+- مهام تنفيذ الأوامر تتحول إلى أسطر قليلة بـPython وNetmiko.
+
+https://netsecatlas.com/ar/article/kiwi-cattools-alternatives
+
+#أتمتة_الشبكات #هندسة_الشبكات #Python #NetDevOps
+
+---
+
+### 7. NetScaler alternatives
+
+**English**
+
+Replacing NetScaler is rarely a like-for-like swap, because it does five jobs at once.
+
+- Split it into roles: load balancing, TLS offload, GSLB, WAF and the Citrix Gateway.
+- For many teams the Gateway is the only role that really ties them to NetScaler.
+- F5 BIG-IP is the closest in breadth; HAProxy and NGINX suit automation-led teams; cloud load balancers remove the appliance.
+- There is no reliable automatic converter for rewrite and responder policies. Plan to translate them by hand.
+- If you stay, keep firmware current, restrict management interfaces, and end active sessions after Gateway vulnerabilities, not just patch.
+
+https://netsecatlas.com/en/article/netscaler-adc-alternatives
+
+#NetScaler #LoadBalancing #NetworkSecurity #F5 #HAProxy
+
+**العربية**
+
+استبدال NetScaler نادراً ما يكون استبدالاً مباشراً، لأنه يقوم بخمسة أدوار معاً.
+
+- افصل الأدوار: موازنة الأحمال، وTLS، وGSLB، وWAF، والبوابة.
+- كثير من الفرق تكتشف أن البوابة هي ما يربطها فعلاً بـNetScaler.
+- F5 الأقرب في الاتساع، وHAProxy وNGINX للفرق التي تعتمد الأتمتة، والموازنات السحابية تلغي الجهاز.
+- سياسات rewrite وresponder تُترجم يدوياً.
+
+https://netsecatlas.com/ar/article/netscaler-adc-alternatives
+
+#NetScaler #موازنة_الأحمال #أمن_الشبكات #F5
+
+---
+
+### 8. Postman vs Selenium
+
+**English**
+
+"Postman vs Selenium" is a popular search, but they are not competitors.
+
+- Postman tests the API layer over HTTP: fast, stable, no browser.
+- Selenium drives a real browser through the W3C WebDriver standard and catches what users actually see.
+- Since Selenium 4.6, Selenium Manager fetches browser drivers automatically.
+- Follow the test pyramid: many API tests, a few critical UI journeys.
+- Avoid fixed sleeps in UI tests; explicit waits remove most flakiness.
+
+https://netsecatlas.com/en/article/postman-vs-selenium-api-vs-ui-testing
+
+#SoftwareTesting #QA #Postman #Selenium #TestAutomation
+
+**العربية**
+
+«Postman أم Selenium؟» سؤال شائع، لكن الأداتين لا تتنافسان.
+
+- Postman يختبر الواجهة البرمجية عبر HTTP بسرعة واستقرار.
+- Selenium يتحكم في متصفح حقيقي ويكشف ما يراه المستخدم.
+- هرم الاختبارات: اختبارات API كثيرة، واختبارات واجهة قليلة للرحلات الحرجة.
+- الانتظار الثابت sleep هو السبب الأول لتذبذب اختبارات الواجهة.
+
+https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing
+
+#اختبار_البرمجيات #QA #Postman #Selenium
+
+---
+
+### 9. Microsoft Sentinel vs SentinelOne
+
+**English**
+
+Microsoft Sentinel and SentinelOne sound alike and get confused in meetings. They do different jobs.
+
+- Microsoft Sentinel is a cloud SIEM and SOAR: logs from everywhere, KQL detections, Logic Apps playbooks.
+- SentinelOne Singularity is endpoint protection and EDR: an agent that blocks and investigates on the device.
+- Sentinel can't replace an EDR, and an endpoint agent alone doesn't collect firewall or SaaS logs.
+- Many SOCs run both, feeding SentinelOne alerts into Sentinel through the Content hub.
+- Sentinel is moving into the Defender portal; Azure portal support ends after 31 March 2027.
+
+https://netsecatlas.com/en/article/microsoft-sentinel-vs-sentinelone
+
+#SIEM #EDR #SOC #MicrosoftSentinel #SentinelOne
+
+**العربية**
+
+Microsoft Sentinel وSentinelOne اسمان متشابهان لمنتجين مختلفين.
+
+- Sentinel خدمة SIEM وSOAR سحابية من مايكروسوفت.
+- SentinelOne منصة لحماية الأجهزة الطرفية EDR.
+- لا يغني أحدهما عن الآخر، وكثير من فرق SOC تستخدم الاثنين معاً.
+- Sentinel ينتقل إلى بوابة Defender، وينتهي دعمه في بوابة Azure بعد 31 مارس 2027.
+
+https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone
+
+#SIEM #EDR #مركز_العمليات_الأمنية #أمن_المعلومات
+
+---
+
+### 10. Tailscale vs ZeroTier vs NetBird
+
+**English**
+
+Tailscale, ZeroTier and NetBird look alike from the outside. The differences that matter sit underneath.
+
+- Tailscale and NetBird use WireGuard at Layer 3; ZeroTier uses its own protocol and emulates Layer 2 Ethernet.
+- Self-hosting: NetBird's server is officially open source (AGPLv3); Tailscale needs the community Headscale project; ZeroTier's controller is source-available with commercial-use limits.
+- Choose ZeroTier when you need broadcast or multicast across the overlay.
+- Whatever you pick, start from default-deny rules; a flat overlay undoes your segmentation.
+- Treat subnet routers and exit nodes as the high-risk part of the design.
+
+https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird
+
+#WireGuard #ZeroTrust #Tailscale #NetBird #Networking
+
+**العربية**
+
+Tailscale وZeroTier وNetBird تبدو متشابهة، لكن الفروق المهمة في التفاصيل.
+
+- Tailscale وNetBird يستخدمان WireGuard في الطبقة الثالثة، وZeroTier يحاكي الطبقة الثانية.
+- الاستضافة الذاتية: خادم NetBird مفتوح رسمياً برخصة AGPLv3، وTailscale عبر مشروع Headscale، ووحدة تحكم ZeroTier بقيود على الاستخدام التجاري.
+- ابدأ دائماً بقواعد المنع الافتراضي.
+- موجّهات الشبكات الفرعية وعُقد الخروج هي الجزء الأعلى خطورة.
+
+https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird
+
+#WireGuard #الثقة_الصفرية #Tailscale #الشبكات

@@ -757,6 +757,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://netsecatlas.com/ar/topic/load-balancing</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/topic/load-balancing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/topic/load-balancing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/topic/load-balancing" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/topic/load-balancing</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/topic/load-balancing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/topic/load-balancing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/topic/load-balancing" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://netsecatlas.com/ar/topic/nac</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/topic/nac" />
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/topic/nac" />
@@ -1653,6 +1671,96 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/alternatives/palo-alto-alternatives" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/alternatives/palo-alto-alternatives" />
     <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/postman-vs-selenium-api-vs-ui-testing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/postman-vs-selenium-api-vs-ui-testing</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/postman-vs-selenium-api-vs-ui-testing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/postman-vs-selenium-api-vs-ui-testing" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/netscaler-adc-alternatives</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/netscaler-adc-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/netscaler-adc-alternatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/netscaler-adc-alternatives" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/netscaler-adc-alternatives</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/netscaler-adc-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/netscaler-adc-alternatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/netscaler-adc-alternatives" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/microsoft-sentinel-vs-sentinelone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/microsoft-sentinel-vs-sentinelone</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/microsoft-sentinel-vs-sentinelone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/microsoft-sentinel-vs-sentinelone" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/kiwi-cattools-alternatives</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/kiwi-cattools-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/kiwi-cattools-alternatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/kiwi-cattools-alternatives" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/kiwi-cattools-alternatives</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/kiwi-cattools-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/kiwi-cattools-alternatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/kiwi-cattools-alternatives" />
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

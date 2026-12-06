@@ -8,20 +8,20 @@
     "independentEnglish": "englishEdition: 'independent' marks English written as a separate, native piece on the same topic (AI-assisted). It is not a human review and never produces VALID_PAIR on its own."
   },
   "totals": {
-    "evaluated": 251,
+    "evaluated": 256,
     "VALID_PAIR": 0,
-    "REVIEW_PAIR": 245,
+    "REVIEW_PAIR": 250,
     "INVALID_PAIR": 6,
-    "independentEnglish": 213,
+    "independentEnglish": 218,
     "humanReviewed": 0
   },
   "byType": {
     "articles": {
-      "evaluated": 143,
+      "evaluated": 148,
       "VALID_PAIR": 0,
-      "REVIEW_PAIR": 141,
+      "REVIEW_PAIR": 146,
       "INVALID_PAIR": 2,
-      "independentEnglish": 143,
+      "independentEnglish": 148,
       "humanReviewed": 0
     },
     "comparisons": {
@@ -51,6 +51,121 @@
   },
   "records": {
     "articles": [
+      {
+        "id": "art-p10-010",
+        "slug": "tailscale-vs-zerotier-vs-netbird",
+        "kind": "article",
+        "route": "/article/tailscale-vs-zerotier-vs-netbird",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 531,
+          "enWords": 729,
+          "lengthRatio": 0.728,
+          "arLanguageShare": 0.747,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-008",
+        "slug": "postman-vs-selenium-api-vs-ui-testing",
+        "kind": "article",
+        "route": "/article/postman-vs-selenium-api-vs-ui-testing",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 534,
+          "enWords": 691,
+          "lengthRatio": 0.773,
+          "arLanguageShare": 0.64,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-007",
+        "slug": "netscaler-adc-alternatives",
+        "kind": "article",
+        "route": "/article/netscaler-adc-alternatives",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 532,
+          "enWords": 758,
+          "lengthRatio": 0.702,
+          "arLanguageShare": 0.657,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-009",
+        "slug": "microsoft-sentinel-vs-sentinelone",
+        "kind": "article",
+        "route": "/article/microsoft-sentinel-vs-sentinelone",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 510,
+          "enWords": 683,
+          "lengthRatio": 0.747,
+          "arLanguageShare": 0.659,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-006",
+        "slug": "kiwi-cattools-alternatives",
+        "kind": "article",
+        "route": "/article/kiwi-cattools-alternatives",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 535,
+          "enWords": 787,
+          "lengthRatio": 0.68,
+          "arLanguageShare": 0.667,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
       {
         "id": "art-p10-001",
         "slug": "post-quantum-cryptography-migration-guide",
@@ -90,8 +205,8 @@
           "fieldComplete": true,
           "automatedCandidate": true,
           "arWords": 611,
-          "enWords": 877,
-          "lengthRatio": 0.697,
+          "enWords": 872,
+          "lengthRatio": 0.701,
           "arLanguageShare": 0.715,
           "enLanguageShare": 1,
           "signals": []

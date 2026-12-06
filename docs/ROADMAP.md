@@ -20,7 +20,8 @@ This is the forward plan. Completed work is listed in the README and changelog.
 - [x] قائمة مقترحات مقالات (6 ديسمبر): [docs/ARTICLE-PROPOSALS-2026-12.md](ARTICLE-PROPOSALS-2026-12.md) — 15 موضوعًا من Search Console (`sc-domain:netsecatlas.com`، كامل التاريخ 29 أغسطس–5 ديسمبر 2026 وآخر 3 أشهر) و5 موضوعات من الطلب العام فقط (إكمال جوجل، بلا بيانات Search Console). **لا يُكتب ولا يُنشر مقال إلا بعد موافقة المالك على الموضوع.**
 - [x] موافقة المالك (6 ديسمبر): اكتبوا الأكثر قراءة وبحثاً، قديم وحديث. خط إنتاج جديد `artifacts/techpulse-ar/scripts/phase10/` (معرّف ثابت `art-p10-NNN` وتاريخ حقيقي لكل مقال، واختبار `test:phase10` في CI). يُشغَّل وحده: إعادة تشغيل phase7/phase8 تُرجع تعديلات SEO اللاحقة.
 - [x] الدفعة 1 (6 ديسمبر): التشفير ما بعد الكمّي، ثغرات PKI، فحص صحة PKI، curl/wget مقابل Insomnia، بدائل NetMRI.
-- [ ] الدفعة 2: بدائل CatTools، بدائل NetScaler، Postman مقابل Selenium، Sentinel مقابل SentinelOne، Tailscale/ZeroTier/NetBird.
+- [x] الدفعة 1 نُشرت: [PR #77](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/77)، وأُعيد إرسال sitemap.xml.
+- [x] الدفعة 2 (6 ديسمبر): بدائل CatTools، بدائل NetScaler، Postman مقابل Selenium، Sentinel مقابل SentinelOne، Tailscale/ZeroTier/NetBird.
 - [ ] الدفعة 3: Meshnet مقابل Tailscale، Trusted Thin Client (Everfox)، تقسيم الشبكات في 7 ثوانٍ، تعطيل NTLM، Passkeys/FIDO2 للمؤسسات.
 - [ ] الدفعة 4: NIS2، مخاطر أمان IPv6، WPA3-Enterprise، حقن الأوامر في LLM لفرق SOC.
 - [ ] منشورات LinkedIn جاهزة لكل مقال (عربي وإنجليزي) في [docs/LINKEDIN-POSTS-2026-12.md](LINKEDIN-POSTS-2026-12.md)؛ ينشرها بوت آخر، لا ننشر شيئاً من هنا.
