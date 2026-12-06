@@ -188,6 +188,21 @@ export function parseTaxonomyDefs(source) {
   });
 }
 
+/** Topics are one-line entries: { id, domainId, label: { ar, en } }. */
+export function parseTopicDefs(source) {
+  const items = [];
+  const re =
+    /\{\s*id:\s*'([^']+)',\s*domainId:\s*'[^']*',\s*label:\s*\{\s*ar:\s*'((?:\\'|[^'])*)'\s*,\s*en:\s*'((?:\\'|[^'])*)'\s*\}/g;
+  let match;
+  while ((match = re.exec(source))) {
+    items.push({
+      id: match[1],
+      label: { ar: match[2].replaceAll("\\'", "'"), en: match[3].replaceAll("\\'", "'") },
+    });
+  }
+  return items;
+}
+
 function desktopToolAnchor(englishName) {
   return String(englishName)
     .toLowerCase()
@@ -275,6 +290,14 @@ export function loadContentIndexes() {
   const policy = loadPolicy();
   let vendors = [];
   let domains = [];
+  let topics = [];
+  try {
+    topics = parseTopicDefs(readFileSync(join(root, 'src/data/taxonomy/topics.ts'), 'utf8'));
+  } catch {}
+  let taxonomySeo = null;
+  try {
+    taxonomySeo = JSON.parse(readFileSync(join(root, 'src/content/taxonomy-seo.json'), 'utf8'));
+  } catch {}
   try {
     vendors = parseTaxonomyDefs(readFileSync(join(root, 'src/data/taxonomy/vendors.ts'), 'utf8'));
   } catch {}
@@ -307,6 +330,8 @@ export function loadContentIndexes() {
     redirects: loadRedirects(),
     vendorsById: new Map(vendors.map((v) => [v.id, v])),
     domainsById: new Map(domains.map((d) => [d.id, d])),
+    topicsById: new Map(topics.map((t) => [t.id, t])),
+    taxonomySeo,
     reviewedContentRoutes: new Set(policy.reviewedContentRoutes || []),
     eligibleDiscoveryRoutes: new Set(policy.eligibleDiscoveryRoutes || []),
     publishUnreviewedTranslations: policy.publishUnreviewedTranslations === true,
@@ -388,6 +413,11 @@ export function contentItemDateModified(item, relativeFromApp) {
   const gitMap = gitItemLastmodMap(relativeFromApp);
   const git = item.slug ? gitMap.get(item.slug) : null;
   return maxDate(explicit, git) || '';
+}
+
+export function taxonomySeoText(indexes, kind, field, lang, label) {
+  const template = indexes?.taxonomySeo?.[kind]?.[field]?.[lang];
+  return template ? template.replaceAll('{label}', label) : '';
 }
 
 export function resolveRouteSeo(pathname, indexes) {
@@ -515,13 +545,29 @@ export function resolveRouteSeo(pathname, indexes) {
   if ((m = identity.match(/^\/vendors\/([^/]+)$/))) {
     const vendor = indexes.vendorsById.get(m[1]);
     if (vendor) {
+      const label = pickLocalized(vendor.label, lang);
       return {
         ...base,
-        title: pickLocalized(vendor.label, lang),
+        title: taxonomySeoText(indexes, 'vendor', 'title', lang, label) || label,
         description:
           pickLocalized(vendor.description, lang) ||
+          taxonomySeoText(indexes, 'vendor', 'description', lang, label) ||
           (lang === 'ar' ? SITE.descriptionAr : SITE.descriptionEn),
         source: 'vendor',
+      };
+    }
+  }
+  if ((m = identity.match(/^\/topic\/([^/]+)$/))) {
+    const topic = indexes.topicsById?.get(m[1]);
+    if (topic) {
+      const label = pickLocalized(topic.label, lang);
+      return {
+        ...base,
+        title: taxonomySeoText(indexes, 'topic', 'title', lang, label) || label,
+        description:
+          taxonomySeoText(indexes, 'topic', 'description', lang, label) ||
+          (lang === 'ar' ? SITE.descriptionAr : SITE.descriptionEn),
+        source: 'topic',
       };
     }
   }

@@ -1,0 +1,23 @@
+{
+  "_note": "Title and meta description templates for /topic/:id and /vendors/:id pages. {label} is the topic or vendor name. Used by the client (useSEO) and by scripts/seo-prerender-core.mjs so the static HTML and the hydrated page agree. A vendor's own description in src/data/taxonomy/vendors.ts wins over the template.",
+  "topic": {
+    "title": {
+      "ar": "{label}: شروحات وحلول أعطال ومقارنات",
+      "en": "{label} Guides, Troubleshooting and Comparisons"
+    },
+    "description": {
+      "ar": "كل ما نشرناه في {label}: مقالات عملية لمهندسي الشبكات والأمن ومديري الأنظمة، وخطوات حل الأعطال، ومقارنات بين الحلول، وفيديوهات مختارة.",
+      "en": "Everything NetSec Atlas has published on {label}: hands-on articles for network, security and systems admins, troubleshooting steps, product comparisons and curated videos."
+    }
+  },
+  "vendor": {
+    "title": {
+      "ar": "{label}: مقالات وشروحات وحلول أعطال",
+      "en": "{label} Articles, How-To Guides and Fixes"
+    },
+    "description": {
+      "ar": "مقالات NetSec Atlas عن منتجات {label}: إعداد خطوة بخطوة، وحلول للأعطال الشائعة، ومقارنات مع البدائل، مكتوبة لفرق تقنية المعلومات والأمن.",
+      "en": "NetSec Atlas coverage of {label} products: step-by-step configuration, fixes for common errors, and comparisons with alternatives, written for IT and security teams."
+    }
+  }
+}

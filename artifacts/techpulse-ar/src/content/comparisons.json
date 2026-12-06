@@ -2821,11 +2821,11 @@
     "slug": "postman-vs-insomnia",
     "title": {
       "ar": "Postman مقابل Insomnia: اختيار عميل لاختبار واجهات REST",
-      "en": "Postman vs Insomnia: Choosing a REST API Client"
+      "en": "Postman vs Insomnia: Which API Client Fits Your Team?"
     },
     "excerpt": {
-      "ar": "مقارنة بين Postman وInsomnia كأداتي اختبار لواجهات REST وHTTP، للفرق الكبيرة والصغيرة، وليست مقارنة مع Docker أو Cypress أو لغات البرمجة.",
-      "en": "A comparison of Postman and Insomnia as REST and HTTP API clients — not a comparison with Docker, Cypress, or other unrelated tools."
+      "ar": "أيهما تختار لاختبار واجهات REST وHTTP؟ Postman أشمل بالاختبارات التلقائية والمراقبة والتوثيق ومساحات العمل المشتركة، وInsomnia أخف وأسرع للمطور الفرد والفرق الصغيرة.",
+      "en": "Postman or Insomnia for REST and HTTP testing? Postman adds automated tests, monitors, docs and shared workspaces for larger teams; Insomnia is lighter and quicker for solo developers."
     },
     "device1Name": "Postman",
     "device2Name": "Insomnia",
