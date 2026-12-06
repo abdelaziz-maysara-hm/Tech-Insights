@@ -145,6 +145,8 @@ public sealed class HomePage : ToolPage
     {
         var s = new StackPanel();
         var pages = MainWindow.Current?.Pages ?? Array.Empty<ToolPage>();
+        int toolCount = pages.Count(p => p.Category.Length > 0);
+        s.Children.Add(U.H(Tr.T($"{toolCount} tools", $"{toolCount} أداة"), 20).Aid("catalog-count"));
         foreach (var g in pages.Where(p => p.Category.Length > 0).GroupBy(p => p.Category))
         {
             s.Children.Add(U.H(ToolRegistry.CategoryName(g.Key), 15));

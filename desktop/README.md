@@ -1,5 +1,7 @@
 # NetSec Atlas Tools (desktop)
 
+**Source version 2.5.0:** 101 tools (35 existing, 66 new offline utilities), plus sidebar search in Arabic and English and via tool ID. See the [2.5 tool catalog and test plan](docs/TOOL-CATALOG-2.5.md). The historical 2.4.0 download and release pin are described below; this source change does not update public binaries.
+
 One Windows program with **35 network and security tools**, in Arabic and English. Version **2.0** merged the earlier NetSecAtlasTools 1.x calculators (WinForms) and the 11 NetSec Atlas apps (WPF, previously in [netsecatlas-apps](https://github.com/abdelaziz-maysara-hm/netsecatlas-apps)) into a single WPF app on .NET 10 LTS. Version **2.1** added nine tools. Version **2.2** added an SPF record analyzer and a DMARC record analyzer. Version **2.3** adds **DNS Lookup**, **IP Conflict Checker** and **DKIM Record Checker**, and fixes the sidebar jumping back to the top every time a tool was clicked (tool pages also keep their scroll position after you press a button). Version **2.4** adds **TLS Checker**, **Syslog Server** and **Windows Event ID Lookup**, doubles the common-ports reference (34 → 65 ports), and finishes the sidebar fix: a mouse click on a tool now leaves the list exactly where it was.
 
 **Download:** [netsecatlas.com/en/tools](https://netsecatlas.com/en/tools) (direct `.exe` download) or [Releases](https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases/latest). One file, no install, no .NET needed. x64 and ARM64. Check the SHA-256 against `SHA256SUMS.txt`:

@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
+    <ProjectReference Include="..\..\src\NetSecAtlas.Core\NetSecAtlas.Core.csproj" />
   </ItemGroup>
 </Project>

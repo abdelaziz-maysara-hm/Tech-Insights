@@ -45,6 +45,15 @@ public sealed class MainWindow : Window
                 _ = hash.OpenFileAsync(files[0]);
             }
         };
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control && _toolSearch is not null)
+            {
+                _toolSearch.Focus();
+                _toolSearch.SelectAll();
+                e.Handled = true;
+            }
+        };
         Rebuild();
         Loaded += async (_, _) =>
         {
@@ -101,6 +110,8 @@ public sealed class MainWindow : Window
     readonly Border _header = new() { Background = U.Brand, Padding = new Thickness(18, 10, 18, 10) };
     readonly Border _host = new() { Padding = new Thickness(16) };
     bool _syncingNav;
+    string _filter = "";
+    TextBox? _toolSearch;
 
     /// <summary>Full rebuild: first show and language switch. Keeps the sidebar's scroll offset.</summary>
     void Rebuild()
@@ -144,7 +155,55 @@ public sealed class MainWindow : Window
             });
         };
         _nav = nav;
-        var navBorder = new Border { BorderBrush = U.Line, BorderThickness = Tr.Ar ? new Thickness(0) : new Thickness(0, 0, 1, 0), Child = nav };
+        var side = new DockPanel();
+        var searchLabel = Tr.T("Find a tool (Ctrl+F)", "ابحث عن أداة (Ctrl+F)");
+        var search = U.Input(_filter).Aid("tool-search");
+        System.Windows.Automation.AutomationProperties.SetName(search, searchLabel);
+        _toolSearch = search;
+        var result = U.P("", U.Muted).Aid("tool-search-count");
+        var searchPanel = U.Stack(U.P(searchLabel, U.Muted), search, result);
+        searchPanel.Margin = new Thickness(10, 8, 10, 0);
+        DockPanel.SetDock(searchPanel, Dock.Top);
+        side.Children.Add(searchPanel);
+        side.Children.Add(nav);
+
+        void Filter(bool resetOffset)
+        {
+            string[] terms = _filter.Split(' ', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            var visibleGroups = new HashSet<string>();
+            int matches = 0;
+            foreach (var row in nav.Items.OfType<ListBoxItem>())
+            {
+                if (row.Tag is not ToolPage page) continue;
+                var words = $"{page.TitleEn} {page.TitleAr} {page.Id} {page.Slug}";
+                bool visible = terms.All(t => words.Contains(t, StringComparison.OrdinalIgnoreCase));
+                row.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+                if (visible && page.Category != "")
+                {
+                    matches++;
+                    visibleGroups.Add(ToolRegistry.CategoryName(page.Category));
+                }
+            }
+            foreach (var row in nav.Items.OfType<ListBoxItem>())
+                if (row.Tag is null && row.Content is string name)
+                    row.Visibility = visibleGroups.Contains(name) ? Visibility.Visible : Visibility.Collapsed;
+            result.Text = Tr.T(matches == 1 ? "1 tool" : $"{matches} tools", $"{matches} أداة");
+            if (resetOffset) NavScroll()?.ScrollToTop();
+        }
+        search.TextChanged += (_, _) =>
+        {
+            _filter = search.Text;
+            _syncingNav = true;
+            try { Filter(resetOffset: true); } finally { _syncingNav = false; }
+        };
+        search.PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape) return;
+            search.Clear();
+            e.Handled = true;
+        };
+        Filter(resetOffset: false);
+        var navBorder = new Border { BorderBrush = U.Line, BorderThickness = Tr.Ar ? new Thickness(0) : new Thickness(0, 0, 1, 0), Child = side };
         DockPanel.SetDock(navBorder, Dock.Left);
         root.Children.Add(navBorder);
 
@@ -176,7 +235,7 @@ public sealed class MainWindow : Window
         _syncingNav = true;
         try { _nav.SelectedItem = item; } finally { _syncingNav = false; }
         // Only scrolls if the item is off screen (for example when a tool is opened from the home page cards).
-        if (item != null && scrollIntoView) _nav.ScrollIntoView(item);
+        if (item is { Visibility: Visibility.Visible } && scrollIntoView) _nav.ScrollIntoView(item);
     }
 
     ScrollViewer? NavScroll()
