@@ -8,6 +8,54 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/en/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>WPA3-Enterprise vs WPA2-Enterprise: What Actually Changes on Corporate Wi-Fi</title>
+      <link>https://netsecatlas.com/en/article/wpa3-enterprise-vs-wpa2-enterprise</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/wpa3-enterprise-vs-wpa2-enterprise</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What WPA3-Enterprise adds over WPA2: mandatory PMF, three modes, the 6 GHz rule, and why server certificate validation is still the fix that matters most.</description>
+      <category>wpa3</category>
+      <category>wpa2</category>
+      <category>802.1x</category>
+      <category>wifi-security</category>
+      <category>eap-tls</category>
+    </item>
+    <item>
+      <title>Prompt Injection for SOC Teams: Protecting AI Assistants and Detecting Abuse</title>
+      <link>https://netsecatlas.com/en/article/prompt-injection-llm-security-soc</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/prompt-injection-llm-security-soc</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Prompt injection tops the OWASP LLM Top 10. How it threatens SOC assistants and AI agents, and the controls, logs and detections that actually limit the damage.</description>
+      <category>prompt-injection</category>
+      <category>llm-security</category>
+      <category>ai-security</category>
+      <category>soc</category>
+      <category>owasp</category>
+    </item>
+    <item>
+      <title>NIS2 in Practice: Scope, Article 21 Measures and Incident Reporting</title>
+      <link>https://netsecatlas.com/en/article/nis2-directive-practical-guide</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/nis2-directive-practical-guide</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical guide to the EU NIS2 Directive: who is in scope, the ten Article 21 measures, 24/72-hour incident reporting, fines, and a 90-day starting plan.</description>
+      <category>nis2</category>
+      <category>compliance</category>
+      <category>eu</category>
+      <category>incident-reporting</category>
+      <category>risk-management</category>
+    </item>
+    <item>
+      <title>IPv6 Security Risks in Networks That Think They Are IPv4-Only</title>
+      <link>https://netsecatlas.com/en/article/ipv6-security-risks-enterprise</link>
+      <guid isPermaLink="true">https://netsecatlas.com/en/article/ipv6-security-risks-enterprise</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>IPv6 is running on your network whether you planned it or not. Rogue RAs and DHCPv6, firewall gaps, ICMPv6 filtering, tunnels and logging, with fixes.</description>
+      <category>ipv6</category>
+      <category>ra-guard</category>
+      <category>dhcpv6</category>
+      <category>icmpv6</category>
+      <category>network-security</category>
+    </item>
+    <item>
       <title>Seven-Second Subnetting: The Table Method with Worked Examples</title>
       <link>https://netsecatlas.com/en/article/seven-second-subnetting-method</link>
       <guid isPermaLink="true">https://netsecatlas.com/en/article/seven-second-subnetting-method</guid>
@@ -564,54 +612,6 @@
       <category>forticlient</category>
       <category>ssl-vpn</category>
       <category>troubleshooting</category>
-    </item>
-    <item>
-      <title>Summer 2026 Security Roundup: SonicWall, N-central, Azure and Rails</title>
-      <link>https://netsecatlas.com/en/article/exploited-vulnerabilities-roundup-august-2026</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/exploited-vulnerabilities-roundup-august-2026</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Exploited bugs in SonicWall SMA1000 and N-able N-central, a large Azure CLI password spray, and Cosmos DB and Rails flaws fixed before abuse, with what to do.</description>
-      <category>news</category>
-      <category>vulnerability</category>
-      <category>roundup</category>
-      <category>patching</category>
-    </item>
-    <item>
-      <title>DMARC from p=none to p=reject Without Breaking Your Own Email</title>
-      <link>https://netsecatlas.com/en/article/dmarc-rollout-none-to-reject</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/dmarc-rollout-none-to-reject</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A phased DMARC rollout under RFC 9989: monitor with aggregate reports, fix alignment, test quarantine with t=y, then enforce reject, and lock parked domains.</description>
-      <category>dmarc</category>
-      <category>spf</category>
-      <category>dkim</category>
-      <category>email-security</category>
-      <category>dns</category>
-    </item>
-    <item>
-      <title>Enterprise Email Security: The Complete Guide to SPF, DKIM and DMARC</title>
-      <link>https://netsecatlas.com/en/article/enterprise-email-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/enterprise-email-security-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A working plan for corporate email: SPF, DKIM and DMARC on your domain, inbound filtering, mailbox-takeover protection, and handling a reported phish.</description>
-      <category>email-security</category>
-      <category>spf</category>
-      <category>dkim</category>
-      <category>dmarc</category>
-      <category>phishing</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>Endpoint Security: The Complete Guide to Hardening, EDR and Patching</title>
-      <link>https://netsecatlas.com/en/article/endpoint-vulnerability-management-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/en/article/endpoint-vulnerability-management-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Run endpoint protection and vulnerability management as one programme: inventory, hardening, EPP and EDR, KEV and EPSS, and patch deadlines you can meet.</description>
-      <category>endpoint-security</category>
-      <category>edr</category>
-      <category>vulnerability-management</category>
-      <category>patching</category>
-      <category>pillar</category>
     </item>
   </channel>
 </rss>

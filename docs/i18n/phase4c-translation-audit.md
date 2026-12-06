@@ -13,12 +13,12 @@
 
 | Content type | Evaluated | VALID_PAIR | REVIEW_PAIR | INVALID_PAIR |
 | --- | ---: | ---: | ---: | ---: |
-| articles | 153 | 0 (0.0%) | 151 (98.7%) | 2 (1.3%) |
+| articles | 157 | 0 (0.0%) | 155 (98.7%) | 2 (1.3%) |
 | comparisons | 70 | 0 (0.0%) | 69 (98.6%) | 1 (1.4%) |
 | staticPages | 10 | 0 (0.0%) | 7 (70.0%) | 3 (30.0%) |
 | dynamicDiscoveryPages | 28 | 0 (0.0%) | 28 (100.0%) | 0 (0.0%) |
 
-**Total:** 261 evaluated; 0 valid; 255 review; 6 invalid.
+**Total:** 265 evaluated; 0 valid; 259 review; 6 invalid.
 
 ## Important distinction
 

@@ -1,5 +1,191 @@
 [
   {
+    "id": "art-p10-018",
+    "slug": "wpa3-enterprise-vs-wpa2-enterprise",
+    "title": {
+      "ar": "WPA3-Enterprise مقابل WPA2-Enterprise: ما الذي يتغير فعلاً في Wi-Fi الشركات",
+      "en": "WPA3-Enterprise vs WPA2-Enterprise: What Actually Changes on Corporate Wi-Fi"
+    },
+    "excerpt": {
+      "ar": "ما الذي يضيفه WPA3-Enterprise: حماية إطارات الإدارة إلزامية، وثلاثة أوضاع، وشرط نطاق 6 جيجاهرتز، ولماذا يبقى التحقق من شهادة الخادم أهم إصلاح.",
+      "en": "What WPA3-Enterprise adds over WPA2: mandatory PMF, three modes, the 6 GHz rule, and why server certificate validation is still the fix that matters most."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "network-security",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8Mnx8bmV0d29yayUyMGF1dGhlbnRpY2F0aW9uJTIwc2VydmVyfGVufDF8MHx8fDE3ODU4NzIxNTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "wpa3",
+      "wpa2",
+      "802.1x",
+      "wifi-security",
+      "eap-tls"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "networking",
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "wireless",
+      "nac"
+    ],
+    "contentType": "comparison",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-019",
+    "slug": "prompt-injection-llm-security-soc",
+    "title": {
+      "ar": "حقن الأوامر في نماذج اللغة: دليل فرق SOC للحماية والاكتشاف",
+      "en": "Prompt Injection for SOC Teams: Protecting AI Assistants and Detecting Abuse"
+    },
+    "excerpt": {
+      "ar": "حقن الأوامر هو الخطر الأول في قائمة OWASP لتطبيقات نماذج اللغة. كيف يهدد مساعدات SOC ووكلاء الذكاء الاصطناعي، وما الضوابط والسجلات التي تقلل الأثر فعلاً.",
+      "en": "Prompt injection tops the OWASP LLM Top 10. How it threatens SOC assistants and AI agents, and the controls, logs and detections that actually limit the damage."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "concepts",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "prompt-injection",
+      "llm-security",
+      "ai-security",
+      "soc",
+      "owasp"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "siem-soc",
+      "threat-detection"
+    ],
+    "contentType": "guide",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-016",
+    "slug": "nis2-directive-practical-guide",
+    "title": {
+      "ar": "توجيه NIS2 عملياً: من يشمل وماذا يطلب وكيف تبدأ خلال 90 يوماً",
+      "en": "NIS2 in Practice: Scope, Article 21 Measures and Incident Reporting"
+    },
+    "excerpt": {
+      "ar": "دليل عملي لتوجيه NIS2 الأوروبي: القطاعات والجهات المشمولة، والإجراءات العشرة في المادة 21، ومهل الإبلاغ 24 و72 ساعة، وأثره على الشركات العربية المورِّدة.",
+      "en": "A practical guide to the EU NIS2 Directive: who is in scope, the ten Article 21 measures, 24/72-hour incident reporting, fines, and a 90-day starting plan."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "guides-tips",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8MXx8YXVkaXQlMjBkb2N1bWVudHMlMjBvZmZpY2V8ZW58MXwwfHx8MTc4NTg5ODQ2Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "nis2",
+      "compliance",
+      "eu",
+      "incident-reporting",
+      "risk-management"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "network-security",
+      "vulnerability-management"
+    ],
+    "contentType": "guide",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-017",
+    "slug": "ipv6-security-risks-enterprise",
+    "title": {
+      "ar": "مخاطر أمان IPv6 في الشبكات التي تظن أنها IPv4 فقط",
+      "en": "IPv6 Security Risks in Networks That Think They Are IPv4-Only"
+    },
+    "excerpt": {
+      "ar": "IPv6 يعمل على أجهزتك حتى لو لم تخطط له. أشهر مخاطره في المؤسسات: إعلانات الراوتر المزيفة، وقواعد الجدار الناري الناقصة، وICMPv6، والأنفاق، مع ضوابط عملية.",
+      "en": "IPv6 is running on your network whether you planned it or not. Rogue RAs and DHCPv6, firewall gaps, ICMPv6 filtering, tunnels and logging, with fixes."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "network-security",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8MXx8YXVkaXQlMjBkb2N1bWVudHMlMjBvZmZpY2V8ZW58MXwwfHx8MTc4NTg5ODQ2Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "ipv6",
+      "ra-guard",
+      "dhcpv6",
+      "icmpv6",
+      "network-security"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "networking",
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "network-security",
+      "routing-switching"
+    ],
+    "contentType": "guide",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
     "id": "art-p10-015",
     "slug": "seven-second-subnetting-method",
     "title": {

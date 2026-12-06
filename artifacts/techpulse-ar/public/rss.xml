@@ -8,6 +8,54 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>WPA3-Enterprise مقابل WPA2-Enterprise: ما الذي يتغير فعلاً في Wi-Fi الشركات</title>
+      <link>https://netsecatlas.com/ar/article/wpa3-enterprise-vs-wpa2-enterprise</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/wpa3-enterprise-vs-wpa2-enterprise</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ما الذي يضيفه WPA3-Enterprise: حماية إطارات الإدارة إلزامية، وثلاثة أوضاع، وشرط نطاق 6 جيجاهرتز، ولماذا يبقى التحقق من شهادة الخادم أهم إصلاح.</description>
+      <category>wpa3</category>
+      <category>wpa2</category>
+      <category>802.1x</category>
+      <category>wifi-security</category>
+      <category>eap-tls</category>
+    </item>
+    <item>
+      <title>حقن الأوامر في نماذج اللغة: دليل فرق SOC للحماية والاكتشاف</title>
+      <link>https://netsecatlas.com/ar/article/prompt-injection-llm-security-soc</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/prompt-injection-llm-security-soc</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>حقن الأوامر هو الخطر الأول في قائمة OWASP لتطبيقات نماذج اللغة. كيف يهدد مساعدات SOC ووكلاء الذكاء الاصطناعي، وما الضوابط والسجلات التي تقلل الأثر فعلاً.</description>
+      <category>prompt-injection</category>
+      <category>llm-security</category>
+      <category>ai-security</category>
+      <category>soc</category>
+      <category>owasp</category>
+    </item>
+    <item>
+      <title>توجيه NIS2 عملياً: من يشمل وماذا يطلب وكيف تبدأ خلال 90 يوماً</title>
+      <link>https://netsecatlas.com/ar/article/nis2-directive-practical-guide</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/nis2-directive-practical-guide</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>دليل عملي لتوجيه NIS2 الأوروبي: القطاعات والجهات المشمولة، والإجراءات العشرة في المادة 21، ومهل الإبلاغ 24 و72 ساعة، وأثره على الشركات العربية المورِّدة.</description>
+      <category>nis2</category>
+      <category>compliance</category>
+      <category>eu</category>
+      <category>incident-reporting</category>
+      <category>risk-management</category>
+    </item>
+    <item>
+      <title>مخاطر أمان IPv6 في الشبكات التي تظن أنها IPv4 فقط</title>
+      <link>https://netsecatlas.com/ar/article/ipv6-security-risks-enterprise</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/ipv6-security-risks-enterprise</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>IPv6 يعمل على أجهزتك حتى لو لم تخطط له. أشهر مخاطره في المؤسسات: إعلانات الراوتر المزيفة، وقواعد الجدار الناري الناقصة، وICMPv6، والأنفاق، مع ضوابط عملية.</description>
+      <category>ipv6</category>
+      <category>ra-guard</category>
+      <category>dhcpv6</category>
+      <category>icmpv6</category>
+      <category>network-security</category>
+    </item>
+    <item>
       <title>تقسيم الشبكات في سبع ثوانٍ: طريقة الجدول السريع مع أمثلة محلولة</title>
       <link>https://netsecatlas.com/ar/article/seven-second-subnetting-method</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/seven-second-subnetting-method</guid>
@@ -564,54 +612,6 @@
       <category>forticlient</category>
       <category>ssl-vpn</category>
       <category>troubleshooting</category>
-    </item>
-    <item>
-      <title>ملخص أمني لصيف 2026: SonicWall وN-central وAzure وRails</title>
-      <link>https://netsecatlas.com/ar/article/exploited-vulnerabilities-roundup-august-2026</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/exploited-vulnerabilities-roundup-august-2026</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>خمسة أحداث من يوليو وأغسطس 2026: ثغرتان مستغلتان في SonicWall وN-central، حملة رش عبر Azure CLI، وثغرتان أُصلحتا قبل الاستغلال.</description>
-      <category>news</category>
-      <category>vulnerability</category>
-      <category>roundup</category>
-      <category>patching</category>
-    </item>
-    <item>
-      <title>تطبيق DMARC من p=none إلى p=reject: خطة مرحلية</title>
-      <link>https://netsecatlas.com/ar/article/dmarc-rollout-none-to-reject</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/dmarc-rollout-none-to-reject</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>خطة عملية من أربع مراحل: الجرد والمراقبة، إصلاح المحاذاة، quarantine بنسبة تدريجية، ثم reject، مع أمثلة سجلات DNS وأخطاء شائعة.</description>
-      <category>dmarc</category>
-      <category>spf</category>
-      <category>dkim</category>
-      <category>email-security</category>
-      <category>dns</category>
-    </item>
-    <item>
-      <title>أمن البريد المؤسسي: الدليل الشامل لـSPF وDKIM وDMARC والتصيد</title>
-      <link>https://netsecatlas.com/ar/article/enterprise-email-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/enterprise-email-security-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>كيف تحمي نطاقك ومستخدميك: مصادقة البريد بـSPF وDKIM وDMARC، متطلبات Gmail وYahoo وOutlook للمرسلين، MTA-STS، بوابات البريد، والتوعية بالتصيد.</description>
-      <category>email-security</category>
-      <category>spf</category>
-      <category>dkim</category>
-      <category>dmarc</category>
-      <category>phishing</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>أمن الأجهزة الطرفية وإدارة الثغرات: الدليل الشامل</title>
-      <link>https://netsecatlas.com/ar/article/endpoint-vulnerability-management-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/endpoint-vulnerability-management-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>كيف تبني برنامجًا متكاملًا: جرد الأصول، حماية الأجهزة الطرفية وEDR، الاستثناءات الآمنة، فحص الثغرات، تحديد الأولويات بـCVSS وEPSS وقائمة KEV، والترقيع.</description>
-      <category>endpoint-security</category>
-      <category>edr</category>
-      <category>vulnerability-management</category>
-      <category>patching</category>
-      <category>pillar</category>
     </item>
   </channel>
 </rss>
