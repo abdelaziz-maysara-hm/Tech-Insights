@@ -13,12 +13,12 @@
 
 | Content type | Evaluated | VALID_PAIR | REVIEW_PAIR | INVALID_PAIR |
 | --- | ---: | ---: | ---: | ---: |
-| articles | 135 | 0 (0.0%) | 133 (98.5%) | 2 (1.5%) |
-| comparisons | 69 | 0 (0.0%) | 68 (98.6%) | 1 (1.4%) |
+| articles | 143 | 0 (0.0%) | 141 (98.6%) | 2 (1.4%) |
+| comparisons | 70 | 0 (0.0%) | 69 (98.6%) | 1 (1.4%) |
 | staticPages | 10 | 0 (0.0%) | 7 (70.0%) | 3 (30.0%) |
 | dynamicDiscoveryPages | 28 | 0 (0.0%) | 28 (100.0%) | 0 (0.0%) |
 
-**Total:** 242 evaluated; 0 valid; 236 review; 6 invalid.
+**Total:** 251 evaluated; 0 valid; 245 review; 6 invalid.
 
 ## Important distinction
 
@@ -31,7 +31,7 @@ Only the third state, combined with passing automated checks, is eligible for VA
 ## Invalid examples
 
 - `article:ad-powershell-daily-tasks` — Structural or language validation failed: arabic-side-not-predominantly-arabic.
-- `article:powershell-sysadmin-complete-guide` — Structural or language validation failed: arabic-side-not-predominantly-arabic.
+- `article:free-windows-pdf-editor` — Structural or language validation failed: placeholder-language.
 - `comparison:ansible-vs-powershell-dsc` — Structural or language validation failed: arabic-side-not-predominantly-arabic.
 - `static-page:disclaimer` — Structural or language validation failed: missing-or-trivial-title.
 - `static-page:contribute` — Structural or language validation failed: missing-or-trivial-title.

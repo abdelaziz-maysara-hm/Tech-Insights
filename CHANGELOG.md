@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 December 2026 (Cairo): December articles, batch 1 (site)
+
+Owner approval (6 December): write the most-searched topics from the proposal list plus current ones such as post-quantum cryptography. Arabic and English written independently; every article has an FAQ (FAQPage JSON-LD), primary-source references and internal links. Dated 2026-12-06.
+
+- New `scripts/phase10/` pipeline: per-module stable id (`art-p10-NNN`) and real date; `apply-content.mjs` runs on its own (re-running phase 7/8 would revert later SEO title edits). New `test:phase10`, added to the Pages workflow.
+- Articles: `post-quantum-cryptography-migration-guide`, `pki-vulnerabilities-common-weaknesses`, `pki-health-check-checklist`, `curl-wget-vs-insomnia-api-testing`, `infoblox-netmri-alternatives`.
+- `docs/LINKEDIN-POSTS-2026-12.md`: one ready post per article, English and Arabic, not posted.
+- Test counts: `test:i18n` now 143 articles / 70 comparisons (it was already off at 138/70 vs 135/69 before this batch). `test:sitemap` still expects 2 fewer URLs per language than generated (pre-existing, not in CI).
+
 ## 6 December 2026 (Cairo): article proposals from Search Console (docs)
 
 Proposal only; no new article was written or published. [docs/ARTICLE-PROPOSALS-2026-12.md](docs/ARTICLE-PROPOSALS-2026-12.md), linked from [docs/ROADMAP.md](docs/ROADMAP.md#phase-indexing-dec6) and the README.

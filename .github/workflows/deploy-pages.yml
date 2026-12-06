@@ -177,6 +177,7 @@ jobs:
         run: |
           pnpm --filter @workspace/techpulse-ar run test:phase7
           pnpm --filter @workspace/techpulse-ar run test:phase8
+          pnpm --filter @workspace/techpulse-ar run test:phase10
           pnpm --filter @workspace/techpulse-ar run test:seo-prerender
 
       - name: Hydration check (headless Chrome)
