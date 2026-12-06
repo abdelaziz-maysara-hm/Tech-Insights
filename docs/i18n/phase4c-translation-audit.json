@@ -8,20 +8,20 @@
     "independentEnglish": "englishEdition: 'independent' marks English written as a separate, native piece on the same topic (AI-assisted). It is not a human review and never produces VALID_PAIR on its own."
   },
   "totals": {
-    "evaluated": 256,
+    "evaluated": 261,
     "VALID_PAIR": 0,
-    "REVIEW_PAIR": 250,
+    "REVIEW_PAIR": 255,
     "INVALID_PAIR": 6,
-    "independentEnglish": 218,
+    "independentEnglish": 223,
     "humanReviewed": 0
   },
   "byType": {
     "articles": {
-      "evaluated": 148,
+      "evaluated": 153,
       "VALID_PAIR": 0,
-      "REVIEW_PAIR": 146,
+      "REVIEW_PAIR": 151,
       "INVALID_PAIR": 2,
-      "independentEnglish": 148,
+      "independentEnglish": 153,
       "humanReviewed": 0
     },
     "comparisons": {
@@ -51,6 +51,121 @@
   },
   "records": {
     "articles": [
+      {
+        "id": "art-p10-015",
+        "slug": "seven-second-subnetting-method",
+        "kind": "article",
+        "route": "/article/seven-second-subnetting-method",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 551,
+          "enWords": 792,
+          "lengthRatio": 0.696,
+          "arLanguageShare": 0.842,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-012",
+        "slug": "passkeys-fido2-enterprise-rollout",
+        "kind": "article",
+        "route": "/article/passkeys-fido2-enterprise-rollout",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 601,
+          "enWords": 794,
+          "lengthRatio": 0.757,
+          "arLanguageShare": 0.791,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-013",
+        "slug": "nordvpn-meshnet-vs-tailscale",
+        "kind": "article",
+        "route": "/article/nordvpn-meshnet-vs-tailscale",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 518,
+          "enWords": 734,
+          "lengthRatio": 0.706,
+          "arLanguageShare": 0.741,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-014",
+        "slug": "forcepoint-trusted-thin-client-everfox",
+        "kind": "article",
+        "route": "/article/forcepoint-trusted-thin-client-everfox",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 600,
+          "enWords": 807,
+          "lengthRatio": 0.743,
+          "arLanguageShare": 0.719,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
+      {
+        "id": "art-p10-011",
+        "slug": "disable-ntlm-windows-migration-guide",
+        "kind": "article",
+        "route": "/article/disable-ntlm-windows-migration-guide",
+        "status": "REVIEW_PAIR",
+        "reason": "English is an independently written edition on the same topic (AI-assisted), not a translation; no human technical/editorial review is recorded.",
+        "confidence": "high",
+        "fieldComplete": true,
+        "automatedCandidate": true,
+        "humanReviewed": false,
+        "independentEnglish": true,
+        "metrics": {
+          "fieldComplete": true,
+          "automatedCandidate": true,
+          "arWords": 564,
+          "enWords": 868,
+          "lengthRatio": 0.65,
+          "arLanguageShare": 0.651,
+          "enLanguageShare": 1,
+          "signals": []
+        }
+      },
       {
         "id": "art-p10-010",
         "slug": "tailscale-vs-zerotier-vs-netbird",

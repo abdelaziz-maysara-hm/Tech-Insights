@@ -1675,6 +1675,96 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://netsecatlas.com/ar/article/seven-second-subnetting-method</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/seven-second-subnetting-method" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/seven-second-subnetting-method" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/seven-second-subnetting-method" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/seven-second-subnetting-method</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/seven-second-subnetting-method" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/seven-second-subnetting-method" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/seven-second-subnetting-method" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/passkeys-fido2-enterprise-rollout" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/passkeys-fido2-enterprise-rollout</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/passkeys-fido2-enterprise-rollout" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/nordvpn-meshnet-vs-tailscale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/nordvpn-meshnet-vs-tailscale</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/nordvpn-meshnet-vs-tailscale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/forcepoint-trusted-thin-client-everfox" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/forcepoint-trusted-thin-client-everfox</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/forcepoint-trusted-thin-client-everfox" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/disable-ntlm-windows-migration-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netsecatlas.com/en/article/disable-ntlm-windows-migration-guide</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/disable-ntlm-windows-migration-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird" />
     <xhtml:link rel="alternate" hreflang="en" href="https://netsecatlas.com/en/article/tailscale-vs-zerotier-vs-netbird" />

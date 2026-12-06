@@ -1,5 +1,246 @@
 [
   {
+    "id": "art-p10-015",
+    "slug": "seven-second-subnetting-method",
+    "title": {
+      "ar": "تقسيم الشبكات في سبع ثوانٍ: طريقة الجدول السريع مع أمثلة محلولة",
+      "en": "Seven-Second Subnetting: The Table Method with Worked Examples"
+    },
+    "excerpt": {
+      "ar": "طريقة ذهنية سريعة لتقسيم شبكات IPv4 بجدول واحد وطرح بسيط، مع أمثلة محلولة لعنوان الشبكة والبث وعدد الأجهزة، وحدود الطريقة مع /31 والتجميع.",
+      "en": "A quick mental method for IPv4 subnetting: one small table, block sizes and simple subtraction, with worked examples and the cases where you still need binary."
+    },
+    "categoryId": "howto",
+    "subcategoryId": "guides-tips",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8Mnx8bmV0d29yayUyMHN3aXRjaCUyMGNhYmxlc3xlbnwxfDB8fHwxNzg1ODcyMTUwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "subnetting",
+      "cidr",
+      "ipv4",
+      "network-plus",
+      "ccna"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "networking"
+    ],
+    "topicIds": [
+      "routing-switching",
+      "dhcp-ipam"
+    ],
+    "contentType": "how-to",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-012",
+    "slug": "passkeys-fido2-enterprise-rollout",
+    "title": {
+      "ar": "مفاتيح المرور وFIDO2 في المؤسسات: متزامنة أم مرتبطة بجهاز وخطة تطبيق",
+      "en": "Passkeys and FIDO2 at Work: Synced vs Device-Bound and a Safe Rollout"
+    },
+    "excerpt": {
+      "ar": "مفاتيح المرور تقاوم التصيد لأنها مرتبطة بنطاق الموقع. الفرق بين المتزامنة والمرتبطة بجهاز، وموقف NIST، وخطة تطبيق تبدأ بالتسجيل والاسترداد.",
+      "en": "Passkeys resist phishing because they are bound to the real site. Synced vs device-bound, what NIST SP 800-63B-4 allows, and a rollout built on recovery."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "identity",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8MXx8dHdvJTIwZmFjdG9yJTIwYXV0aGVudGljYXRpb24lMjBwaG9uZXxlbnwxfDB8fHwxNzg1ODcyMTIyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "passkeys",
+      "fido2",
+      "webauthn",
+      "mfa",
+      "entra-id"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "iam-pam",
+      "zero-trust"
+    ],
+    "contentType": "guide",
+    "vendorIds": [
+      "microsoft"
+    ],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-013",
+    "slug": "nordvpn-meshnet-vs-tailscale",
+    "title": {
+      "ar": "NordVPN Meshnet أم Tailscale؟ مقارنة بعد تراجع NordVPN عن إيقاف Meshnet",
+      "en": "NordVPN Meshnet vs Tailscale: Home Convenience or Team-Grade Control"
+    },
+    "excerpt": {
+      "ar": "Meshnet باقٍ بعد تراجع NordVPN عن إيقافه في 2025. نقارنه بـTailscale في التقنية والهوية وقواعد الوصول، ومتى يناسب كل منهما البيت أو فريق العمل.",
+      "en": "Meshnet stayed after NordVPN reversed its 2025 shutdown. How it compares with Tailscale on identity, access rules and routing, and who each one suits."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "vpn-remote",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1603985529862-9e12198c9a60?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8MXx8dnBuJTIwcHJpdmFjeSUyMG5ldHdvcmt8ZW58MXwwfHx8MTc4NTg3MjEzNXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "meshnet",
+      "nordvpn",
+      "tailscale",
+      "wireguard",
+      "mesh-vpn"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "networking",
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "vpn"
+    ],
+    "contentType": "comparison",
+    "vendorIds": [],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-014",
+    "slug": "forcepoint-trusted-thin-client-everfox",
+    "title": {
+      "ar": "Trusted Thin Client من Forcepoint إلى Everfox: الوصول الآمن عبر النطاقات",
+      "en": "Forcepoint Trusted Thin Client, Now Everfox: Cross-Domain Access Explained"
+    },
+    "excerpt": {
+      "ar": "المنتج الذي عرفته باسم Forcepoint أصبح Everfox Trusted Thin Client. كيف يعرض شبكات بتصنيفات مختلفة على جهاز واحد، واعتماد Azure في 2026، وما يجب مراجعته.",
+      "en": "Once sold by Forcepoint, now Everfox Trusted Thin Client: how cross-domain access works, its 2026 Azure approval, and what to check if you inherit one."
+    },
+    "categoryId": "cybersecurity",
+    "subcategoryId": "network-security",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1728756666032-d0b5552b6384?ixid=M3wxMDE3MDkyfDB8MXxzZWFyY2h8Mnx8Y3liZXJzZWN1cml0eSUyMG5ldHdvcmslMjBzaGllbGR8ZW58MXwwfHx8MTc4NTg3MjE0N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "trusted-thin-client",
+      "everfox",
+      "forcepoint",
+      "cross-domain",
+      "vdi"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "cybersecurity",
+      "infrastructure"
+    ],
+    "topicIds": [
+      "network-security",
+      "zero-trust"
+    ],
+    "contentType": "guide",
+    "vendorIds": [
+      "forcepoint"
+    ],
+    "productIds": [],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
+    "id": "art-p10-011",
+    "slug": "disable-ntlm-windows-migration-guide",
+    "title": {
+      "ar": "تعطيل NTLM في ويندوز: خطة تدقيق وانتقال إلى Kerberos قبل التعطيل الافتراضي",
+      "en": "Disabling NTLM: An Audit-First Migration Plan Before Windows Turns It Off"
+    },
+    "excerpt": {
+      "ar": "مايكروسوفت ستعطّل NTLM افتراضياً في الإصدار الرئيسي القادم. كيف تكتشف من يستخدمه ولماذا، وتصلح أسباب الرجوع إليه، ثم تحظره على مراحل دون أعطال.",
+      "en": "Microsoft plans to disable NTLM by default in the next major Windows release. Find who still uses it and why, fix the root causes, then block it in rings."
+    },
+    "categoryId": "windows",
+    "subcategoryId": "guides-tips",
+    "author": {
+      "name": {
+        "ar": "فريق NetSec Atlas",
+        "en": "NetSec Atlas Team"
+      },
+      "avatar": ""
+    },
+    "date": "2026-12-06",
+    "readTime": 4,
+    "heroImage": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&h=450&q=80",
+    "tags": [
+      "ntlm",
+      "kerberos",
+      "active-directory",
+      "windows-server",
+      "authentication"
+    ],
+    "isFeatured": false,
+    "isTrending": false,
+    "domainIds": [
+      "infrastructure",
+      "cybersecurity"
+    ],
+    "topicIds": [
+      "active-directory",
+      "iam-pam"
+    ],
+    "contentType": "how-to",
+    "vendorIds": [
+      "microsoft"
+    ],
+    "productIds": [
+      "active-directory",
+      "windows-server"
+    ],
+    "technicalStatus": "needs-review",
+    "translationStatus": "unreviewed",
+    "englishEdition": "independent"
+  },
+  {
     "id": "art-p10-010",
     "slug": "tailscale-vs-zerotier-vs-netbird",
     "title": {

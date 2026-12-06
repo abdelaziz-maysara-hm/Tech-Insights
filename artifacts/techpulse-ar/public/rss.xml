@@ -8,6 +8,66 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://netsecatlas.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>تقسيم الشبكات في سبع ثوانٍ: طريقة الجدول السريع مع أمثلة محلولة</title>
+      <link>https://netsecatlas.com/ar/article/seven-second-subnetting-method</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/seven-second-subnetting-method</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>طريقة ذهنية سريعة لتقسيم شبكات IPv4 بجدول واحد وطرح بسيط، مع أمثلة محلولة لعنوان الشبكة والبث وعدد الأجهزة، وحدود الطريقة مع /31 والتجميع.</description>
+      <category>subnetting</category>
+      <category>cidr</category>
+      <category>ipv4</category>
+      <category>network-plus</category>
+      <category>ccna</category>
+    </item>
+    <item>
+      <title>مفاتيح المرور وFIDO2 في المؤسسات: متزامنة أم مرتبطة بجهاز وخطة تطبيق</title>
+      <link>https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>مفاتيح المرور تقاوم التصيد لأنها مرتبطة بنطاق الموقع. الفرق بين المتزامنة والمرتبطة بجهاز، وموقف NIST، وخطة تطبيق تبدأ بالتسجيل والاسترداد.</description>
+      <category>passkeys</category>
+      <category>fido2</category>
+      <category>webauthn</category>
+      <category>mfa</category>
+      <category>entra-id</category>
+    </item>
+    <item>
+      <title>NordVPN Meshnet أم Tailscale؟ مقارنة بعد تراجع NordVPN عن إيقاف Meshnet</title>
+      <link>https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Meshnet باقٍ بعد تراجع NordVPN عن إيقافه في 2025. نقارنه بـTailscale في التقنية والهوية وقواعد الوصول، ومتى يناسب كل منهما البيت أو فريق العمل.</description>
+      <category>meshnet</category>
+      <category>nordvpn</category>
+      <category>tailscale</category>
+      <category>wireguard</category>
+      <category>mesh-vpn</category>
+    </item>
+    <item>
+      <title>Trusted Thin Client من Forcepoint إلى Everfox: الوصول الآمن عبر النطاقات</title>
+      <link>https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>المنتج الذي عرفته باسم Forcepoint أصبح Everfox Trusted Thin Client. كيف يعرض شبكات بتصنيفات مختلفة على جهاز واحد، واعتماد Azure في 2026، وما يجب مراجعته.</description>
+      <category>trusted-thin-client</category>
+      <category>everfox</category>
+      <category>forcepoint</category>
+      <category>cross-domain</category>
+      <category>vdi</category>
+    </item>
+    <item>
+      <title>تعطيل NTLM في ويندوز: خطة تدقيق وانتقال إلى Kerberos قبل التعطيل الافتراضي</title>
+      <link>https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide</link>
+      <guid isPermaLink="true">https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>مايكروسوفت ستعطّل NTLM افتراضياً في الإصدار الرئيسي القادم. كيف تكتشف من يستخدمه ولماذا، وتصلح أسباب الرجوع إليه، ثم تحظره على مراحل دون أعطال.</description>
+      <category>ntlm</category>
+      <category>kerberos</category>
+      <category>active-directory</category>
+      <category>windows-server</category>
+      <category>authentication</category>
+    </item>
+    <item>
       <title>Tailscale وZeroTier وNetBird: مقارنة شبكات VPN الشبكية والاستضافة الذاتية</title>
       <link>https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird</link>
       <guid isPermaLink="true">https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird</guid>
@@ -552,63 +612,6 @@
       <category>vulnerability-management</category>
       <category>patching</category>
       <category>pillar</category>
-    </item>
-    <item>
-      <title>أمن Active Directory والهوية: الدليل الشامل</title>
-      <link>https://netsecatlas.com/ar/article/active-directory-identity-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/active-directory-identity-security-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>لماذا يستهدف المهاجمون Active Directory أولًا، وكيف تحميه: نموذج المستويات، حسابات الخدمة، Kerberos، LAPS، سياسات المجموعات، والمراقبة.</description>
-      <category>active-directory</category>
-      <category>identity</category>
-      <category>kerberos</category>
-      <category>privileged-access</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>مركز العمليات الأمنية والاستجابة للحوادث: الدليل الشامل</title>
-      <link>https://netsecatlas.com/ar/article/soc-incident-response-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/soc-incident-response-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>كيف تبني قدرة رصد واستجابة واقعية: مصادر السجلات، الـSIEM، قواعد الكشف، مراحل الاستجابة وفق NIST، كتيبات التشغيل، والمقاييس التي تهم الإدارة.</description>
-      <category>soc</category>
-      <category>siem</category>
-      <category>incident-response</category>
-      <category>detection</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>أمن الشبكات المؤسسية: الدليل الشامل للجدران النارية والـVPN</title>
-      <link>https://netsecatlas.com/ar/article/enterprise-network-security-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/enterprise-network-security-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>مرجع عملي لتصميم شبكة مؤسسية آمنة: طبقات الحماية، سياسات الجدار الناري، الوصول عن بُعد بعد إلغاء SSL VPN Tunnel Mode، التقسيم بالـVLAN، والمراقبة.</description>
-      <category>network-security</category>
-      <category>firewall</category>
-      <category>vpn</category>
-      <category>segmentation</category>
-      <category>pillar</category>
-    </item>
-    <item>
-      <title>المصادقة الثنائية (2FA): دليل عملي لحماية حساباتك وطرقها مقارنة</title>
-      <link>https://netsecatlas.com/ar/article/2fa-practical-guide</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/2fa-practical-guide</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>كل أنواع المصادقة الثنائية، إزاي تفعّلها صح، وأشهر الهجمات اللي بتستهدفها وإزاي تحمي نفسك منها.</description>
-      <category>2fa</category>
-      <category>authentication</category>
-      <category>guide</category>
-    </item>
-    <item>
-      <title>إعداد FortiGate SSL VPN خطوة بخطوة (مع تنبيه FortiOS 7.6.3)</title>
-      <link>https://netsecatlas.com/ar/article/fortigate-ssl-vpn-checklist</link>
-      <guid isPermaLink="true">https://netsecatlas.com/ar/article/fortigate-ssl-vpn-checklist</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>الخطوات الخمس المترابطة لإعداد SSL VPN صح من أول مرة، مع تشخيص أشهر الأعطال الشائعة.</description>
-      <category>fortinet</category>
-      <category>fortigate</category>
-      <category>ssl-vpn</category>
-      <category>guide</category>
     </item>
   </channel>
 </rss>

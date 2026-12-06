@@ -320,3 +320,155 @@ Tailscale وZeroTier وNetBird تبدو متشابهة، لكن الفروق ا�
 https://netsecatlas.com/ar/article/tailscale-vs-zerotier-vs-netbird
 
 #WireGuard #الثقة_الصفرية #Tailscale #الشبكات
+
+---
+
+## Batch 3 (6 December 2026)
+
+### 11. Disabling NTLM
+
+**English**
+
+Microsoft says NTLM will be disabled by default in the next major Windows Server and client release. Nothing breaks on today's versions, but the preparation takes months.
+
+- In-market versions (Server 2019/2022/2025, Windows 10/11) keep NTLM; it can also be re-enabled by policy at first.
+- Start with auditing: enhanced NTLM auditing on Windows 11 24H2+ and Server 2025 logs the process and the reason Kerberos wasn't used.
+- Most NTLM comes from a few root causes: IP-address connections, missing or duplicate SPNs, hard-coded NTLM in apps.
+- Microsoft is clear it cannot fix your SPNs; `setspn -Q` and `setspn -X` are your friends.
+- Block in rings, starting with privileged accounts in Protected Users.
+
+https://netsecatlas.com/en/article/disable-ntlm-windows-migration-guide
+
+#ActiveDirectory #Kerberos #WindowsServer #IdentitySecurity #SysAdmin
+
+**العربية**
+
+مايكروسوفت ستعطّل NTLM افتراضياً في الإصدار الرئيسي القادم من ويندوز. لا شيء يتعطل في الإصدارات الحالية، لكن الاستعداد يستغرق شهوراً.
+
+- الإصدارات الحالية تحتفظ بـNTLM، ويمكن إعادة تفعيله بسياسة في البداية.
+- ابدأ بالتدقيق: التدقيق المحسّن يسجل العملية وسبب عدم استخدام Kerberos.
+- أغلب الاستخدام من أسباب قليلة: الاتصال بعناوين IP، وSPN مفقود أو مكرر، وتطبيقات تطلب NTLM صراحة.
+- احظر على مراحل بدءاً بالحسابات ذات الصلاحيات في Protected Users.
+
+https://netsecatlas.com/ar/article/disable-ntlm-windows-migration-guide
+
+#ActiveDirectory #Kerberos #ويندوز_سيرفر #أمن_الهوية
+
+---
+
+### 12. Passkeys and FIDO2 at work
+
+**English**
+
+Passkeys can't be phished: the browser only signs for the exact site the key was registered on. Rolling them out at work is mostly about enrolment and recovery.
+
+- Synced passkeys survive a lost phone; device-bound keys give the organisation full control.
+- NIST SP 800-63B-4 accepts syncable authenticators at AAL2 under conditions; AAL3 needs non-exportable keys.
+- A common split: synced passkeys for most staff, hardware keys for admins and finance.
+- If recovery falls back to SMS, attackers will target recovery. Fix that first.
+- Enforce phishing-resistant methods for admins and sensitive apps before widening.
+
+https://netsecatlas.com/en/article/passkeys-fido2-enterprise-rollout
+
+#Passkeys #FIDO2 #MFA #IdentitySecurity #ZeroTrust
+
+**العربية**
+
+مفاتيح المرور لا يمكن اصطيادها، لأن المتصفح لا يوقّع إلا للموقع الحقيقي. وتطبيقها في العمل يعتمد أساساً على التسجيل والاسترداد.
+
+- المفاتيح المتزامنة تبقى بعد فقدان الهاتف، والمرتبطة بجهاز تمنح المؤسسة تحكماً كاملاً.
+- NIST SP 800-63B-4 يقبل المتزامنة عند AAL2 بشروط، وAAL3 يحتاج مفاتيح غير قابلة للتصدير.
+- إذا كان الاسترداد عبر SMS فسيستهدفه المهاجم، فأصلحه أولاً.
+
+https://netsecatlas.com/ar/article/passkeys-fido2-enterprise-rollout
+
+#مفاتيح_المرور #FIDO2 #المصادقة_متعددة_العوامل #أمن_الهوية
+
+---
+
+### 13. NordVPN Meshnet vs Tailscale
+
+**English**
+
+Still reading that NordVPN Meshnet is shutting down? It isn't. NordVPN reversed that decision on 29 September 2025.
+
+- Meshnet stays supported and is planned to be open-sourced; its client library, libtelio, is already on GitHub.
+- Meshnet suits NordVPN users who want to reach their own devices with no extra install.
+- Tailscale suits teams: identity-provider sign-in, central ACLs, subnet routers, audit logs.
+- In both, routing and LAN access are the most powerful permissions. Grant them deliberately.
+
+https://netsecatlas.com/en/article/nordvpn-meshnet-vs-tailscale
+
+#Tailscale #NordVPN #WireGuard #Networking #RemoteAccess
+
+**العربية**
+
+هل ما زلت تقرأ أن Meshnet من NordVPN سيتوقف؟ هذا غير صحيح، فقد تراجعت الشركة عن القرار في 29 سبتمبر 2025.
+
+- Meshnet مدعوم ومن المخطط فتح مصدره، ومكتبته libtelio منشورة على GitHub.
+- يناسب مستخدمي NordVPN للوصول لأجهزتهم دون تثبيت إضافي.
+- Tailscale يناسب الفرق: دخول عبر مزود الهوية، وقواعد مركزية، وسجلات.
+
+https://netsecatlas.com/ar/article/nordvpn-meshnet-vs-tailscale
+
+#Tailscale #NordVPN #WireGuard #الشبكات
+
+---
+
+### 14. Trusted Thin Client: from Forcepoint to Everfox
+
+**English**
+
+Searching for "Forcepoint Trusted Thin Client"? The product is now Everfox Trusted Thin Client. Forcepoint Federal became Everfox in January 2024.
+
+- TTC lets one endpoint show sessions from several networks at different classification levels, with no data flow between them.
+- Everfox states it meets the NCDSMO "Raise the Bar" baseline.
+- In February 2026 Microsoft approved TTC for all Azure clouds with Azure Virtual Desktop.
+- Treat the management server as a high-value asset: whoever controls policy controls which networks an endpoint reaches.
+
+https://netsecatlas.com/en/article/forcepoint-trusted-thin-client-everfox
+
+#CrossDomain #Everfox #VDI #AzureVirtualDesktop #CyberSecurity
+
+**العربية**
+
+تبحث عن Forcepoint Trusted Thin Client؟ المنتج أصبح Everfox Trusted Thin Client بعد تحول Forcepoint Federal إلى Everfox في يناير 2024.
+
+- يعرض جلسات من عدة شبكات بتصنيفات مختلفة على جهاز واحد دون انتقال بيانات بينها.
+- اعتمدته مايكروسوفت في فبراير 2026 لكل سحب Azure مع Azure Virtual Desktop.
+- خادم الإدارة أصل عالي القيمة لأن من يتحكم في السياسة يتحكم في الوصول.
+
+https://netsecatlas.com/ar/article/forcepoint-trusted-thin-client-everfox
+
+#الحلول_عبر_النطاقات #Everfox #VDI #أمن_المعلومات
+
+---
+
+### 15. Seven-second subnetting
+
+**English**
+
+Subnetting doesn't have to mean converting everything to binary. The table method popularised by Professor Messer makes most questions a lookup and a subtraction.
+
+- Memorise one row: 128, 192, 224, 240, 248, 252, 254, 255.
+- Block size = 256 minus the mask value in the interesting octet.
+- Network = largest multiple of the block size not above the address; broadcast = next network minus one.
+- Usable hosts = 2^(32 − prefix) − 2, except /31 (RFC 3021) and /32.
+- Ten random addresses a day for a week and it becomes automatic.
+
+https://netsecatlas.com/en/article/seven-second-subnetting-method
+
+#Subnetting #NetworkPlus #CCNA #Networking #IPv4
+
+**العربية**
+
+تقسيم الشبكات لا يعني بالضرورة التحويل للنظام الثنائي. طريقة الجدول التي اشتهرت عن البروفيسور Messer تجعل معظم الأسئلة نظرة وطرحاً.
+
+- احفظ صفاً واحداً: 128، 192، 224، 240، 248، 252، 254، 255.
+- حجم الكتلة = 256 ناقص قيمة القناع.
+- الشبكة = أكبر مضاعف لا يتجاوز العنوان، والبث = الشبكة التالية ناقص واحد.
+- عشرة عناوين يومياً لمدة أسبوع وتصبح تلقائية.
+
+https://netsecatlas.com/ar/article/seven-second-subnetting-method
+
+#تقسيم_الشبكات #NetworkPlus #CCNA #الشبكات

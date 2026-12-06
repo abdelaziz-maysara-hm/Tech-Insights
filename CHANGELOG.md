@@ -1,5 +1,9 @@
 # Changelog
 
+## 6 December 2026 (Cairo): December articles, batch 3 (site)
+
+Phase 10 batch 3, dated 2026-12-06: `disable-ntlm-windows-migration-guide` (based on Microsoft's "Retiring NTLM" FAQ, September/October 2026), `passkeys-fido2-enterprise-rollout`, `nordvpn-meshnet-vs-tailscale` (Meshnet shutdown was reversed on 29 September 2025), `forcepoint-trusted-thin-client-everfox` (Forcepoint Federal is Everfox since January 2024), `seven-second-subnetting-method` (credits Professor Messer). LinkedIn drafts added (not posted). `test:i18n` count now 153. Batch 2 went live via PR #78 (1be225e) and the sitemap was resubmitted.
+
 ## 6 December 2026 (Cairo): December articles, batch 2 (site)
 
 Five more phase 10 articles (Arabic and English written independently, FAQ, primary sources, internal links), dated 2026-12-06: `kiwi-cattools-alternatives`, `netscaler-adc-alternatives`, `postman-vs-selenium-api-vs-ui-testing`, `microsoft-sentinel-vs-sentinelone`, `tailscale-vs-zerotier-vs-netbird`. The NetScaler article is the first to use the `load-balancing` topic, so that topic hub is now indexable. LinkedIn drafts added (not posted). `test:i18n` count now 148. Batch 1 went live via PR #77 (b455476) and the sitemap was resubmitted.
