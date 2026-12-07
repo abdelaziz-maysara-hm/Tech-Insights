@@ -110,6 +110,7 @@ type ProgramJson = typeof program & {
 };
 const P = program as ProgramJson;
 const NEW_IDS = new Set(P.newIn);
+const GUIDE_COUNT = P.categories.reduce((sum, category) => sum + category.tools.length, 0);
 
 const primaryBtn =
   'inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
@@ -182,7 +183,7 @@ export default function Tools() {
           <ul className="flex flex-wrap gap-2 text-sm">
             {[
               ['#netsec-atlas-tools', 'NetSec Atlas Tools'],
-              ['#all-tools', ar ? `الأدوات (${P.toolCount})` : `All ${P.toolCount} tools`],
+              ['#all-tools', ar ? `شروحات الأدوات (${GUIDE_COUNT})` : `${GUIDE_COUNT} tool guides`],
               ['#other-windows-programs', ar ? 'برامج أخرى' : 'Other programs'],
               ['#atlas-apps', ar ? 'تطبيقات Atlas' : 'Atlas apps'],
               ['#faq', ar ? 'أسئلة شائعة' : 'FAQ'],
@@ -332,8 +333,8 @@ export default function Tools() {
               height={shot.height}
               alt={
                 ar
-                  ? 'لقطة حقيقية لنافذة NetSec Atlas Tools: القائمة الجانبية بالأقسام وبطاقات كل الأدوات.'
-                  : 'Real screenshot of the NetSec Atlas Tools window: the sidebar with categories and cards for every tool.'
+                  ? 'لقطة حقيقية لنافذة NetSec Atlas Tools: القائمة الجانبية وخانة البحث.'
+                  : 'Real screenshot of the NetSec Atlas Tools window: the searchable sidebar and tool cards.'
               }
               decoding="async"
               className="h-auto w-full rounded-xl border border-border bg-background shadow-sm"
@@ -352,13 +353,16 @@ export default function Tools() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="all-tools-title" className="text-2xl font-bold">
-              {ar ? `الأدوات داخل البرنامج (${P.toolCount})` : `What is inside (${P.toolCount} tools)`}
+              {ar ? `شروحات الأدوات (${GUIDE_COUNT})` : `Tool guides (${GUIDE_COUNT})`}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {ar
-                ? 'كل أداة لها صفحة فيها الشرح وطريقة الاستخدام ولقطة شاشة.'
-                : 'Each tool has its own page with an explanation, how to open it and a screenshot.'}
+                ? 'هنا الشروحات المنشورة على الموقع. كل الأدوات متاحة داخل البرنامج.'
+                : 'Browse the guides published on this site. All tools are available in the Windows app.'}
             </p>
+            <a className="mt-1 inline-block text-sm text-primary underline" href={P.catalogUrl}>
+              {ar ? `قائمة كل أدوات البرنامج (${P.toolCount})` : `Full app catalogue (${P.toolCount} tools)`}
+            </a>
           </div>
           <div className="relative w-full sm:w-72">
             <label htmlFor="tool-search" className="sr-only">
@@ -380,11 +384,11 @@ export default function Tools() {
           <p role="status" aria-live="polite">
             {q
               ? ar
-                ? `النتائج: ${shown} من ${P.toolCount}`
-                : `Showing ${shown} of ${P.toolCount} tools`
+                ? `النتائج: ${shown} من ${GUIDE_COUNT}`
+                : `Showing ${shown} of ${GUIDE_COUNT} guides`
               : ar
-                ? `${P.toolCount} أداة`
-                : `${P.toolCount} tools`}
+                ? `${GUIDE_COUNT} شرحًا`
+                : `${GUIDE_COUNT} guides`}
           </p>
           {q && (
             <button

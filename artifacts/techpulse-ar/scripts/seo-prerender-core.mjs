@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Keep the static page title in sync with the Apps catalogue.
 const desktopProgramMeta = JSON.parse(readFileSync(new URL('../src/content/desktop-program.json', import.meta.url), 'utf8'));
-const desktopToolCount = desktopProgramMeta.categories.reduce((sum, category) => sum + category.tools.length, 0);
+const desktopToolCount = desktopProgramMeta.toolCount;
 const desktopVersion = desktopProgramMeta.version;
 
 export const SITE = {
