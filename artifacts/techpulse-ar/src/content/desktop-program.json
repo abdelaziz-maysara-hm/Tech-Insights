@@ -1,8 +1,8 @@
 {
   "_note": "NetSec Atlas Tools (desktop/ in this repo). Used by /tools and by the prerender (static body + SoftwareApplication and FAQPage JSON-LD). deploy-pages.yml copies the files of the GitHub release named in releaseTag into /downloads/ and checks them against hashes. sizes are the exact byte counts of the published files and hashes their SHA-256; update both with the version after every desktop-v* release.",
   "name": "NetSec Atlas Tools",
-  "version": "2.4.0",
-  "releaseTag": "desktop-v2.4",
+  "version": "2.5.0",
+  "releaseTag": "desktop-v2.5",
   "repo": "https://github.com/abdelaziz-maysara-hm/Tech-Insights",
   "releasesUrl": "https://github.com/abdelaziz-maysara-hm/Tech-Insights/releases",
   "downloads": {
@@ -15,8 +15,8 @@
     "en": "Windows 10 or 11 (x64 or ARM64). One file, no install, no .NET needed."
   },
   "summary": {
-    "ar": "برنامج واحد لويندوز فيه 35 أداة للشبكات والأمان: فحص أمان الجهاز، بصمة الملفات، كلمات المرور، الواي فاي، تشخيص الشبكة، استعلام DNS، فحص TLS وأخطاء الشهادات، خادم Syslog، فحص تعارض عناوين IP، حاسبات الشبكات الفرعية، المنافذ، فحص SPF وDKIM وDMARC، شرح أرقام أحداث ويندوز والمزيد. عربي وإنجليزي، مجاني، ومن غير أي تتبع.",
-    "en": "One Windows program with 35 network and security tools: PC security check, file hashes, passwords, Wi-Fi, network troubleshooting, DNS lookup, a TLS checker for certificate errors, a syslog server, IP conflict checks, subnet calculators, ports, SPF, DKIM and DMARC checks, Windows event ID lookup and more. Arabic and English, free, no telemetry."
+    "ar": "برنامج مجاني لويندوز فيه 101 أداة للشبكات والأمان وتحليل البيانات. الإصدار 2.5 أضاف 66 أداة تشتغل محليًا، منها تخطيط IPv6 وDHCP، وتلخيص سجلات ويندوز وSyslog، ومقارنة الشهادات، وتحويل JSON وCSV، وكشف الملفات المكررة للقراءة فقط. ابحث في القائمة بالعربي أو الإنجليزي.",
+    "en": "101 tools for networking, security and data analysis in one free Windows app. Version 2.5 adds 66 tools that run locally, including IPv6 and DHCP planning, Windows and syslog summaries, certificate comparison, JSON and CSV utilities, and read-only duplicate-file detection. Search the sidebar in Arabic or English."
   },
   "categories": [
     {
@@ -302,27 +302,23 @@
     }
   ],
   "hashes": {
-    "x64": "a626c299fec3dd74c466cdc4c81b6d90ba7adf9b526c6090a4d6571761774c9c",
-    "arm64": "a38a7f6f97da17d60eae0a109ff258146c7841c861868e379d6e9b6dd1dcb24a",
+    "x64": "1df34c6634a8520d6045d7253824d67348b27f147a41e26921799ab9815601cf",
+    "arm64": "d29c59ad0646015b7ba94bf0ea3bfea55c598f7726203dbf0126a045430505ca",
     "file": "SHA256SUMS.txt",
-    "note": "SHA-256 of the 2.4.0 files as published in /downloads/SHA256SUMS.txt (from the desktop-v2.4 GitHub release, 2026-12-04)."
+    "note": "SHA-256 of the 2.5.0 files from the desktop-v2.5 release."
   },
-  "released": "2026-12-04",
-  "toolCount": 35,
-  "newIn": [
-    "tlscheck",
-    "syslogserver",
-    "eventid"
-  ],
+  "released": "2026-12-07",
+  "toolCount": 101,
+  "newIn": [],
   "sizes": {
-    "x64": 61941379,
-    "arm64": 58093784
+    "x64": 61992530,
+    "arm64": 58144932
   },
   "screenshot": {
-    "en": "/images/desktop-tools/home-en.webp",
-    "ar": "/images/desktop-tools/home-ar.webp",
-    "width": 960,
-    "height": 699
+    "en": "/images/desktop-tools/home-25-en.webp",
+    "ar": "/images/desktop-tools/home-25-ar.webp",
+    "width": 1044,
+    "height": 788
   },
   "highlights": {
     "en": [
@@ -341,6 +337,12 @@
     ]
   },
   "changelog": [
+    {
+      "version": "2.5.0",
+      "date": "2026-12-07",
+      "ar": "٦٦ إضافة تعمل محليًا، ليصل الإجمالي إلى ١٠١ أداة. بحث بالعربي والإنجليزي في القائمة الجانبية.",
+      "en": "66 new local utilities bring the app to 101 tools. The sidebar now supports Arabic and English search."
+    },
     {
       "version": "2.4.0",
       "date": "2026-12-04",
@@ -441,5 +443,6 @@
         "a": "يسأل فقط عند اختيار «كل واجهات الشبكة»، لأن الأجهزة الأخرى سترسل رسائلها إلى جهازك. اسمح به على الشبكات الخاصة. مع اختيار «هذا الجهاز فقط» لا يظهر أي سؤال."
       }
     ]
-  }
+  },
+  "catalogUrl": "https://github.com/abdelaziz-maysara-hm/Tech-Insights/blob/desktop-v2.5/desktop/docs/TOOL-CATALOG-2.5.md"
 }

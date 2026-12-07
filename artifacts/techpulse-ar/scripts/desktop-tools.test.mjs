@@ -38,10 +38,11 @@ test('each tool page has independent AR and EN product copy and a real screensho
 });
 
 test('hub data: real sizes, versioned changelog, FAQ and per-tool SEO copy', () => {
-  assert.equal(program.version, '2.4.0');
-  assert.equal(program.releaseTag, 'desktop-v2.4');
-  assert.equal(program.toolCount, 35);
-  assert.equal(program.toolCount, ids().length);
+  assert.equal(program.version, '2.5.0');
+  assert.equal(program.releaseTag, 'desktop-v2.5');
+  assert.equal(program.toolCount, 101);
+  assert.equal(ids().length, 35);
+  assert.match(program.catalogUrl, /desktop-v2\.5\/desktop\/docs\/TOOL-CATALOG-2\.5\.md$/);
   assert.ok(Number.isInteger(program.sizes?.x64) && program.sizes.x64 > 10_000_000, 'x64 size in bytes');
   assert.ok(Number.isInteger(program.sizes?.arm64) && program.sizes.arm64 > 10_000_000, 'arm64 size in bytes');
   assert.equal(program.changelog[0].version, program.version);
