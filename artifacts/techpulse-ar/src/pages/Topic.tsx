@@ -1,3 +1,4 @@
+import { filterGuides, filterTroubleshooting } from '@/lib/contentDiscovery';
 import { useRoute, Link } from 'wouter';
 import { useLanguage } from '@/context/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
@@ -39,6 +40,11 @@ export default function TopicPage() {
 
   const domain = DOMAINS_BY_ID[topic.domainId];
   const articles = allArticles.filter((a) => inferTopicIds(a).includes(topic.id));
+  const fixes = filterTroubleshooting(articles);
+  const fixSlugs = new Set(fixes.map(({ slug }) => slug));
+  const guides = filterGuides(articles).filter(({ slug }) => !fixSlugs.has(slug));
+  const guideSlugs = new Set(guides.map(({ slug }) => slug));
+  const reading = articles.filter(({ slug }) => !fixSlugs.has(slug) && !guideSlugs.has(slug));
   const comparisons = (catalogs.comparisons ?? []).filter((c) => inferTopicIds(c).includes(topic.id));
   const playlists = (catalogs.playlists ?? []).filter((p) => inferTopicIds(p).includes(topic.id));
   const videos = (catalogs.videos ?? []).filter((v) => inferTopicIds(v).includes(topic.id) || playlists.some((p) => p.slug === v.playlist));
@@ -91,16 +97,18 @@ export default function TopicPage() {
         </Link>
       </div>
 
-      {articles.length > 0 && (
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-4">{lang === 'ar' ? 'مقالات' : 'Articles'}</h2>
+      {[
+        { id: 'guides', title: lang === 'ar' ? 'أدلة عملية' : 'Practical guides', items: guides },
+        { id: 'troubleshooting', title: lang === 'ar' ? 'تشخيص الأعطال وحلّها' : 'Troubleshooting & fixes', items: fixes },
+        { id: 'articles', title: lang === 'ar' ? 'مقالات وشروحات' : 'Articles & explainers', items: reading },
+      ].map(({ id, title, items }) => items.length > 0 && (
+        <section key={id} id={id} aria-labelledby={`topic-${id}`} className="mb-12 scroll-mt-24">
+          <h2 id={`topic-${id}`} className="text-xl font-bold mb-4">{title}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
-            ))}
+            {items.map((article) => <ArticleCard key={article.slug} article={article} />)}
           </div>
         </section>
-      )}
+      ))}
 
       {playlists.length > 0 && (
         <section className="mb-12">
