@@ -2,6 +2,34 @@
  "verifiedAt": "2026-11-27",
  "method": "GET https://www.youtube.com/oembed?url=<watch-or-playlist-url>&format=json",
  "videos": {
+   "A6WVj82by3Y": {
+    "title": "IPv6 and SLAAC - CompTIA Network+ N10-009 - 3.4",
+    "author": "Professor Messer",
+    "authorUrl": "https://www.youtube.com/@professormesser",
+    "oembedStatus": 200,
+    "verifiedAt": "2026-12-08"
+   },
+   "CpLznUxkzg8": {
+    "title": "IPv6 Addressing - CompTIA Network+ N10-009 - 1.8",
+    "author": "Professor Messer",
+    "authorUrl": "https://www.youtube.com/@professormesser",
+    "oembedStatus": 200,
+    "verifiedAt": "2026-12-08"
+   },
+   "ieqSi5Aicxc": {
+    "title": "Logs and Monitoring - CompTIA Network+ N10-009 - 3.2",
+    "author": "Professor Messer",
+    "authorUrl": "https://www.youtube.com/@professormesser",
+    "oembedStatus": 200,
+    "verifiedAt": "2026-12-08"
+   },
+   "qAyVND44jaE": {
+    "title": "DNS Records - CompTIA Network+ N10-009 - 3.4",
+    "author": "Professor Messer",
+    "authorUrl": "https://www.youtube.com/@professormesser",
+    "oembedStatus": 200,
+    "verifiedAt": "2026-12-08"
+   },
   "0M55onu7mVI": {
    "title": "Handling Ransomware Incidents: What YOU Need to Know!",
    "author": "SANS Digital Forensics and Incident Response",
