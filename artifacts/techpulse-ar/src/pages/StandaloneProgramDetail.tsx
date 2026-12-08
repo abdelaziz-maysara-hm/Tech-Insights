@@ -4,9 +4,20 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
-import { standaloneProgramById } from '@/lib/standalonePrograms';
+import { standaloneProgramById, type StandaloneProgram } from '@/lib/standalonePrograms';
 import { formatFileSize } from '@/lib/fileSize';
 import NotFound from '@/pages/not-found';
+
+// Link only apps that solve the next likely task, not the full catalogue.
+const RELATED_PROGRAMS: Record<string, readonly string[]> = {
+  'atlas-capture': ['atlas-screen-recorder', 'atlas-clip', 'atlas-sound-recorder'],
+  'atlas-screen-recorder': ['atlas-capture', 'atlas-sound-recorder', 'atlas-clip'],
+  'atlas-sound-recorder': ['atlas-screen-recorder'],
+  'atlas-clip': ['atlas-capture'],
+  'atlas-pdf': ['waraq-pdf'],
+  'waraq-pdf': ['atlas-pdf'],
+  'atlas-bg-remover': ['atlas-pdf'],
+};
 
 export default function StandaloneProgramDetail() {
   const { id } = useParams<{ id: string }>();
@@ -32,6 +43,10 @@ export default function StandaloneProgramDetail() {
   if (!program) return <NotFound />;
 
   const crumbs = breadcrumbTrailFor(`/tools/${program.id}`, { lang, title: program.title[lang] });
+
+  const related = (RELATED_PROGRAMS[program.id] ?? [])
+    .map(standaloneProgramById)
+    .filter((item): item is StandaloneProgram => item !== undefined);
 
   return (
     <div className="container mx-auto px-4 py-12 min-h-[60vh] max-w-3xl">
@@ -166,6 +181,20 @@ export default function StandaloneProgramDetail() {
         </section>
       ) : null}
 
+      {related.length > 0 && (
+        <section className="mt-8" aria-labelledby="related-programs">
+          <h2 id="related-programs" className="text-xl font-bold">{ar ? 'برامج مرتبطة' : 'Related programs'}</h2>
+          <ul className="mt-3 space-y-3">
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link href={`/tools/${item.id}`} className="font-semibold text-primary underline">{item.title[lang]}</Link>
+                <p className="mt-1 text-sm text-muted-foreground">{item.summary[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <p className="mt-10 text-sm text-muted-foreground">
         <Link href="/tools" className="text-primary underline">
           {ar ? 'كل البرامج والأدوات' : 'All programs and tools'}
@@ -173,10 +202,6 @@ export default function StandaloneProgramDetail() {
         {' · '}
         <Link href="/guides" className="text-primary underline">
           {ar ? 'الأدلة' : 'Guides'}
-        </Link>
-        {' · '}
-        <Link href={program.id === 'atlas-pdf' ? '/tools/waraq-pdf' : '/tools/atlas-pdf'} className="text-primary underline">
-          {program.id === 'atlas-pdf' ? ar ? 'ورق PDF' : 'Waraq PDF' : 'Atlas PDF'}
         </Link>
         {program.repo ? (
           <>
