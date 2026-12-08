@@ -251,3 +251,13 @@ test('bilingual article indexes link to canonical topic hubs with grouped conten
     assert.equal(new Set(destinations).size, destinations.length, first);
   }
 });
+
+test('localized Postman/Insomnia comparison focuses on REST testing and collection migration', () => {
+  for (const lang of ['ar', 'en']) {
+    const html = read(`${lang}/comparison/postman-vs-insomnia.html`);
+    assert.ok(html.includes(`rel="canonical" href="https://netsecatlas.com/${lang}/comparison/postman-vs-insomnia"`));
+    assert.match(html, lang === 'ar' ? /اختبار واجهات REST/ : /REST API Testing Compared/);
+    assert.match(textOf(html), /Inso CLI/);
+    assert.doesNotMatch(textOf(html), /Noticeably lighter and quicker/);
+  }
+});
