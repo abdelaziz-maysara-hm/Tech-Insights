@@ -1,0 +1,7 @@
+# Windows program directory and video library (December 2026)
+
+- `/ar/tools` and `/en/tools` are program directories. The five on-page categories are networking/security, PDF, screen capture/audio, images, and clipboard/productivity. The in-app tool guides are separate from the program cards.
+- Added AR/EN product URLs for NetSec Atlas Tools and five Atlas apps: Capture, Clip, PDF, Screen Recorder, and Sound Recorder. Waraq PDF and Atlas BG Remover retain their existing URLs. Existing Atlas card fragments also still work.
+- NetSec Atlas Tools keeps its existing x64 and ARM64 downloads, and the Atlas app pages use the same published v2.3 ZIP builds and SHA-256 hashes. No software binaries were changed. Keep download metadata in the program records, not copied into new cards.
+- The video library has 86 listings across the existing ten playlists. The four additions cover IPv6 addresses, SLAAC and Neighbor Discovery, network logs, and DNS record types. Original upload dates are included only when verified. Video watch pages are separate from playlists.
+- Keep category filters as in-page navigation until a category merits its own page with a useful introduction and distinct links. Do not generate near-empty pages for filter combinations or duplicate the 101 desktop utilities. Use Search Console's impressions, clicks, and indexed pages to decide which broader content hubs are worth improving next.

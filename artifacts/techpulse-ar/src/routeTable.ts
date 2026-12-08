@@ -18,6 +18,7 @@ const loaders = {
   Troubleshooting: () => import('@/pages/Troubleshooting'),
   Guides: () => import('@/pages/Guides'),
   Tools: () => import('@/pages/Tools'),
+  NetSecProgramDetail: () => import('@/pages/NetSecProgramDetail'),
   DesktopToolDetail: () => import('@/pages/DesktopToolDetail'),
   Alternatives: () => import('@/pages/Alternatives'),
   AlternativeDetail: () => import('@/pages/AlternativeDetail'),
@@ -44,6 +45,7 @@ export const PageDetail = lazy(loaders.PageDetail) as LazyExoticComponent<Compon
 export const Troubleshooting = lazy(loaders.Troubleshooting) as LazyExoticComponent<ComponentType>;
 export const Guides = lazy(loaders.Guides) as LazyExoticComponent<ComponentType>;
 export const Tools = lazy(loaders.Tools) as LazyExoticComponent<ComponentType>;
+export const NetSecProgramDetail = lazy(loaders.NetSecProgramDetail) as LazyExoticComponent<ComponentType>;
 export const DesktopToolDetail = lazy(loaders.DesktopToolDetail) as LazyExoticComponent<ComponentType>;
 export const Alternatives = lazy(loaders.Alternatives) as LazyExoticComponent<ComponentType>;
 export const AlternativeDetail = lazy(loaders.AlternativeDetail) as LazyExoticComponent<ComponentType>;
@@ -63,6 +65,7 @@ const exact: Record<string, Loader[]> = {
   '/troubleshooting': [loaders.Troubleshooting],
   '/guides': [loaders.Guides],
   '/tools': [loaders.Tools],
+  '/tools/netsec-atlas-tools': [loaders.NetSecProgramDetail],
   '/alternatives': [loaders.Alternatives],
   '/vendors': [loaders.Vendors],
 };

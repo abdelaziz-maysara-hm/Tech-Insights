@@ -23,6 +23,8 @@ export interface LibraryVideo {
   playlist: string;
   position: number;
   date: string;
+  /** Original YouTube publication date, distinct from the site listing date. */
+  uploadDate?: string;
   categoryId?: string;
   relatedArticles?: string[];
   relatedTools?: string[];
@@ -120,6 +122,7 @@ export function videoObjectJsonLd(
     sameAs: youtubeWatchUrl(video.youtubeId),
   };
   if (video.duration) data.duration = video.duration;
+  if (video.uploadDate) data.uploadDate = video.uploadDate;
   return data;
 }
 

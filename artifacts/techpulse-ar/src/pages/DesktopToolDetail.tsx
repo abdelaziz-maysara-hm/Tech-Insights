@@ -62,7 +62,7 @@ export default function DesktopToolDetail() {
       <PageBreadcrumbs items={crumbs} />
 
       <p className="mt-4 text-sm text-muted-foreground">
-        <Link href="/tools" className="text-primary underline">
+        <Link href="/tools/netsec-atlas-tools" className="text-primary underline">
           {desktopProgramMeta.name}
         </Link>
         {' · '}

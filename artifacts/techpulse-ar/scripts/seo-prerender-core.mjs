@@ -63,10 +63,20 @@ const SECTION_META = {
     },
   },
   '/tools': {
-    title: { ar: `برامج ويندوز مجانية: NetSec Atlas Tools (${desktopToolCount} أداة) وورق PDF`, en: `Free Windows Programs: NetSec Atlas Tools (${desktopToolCount} Tools), Waraq PDF` },
+    title: { ar: 'برامج ويندوز مجانية حسب الفئة', en: 'Free Windows Programs by Category' },
     description: {
-      ar: `حمّل NetSec Atlas Tools ${desktopVersion} مجانًا: ${desktopToolCount} أداة شبكات وأمان لويندوز، منها فاحص TLS وخادم Syslog واستعلام DNS ودليل أحداث ويندوز وفحص SPF وDKIM وDMARC. مع ورق PDF.`,
-      en: `Free download: NetSec Atlas Tools ${desktopVersion}, ${desktopToolCount} network and security tools for Windows: TLS checker, syslog server, DNS lookup, event IDs, SPF/DKIM/DMARC and subnets. Plus Waraq PDF.`,
+      ar: 'تصفّح برامج ويندوز المجانية للشبكات والأمان، وملفات PDF والصور، وتصوير الشاشة والتسجيل والحافظة. لكل برنامج صفحة وتنزيل مباشر.',
+      en: 'Browse free Windows programs for network and security, PDF and images, screen capture, recording, and the clipboard. Each app has a detail page and a direct download.',
+    },
+  },
+  '/tools/netsec-atlas-tools': {
+    title: {
+      ar: `NetSec Atlas Tools — تنزيل لويندوز (${desktopToolCount} أداة)`,
+      en: `NetSec Atlas Tools — Windows download (${desktopToolCount} tools)`,
+    },
+    description: {
+      ar: `نزّل NetSec Atlas Tools ${desktopVersion} مجانًا: ${desktopToolCount} أداة للشبكات والأمان لويندوز x64 وARM64، بدون تثبيت.`,
+      en: `Download NetSec Atlas Tools ${desktopVersion} free: ${desktopToolCount} network and security tools for Windows x64 and ARM64, no installation.`,
     },
   },
   '/alternatives': {

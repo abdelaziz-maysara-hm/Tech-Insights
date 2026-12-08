@@ -3297,5 +3297,179 @@
       "rdap-lookup",
       "subnet-calculator"
     ]
+  },
+  {
+    "id": "vid-ipv6-addressing-network-plus",
+    "slug": "ipv6-addressing-network-plus",
+    "youtubeId": "CpLznUxkzg8",
+    "title": {
+      "ar": "عنونة IPv6 وكيف تتعايش مع IPv4",
+      "en": "IPv6 addressing and coexistence with IPv4"
+    },
+    "originalTitle": "IPv6 Addressing - CompTIA Network+ N10-009 - 1.8",
+    "description": {
+      "ar": "شرح لقراءة عناوين IPv6 وكتابتها، مع مقارنة طرق تشغيل IPv4 وIPv6 خلال الانتقال بينهما.",
+      "en": "Learn how IPv6 addresses are written and how dual stack, tunneling, and NAT64 fit different IPv4-to-IPv6 transitions."
+    },
+    "notes": {
+      "ar": [
+        "اقرأ كل مجموعة من العنوان بالنظام الست عشري قبل اختصاره.",
+        "يمكن حذف الأصفار في بداية كل مجموعة، لكن لا يُستخدم الاختصار :: أكثر من مرة في العنوان الواحد.",
+        "قارن تشغيل البروتوكولين جنبًا إلى جنب مع الترجمة بينهما."
+      ],
+      "en": [
+        "Recognize the address groups and the prefix before trying the compressed form.",
+        "Leading zeros can be left out; the double colon can appear only once in an address.",
+        "Distinguish dual stack from tunneling and translation when you plan a migration."
+      ]
+    },
+    "channel": {
+      "name": "Professor Messer",
+      "url": "https://www.youtube.com/@professormesser"
+    },
+    "duration": "PT13M49S",
+    "durationText": "13:49",
+    "language": "en",
+    "playlist": "network-fundamentals",
+    "position": 14,
+    "date": "2026-12-08",
+    "uploadDate": "2024-07-21",
+    "categoryId": "cybersecurity",
+    "relatedArticles": [
+      "ipv6-security-risks-enterprise"
+    ],
+    "relatedTools": []
+  },
+  {
+    "id": "vid-ipv6-slaac-neighbor-discovery",
+    "slug": "ipv6-slaac-neighbor-discovery",
+    "youtubeId": "A6WVj82by3Y",
+    "title": {
+      "ar": "كيف يضبط جهازك عنوان IPv6 تلقائيًا باستخدام SLAAC؟",
+      "en": "How SLAAC assigns IPv6 addresses automatically"
+    },
+    "originalTitle": "IPv6 and SLAAC - CompTIA Network+ N10-009 - 3.4",
+    "description": {
+      "ar": "درس قصير يوضح كيف يتلقى الجهاز معلومات الشبكة من الموجّه ويكوّن عنوان IPv6 من غير تعيين يدوي.",
+      "en": "Follow the role of router advertisements and Neighbor Discovery as hosts configure an IPv6 address without a manually assigned address."
+    },
+    "notes": {
+      "ar": [
+        "إعلان الموجّه يساعد الجهاز على تعلّم بادئة الشبكة.",
+        "بروتوكول NDP جزء من عمل IPv6 على الشبكة المحلية.",
+        "تكوين العنوان تلقائيًا لا يعني أن كل إعدادات الاتصال تأتي من الآلية نفسها."
+      ],
+      "en": [
+        "Watch for the point where the host learns the on-link prefix from a router advertisement.",
+        "Separate neighbor discovery from address generation when diagnosing an IPv6 client.",
+        "SLAAC is about configuring addresses; it is not a substitute for checking the rest of the host configuration."
+      ]
+    },
+    "channel": {
+      "name": "Professor Messer",
+      "url": "https://www.youtube.com/@professormesser"
+    },
+    "duration": "PT4M53S",
+    "durationText": "4:53",
+    "language": "en",
+    "playlist": "network-fundamentals",
+    "position": 15,
+    "date": "2026-12-08",
+    "uploadDate": "2024-08-25",
+    "categoryId": "cybersecurity",
+    "relatedArticles": [
+      "ipv6-security-risks-enterprise"
+    ],
+    "relatedTools": []
+  },
+  {
+    "id": "vid-network-logs-and-monitoring",
+    "slug": "network-logs-and-monitoring",
+    "youtubeId": "ieqSi5Aicxc",
+    "title": {
+      "ar": "مراقبة الشبكات: سجلات Syslog وبيانات التدفق وSIEM",
+      "en": "Network monitoring: Syslog, flow data and SIEM"
+    },
+    "originalTitle": "Logs and Monitoring - CompTIA Network+ N10-009 - 3.2",
+    "description": {
+      "ar": "مدخل لمراقبة الشبكة يوضح الفرق بين سجل الأحداث وبيانات التدفق والتقاط الحزم، وأين يفيد تجميعها.",
+      "en": "Compare the questions you can answer with logs, flow summaries, and packet data, and see where a central monitoring platform fits."
+    },
+    "notes": {
+      "ar": [
+        "ابدأ بالسؤال الذي تريد الإجابة عنه: حدث محدد، نمط اتصال، أم تفاصيل حزمة؟",
+        "سجّل وقت الحادث ومصدر السجل حتى يسهل ربطه بالأحداث الأخرى.",
+        "Syslog وسيلة لنقل الرسائل؛ منصات SIEM تساعد على تجميع الأحداث وتحليلها."
+      ],
+      "en": [
+        "Start with the question: did an event happen, who communicated, or what was in a packet?",
+        "Keep timestamps and source identifiers when reviewing records across devices.",
+        "Distinguish the transport of Syslog messages from the correlation work done in a SIEM."
+      ]
+    },
+    "channel": {
+      "name": "Professor Messer",
+      "url": "https://www.youtube.com/@professormesser"
+    },
+    "duration": "PT13M5S",
+    "durationText": "13:05",
+    "language": "en",
+    "playlist": "soc-incident-response",
+    "position": 11,
+    "date": "2026-12-08",
+    "uploadDate": "2024-08-23",
+    "categoryId": "cybersecurity",
+    "relatedArticles": [
+      "syslog-server-setup-basics",
+      "log-retention-siem-basics"
+    ],
+    "relatedTools": [
+      "syslog-server"
+    ]
+  },
+  {
+    "id": "vid-dns-record-types-network-plus",
+    "slug": "dns-record-types-network-plus",
+    "youtubeId": "qAyVND44jaE",
+    "title": {
+      "ar": "أنواع سجلات DNS: ‏A وAAAA وCNAME وMX",
+      "en": "DNS record types: A, AAAA, CNAME and MX"
+    },
+    "originalTitle": "DNS Records - CompTIA Network+ N10-009 - 3.4",
+    "description": {
+      "ar": "يوضح الدرس لماذا يستخدم DNS أنواع سجلات مختلفة لعناوين الأجهزة والأسماء البديلة وخوادم البريد، بدل التعامل معها كسجل واحد.",
+      "en": "Learn which DNS record to check for an IPv4 or IPv6 address, an alias, or the server that receives mail for a domain."
+    },
+    "notes": {
+      "ar": [
+        "سجل A لعنوان IPv4، وسجل AAAA لعنوان IPv6.",
+        "سجل CNAME يربط الاسم البديل باسم نطاق آخر.",
+        "ابدأ بسجل MX لو كنت تتحقق من وجهة البريد الوارد للنطاق."
+      ],
+      "en": [
+        "Ask for the record type that matches the problem instead of treating all DNS lookups alike.",
+        "An alias record points to a name, not directly to an IP address.",
+        "An MX lookup tells you where mail for the domain is meant to go."
+      ]
+    },
+    "channel": {
+      "name": "Professor Messer",
+      "url": "https://www.youtube.com/@professormesser"
+    },
+    "duration": "PT9M4S",
+    "durationText": "9:04",
+    "language": "en",
+    "playlist": "email-web-security",
+    "position": 7,
+    "date": "2026-12-08",
+    "uploadDate": "2024-08-25",
+    "categoryId": "cybersecurity",
+    "relatedArticles": [
+      "dns-troubleshooting-nslookup-dig",
+      "dns-reverse-lookup-zone-setup"
+    ],
+    "relatedTools": [
+      "dns-lookup"
+    ]
   }
 ]

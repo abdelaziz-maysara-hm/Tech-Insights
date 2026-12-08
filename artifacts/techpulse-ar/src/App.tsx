@@ -24,6 +24,7 @@ import {
   PageDetail,
   Search,
   Tools,
+  NetSecProgramDetail,
   DesktopToolDetail,
   Troubleshooting,
   VendorDetail,
@@ -152,6 +153,7 @@ function Router() {
             <Route path="/troubleshooting" component={Troubleshooting} />
             <Route path="/guides" component={Guides} />
             <Route path="/tools" component={Tools} />
+            <Route path="/tools/netsec-atlas-tools" component={NetSecProgramDetail} />
             <Route path="/tools/:id" component={DesktopToolDetail} />
             <Route path="/alternatives" component={Alternatives} />
             <Route path="/alternatives/:slug" component={AlternativeDetail} />

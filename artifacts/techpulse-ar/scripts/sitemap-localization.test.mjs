@@ -20,7 +20,9 @@ const arLocations = locations.filter((location) => location.startsWith('https://
 const enLocations = locations.filter((location) => location.startsWith('https://netsecatlas.com/en/'));
 
 // Fixed section routes (no /search: it is noindex) + domain hubs + vendor hubs + content.
-const BASE_ROUTES = 13; // sections and domain hubs; /search is excluded
+const BASE_ROUTES = 13; // legacy fixed sections and domain hubs; /search is excluded
+const programPages = readJson('../src/content/standalone-programs.json').programs.length;
+const featuredProgram = policy.eligibleDiscoveryRoutes.includes('/tools/netsec-atlas-tools') ? 1 : 0;
 const vendorHubs = policy.eligibleDiscoveryRoutes.filter((p) => p.startsWith('/vendors/')).length;
 const contentItems = [...articles, ...comparisons, ...pages].filter((item) => item?.slug);
 const englishContent = contentItems.filter((item) =>
@@ -36,8 +38,8 @@ const topicHubs = indexableTopicIds({
   playlists: JSON.parse(readFileSync(new URL('../src/content/video-playlists.json', import.meta.url), 'utf8')),
   alternatives,
 }).length;
-const expectedAr = BASE_ROUTES + vendorHubs + webTools.length + desktopTools.length + alternatives.length + contentItems.length + videoRoutes + topicHubs;
-const expectedEn = policy.eligibleDiscoveryRoutes.length + desktopTools.length + englishContent.length + alternatives.length + videoRoutes + topicHubs;
+const expectedAr = BASE_ROUTES + featuredProgram + programPages + vendorHubs + webTools.length + desktopTools.length + alternatives.length + contentItems.length + videoRoutes + topicHubs;
+const expectedEn = policy.eligibleDiscoveryRoutes.length + programPages + desktopTools.length + englishContent.length + alternatives.length + videoRoutes + topicHubs;
 
 test('emits only unique localized production canonical locations', () => {
   assert.equal(arLocations.length, expectedAr);
