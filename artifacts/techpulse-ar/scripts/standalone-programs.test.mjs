@@ -16,7 +16,7 @@ test('Waraq PDF is a standalone program with a site download, not GitHub', () =>
   assert.match(waraq.sha256, /^[0-9a-f]{64}$/);
   assert.equal(toolsSrc.includes('github.com/abdelaziz-maysara-hm/waraq-pdf/releases'), false);
   assert.ok(toolsSrc.includes('standalonePrograms'));
-  assert.ok(toolsSrc.includes('app.download'));
+  assert.ok(toolsSrc.includes('/tools/${app.id}'));
 });
 
 test('Waraq is not registered as a NetSec Atlas Tools desktop tool', () => {
@@ -118,7 +118,7 @@ test('Atlas BG Remover is a standalone program with a site zip download, not Git
   assert.equal(bg.sums, 'https://netsecatlas.com/downloads/ATLAS_BG_SHA256SUMS.txt');
   assert.match(bg.sha256, /^[0-9a-f]{64}$/);
   assert.equal(toolsSrc.includes('github.com/abdelaziz-maysara-hm/atlas-bg-remover/releases'), false);
-  assert.ok(toolsSrc.includes('app.download'));
+  assert.ok(toolsSrc.includes('/tools/${app.id}'));
 });
 
 test('Atlas BG Remover is not registered as a NetSec Atlas Tools desktop tool', () => {

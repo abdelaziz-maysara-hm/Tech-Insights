@@ -115,9 +115,11 @@
       "nmap-tutorial-vulnerabilities",
       "how-nmap-really-works",
       "wireshark-4-introduction-gerald-combs",
-      "google-what-is-dns"
+      "google-what-is-dns",
+      "ipv6-addressing-network-plus",
+      "ipv6-slaac-neighbor-discovery"
     ],
-    "updatedAt": "2026-11-27"
+    "updatedAt": "2026-12-08"
   },
   {
     "slug": "soc-incident-response",
@@ -166,9 +168,10 @@
       "mitre-attack-framework-official",
       "mitre-attack-introduction-hackersploit",
       "sans-handling-ransomware-incidents",
-      "first-ransomware-incident-response-story"
+      "first-ransomware-incident-response-story",
+      "network-logs-and-monitoring"
     ],
-    "updatedAt": "2026-11-19"
+    "updatedAt": "2026-12-08"
   },
   {
     "slug": "identity-active-directory",
@@ -312,9 +315,10 @@
       "dmarc-policy-none-quarantine-reject",
       "microsoft-365-spf-dkim-dmarc",
       "phishing-email-header-analysis-soc",
-      "owasp-top-10-2021-overview"
+      "owasp-top-10-2021-overview",
+      "dns-record-types-network-plus"
     ],
-    "updatedAt": "2026-11-19"
+    "updatedAt": "2026-12-08"
   },
   {
     "slug": "certifications-career",

@@ -364,13 +364,12 @@ export function collectIndexableRoutes() {
         collectionLastmod(playlists, 'src/content/video-playlists.json'),
         gitLastCommitDate(repoPath('src/pages/Videos.tsx')),
       );
-    } else if (path === '/tools') {
-      lastmod = maxDate(
-        gitLastCommitDate([
-          repoPath('src/pages/Tools.tsx'),
-          repoPath('src/content/desktop-program.json'),
-        ]),
-      );
+    } else if (path === '/tools' || path === '/tools/netsec-atlas-tools') {
+      lastmod = gitLastCommitDate([
+        repoPath(path === '/tools' ? 'src/pages/Tools.tsx' : 'src/pages/NetSecProgramDetail.tsx'),
+        repoPath('src/content/desktop-program.json'),
+        ...(path === '/tools' ? [repoPath('src/content/standalone-programs.json')] : []),
+      ]);
     } else if (path === '/vendors') {
       lastmod = gitLastCommitDate([repoPath('src/pages/Vendors.tsx'), repoPath('src/data/taxonomy/vendors.ts')]);
     } else if (path === '/categories') {

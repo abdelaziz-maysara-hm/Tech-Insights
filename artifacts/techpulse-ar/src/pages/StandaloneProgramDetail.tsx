@@ -5,6 +5,7 @@ import { useSEO } from '@/hooks/useSEO';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
 import { standaloneProgramById } from '@/lib/standalonePrograms';
+import { formatFileSize } from '@/lib/fileSize';
 import NotFound from '@/pages/not-found';
 
 export default function StandaloneProgramDetail() {
@@ -13,11 +14,12 @@ export default function StandaloneProgramDetail() {
   const lang = language === 'ar' ? 'ar' : 'en';
   const ar = lang === 'ar';
   const program = standaloneProgramById(id);
+  const isZip = program?.filename.endsWith('.zip');
 
   useSEO({
     title: program
       ? ar
-        ? `${program.title.ar} — تحميل لويندوز`
+        ? `${program.title.ar}${isZip ? ` (${program.title.en})` : ''} — تحميل لويندوز`
         : `${program.title.en} — Windows download`
       : ar
         ? 'برنامج غير موجود'
@@ -41,12 +43,51 @@ export default function StandaloneProgramDetail() {
         </Link>
         {' · '}
         {ar ? 'الإصدار' : 'Version'} {program.version}
-        {' · '}
-        {program.license}
+        {program.license ? ` · ${program.license}` : null}
       </p>
 
       <h1 className="mt-2 text-3xl md:text-4xl font-bold">{program.title[lang]}</h1>
+      {ar && isZip && <p className="mt-1 text-sm text-muted-foreground"><bdi>{program.title.en}</bdi></p>}
       <p className="mt-3 text-muted-foreground">{program.summary[lang]}</p>
+      <section className="mt-8">
+        <h2 className="text-xl font-bold">{ar ? 'تحميل البرنامج' : 'Download the program'}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {ar
+            ? 'هذا برنامج ويندوز مستقل، وليس جزءًا من NetSec Atlas Tools. التحميل مباشر من هذا الموقع، وليس من GitHub.'
+            : 'This is a standalone Windows program, not part of NetSec Atlas Tools. Download it from this site, not from GitHub.'}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a
+            href={program.download}
+            download
+            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            {isZip
+              ? ar ? 'تحميل ZIP لويندوز' : 'Download Windows ZIP'
+              : ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)'}
+            {program.size && <bdi className="font-normal">{formatFileSize(program.size, lang)}</bdi>}
+          </a>
+          <a
+            href={program.sums}
+            download
+            className="inline-flex min-h-11 items-center px-2 text-sm text-primary hover:underline"
+          >
+            {program.sums.split('/').pop()}
+          </a>
+        </div>
+        {program.sha256 && program.sha256 !== 'PENDING' && (
+          <div className="mt-4 rounded-lg bg-muted/50 p-4 text-xs leading-relaxed font-mono break-all">
+            <p>
+              <span className="font-sans font-semibold not-italic">{program.filename}</span>
+              <br />
+              SHA-256: {program.sha256}
+            </p>
+          </div>
+        )}
+        <p className="mt-3 text-xs text-muted-foreground">{program.requirements[lang]}</p>
+      </section>
+
       {program.about[lang].split('\n\n').map((para) => (
         <p key={para.slice(0, 48)} className="mt-4 leading-relaxed">
           {para}
@@ -74,42 +115,6 @@ export default function StandaloneProgramDetail() {
           </ol>
         </section>
       )}
-
-      <section className="mt-8">
-        <h2 className="text-xl font-bold">{ar ? 'تحميل البرنامج' : 'Download the program'}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {ar
-            ? 'هذا برنامج ويندوز مستقل، وليس جزءًا من NetSec Atlas Tools. التحميل مباشر من هذا الموقع، وليس من GitHub.'
-            : 'This is a standalone Windows program, not part of NetSec Atlas Tools. Download it from this site, not from GitHub.'}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href={program.download}
-            download
-            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
-          >
-            <Download className="h-4 w-4" aria-hidden />
-            {ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)'}
-          </a>
-          <a
-            href={program.sums}
-            download
-            className="inline-flex min-h-11 items-center px-2 text-sm text-primary hover:underline"
-          >
-            {program.sums.split('/').pop()}
-          </a>
-        </div>
-        {program.sha256 && program.sha256 !== 'PENDING' && (
-          <div className="mt-4 rounded-lg bg-muted/50 p-4 text-xs leading-relaxed font-mono break-all">
-            <p>
-              <span className="font-sans font-semibold not-italic">{program.filename}</span>
-              <br />
-              SHA-256: {program.sha256}
-            </p>
-          </div>
-        )}
-        <p className="mt-3 text-xs text-muted-foreground">{program.requirements[lang]}</p>
-      </section>
 
       {program.screenshots.map((shot) => {
         const src = ar ? shot.ar : shot.en;
@@ -170,8 +175,8 @@ export default function StandaloneProgramDetail() {
           {ar ? 'الأدلة' : 'Guides'}
         </Link>
         {' · '}
-        <Link href="/tools#pdf" className="text-primary underline">
-          {ar ? 'Atlas PDF' : 'Atlas PDF'}
+        <Link href={program.id === 'atlas-pdf' ? '/tools/waraq-pdf' : '/tools/atlas-pdf'} className="text-primary underline">
+          {program.id === 'atlas-pdf' ? ar ? 'ورق PDF' : 'Waraq PDF' : 'Atlas PDF'}
         </Link>
         {program.repo ? (
           <>

@@ -276,7 +276,7 @@ export function injectSeoIntoShell(shellHtml, seo, extras = {}) {
             '@type': 'SoftwareApplication',
             name: program.name,
             softwareVersion: program.version,
-            url: `${SITE.url}/${seo.lang}/tools`,
+            url: `${SITE.url}/${seo.lang}/tools/netsec-atlas-tools`,
             downloadUrl: `${SITE.url}${program?.downloads?.x64 || '/downloads/NetSecAtlasTools.exe'}`,
           }
         : undefined,
@@ -493,7 +493,7 @@ export function buildRouteExtras(pathname, seo, indexes) {
       ]);
     }
   }
-  if (identity === '/tools' && indexes.desktopProgram) {
+  if (identity === '/tools/netsec-atlas-tools' && indexes.desktopProgram) {
     const p = indexes.desktopProgram;
     extras.jsonLd.push([
       'jsonld-software',
@@ -503,7 +503,7 @@ export function buildRouteExtras(pathname, seo, indexes) {
         name: p.name,
         softwareVersion: p.version,
         description: pickLocalized(p.summary, seo.lang),
-        url: `${seo.canonical}#netsec-atlas-tools`,
+        url: seo.canonical,
         downloadUrl: `${SITE.url}${p.downloads.x64}`,
         operatingSystem: 'Windows 10, Windows 11',
         processorRequirements: 'x64, ARM64',

@@ -3,6 +3,7 @@
   "programs": [
     {
       "id": "waraq-pdf",
+      "category": "pdf",
       "version": "0.7.1",
       "filename": "WaraqPDF.exe",
       "download": "https://netsecatlas.com/downloads/WaraqPDF.exe",
@@ -182,6 +183,7 @@
     },
     {
       "id": "atlas-bg-remover",
+      "category": "images",
       "version": "0.1.1",
       "filename": "Atlas_BG_Remover_Win.zip",
       "download": "https://netsecatlas.com/downloads/Atlas_BG_Remover_Win.zip",
@@ -288,6 +290,326 @@
         }
       ],
       "size": 53334581
-    }
+    },
+      {
+        "id": "atlas-capture",
+        "category": "media",
+        "legacyAnchor": "capture",
+        "version": "2.3",
+        "filename": "Atlas_Capture_Win.zip",
+        "download": "https://netsecatlas.com/downloads/Atlas_Capture_Win.zip",
+        "sums": "https://netsecatlas.com/downloads/ATLAS_SHA256SUMS.txt",
+        "sha256": "3b712cbcb793e953991db4ccd4c8f199eb99f906e0b3de3ca6859c21e3bccd35",
+        "size": 32664360,
+        "license": "",
+        "repo": "https://github.com/abdelaziz-maysara-hm/atlas-recorders",
+        "operatingSystem": "Windows",
+        "processorRequirements": "x64",
+        "title": {
+          "ar": "أطلس لالتقاط الشاشة",
+          "en": "Atlas Capture"
+        },
+        "summary": {
+          "ar": "التقط منطقة من الشاشة أو الشاشة كلها، واحفظ اللقطة كصورة PNG وانسخها إلى الحافظة.",
+          "en": "Take a region or full-screen screenshot on Windows and copy the PNG to your clipboard."
+        },
+        "about": {
+          "ar": "لو بتشرح مشكلة في نافذة واحدة، حدّد الجزء المهم بدل مشاركة الشاشة كلها. التأخير يساعدك تفتح قائمة أو نافذة قبل التقاطها. استخدم Ctrl+Shift+S لفتح أداة الالتقاط.",
+          "en": "Capture only the part of a window you need to show. Use the delay to open a menu before taking the shot, then paste the image into a message or pick up the saved file."
+        },
+        "howto": {
+          "ar": [
+            "نزّل ملف ZIP وفكّ محتوياته كاملة في مجلد. شغّل ملف البرنامج من المجلد الناتج واترك الملفات المرفقة معه.",
+            "اختر المنطقة أو الشاشة كاملة، واضبط التأخير إن احتجته.",
+            "التقط الصورة والصقها في التطبيق الذي تريد، أو افتح الملف المحفوظ."
+          ],
+          "en": [
+            "Download the ZIP, extract all files to a folder, and launch the program from that folder. Keep the bundled files alongside it.",
+            "Choose Region or Full Screen, and set a delay if needed.",
+            "Take the shot, then paste the image or open the saved PNG."
+          ]
+        },
+        "features": {
+          "ar": [
+            "التقاط منطقة محددة أو الشاشة كاملة",
+            "تأخير قبل الالتقاط",
+            "نسخ اللقطة إلى الحافظة وحفظها بصيغة PNG"
+          ],
+          "en": [
+            "Region and full-screen capture",
+            "Optional delay before the shot",
+            "PNG saved to disk and copied to the clipboard"
+          ]
+        },
+        "limitations": {
+          "ar": [
+            "لالتقاط فيديو متحرك بدل صورة ثابتة، استخدم Atlas Screen Recorder."
+          ],
+          "en": [
+            "For moving video rather than a still screenshot, use Atlas Screen Recorder."
+          ]
+        },
+        "requirements": {
+          "ar": "ويندوز 64 بت. فك الضغط قبل التشغيل.",
+          "en": "64-bit Windows. Extract the ZIP before running."
+        },
+        "screenshots": []
+      },
+      {
+        "id": "atlas-clip",
+        "category": "clipboard",
+        "legacyAnchor": "clip",
+        "version": "2.3",
+        "filename": "Atlas_Clip_Win.zip",
+        "download": "https://netsecatlas.com/downloads/Atlas_Clip_Win.zip",
+        "sums": "https://netsecatlas.com/downloads/ATLAS_SHA256SUMS.txt",
+        "sha256": "f758a55c438c7c7a16ed8abcc1ce6945442b2b6b8d2eaccbe59b8504a5ea9aa7",
+        "size": 31554570,
+        "license": "",
+        "repo": "https://github.com/abdelaziz-maysara-hm/atlas-recorders",
+        "operatingSystem": "Windows",
+        "processorRequirements": "x64",
+        "title": {
+          "ar": "أطلس لإدارة الحافظة",
+          "en": "Atlas Clip"
+        },
+        "summary": {
+          "ar": "سجل حافظة محلي على ويندوز. ابحث في النصوص التي نسختها وثبّت العناصر المهمة.",
+          "en": "Find text you copied earlier on Windows and pin snippets you reuse."
+        },
+        "about": {
+          "ar": "عندما يظل Atlas Clip شغالًا في الخلفية، يجمع النصوص المنسوخة في سجل محلي. افتح السجل بالاختصار Ctrl+Shift+V للعثور على نص لم يعد آخر عنصر نسخته.",
+          "en": "Keep Atlas Clip running to collect copied text in a local history. Open it with Ctrl+Shift+V when the item you need is no longer the last thing you copied."
+        },
+        "howto": {
+          "ar": [
+            "نزّل ملف ZIP وفكّ محتوياته كاملة في مجلد. شغّل ملف البرنامج من المجلد الناتج واترك الملفات المرفقة معه.",
+            "اترك البرنامج شغالًا وانسخ بعض النصوص التجريبية.",
+            "افتح السجل بـ Ctrl+Shift+V وابحث عن النص أو ثبّته."
+          ],
+          "en": [
+            "Download the ZIP, extract all files to a folder, and launch the program from that folder. Keep the bundled files alongside it.",
+            "Leave the app running and copy a few sample snippets.",
+            "Open the history with Ctrl+Shift+V to search or pin an entry."
+          ]
+        },
+        "features": {
+          "ar": [
+            "سجل نصوص على الجهاز",
+            "البحث في السجل",
+            "تثبيت العناصر المهمة"
+          ],
+          "en": [
+            "Local history for copied text",
+            "Search entries",
+            "Pin frequently used snippets"
+          ]
+        },
+        "limitations": {
+          "ar": [
+            "استخدمه على جهاز تثق به، لأن النصوص المنسوخة قد تتضمن بيانات حساسة وتبقى في السجل المحلي."
+          ],
+          "en": [
+            "Copied text can include sensitive data and remain in the local history. Use it only on a device you trust."
+          ]
+        },
+        "requirements": {
+          "ar": "ويندوز 64 بت. فك الضغط قبل التشغيل.",
+          "en": "64-bit Windows. Extract the ZIP before running."
+        },
+        "screenshots": []
+      },
+      {
+        "id": "atlas-pdf",
+        "category": "pdf",
+        "legacyAnchor": "pdf",
+        "version": "2.3",
+        "filename": "Atlas_PDF_Win.zip",
+        "download": "https://netsecatlas.com/downloads/Atlas_PDF_Win.zip",
+        "sums": "https://netsecatlas.com/downloads/ATLAS_SHA256SUMS.txt",
+        "sha256": "dd01271c8ec19686b1bbd27112011a390dfbadbb23aa0120c5c09df87ee129bf",
+        "size": 32752753,
+        "license": "",
+        "repo": "https://github.com/abdelaziz-maysara-hm/atlas-recorders",
+        "operatingSystem": "Windows",
+        "processorRequirements": "x64",
+        "title": {
+          "ar": "أطلس PDF",
+          "en": "Atlas PDF"
+        },
+        "summary": {
+          "ar": "أنجز عمليات PDF الأساسية محليًا: الدمج والتقسيم والتدوير وتحويل الصور إلى ملف PDF.",
+          "en": "A lightweight Windows utility to combine, split or rotate PDFs and turn images into a PDF."
+        },
+        "about": {
+          "ar": "لو عندك عدة ملفات أو صور وتريد ملفًا واحدًا، أضفها من Add files واختر العملية. يمكنك أيضًا فصل صفحات ملف PDF أو تدويرها دون إرسال الملف إلى موقع.",
+          "en": "Use Atlas PDF when all you need is a few basic changes to files on your PC. Add the PDFs or images, choose the operation, and pick up the result in the PDF output folder."
+        },
+        "howto": {
+          "ar": [
+            "نزّل ملف ZIP وفكّ محتوياته كاملة في مجلد. شغّل ملف البرنامج من المجلد الناتج واترك الملفات المرفقة معه.",
+            "أضف الملفات من Add files.",
+            "اختر الدمج أو التقسيم أو التدوير أو تحويل الصور، ثم افتح مجلد الناتج."
+          ],
+          "en": [
+            "Download the ZIP, extract all files to a folder, and launch the program from that folder. Keep the bundled files alongside it.",
+            "Add your PDFs or images with Add files.",
+            "Choose Merge, Split, Rotate or Images to PDF and open the output folder."
+          ]
+        },
+        "features": {
+          "ar": [
+            "دمج عدة ملفات PDF",
+            "تقسيم الملف إلى صفحات",
+            "تدوير 90° وتحويل الصور إلى PDF"
+          ],
+          "en": [
+            "Merge PDF files",
+            "Split a PDF into pages",
+            "Rotate by 90° or make a PDF from images"
+          ]
+        },
+        "limitations": {
+          "ar": [
+            "هذا تطبيق للعمليات الأساسية. لتحرير النص أو التعرف الضوئي على الحروف، راجع ورق PDF."
+          ],
+          "en": [
+            "This app handles basic document operations. For text editing or OCR, see Waraq PDF."
+          ]
+        },
+        "requirements": {
+          "ar": "ويندوز 64 بت. فك الضغط قبل التشغيل.",
+          "en": "64-bit Windows. Extract the ZIP before running."
+        },
+        "screenshots": []
+      },
+      {
+        "id": "atlas-screen-recorder",
+        "category": "media",
+        "legacyAnchor": "screen",
+        "version": "2.3",
+        "filename": "Atlas_Screen_Recorder_Win.zip",
+        "download": "https://netsecatlas.com/downloads/Atlas_Screen_Recorder_Win.zip",
+        "sums": "https://netsecatlas.com/downloads/ATLAS_SHA256SUMS.txt",
+        "sha256": "d36ecdc69f3fd2c933b3a4ccbf735b157c7bd67972b7a360e80612f80102b633",
+        "size": 89240995,
+        "license": "",
+        "repo": "https://github.com/abdelaziz-maysara-hm/atlas-recorders",
+        "operatingSystem": "Windows",
+        "processorRequirements": "x64",
+        "title": {
+          "ar": "أطلس لتسجيل الشاشة",
+          "en": "Atlas Screen Recorder"
+        },
+        "summary": {
+          "ar": "سجّل الشاشة على ويندوز بصيغة MP4 مع صوت النظام أو الميكروفون أو الاثنين، من دون علامة مائية.",
+          "en": "Record a Windows walkthrough to MP4 with system audio, microphone audio or both, without a watermark."
+        },
+        "about": {
+          "ar": "ابدأ باختيار مصدر الصوت والجودة ومعدل الإطارات. جرّب تسجيلًا قصيرًا قبل تسجيل شرح طويل للتأكد من وضوح الصورة وأن المصدر الصحيح يسجل. يبدأ Ctrl+Shift+R التسجيل ويوقفه.",
+          "en": "Set the audio source, frame rate and quality before a walkthrough. Make a short trial recording to hear the audio and check the picture before committing to a long session."
+        },
+        "howto": {
+          "ar": [
+            "نزّل ملف ZIP وفكّ محتوياته كاملة في مجلد. شغّل ملف البرنامج من المجلد الناتج واترك الملفات المرفقة معه.",
+            "اضبط مصدر الصوت ومعدل الإطارات والجودة.",
+            "ابدأ وأوقف بـ Ctrl+Shift+R، ثم افتح مجلد الحفظ من البرنامج."
+          ],
+          "en": [
+            "Download the ZIP, extract all files to a folder, and launch the program from that folder. Keep the bundled files alongside it.",
+            "Select the audio source, frame rate and quality.",
+            "Start and stop with Ctrl+Shift+R, then open the output folder from the app."
+          ]
+        },
+        "features": {
+          "ar": [
+            "صوت النظام أو الميكروفون أو كلاهما",
+            "عد تنازلي وإيقاف تلقائي",
+            "تسجيل MP4 محليًا بدون علامة مائية"
+          ],
+          "en": [
+            "System audio, microphone or both",
+            "Countdown and automatic stop",
+            "Local MP4 without a watermark"
+          ]
+        },
+        "limitations": {
+          "ar": [
+            "تسريع NVENC يعتمد على دعم كرت الشاشة. اختبر تسجيل صوت النظام قبل جلسة طويلة."
+          ],
+          "en": [
+            "NVENC requires a compatible GPU. Test system audio before recording a long session."
+          ]
+        },
+        "requirements": {
+          "ar": "ويندوز 64 بت. فك الضغط قبل التشغيل.",
+          "en": "64-bit Windows. Extract the ZIP before running."
+        },
+        "screenshots": []
+      },
+      {
+        "id": "atlas-sound-recorder",
+        "category": "media",
+        "legacyAnchor": "sound",
+        "version": "2.3",
+        "filename": "Atlas_Sound_Recorder_Win.zip",
+        "download": "https://netsecatlas.com/downloads/Atlas_Sound_Recorder_Win.zip",
+        "sums": "https://netsecatlas.com/downloads/ATLAS_SHA256SUMS.txt",
+        "sha256": "97da41309689bf599c5cdff52831d4c08dcc803ba30de0a7d41e21241ed6bcc9",
+        "size": 40010844,
+        "license": "",
+        "repo": "https://github.com/abdelaziz-maysara-hm/atlas-recorders",
+        "operatingSystem": "Windows",
+        "processorRequirements": "x64",
+        "title": {
+          "ar": "أطلس لتسجيل الصوت",
+          "en": "Atlas Sound Recorder"
+        },
+        "summary": {
+          "ar": "سجّل من الميكروفون بصيغة WAV، مع عداد مستوى الصوت وتحذير عند ارتفاع الإشارة.",
+          "en": "Capture the microphone to WAV with a level meter, clipping warning and pause control."
+        },
+        "about": {
+          "ar": "اختر الميكروفون ووضع Mono أو Stereo حسب إعدادك. راقب العداد أثناء تجربة الصوت، واستخدم الإيقاف المؤقت لو أردت استراحة دون بدء ملف جديد.",
+          "en": "Choose the input device before recording narration. Watch the level meter during a sound check, then use Pause if you need a break during the take."
+        },
+        "howto": {
+          "ar": [
+            "نزّل ملف ZIP وفكّ محتوياته كاملة في مجلد. شغّل ملف البرنامج من المجلد الناتج واترك الملفات المرفقة معه.",
+            "اختَر الميكروفون وراقب العداد أثناء اختبار قصير.",
+            "ابدأ وأوقف بـ Ctrl+Shift+R وافتح ملف WAV."
+          ],
+          "en": [
+            "Download the ZIP, extract all files to a folder, and launch the program from that folder. Keep the bundled files alongside it.",
+            "Select the mic and check the level with a short test.",
+            "Use Ctrl+Shift+R to start and stop, then open the WAV output."
+          ]
+        },
+        "features": {
+          "ar": [
+            "اختيار الميكروفون والقنوات",
+            "عداد مستوى الصوت وتحذير من القص",
+            "إيقاف مؤقت وحفظ WAV"
+          ],
+          "en": [
+            "Microphone and mono/stereo selection",
+            "Level meter and clipping warning",
+            "Pause and local WAV output"
+          ]
+        },
+        "limitations": {
+          "ar": [
+            "لتسجيل الشاشة مع صوت النظام، استخدم Atlas Screen Recorder."
+          ],
+          "en": [
+            "Use Atlas Screen Recorder instead if you need screen video with system audio."
+          ]
+        },
+        "requirements": {
+          "ar": "ويندوز 64 بت. فك الضغط قبل التشغيل.",
+          "en": "64-bit Windows. Extract the ZIP before running."
+        },
+        "screenshots": []
+      }
   ]
 }

@@ -4,14 +4,10 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useSEO } from '@/hooks/useSEO';
 import { ADAWATY_ORIGIN, ADAWATY_SECURITY } from '@/data/adawaty';
 import {
-  CheckCircle2,
-  Cpu,
   Download,
   ExternalLink,
   FileCheck2,
-  HardDrive,
   History,
-  Monitor,
   Search,
   ShieldCheck,
   Sparkles,
@@ -23,77 +19,11 @@ import { formatFileSize } from '@/lib/fileSize';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
 
-const APPS = [
-  {
-    id: 'capture',
-    size: 32664360,
-    title: 'Atlas Capture',
-    body: {
-      ar: 'سكرين شوت لمنطقة أو الشاشة كاملة، نسخ للحافظة، من غير إعلانات.',
-      en: 'Region or full-screen screenshot, copy to clipboard, no ads.',
-    },
-    hotkey: 'Ctrl+Shift+S',
-    save: 'Documents\\AtlasRecordings\\Capture',
-    download:
-      'https://netsecatlas.com/downloads/Atlas_Capture_Win.zip',
-    sha256: '3b712cbcb793e953991db4ccd4c8f199eb99f906e0b3de3ca6859c21e3bccd35',
-  },
-  {
-    id: 'clip',
-    size: 31554570,
-    title: 'Atlas Clip',
-    body: {
-      ar: 'سجل الحافظة على الجهاز. تثبيت وبحث.',
-      en: 'Local clipboard history. Pin and search.',
-    },
-    hotkey: 'Ctrl+Shift+V',
-    save: 'Documents\\AtlasRecordings\\clip_history.json',
-    download:
-      'https://netsecatlas.com/downloads/Atlas_Clip_Win.zip',
-    sha256: 'f758a55c438c7c7a16ed8abcc1ce6945442b2b6b8d2eaccbe59b8504a5ea9aa7',
-  },
-  {
-    id: 'pdf',
-    size: 32752753,
-    title: 'Atlas PDF',
-    body: {
-      ar: 'دمج وتقسيم وتدوير PDF وصور إلى PDF من غير رفع.',
-      en: 'Merge, split, rotate PDFs and images to PDF. No upload.',
-    },
-    hotkey: '—',
-    save: 'Documents\\AtlasRecordings\\PDF',
-    download:
-      'https://netsecatlas.com/downloads/Atlas_PDF_Win.zip',
-    sha256: 'dd01271c8ec19686b1bbd27112011a390dfbadbb23aa0120c5c09df87ee129bf',
-  },
-  {
-    id: 'screen',
-    size: 89240995,
-    title: 'Atlas Screen Recorder',
-    body: {
-      ar: 'سجّل الشاشة مع صوت النظام والمايك. بدون علامة مائية ولا حساب.',
-      en: 'Record the screen with system audio and mic. No watermark, no account.',
-    },
-    hotkey: 'Ctrl+Shift+R',
-    save: 'Documents\\AtlasRecordings\\Screen',
-    download:
-      'https://netsecatlas.com/downloads/Atlas_Screen_Recorder_Win.zip',
-    sha256: 'd36ecdc69f3fd2c933b3a4ccbf735b157c7bd67972b7a360e80612f80102b633',
-  },
-  {
-    id: 'sound',
-    size: 40010844,
-    title: 'Atlas Sound Recorder',
-    body: {
-      ar: 'سجّل الصوت WAV على جهازك. Python مضمّن.',
-      en: 'Record WAV audio locally. Python is bundled.',
-    },
-    hotkey: 'Ctrl+Shift+R',
-    save: 'Documents\\AtlasRecordings\\Sound',
-    download:
-      'https://netsecatlas.com/downloads/Atlas_Sound_Recorder_Win.zip',
-    sha256: '97da41309689bf599c5cdff52831d4c08dcc803ba30de0a7d41e21241ed6bcc9',
-  },
+const APP_CATEGORIES = [
+  { id: 'pdf', ar: 'ملفات PDF', en: 'PDF & documents' },
+  { id: 'media', ar: 'تصوير الشاشة وتسجيل الصوت', en: 'Screen capture & audio' },
+  { id: 'images', ar: 'الصور', en: 'Images' },
+  { id: 'clipboard', ar: 'الحافظة والإنتاجية', en: 'Clipboard & productivity' },
 ] as const;
 
 type Faq = { q: string; a: string };
@@ -137,12 +67,10 @@ export default function Tools() {
   const [query, setQuery] = useState('');
 
   useSEO({
-    title: ar
-      ? `برامج ويندوز مجانية: NetSec Atlas Tools (${P.toolCount} أداة) وورق PDF`
-      : `Free Windows Programs: NetSec Atlas Tools (${P.toolCount} Tools), Waraq PDF`,
+    title: ar ? 'برامج ويندوز مجانية حسب الفئة' : 'Free Windows Programs by Category',
     description: ar
-      ? `حمّل NetSec Atlas Tools ${P.version} مجانًا: ${P.toolCount} أداة شبكات وأمان لويندوز، منها استعلام DNS وفحص تعارض IP وDKIM وSPF وDMARC وحاسبة Subnet وفحص المنافذ. مع ورق PDF وبرامج Atlas.`
-      : `Download NetSec Atlas Tools ${P.version} free: ${P.toolCount} network and security tools for Windows, including DNS lookup, IP conflict, DKIM/SPF/DMARC, subnet and port checks. Plus Waraq PDF and Atlas apps.`,
+      ? 'تصفّح برامج ويندوز حسب الاستخدام: الشبكات والأمان وملفات PDF وتسجيل الشاشة والصوت والصور وإدارة الحافظة. لكل برنامج صفحة تحميل وشرح.'
+      : 'Browse Windows downloads by task: networking, PDF, screen and audio recording, images and clipboard. Every app has its own details and download page.',
     path: '/tools',
   });
 
@@ -164,10 +92,9 @@ export default function Tools() {
   );
   const shown = categories.reduce((n, c) => n + c.tools.length, 0);
   const others = standalonePrograms();
-  const shot = P.screenshot;
 
   return (
-    <div className="container mx-auto px-4 py-10 md:py-12 min-h-[60vh]">
+    <div className="container mx-auto px-4 py-6 md:py-8 min-h-[60vh]">
       <PageBreadcrumbs items={breadcrumbTrailFor('/tools', { lang, title: ar ? 'أدوات' : 'Tools' })} />
 
       <header className="mt-4 max-w-3xl">
@@ -176,17 +103,15 @@ export default function Tools() {
         </h1>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           {ar
-            ? 'كل البرامج هنا مجانية ومن غير إعلانات ولا حساب ولا تتبع. التحميل مباشر من هذا الموقع، ومع كل ملف بصمة SHA-256 للتأكد منه.'
-            : 'Everything here is free, with no ads, no account and no tracking. Files download straight from this site, each with a SHA-256 hash you can check.'}
+            ? 'برامج مجانية بدون حساب. حمّلها مباشرةً من الموقع وتحقق من بصمة الملف.'
+            : 'Free programs, no account needed. Download directly from this site and verify the file hash.'}
         </p>
-        <nav aria-label={ar ? 'أقسام الصفحة' : 'On this page'} className="mt-5">
+        <nav aria-label={ar ? 'أقسام الصفحة' : 'On this page'} className="mt-3">
           <ul className="flex flex-wrap gap-2 text-sm">
             {[
-              ['#netsec-atlas-tools', 'NetSec Atlas Tools'],
+              ['#netsec-atlas-tools', ar ? 'الشبكات والأمان' : 'Networking & security'],
+              ...APP_CATEGORIES.map((category) => [`#programs-${category.id}`, category[lang]]),
               ['#all-tools', ar ? `شروحات الأدوات (${GUIDE_COUNT})` : `${GUIDE_COUNT} tool guides`],
-              ['#other-windows-programs', ar ? 'برامج أخرى' : 'Other programs'],
-              ['#atlas-apps', ar ? 'تطبيقات Atlas' : 'Atlas apps'],
-              ['#faq', ar ? 'أسئلة شائعة' : 'FAQ'],
             ].map(([href, label]) => (
               <li key={href}>
                 <a href={href} className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 hover:bg-muted">
@@ -202,14 +127,14 @@ export default function Tools() {
       <section
         id="netsec-atlas-tools"
         aria-labelledby="nsa-title"
-        className="mt-8 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card"
+        className="mt-5 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card"
       >
-        <div className="grid gap-8 p-6 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="p-4 sm:p-6 md:p-8">
           <div>
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-8 w-8 shrink-0 text-primary" aria-hidden />
               <h2 id="nsa-title" className="text-2xl md:text-3xl font-bold">
-                {P.name}
+                <Link href="/tools/netsec-atlas-tools" className="hover:underline">{P.name}</Link>
               </h2>
             </div>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -222,72 +147,45 @@ export default function Tools() {
               <span aria-hidden>·</span>
               <time dateTime={P.released}>{P.released}</time>
             </p>
-            <p className="mt-4 leading-relaxed">{P.summary[lang]}</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {P.highlights[lang].map((h) => (
-                <li key={h} className="flex gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div
+              className="mt-4 flex flex-wrap gap-2"
+              role="group"
+              aria-label={ar ? 'تنزيلات ويندوز' : 'Windows downloads'}
+              aria-describedby="nsa-architecture"
+            >
               <a href={P.downloads.x64} download className={primaryBtn}>
-                <Download className="h-4 w-4" aria-hidden />
+                <Download className="h-4 w-4 shrink-0" aria-hidden />
                 <span>
-                  {ar ? 'تحميل لويندوز (x64)' : 'Download for Windows (x64)'}
+                  {ar ? 'تنزيل لويندوز' : 'Download for Windows'} <bdi>x64</bdi>
                   <bdi className="ms-2 inline-block font-normal opacity-90">{formatFileSize(P.sizes.x64, lang)}</bdi>
                 </span>
               </a>
               <a href={P.downloads.arm64} download className={secondaryBtn}>
-                <Download className="h-4 w-4" aria-hidden />
+                <Download className="h-4 w-4 shrink-0" aria-hidden />
                 <span>
-                  <bdi>{ar ? 'ويندوز ARM64' : 'Windows ARM64'}</bdi>
+                  {ar ? 'تنزيل لويندوز' : 'Download for Windows'} <bdi>ARM64</bdi>
                   <bdi className="ms-2 inline-block text-muted-foreground">{formatFileSize(P.sizes.arm64, lang)}</bdi>
                 </span>
               </a>
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              {ar
-                ? 'معظم الأجهزة x64. اختر ARM64 فقط لأجهزة Snapdragon. ملف exe واحد، من غير تثبيت.'
-                : 'Most PCs are x64. Choose ARM64 only for Snapdragon laptops. One .exe file, no installer.'}
+            <p id="nsa-architecture" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {ar ? 'لتحديد النسخة المناسبة، افتح ' : 'Not sure which one? In Windows, open '}
+              <strong>{ar ? 'الإعدادات ← النظام ← حول' : 'Settings → System → About'}</strong>
+              {ar ? ' وراجع «نوع النظام». اختَر ' : ' and look for “System type.” Choose '}
+              <bdi>x64</bdi>
+              {ar ? ' إذا كان نوع المعالج يستند إلى x64، أو ' : ' for an x64-based processor, or '}
+              <bdi>ARM64</bdi>
+              {ar ? ' إذا كان يستند إلى ARM على ويندوز 64 بت.' : ' for an ARM-based processor on 64-bit Windows.'}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {ar ? 'ملف تشغيل مباشر (.exe)، بدون تثبيت.' : 'One portable .exe file, no installation.'}
             </p>
 
-            <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-              <div className="flex gap-2">
-                <Monitor className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                <div>
-                  <dt className="font-semibold">{ar ? 'النظام' : 'System'}</dt>
-                  <dd className="text-muted-foreground">{ar ? 'ويندوز 10 أو 11' : 'Windows 10 or 11'}</dd>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                <div>
-                  <dt className="font-semibold">{ar ? 'المعالج' : 'Processor'}</dt>
-                  <dd className="text-muted-foreground">x64 · ARM64</dd>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                <div>
-                  <dt className="font-semibold">{ar ? 'التثبيت' : 'Install'}</dt>
-                  <dd className="text-muted-foreground">
-                    {ar ? 'لا يحتاج تثبيتًا ولا .NET' : 'None, and no .NET needed'}
-                  </dd>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                <div>
-                  <dt className="font-semibold">{ar ? 'الصلاحيات' : 'Permissions'}</dt>
-                  <dd className="text-muted-foreground">
-                    {ar ? 'يعمل كمستخدم عادي' : 'Runs as a normal user'}
-                  </dd>
-                </div>
-              </div>
-            </dl>
+            <p className="mt-3 text-sm">
+              <Link href="/tools/netsec-atlas-tools" className="font-semibold text-primary underline">
+                {ar ? 'صفحة البرنامج والمميزات' : 'Program details and features'}
+              </Link>
+            </p>
 
             <details className="group mt-6 rounded-lg border border-border bg-muted/40 p-4 text-sm">
               <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold">
@@ -326,27 +224,35 @@ export default function Tools() {
             </details>
           </div>
 
-          <figure className="self-start">
-            <img
-              src={ar ? shot.ar : shot.en}
-              width={shot.width}
-              height={shot.height}
-              alt={
-                ar
-                  ? 'لقطة حقيقية لنافذة NetSec Atlas Tools: القائمة الجانبية وخانة البحث.'
-                  : 'Real screenshot of the NetSec Atlas Tools window: the searchable sidebar and tool cards.'
-              }
-              decoding="async"
-              className="h-auto w-full rounded-xl border border-border bg-background shadow-sm"
-            />
-            <figcaption className="mt-2 text-xs text-muted-foreground">
-              {ar
-                ? `لقطة من اختبارات الواجهة الآلية على ويندوز للإصدار ${P.version}.`
-                : `Screenshot from the automated Windows UI tests of version ${P.version}.`}
-            </figcaption>
-          </figure>
         </div>
       </section>
+
+      <div id="other-windows-programs" className="mt-10 scroll-mt-24">
+        <div id="atlas-apps" className="scroll-mt-24">
+          {APP_CATEGORIES.map((category) => {
+            const apps = others.filter((app) => app.category === category.id);
+            return (
+              <section key={category.id} id={`programs-${category.id}`} className="mb-9 scroll-mt-24" aria-labelledby={`programs-${category.id}-title`}>
+                <h2 id={`programs-${category.id}-title`} className="text-2xl font-bold">{category[lang]}</h2>
+                <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {apps.map((app) => (
+                    <li key={app.id} id={app.legacyAnchor ?? app.id} className="scroll-mt-24">
+                      <Link href={`/tools/${app.id}`} className="block h-full rounded-xl border border-border bg-card p-4 hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                        <h3 className="font-semibold text-primary">
+                          {app.title[lang]}
+                          {ar && <bdi className="ms-1 text-xs font-normal text-muted-foreground">{app.title.en}</bdi>}
+                        </h3>
+                        <p className="mt-1 text-sm text-muted-foreground">{app.summary[lang]}</p>
+                        <span className="mt-3 inline-block text-sm font-semibold">{ar ? 'التفاصيل والتنزيل' : 'Details and download'}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Tool browser */}
       <section id="all-tools" aria-labelledby="all-tools-title" className="mt-12 scroll-mt-24">
@@ -366,7 +272,7 @@ export default function Tools() {
           </div>
           <div className="relative w-full sm:w-72">
             <label htmlFor="tool-search" className="sr-only">
-              {ar ? 'ابحث في الأدوات' : 'Search the tools'}
+              {ar ? 'ابحث في شروحات الأدوات' : 'Search tool guides'}
             </label>
             <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <input
@@ -375,7 +281,7 @@ export default function Tools() {
               dir="auto"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={ar ? 'ابحث: DNS، Subnet، SSL…' : 'Search: DNS, subnet, SSL…'}
+              placeholder={ar ? 'ابحث في الشروحات: DNS، SSL…' : 'Search guides: DNS, subnet, SSL…'}
               className="min-h-11 w-full rounded-md border border-border bg-background ps-9 pe-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             />
           </div>
@@ -406,7 +312,11 @@ export default function Tools() {
 
         {categories.length === 0 && (
           <p className="mt-6 rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-            {ar ? 'لا توجد أداة بهذا الاسم.' : 'No tool matches that search.'}
+            {ar ? 'لا توجد شروحات منشورة تطابق بحثك. راجع ' : 'No published guide matches. You can still check the '}
+            <a href={P.catalogUrl} className="text-primary underline">
+              {ar ? 'القائمة الكاملة لأدوات البرنامج' : 'full app catalogue'}
+            </a>
+            {'.'}
           </p>
         )}
 
@@ -458,112 +368,6 @@ export default function Tools() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* Other standalone programs */}
-      {others.length > 0 && (
-        <section id="other-windows-programs" aria-labelledby="others-title" className="mt-14 scroll-mt-24">
-          <h2 id="others-title" className="text-2xl font-bold">
-            {ar ? 'برامج ويندوز أخرى' : 'Other Windows programs'}
-          </h2>
-          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-            {ar
-              ? 'برامج مستقلة، ليست داخل NetSec Atlas Tools. التحميل من هذا الموقع مباشرة.'
-              : 'Standalone programs, separate from NetSec Atlas Tools. Downloads come from this site.'}
-          </p>
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {others.map((app) => {
-              const s = app.screenshots[0];
-              return (
-                <article key={app.id} id={app.id} className="scroll-mt-24 flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-                  {s && (
-                    <Link href={`/tools/${app.id}`} tabIndex={-1} aria-hidden>
-                      <img
-                        src={ar ? s.ar : s.en}
-                        width={s.width}
-                        height={s.height}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="h-48 w-full object-cover object-top border-b border-border"
-                      />
-                    </Link>
-                  )}
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-xl font-bold">
-                      <Link href={`/tools/${app.id}`} className="text-primary hover:underline">
-                        {app.title[lang]}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {ar ? 'الإصدار' : 'Version'} {app.version}
-                      {app.size ? ` · ${formatFileSize(app.size, lang)}` : ''} · {app.requirements[lang]}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed">{app.summary[lang]}</p>
-                    <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                      {app.features[lang].slice(0, 4).map((f) => (
-                        <li key={f} className="flex gap-2">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                      <a href={app.download} download className={primaryBtn}>
-                        <Download className="h-4 w-4" aria-hidden />
-                        {ar ? 'تحميل لويندوز' : 'Download for Windows'}
-                      </a>
-                      <Link href={`/tools/${app.id}`} className="text-sm font-medium text-primary hover:underline">
-                        {ar ? 'كل المميزات والقيود' : 'All features and limits'}
-                      </Link>
-                    </div>
-                    {app.sha256 && app.sha256 !== 'PENDING' && (
-                      <p className="mt-3 break-all font-mono text-[11px] text-muted-foreground" dir="ltr">
-                        SHA-256: {app.sha256}
-                      </p>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Atlas apps */}
-      <section id="atlas-apps" aria-labelledby="atlas-apps-title" className="mt-14 scroll-mt-24">
-        <h2 id="atlas-apps-title" className="text-2xl font-bold">
-          {ar ? 'تطبيقات Atlas' : 'Atlas apps'}
-        </h2>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          {ar
-            ? 'تطبيقات صغيرة للتصوير والتسجيل والحافظة وPDF. ملف ZIP: فك الضغط وشغّل الملف، من غير Python ولا Setup.'
-            : 'Small apps for screenshots, recording, clipboard history and PDFs. A ZIP file: extract and run, no Python and no setup.'}{' '}
-          <a href="#manual" className="font-medium text-primary hover:underline">
-            {ar ? 'دليل الإعداد والاستخدام' : 'Setup and usage guide'}
-          </a>
-        </p>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {APPS.map((app) => (
-            <article key={app.id} id={app.id} className="scroll-mt-24 flex flex-col rounded-xl border border-border bg-card p-5">
-              <h3 className="text-lg font-bold">{app.title}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {formatFileSize(app.size, lang)}
-                {app.hotkey !== '—' ? ` · ${ar ? 'اختصار' : 'Hotkey'} ${app.hotkey}` : ''}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">{app.body[lang]}</p>
-              <div className="mt-auto pt-4">
-                <a href={app.download} download className={secondaryBtn}>
-                  <Download className="h-4 w-4" aria-hidden />
-                  {ar ? 'تحميل ZIP' : 'Download ZIP'}
-                </a>
-              </div>
-              <p className="mt-3 break-all font-mono text-[11px] text-muted-foreground" dir="ltr">
-                SHA-256: {app.sha256}
-              </p>
-            </article>
-          ))}
-        </div>
       </section>
 
       {/* FAQ */}

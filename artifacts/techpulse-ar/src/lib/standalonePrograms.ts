@@ -16,6 +16,8 @@ export type StandaloneScreenshot = {
 
 export type StandaloneProgram = {
   id: string;
+  category: 'pdf' | 'media' | 'images' | 'clipboard';
+  legacyAnchor?: string;
   version: string;
   filename: string;
   download: string;

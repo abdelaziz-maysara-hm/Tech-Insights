@@ -46,6 +46,38 @@ test('every sitemap URL resolves to a prerendered file with real body content', 
   }
 });
 
+test('localized program catalogue links to six distinct app pages with correct metadata and downloads', () => {
+  const { programs } = JSON.parse(readFileSync(new URL('../src/content/standalone-programs.json', import.meta.url), 'utf8'));
+  const appIds = ['netsec-atlas-tools', ...programs.filter((p) => p.legacyAnchor).map((p) => p.id)];
+  assert.equal(appIds.length, 6);
+  for (const lang of ['ar', 'en']) {
+    const hub = read(`${lang}/tools.html`);
+    for (const category of ['pdf', 'media', 'images', 'clipboard']) assert.ok(hub.includes(`id="programs-${category}"`), category);
+    for (const id of appIds) {
+      const pathname = `/${lang}/tools/${id}`;
+      assert.ok(hub.includes(`href="${pathname}"`), pathname);
+      const html = read(`${pathname.slice(1)}.html`);
+      assert.match(html, new RegExp(`<link rel="canonical" href="https://netsecatlas.com${pathname}"`));
+      for (const alternate of ['ar', 'en']) {
+        assert.ok(html.includes(`hreflang="${alternate}" href="https://netsecatlas.com/${alternate}/tools/${id}"`), pathname);
+      }
+      assert.match(html, /"@type":"SoftwareApplication"/);
+      const app = programs.find((p) => p.id === id);
+      if (app) {
+        assert.ok(html.includes(`href="${app.download}" download`), pathname);
+        assert.ok(html.includes(app.sha256), pathname);
+        assert.ok(hub.includes(`id="${app.legacyAnchor}"`), pathname);
+      } else {
+        for (const file of ['NetSecAtlasTools.exe', 'NetSecAtlasTools-arm64.exe', 'SHA256SUMS.txt']) {
+          assert.ok(html.includes(`href="/downloads/${file}" download`), pathname);
+        }
+        assert.match(html, lang === 'ar' ? /نوع النظام/ : /System type/);
+      }
+    }
+    assert.match(hub, lang === 'ar' ? /ابحث في شروحات الأدوات/ : /Search tool guides/);
+  }
+});
+
 test('article pages contain the full article text in static HTML (ar and en)', () => {
   for (const lang of ['ar', 'en']) {
     const html = read(`${lang}/article/2fa-practical-guide.html`);
