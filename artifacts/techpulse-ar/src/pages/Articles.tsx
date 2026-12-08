@@ -1,3 +1,4 @@
+import { ArticleTopicLinks } from '@/components/ArticleTopicLinks';
 import { useLanguage } from '@/context/LanguageContext';
 import { ArticleCard } from '@/components/ArticleCard';
 import { useState, useEffect } from 'react';
@@ -104,6 +105,8 @@ export default function Articles() {
           </div>
         )}
       </div>
+
+      <ArticleTopicLinks articles={allArticles} lang={language === 'ar' ? 'ar' : 'en'} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         {filteredArticles.length > 0 ? (

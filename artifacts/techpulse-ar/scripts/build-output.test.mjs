@@ -223,3 +223,41 @@ test('indexable pages emit BreadcrumbList items with names and @id objects', () 
     assert.equal(item.item.name, item.name);
   }
 });
+
+test('bilingual article indexes link to canonical topic hubs with grouped content', () => {
+  for (const lang of ['ar', 'en']) {
+    const sitemap = read('sitemap.xml');
+    let first;
+    for (const listing of ['articles', 'guides', 'troubleshooting']) {
+      const html = read(`${lang}/${listing}.html`);
+      const nav = html.match(/<nav aria-labelledby="browse-article-topics"[\s\S]*?<\/nav>/)?.[0];
+      assert.ok(nav, `${lang}/${listing}: topic links missing from initial HTML`);
+      const topics = [...nav.matchAll(/href="(\/(?:ar|en)\/topic\/[a-z0-9-]+)"/g)].map((m) => m[1]);
+      assert.ok(topics.length > 0 && topics.length <= 8);
+      assert.equal(new Set(topics).size, topics.length);
+      assert.ok(nav.includes(`href="/${lang}/categories"`));
+      for (const path of topics) {
+        assert.ok(path.startsWith(`/${lang}/`), path);
+        assert.ok(sitemap.includes(`<loc>https://netsecatlas.com${path}</loc>`), path);
+      }
+      first ??= topics[0];
+    }
+    const topic = read(servedFile(first));
+    const groups = [...topic.matchAll(/<section id="(?:guides|troubleshooting|articles)" aria-labelledby="topic-[^"]+"[\s\S]*?<\/section>/g)];
+    assert.ok(groups.length >= 2, first);
+    const destinations = groups.flatMap(([group]) =>
+      [...group.matchAll(/href="(\/(?:ar|en)\/article\/[a-z0-9-]+)"/g)].map((m) => m[1]));
+    assert.ok(destinations.length >= 2, first);
+    assert.equal(new Set(destinations).size, destinations.length, first);
+  }
+});
+
+test('localized Postman/Insomnia comparison focuses on REST testing and collection migration', () => {
+  for (const lang of ['ar', 'en']) {
+    const html = read(`${lang}/comparison/postman-vs-insomnia.html`);
+    assert.ok(html.includes(`rel="canonical" href="https://netsecatlas.com/${lang}/comparison/postman-vs-insomnia"`));
+    assert.match(html, lang === 'ar' ? /اختبار واجهات REST/ : /REST API Testing Compared/);
+    assert.match(textOf(html), /Inso CLI/);
+    assert.doesNotMatch(textOf(html), /Noticeably lighter and quicker/);
+  }
+});

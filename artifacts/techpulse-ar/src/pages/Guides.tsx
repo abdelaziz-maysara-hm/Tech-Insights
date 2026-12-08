@@ -1,3 +1,4 @@
+import { ArticleTopicLinks } from '@/components/ArticleTopicLinks';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAllArticles } from '@/hooks/useAllArticles';
 import { ArticleCard } from '@/components/ArticleCard';
@@ -59,6 +60,8 @@ export default function Guides() {
           <Link href="/articles" className="text-primary hover:underline">{t('articles')}</Link>
         </div>
       </div>
+
+      <ArticleTopicLinks articles={items} lang={language === 'ar' ? 'ar' : 'en'} />
 
       {items.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

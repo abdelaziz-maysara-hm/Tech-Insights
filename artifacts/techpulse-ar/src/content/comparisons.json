@@ -2820,12 +2820,12 @@
     "id": "cmp-gen-0042",
     "slug": "postman-vs-insomnia",
     "title": {
-      "ar": "Postman مقابل Insomnia: اختيار عميل لاختبار واجهات REST",
-      "en": "Postman vs Insomnia: Which API Client Fits Your Team?"
+      "ar": "Postman مقابل Insomnia لاختبار واجهات REST",
+      "en": "Postman vs Insomnia: REST API Testing Compared"
     },
     "excerpt": {
-      "ar": "أيهما تختار لاختبار واجهات REST وHTTP؟ Postman أشمل بالاختبارات التلقائية والمراقبة والتوثيق ومساحات العمل المشتركة، وInsomnia أخف وأسرع للمطور الفرد والفرق الصغيرة.",
-      "en": "Postman or Insomnia for REST and HTTP testing? Postman adds automated tests, monitors, docs and shared workspaces for larger teams; Insomnia is lighter and quicker for solo developers."
+      "ar": "قارن بين Postman وInsomnia لاختبار واجهات REST: تنظيم الطلبات في مجموعات، والمراقبة المجدولة، وما يجب التحقق منه عند استيراد مجموعة Postman.",
+      "en": "Compare Postman and Insomnia for REST API testing: request collections, scheduled monitoring, and what to verify when importing a Postman collection into Insomnia."
     },
     "device1Name": "Postman",
     "device2Name": "Insomnia",
@@ -2847,8 +2847,8 @@
           "en": "Much broader: automated tests, monitors and documentation"
         },
         "device2Value": {
-          "ar": "أبسط وأخف، يركّز على الأساسيات",
-          "en": "Simpler and lighter, focused on the essentials"
+          "ar": "مجموعات طلبات وإمكانية تشغيلها عبر Inso CLI",
+          "en": "Request collections and command-line runs with Inso CLI"
         },
         "device1Score": 9,
         "device2Score": 6,
@@ -2856,20 +2856,20 @@
       },
       "spec2": {
         "label": {
-          "ar": "سرعة الأداء واستهلاك الموارد",
-          "en": "Performance and resource use"
+          "ar": "نقل مجموعات الطلبات",
+          "en": "Moving request collections"
         },
         "device1Value": {
-          "ar": "أثقل نسبيًا مع كل الميزات المدمجة",
-          "en": "Heavier, given everything it includes"
+          "ar": "تصدير المجموعة بتنسيق Postman لاختبارها في مشروع آخر",
+          "en": "Export a Postman collection for use in another project"
         },
         "device2Value": {
-          "ar": "أخف وأسرع بشكل ملحوظ",
-          "en": "Noticeably lighter and quicker"
+          "ar": "استيراد مجموعات Postman ومواصفات OpenAPI، ثم التحقق من الطلبات",
+          "en": "Import Postman collections or OpenAPI specs, then verify the requests"
         },
-        "device1Score": 6,
-        "device2Score": 9,
-        "winner": 2
+        "device1Score": 8,
+        "device2Score": 8,
+        "winner": 0
       },
       "spec3": {
         "label": {
@@ -2890,8 +2890,8 @@
       }
     },
     "verdict": {
-      "ar": "الصفحة تقارن أداتي Postman وInsomnia المستخدمتين لتصميم واختبار واجهات REST وHTTP، وليست مقارنة مع Docker أو Cypress أو أدوات أخرى يظهر اسم Insomnia بجانبها في نتائج البحث. Postman أشمل لفريق كبير محتاج ميزات متقدمة وتعاون. Insomnia أفضل لمطوّر فردي أو فريق صغير عايز أداة خفيفة وسريعة بدون تعقيد زيادة. لو بتدور على الفرق بين عميل الواجهات البرمجية وبين اختبار واجهة المتصفح من طرف إلى طرف، راجع [Postman مقابل Cypress](/comparison/postman-vs-cypress).",
-      "en": "This page compares the Postman and Insomnia API clients used to design and test REST and HTTP APIs, not other software that happens to be compared with the word Insomnia. Postman is the more complete option for larger teams that need automated testing, monitoring, documentation and shared workspaces. Insomnia suits individual developers and small teams who want a fast, lightweight client without the extra complexity. If you are choosing between an API client and end-to-end browser tests, see [Postman vs Cypress](/comparison/postman-vs-cypress)."
+      "ar": "اختَر Postman لو فريقك بيعتمد على مساحات العمل المشتركة ومراقبة مجموعات الطلبات بجدول. جرّب Insomnia لو شغلك الأساسي إرسال وتنظيم طلبات REST أو تشغيل المجموعات من سطر الأوامر عبر Inso CLI. قبل النقل، استورد مجموعة واحدة وجرّب طلبًا عاديًا، وطلبًا فيه مصادقة أو متغيرات بيئة، وأي طلب فيه سكربت تعتمد عليه. اتأكد من النتائج قبل نقل باقي شغل الفريق؛ استيراد مجموعة لا ينقل مساحة العمل ومراقبيها.",
+      "en": "Keep Postman if your team already relies on shared workspaces and scheduled collection monitors. Try Insomnia if your main job is sending and organizing REST requests or you want to run collections with Inso CLI. Before migrating, import one representative Postman collection into Insomnia and test a basic request, one that uses authentication or environment variables, and any request with a script you rely on. Confirm the responses before switching the whole team; importing a collection is not the same as moving a workspace and its monitors."
     },
     "englishEdition": "independent"
   },
