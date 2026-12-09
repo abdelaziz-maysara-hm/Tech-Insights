@@ -29,6 +29,7 @@ export type DesktopToolRef = {
   about: { ar: string; en: string };
   howto: { ar: string[]; en: string[] };
   topicIds: string[];
+  example?: { input: string; explanation: { ar: string; en: string } };
   screenshot?: ToolScreenshot;
   seo?: { title: { ar: string; en: string }; description: { ar: string; en: string } };
 };
@@ -39,6 +40,7 @@ type PageEntry = {
   topics?: string[];
   about?: { ar: string; en: string };
   howto?: { ar: string[]; en: string[] };
+  example?: { input: string; explanation: { ar: string; en: string } };
   screenshot?: ToolScreenshot;
   seo?: { title: { ar: string; en: string }; description: { ar: string; en: string } };
 };
@@ -62,6 +64,7 @@ const TOOLS: DesktopToolRef[] = (program.categories as ProgramCategory[]).flatMa
         about: copy.about ?? { ar: tool.dar, en: tool.den },
         howto: copy.howto ?? { ar: [], en: [] },
         topicIds: copy.topics ?? [],
+        example: copy.example,
         screenshot: copy.screenshot,
         seo: copy.seo,
       };
@@ -121,3 +124,5 @@ export const desktopProgramMeta = {
   toolCount: (program as { toolCount?: number }).toolCount,
   requirements: program.requirements as { ar: string; en: string },
 };
+
+export const offlineGuideIds = TOOLS.filter((tool) => tool.categoryId.startsWith('local-')).map((tool) => tool.id);

@@ -7,6 +7,8 @@ import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
 import { formatFileSize } from '@/lib/fileSize';
 import program from '@/content/desktop-program.json';
 
+import { desktopToolById, offlineGuideIds, toolsHref } from '@/lib/toolAnchors';
+
 const path = '/tools/netsec-atlas-tools';
 const architectures = ['x64', 'arm64'] as const;
 
@@ -111,11 +113,8 @@ export default function NetSecProgramDetail() {
           {program.highlights[lang].map((text) => <li key={text}>{text}</li>)}
         </ul>
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          <a href={program.catalogUrl} className="text-primary underline">
-            {ar ? `القائمة الكاملة (${program.toolCount} أداة)` : `Full catalogue (${program.toolCount} tools)`}
-          </a>
           <Link href="/tools#all-tools" className="text-primary underline">
-            {ar ? 'شروحات الأدوات المنشورة' : 'Published tool guides'}
+            {ar ? `فهرس الأدوات والشرح (${program.toolCount} أداة)` : `Tools and guides catalogue (${program.toolCount} tools)`}
           </Link>
         </p>
         <img
@@ -127,6 +126,15 @@ export default function NetSecProgramDetail() {
           decoding="async"
           alt={ar ? 'واجهة NetSec Atlas Tools وقائمة البحث عن الأدوات' : 'The NetSec Atlas Tools interface and its searchable tool list'}
         />
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-2xl font-bold">{ar ? 'شروحات جديدة لأدوات 2.5' : 'New version 2.5 tool guides'}</h2>
+        <ul className="mt-3 list-disc space-y-2 ps-5 text-sm">
+          {offlineGuideIds.map(desktopToolById).map(tool => tool && (
+            <li key={tool.id}><Link href={toolsHref(tool.id)} className="text-primary underline">{tool.title[lang]}</Link></li>
+          ))}
+        </ul>
       </section>
 
       <section id="faq" className="mt-8 scroll-mt-24" aria-labelledby="program-faq">

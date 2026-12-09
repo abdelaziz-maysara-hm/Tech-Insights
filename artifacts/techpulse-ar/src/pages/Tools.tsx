@@ -13,7 +13,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import program from '@/content/desktop-program.json';
-import { toolAnchor, toolsHref } from '@/lib/toolAnchors';
+import offline from '@/content/desktop-offline-catalogue.json';
+import { desktopToolById, toolAnchor, toolsHref } from '@/lib/toolAnchors';
 import { standalonePrograms } from '@/lib/standalonePrograms';
 import { formatFileSize } from '@/lib/fileSize';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
@@ -39,6 +40,10 @@ type ProgramJson = typeof program & {
   hashes: { x64: string; arm64: string };
 };
 const P = program as ProgramJson;
+const desktopCatalogue = [
+  ...P.categories.filter((category) => !offline.some((item) => item.id === category.id)),
+  ...offline,
+];
 const NEW_IDS = new Set(P.newIn);
 const GUIDE_COUNT = P.categories.reduce((sum, category) => sum + category.tools.length, 0);
 
@@ -65,6 +70,7 @@ export default function Tools() {
   const ar = language === 'ar';
   const lang = ar ? 'ar' : 'en';
   const [query, setQuery] = useState('');
+  const [guidesOnly, setGuidesOnly] = useState(false);
 
   useSEO({
     title: ar ? 'برامج ويندوز مجانية حسب الفئة' : 'Free Windows Programs by Category',
@@ -78,17 +84,17 @@ export default function Tools() {
   const q = keywords.join(' ');
   const categories = useMemo(
     () =>
-      P.categories
+      desktopCatalogue
         .map((cat) => ({
           ...cat,
           tools: cat.tools.filter((t) => {
             const text = normalizeToolQuery([t.en, t.ar, t.den, t.dar, t.id ?? ''].join(' '));
-            return keywords.every((k) => text.includes(k));
+            return (!guidesOnly || Boolean(desktopToolById(t.id))) && keywords.every((k) => text.includes(k));
           }),
         }))
         .filter((cat) => cat.tools.length > 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [q],
+    [q, guidesOnly],
   );
   const shown = categories.reduce((n, c) => n + c.tools.length, 0);
   const others = standalonePrograms();
@@ -111,7 +117,7 @@ export default function Tools() {
             {[
               ['#netsec-atlas-tools', ar ? 'الشبكات والأمان' : 'Networking & security'],
               ...APP_CATEGORIES.map((category) => [`#programs-${category.id}`, category[lang]]),
-              ['#all-tools', ar ? `شروحات الأدوات (${GUIDE_COUNT})` : `${GUIDE_COUNT} tool guides`],
+              ['#all-tools', ar ? `فهرس الأدوات (${P.toolCount})` : `Tool catalogue (${P.toolCount})`],
             ].map(([href, label]) => (
               <li key={href}>
                 <a href={href} className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 hover:bg-muted">
@@ -259,12 +265,12 @@ export default function Tools() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="all-tools-title" className="text-2xl font-bold">
-              {ar ? `شروحات الأدوات (${GUIDE_COUNT})` : `Tool guides (${GUIDE_COUNT})`}
+              {ar ? `فهرس الأدوات (${P.toolCount})` : `Tool catalogue (${P.toolCount})`}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {ar
-                ? 'هنا الشروحات المنشورة على الموقع. كل الأدوات متاحة داخل البرنامج.'
-                : 'Browse the guides published on this site. All tools are available in the Windows app.'}
+                ? `كل الأدوات متاحة داخل البرنامج. منها ${GUIDE_COUNT} أداة لها شرح منشور على الموقع.`
+                : `All tools are available in the Windows app. ${GUIDE_COUNT} have published web guides.`}
             </p>
             <a className="mt-1 inline-block text-sm text-primary underline" href={P.catalogUrl}>
               {ar ? `قائمة كل أدوات البرنامج (${P.toolCount})` : `Full app catalogue (${P.toolCount} tools)`}
@@ -272,7 +278,7 @@ export default function Tools() {
           </div>
           <div className="relative w-full sm:w-72">
             <label htmlFor="tool-search" className="sr-only">
-              {ar ? 'ابحث في شروحات الأدوات' : 'Search tool guides'}
+              {ar ? 'ابحث في الأدوات' : 'Search tools'}
             </label>
             <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <input
@@ -281,20 +287,20 @@ export default function Tools() {
               dir="auto"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={ar ? 'ابحث في الشروحات: DNS، SSL…' : 'Search guides: DNS, subnet, SSL…'}
+              placeholder={ar ? 'ابحث: DNS، IPv6، DHCP…' : 'Search: DNS, IPv6, DHCP…'}
               className="min-h-11 w-full rounded-md border border-border bg-background ps-9 pe-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             />
           </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
+            <input type="checkbox" checked={guidesOnly} onChange={e => setGuidesOnly(e.target.checked)} />
+            {ar ? 'الشروحات المنشورة فقط' : 'Published guides only'}
+          </label>
           <p role="status" aria-live="polite">
-            {q
-              ? ar
-                ? `النتائج: ${shown} من ${GUIDE_COUNT}`
-                : `Showing ${shown} of ${GUIDE_COUNT} guides`
-              : ar
-                ? `${GUIDE_COUNT} شرحًا`
-                : `${GUIDE_COUNT} guides`}
+            {ar
+              ? `النتائج: ${shown} من ${guidesOnly ? GUIDE_COUNT : P.toolCount}`
+              : `Showing ${shown} of ${guidesOnly ? GUIDE_COUNT : P.toolCount} ${guidesOnly ? 'guides' : 'tools'}`}
           </p>
           {q && (
             <button
@@ -312,7 +318,7 @@ export default function Tools() {
 
         {categories.length === 0 && (
           <p className="mt-6 rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-            {ar ? 'لا توجد شروحات منشورة تطابق بحثك. راجع ' : 'No published guide matches. You can still check the '}
+            {ar ? 'لا توجد نتائج تطابق البحث الحالي. راجع ' : 'No matches in this view. You can still check the '}
             <a href={P.catalogUrl} className="text-primary underline">
               {ar ? 'القائمة الكاملة لأدوات البرنامج' : 'full app catalogue'}
             </a>
@@ -324,9 +330,11 @@ export default function Tools() {
           <div key={cat.id} id={`tools-${cat.id}`} className="mt-8 scroll-mt-24">
             <h3 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">{cat.title[lang]}</h3>
             <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {cat.tools.map((tool) => (
+              {cat.tools.map((tool) => {
+                const guide = desktopToolById(tool.id);
+                return (
                 <li key={tool.en} id={toolAnchor(tool.en)} className="scroll-mt-24">
-                  <Link
+                  {guide ? <Link
                     href={toolsHref(tool.id)}
                     className="flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                   >
@@ -340,9 +348,18 @@ export default function Tools() {
                       )}
                     </span>
                     <span className="mt-1 text-sm text-muted-foreground">{ar ? tool.dar : tool.den}</span>
-                  </Link>
+                  </Link> : (
+                    <div className="flex h-full flex-col rounded-xl border border-border bg-card p-4">
+                      <span className="font-semibold">{ar ? tool.ar : tool.en}</span>
+                      <span className="mt-1 text-sm text-muted-foreground">{ar ? tool.dar : tool.den}</span>
+                      <span className="mt-2 text-xs text-muted-foreground">
+                        {ar ? 'متاحة داخل برنامج ويندوز · لا يوجد شرح منشور بعد' : 'In the Windows app · no web guide yet'}
+                      </span>
+                    </div>
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         ))}

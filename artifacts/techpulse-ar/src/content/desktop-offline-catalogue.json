@@ -1,0 +1,500 @@
+[
+  {
+    "id": "local-network",
+    "title": {
+      "en": "Network planning",
+      "ar": "تخطيط الشبكات"
+    },
+    "tools": [
+      {
+        "id": "ipv6-prefix-plan",
+        "en": "IPv6 Prefix Planner",
+        "ar": "مخطط بادئات IPv6",
+        "den": "IPv6 CIDR and proposed child prefix length (first and last subnets, no enumeration).",
+        "dar": "بادئة IPv6 بصيغة CIDR وطول البادئة الفرعية (أول وآخر شبكة دون تعداد)."
+      },
+      {
+        "id": "cidr-contains",
+        "en": "CIDR Membership",
+        "ar": "التحقق من انتماء عنوان إلى شبكة",
+        "den": "One IPv4 or IPv6 CIDR, then one address of the same family.",
+        "dar": "شبكة IPv4 أو IPv6 بصيغة CIDR ثم عنوان من النوع نفسه."
+      },
+      {
+        "id": "cidr-overlap",
+        "en": "Subnet Overlap Check",
+        "ar": "فحص تداخل الشبكات الفرعية",
+        "den": "Two same-family IPv4 or IPv6 CIDRs.",
+        "dar": "شبكتان من النوع نفسه بصيغة CIDR."
+      },
+      {
+        "id": "dns-reverse-name",
+        "en": "Reverse DNS Name Builder",
+        "ar": "إنشاء اسم DNS العكسي",
+        "den": "One IPv4 or IPv6 address. Converts locally; does not look up DNS.",
+        "dar": "عنوان IPv4 أو IPv6 واحد. التحويل محلي من دون استعلام DNS."
+      },
+      {
+        "id": "vlan-normalize",
+        "en": "VLAN List Normalizer",
+        "ar": "تنظيم قائمة VLAN",
+        "den": "Paste VLAN numbers and ranges (1–4094), separated by commas or spaces.",
+        "dar": "ألصق أرقام VLAN ونطاقاتها (1–4094) مفصولة بمسافات أو فواصل."
+      },
+      {
+        "id": "vlan-compare",
+        "en": "VLAN Config Comparison",
+        "ar": "مقارنة إعدادات VLAN",
+        "den": "Two lines: permitted VLANs on side A and side B. Supports ranges.",
+        "dar": "سطران: شبكات VLAN المسموح بها على الطرف أ ثم الطرف ب. النطاقات مدعومة."
+      },
+      {
+        "id": "mtu-payload-budget",
+        "en": "MTU Payload Budget",
+        "ar": "حساب الحمولة حسب MTU",
+        "den": "Path IP MTU, outer/tunnel overhead, inner IP header and transport header, in bytes.",
+        "dar": "قيمة MTU ثم حمل النفق والرأس الداخلي لـIP ورأس النقل، بالبايت."
+      },
+      {
+        "id": "file-transfer-time",
+        "en": "Transfer Time Estimate",
+        "ar": "تقدير زمن نقل الملفات",
+        "den": "File size in GiB, link speed in Mbit/s and usable efficiency as a percentage.",
+        "dar": "حجم الملف بـGiB وسرعة الوصلة بـMbit/s والكفاءة الفعلية كنسبة مئوية."
+      },
+      {
+        "id": "link-utilization",
+        "en": "Link Utilization from Counters",
+        "ar": "حساب استخدام الوصلة من العدادات",
+        "den": "Two byte counters and elapsed seconds, then the rated link speed in Mbit/s.",
+        "dar": "قراءة عداد البايت أولًا وثانيًا ثم المدة بالثواني وسرعة الوصلة بـMbit/s."
+      },
+      {
+        "id": "poe-power-budget",
+        "en": "PoE Switch Budget",
+        "ar": "ميزانية طاقة PoE",
+        "den": "First line: available PoE watts. Next lines: device count and allocated watts per device.",
+        "dar": "السطر الأول: القدرة المتاحة بالواط. بعدها سطر لكل مجموعة: العدد والقدرة لكل جهاز."
+      },
+      {
+        "id": "ethernet-packet-rate",
+        "en": "Ethernet Packet Rate",
+        "ar": "حساب معدل حزم Ethernet",
+        "den": "Line speed in Mbit/s and Ethernet frame size in bytes including FCS. Adds 20 bytes for preamble and inter-frame gap.",
+        "dar": "سرعة الوصلة بـMbit/s ثم حجم إطار Ethernet بالبايت شاملًا FCS. تُضاف 20 بايت للمقدمة والفاصل."
+      },
+      {
+        "id": "fiber-optic-budget",
+        "en": "Fiber Optic Link Budget",
+        "ar": "ميزانية وصلة الألياف الضوئية",
+        "den": "Transmit dBm, receiver sensitivity dBm, length km, dB/km, total connector/splice loss dB, and required reserve dB.",
+        "dar": "قدرة الإرسال وحساسية الاستقبال بـdBm، الطول بالكيلومتر، الفقد لكل كم، فقد الوصلات، والهامش المطلوب بـdB."
+      },
+      {
+        "id": "dhcp-pool-capacity",
+        "en": "DHCP Pool Capacity",
+        "ar": "حساب سعة نطاق DHCP",
+        "den": "IPv4 subnet CIDR, first pool address, last pool address, and reserved address count. /31 and /32 are not conventional DHCP pools.",
+        "dar": "شبكة IPv4 بصيغة CIDR، ثم أول وآخر عنوان بالنطاق وعدد العناوين المحجوزة. لا يدعم نطاق DHCP المعتاد /31 أو /32."
+      },
+      {
+        "id": "cidr-aggregate",
+        "en": "CIDR Set Aggregation",
+        "ar": "دمج بادئات CIDR",
+        "den": "Paste up to 256 IPv4/IPv6 CIDRs separated by spaces, lines or commas. Exact coverage; never adds addresses.",
+        "dar": "ألصق حتى 256 بادئة IPv4/IPv6 بمسافات أو أسطر أو فواصل. الدمج لا يضيف عناوين خارج المجموعة."
+      },
+      {
+        "id": "dscp-ecn-decode",
+        "en": "DSCP and ECN Decoder",
+        "ar": "فك ترميز DSCP وECN",
+        "den": "IP traffic class byte (0–255 decimal or 0x00–0xFF hex).",
+        "dar": "بايت فئة حركة IP، قيمة عشرية 0–255 أو سداسية 0x00–0xFF."
+      },
+      {
+        "id": "bandwidth-delay-product",
+        "en": "Bandwidth–Delay Product",
+        "ar": "حاصل ضرب عرض النطاق وزمن الوصول",
+        "den": "Line rate in Mbit/s and round-trip latency in milliseconds. Estimates bytes in flight.",
+        "dar": "سرعة الوصلة بـMbit/s وزمن الذهاب والعودة بالمللي ثانية. يحسب عدد البايتات قيد النقل."
+      },
+      {
+        "id": "route-prefix-choice",
+        "en": "Longest Prefix Route Choice",
+        "ar": "تحديد المسار حسب أطول بادئة",
+        "den": "First token: destination IP. Remaining tokens: up to 256 candidate routes in CIDR. Models prefix length only, not route metrics.",
+        "dar": "أول قيمة: عنوان الوجهة. الباقي حتى 256 مسارًا بصيغة CIDR. يعتمد على طول البادئة فقط دون أوزان المسارات."
+      }
+    ]
+  },
+  {
+    "id": "local-data",
+    "title": {
+      "en": "Data & configuration",
+      "ar": "البيانات والإعدادات"
+    },
+    "tools": [
+      {
+        "id": "json-format",
+        "en": "JSON Format & Validate",
+        "ar": "تنسيق JSON والتحقق منه",
+        "den": "Paste one JSON document (up to 32 levels deep).",
+        "dar": "ألصق مستند JSON واحدًا (حتى ٣٢ مستوى)."
+      },
+      {
+        "id": "json-compare",
+        "en": "JSON Compare",
+        "ar": "مقارنة JSON",
+        "den": "Paste two JSON documents separated by a line containing ---; ignores object order, not array order or numeric spelling.",
+        "dar": "ألصق مستندي JSON وبينهما سطر ---؛ يتجاهل ترتيب المفاتيح لا ترتيب المصفوفات أو صيغة الأعداد."
+      },
+      {
+        "id": "csv-json",
+        "en": "CSV to JSON",
+        "ar": "تحويل CSV إلى JSON",
+        "den": "Paste comma-separated values with unique column headers. Values remain strings.",
+        "dar": "ألصق CSV بعناوين أعمدة فريدة. تبقى القيم نصوصًا."
+      },
+      {
+        "id": "csv-profile",
+        "en": "CSV Profile",
+        "ar": "إحصاءات أعمدة CSV",
+        "den": "Paste CSV with headers to count empty and distinct values by column.",
+        "dar": "ألصق CSV بعناوين الأعمدة لحساب القيم الفارغة والمختلفة."
+      },
+      {
+        "id": "tsv-columns",
+        "en": "TSV Column Selector",
+        "ar": "اختيار أعمدة TSV",
+        "den": "First line: desired column names, separated by tabs. Next lines: TSV starting with its headers.",
+        "dar": "السطر الأول: أسماء الأعمدة المطلوبة مفصولة بعلامات تبويب. السطور التالية: بيانات TSV تبدأ بالعناوين."
+      },
+      {
+        "id": "xml-format",
+        "en": "XML Format & Validate",
+        "ar": "تنسيق XML والتحقق منه",
+        "den": "Paste XML. DTDs and external entities are prohibited.",
+        "dar": "ألصق XML. تعريفات DTD والكيانات الخارجية غير مسموح بها."
+      },
+      {
+        "id": "ini-parser",
+        "en": "INI Section Parser",
+        "ar": "قارئ أقسام INI",
+        "den": "Paste INI with section headers and key=value lines. Duplicate keys are rejected.",
+        "dar": "ألصق INI بعناوين أقسام وأسطر مفتاح=قيمة. تُرفض المفاتيح المكررة."
+      },
+      {
+        "id": "hosts-validator",
+        "en": "Windows Hosts File Validator",
+        "ar": "التحقق من ملف Hosts في ويندوز",
+        "den": "Paste hosts-file text. Checks IP syntax, DNS labels and conflicting assignments without saving or resolving anything.",
+        "dar": "ألصق نص ملف Hosts للتحقق من العناوين والأسماء والتعارضات؛ لا يكتب ملفات ولا يستعلم عن الشبكة."
+      },
+      {
+        "id": "url-components",
+        "en": "URL Component Parser",
+        "ar": "تحليل مكونات الرابط",
+        "den": "Paste one absolute HTTP or HTTPS URL. No request is sent.",
+        "dar": "ألصق رابط HTTP أو HTTPS كاملاً. لا تُرسل أي طلبات شبكة."
+      },
+      {
+        "id": "line-cleanup",
+        "en": "Sort & Deduplicate Lines",
+        "ar": "ترتيب السطور وحذف التكرار",
+        "den": "Paste lines. Removes blank lines and surrounding whitespace, then sorts using case-sensitive ordinal order.",
+        "dar": "ألصق السطور. يحذف السطور الفارغة والمسافات الطرفية، ثم يرتبها مع مراعاة حالة الأحرف."
+      },
+      {
+        "id": "list-diff",
+        "en": "Two-List Difference",
+        "ar": "الفرق بين قائمتين",
+        "den": "Paste two lists separated by a line containing ---. Compares nonblank trimmed lines, case-sensitively.",
+        "dar": "ألصق قائمتين بينهما سطر ---؛ يقارن السطور غير الفارغة بعد إزالة المسافات الطرفية ومع مراعاة حالة الأحرف."
+      },
+      {
+        "id": "unicode-inspector",
+        "en": "Unicode Code Point Inspector",
+        "ar": "فحص محارف Unicode",
+        "den": "Paste text to inspect Unicode code points, categories, offsets and invisible characters (up to 256 code points).",
+        "dar": "ألصق نصًا لفحص قيم المحارف وفئاتها ومواقعها والمحارف غير المرئية (حتى ٢٥٦ محرفًا)."
+      },
+      {
+        "id": "guid-batch",
+        "en": "GUID Batch Generator",
+        "ar": "توليد مجموعة معرفات GUID",
+        "den": "Enter how many random GUIDs to generate (1–100).",
+        "dar": "أدخل عدد معرّفات GUID العشوائية المطلوبة (١ إلى ١٠٠)."
+      },
+      {
+        "id": "semver-compare",
+        "en": "Semantic Version Compare",
+        "ar": "مقارنة الإصدارات الدلالية",
+        "den": "Enter two SemVer 2.0 versions on separate lines; build metadata does not affect precedence.",
+        "dar": "أدخل إصدارين بنمط SemVer 2.0 في سطرين؛ معلومات البناء لا تؤثر على الترتيب."
+      },
+      {
+        "id": "byte-size",
+        "en": "Byte Size Converter",
+        "ar": "تحويل وحدات سعة البيانات",
+        "den": "Enter a nonnegative size, such as 1.5 GiB. Supports B, kB…TB and KiB…TiB.",
+        "dar": "أدخل سعة غير سالبة، مثل 1.5 GiB. يدعم B والوحدات العشرية والثنائية حتى تيرا."
+      },
+      {
+        "id": "http-header-fields",
+        "en": "HTTP Header Fields",
+        "ar": "تحليل حقول ترويسات HTTP",
+        "den": "Paste an HTTP header block without its body. Authorization and cookie values are hidden.",
+        "dar": "ألصق ترويسات HTTP من دون جسم الرسالة. تُخفى قيم المصادقة وملفات تعريف الارتباط."
+      },
+      {
+        "id": "http-status-reference",
+        "en": "HTTP Status Quick Reference",
+        "ar": "مرجع رموز حالة HTTP",
+        "den": "Enter a three-digit HTTP status code to look up its registered name and status class.",
+        "dar": "أدخل رمز حالة HTTP مكونًا من ثلاثة أرقام لمعرفة الاسم المسجل والفئة."
+      }
+    ]
+  },
+  {
+    "id": "local-ops",
+    "title": {
+      "en": "Logs & operations",
+      "ar": "السجلات والتشغيل"
+    },
+    "tools": [
+      {
+        "id": "dmarc-report-summary",
+        "en": "DMARC aggregate report",
+        "ar": "ملخص تقرير DMARC",
+        "den": "Paste a DMARC aggregate XML report, not a ZIP file.",
+        "dar": "الصق تقرير DMARC بصيغة XML بعد فك الضغط."
+      },
+      {
+        "id": "smtp-enhanced-status",
+        "en": "SMTP enhanced status",
+        "ar": "حالة SMTP المفصّلة",
+        "den": "Enter a single enhanced status code such as 5.1.1.",
+        "dar": "أدخل رمز حالة مفصّلًا مثل 5.1.1."
+      },
+      {
+        "id": "pasted-syslog-summary",
+        "en": "Pasted syslog summary",
+        "ar": "ملخص سجل Syslog",
+        "den": "Paste raw syslog lines beginning with their <PRI> numbers.",
+        "dar": "الصق أسطر Syslog التي تبدأ بالأولوية <PRI>."
+      },
+      {
+        "id": "iis-w3c-summary",
+        "en": "IIS W3C log summary",
+        "ar": "ملخص سجل IIS W3C",
+        "den": "Paste W3C logs including the #Fields header and sc-status column.",
+        "dar": "الصق سجل W3C مع ترويسة #Fields وعمود sc-status."
+      },
+      {
+        "id": "ssh-auth-summary",
+        "en": "SSH authentication log summary",
+        "ar": "ملخص سجل مصادقة SSH",
+        "den": "Paste authorized sshd log lines. Source addresses are not displayed.",
+        "dar": "الصق أسطر sshd المصرّح بها. لا تُعرض عناوين المصدر."
+      },
+      {
+        "id": "windows-event-xml-summary",
+        "en": "Windows Event XML summary",
+        "ar": "ملخص أحداث ويندوز XML",
+        "den": "Paste an Event or Events XML export.",
+        "dar": "الصق حدثًا أو مجموعة أحداث مُصدّرة بصيغة XML."
+      },
+      {
+        "id": "jsonl-log-summary",
+        "en": "JSON Lines log summary",
+        "ar": "ملخص سجل JSON Lines",
+        "den": "Paste one JSON object per line. Optional string field: level or severity.",
+        "dar": "الصق كائن JSON في كل سطر. حقل المستوى الاختياري: level أو severity."
+      },
+      {
+        "id": "key-value-log-inspector",
+        "en": "Key=value log inspector",
+        "ar": "فاحص سجل مفتاح وقيمة",
+        "den": "Paste key=value logs with double quotes around values containing spaces.",
+        "dar": "الصق سجل key=value واستخدم علامات الاقتباس المزدوجة للقيم التي تحتوي على مسافات."
+      },
+      {
+        "id": "log-severity-tally",
+        "en": "Log severity tally",
+        "ar": "إحصاء مستويات خطورة السجل",
+        "den": "Enter a severity followed by optional text per line; e.g. WARN disk full.",
+        "dar": "أدخل مستوى خطورة يتبعه نص اختياري في كل سطر، مثل WARN disk full."
+      },
+      {
+        "id": "incident-report-scrubber",
+        "en": "Incident report scrubber",
+        "ar": "إخفاء بيانات تقرير الحادث",
+        "den": "Paste plain text. Masks likely email and IP addresses only. Review before sharing.",
+        "dar": "الصق نصًا عاديًا. تُخفى عناوين البريد وIP المحتملة فقط. راجع الناتج قبل مشاركته."
+      },
+      {
+        "id": "maintenance-window-check",
+        "en": "Maintenance window overlap",
+        "ar": "تداخل نوافذ الصيانة",
+        "den": "Enter two lines; each has start,end as ISO 8601 timestamps with a UTC offset.",
+        "dar": "أدخل سطرين، لكل منهما بداية ونهاية بفاصلة، بصيغة ISO 8601 مع إزاحة التوقيت."
+      },
+      {
+        "id": "slo-error-budget",
+        "en": "Uptime SLO error budget",
+        "ar": "ميزانية التوقف حسب هدف الإتاحة",
+        "den": "Enter target availability (%) and period (days), one number per line.",
+        "dar": "أدخل هدف الإتاحة (%) ثم مدة القياس بالأيام، في سطرين."
+      },
+      {
+        "id": "incident-availability",
+        "en": "Availability from downtime",
+        "ar": "الإتاحة من فترات الانقطاع",
+        "den": "First line: total observation minutes. Then enter non-overlapping downtime durations in minutes.",
+        "dar": "السطر الأول: إجمالي دقائق القياس. ثم أدخل مدة كل انقطاع غير متداخل بالدقائق."
+      },
+      {
+        "id": "latency-percentiles",
+        "en": "Latency percentiles",
+        "ar": "مئينات زمن الاستجابة",
+        "den": "Enter one nonnegative latency sample in milliseconds per line.",
+        "dar": "أدخل عينة زمن استجابة غير سالبة بالمللي ثانية في كل سطر."
+      },
+      {
+        "id": "event-rate-buckets",
+        "en": "Event Rate by Time Bucket",
+        "ar": "معدل الأحداث حسب الفترات",
+        "den": "Enter a bucket size in minutes (1–60), then one ISO 8601 timestamp with offset per line.",
+        "dar": "أدخل مدة الفترة بالدقائق (1–60)، ثم توقيت ISO 8601 مع إزاحة في كل سطر."
+      },
+      {
+        "id": "log-storage-sizing",
+        "en": "Log storage sizing",
+        "ar": "تقدير سعة تخزين السجل",
+        "den": "Enter events per second, average bytes per event, and retention days, one value per line.",
+        "dar": "أدخل عدد الأحداث في الثانية، ومتوسط البايت لكل حدث، ومدة الاحتفاظ بالأيام، كل قيمة في سطر."
+      },
+      {
+        "id": "event-timeline-sort",
+        "en": "Sort event timeline",
+        "ar": "ترتيب الخط الزمني للأحداث",
+        "den": "Enter one ISO 8601 timestamp with a UTC offset then a space and event text per line.",
+        "dar": "أدخل وقت ISO 8601 مع إزاحة التوقيت، ثم مسافة ونص الحدث في كل سطر."
+      }
+    ]
+  },
+  {
+    "id": "local-files",
+    "title": {
+      "en": "Files & certificates",
+      "ar": "الملفات والشهادات"
+    },
+    "tools": [
+      {
+        "id": "certificate-compare",
+        "en": "Certificate Comparison",
+        "ar": "مقارنة شهادتين",
+        "den": "Paste two public PEM certificates.",
+        "dar": "الصق شهادتين عامتين بصيغة PEM."
+      },
+      {
+        "id": "pem-bundle-inventory",
+        "en": "PEM Certificate Bundle Inventory",
+        "ar": "جرد حزمة شهادات PEM",
+        "den": "Paste a PEM bundle containing up to 30 public certificates; do not paste private keys.",
+        "dar": "الصق حزمة PEM تحتوي على 30 شهادة عامة بحد أقصى. لا تلصق مفاتيح خاصة."
+      },
+      {
+        "id": "certificate-chain-layout",
+        "en": "Certificate Chain Layout",
+        "ar": "ترتيب سلسلة الشهادات",
+        "den": "Paste public PEM certificates. Matches issuer names only; this is not trust validation.",
+        "dar": "الصق الشهادات العامة بصيغة PEM. تُطابق أسماء المُصدرين فقط، دون تحقق من الثقة."
+      },
+      {
+        "id": "csr-certificate-match",
+        "en": "CSR and Certificate Key Match",
+        "ar": "مطابقة مفتاح طلب التوقيع والشهادة",
+        "den": "Paste a PEM certificate and a PEM CSR. Supports RSA PKCS#1 and ECDSA request signatures, no private keys.",
+        "dar": "الصق شهادة وطلب توقيع بصيغة PEM. يدعم توقيعي RSA PKCS#1 وECDSA ولا يقبل مفاتيح خاصة."
+      },
+      {
+        "id": "ssh-public-key-fingerprint",
+        "en": "SSH Public Key Fingerprint",
+        "ar": "بصمة مفتاح SSH العام",
+        "den": "Paste one OpenSSH public key line. Private keys are not accepted.",
+        "dar": "الصق سطر مفتاح OpenSSH عام. لا تُقبل المفاتيح الخاصة."
+      },
+      {
+        "id": "known-hosts-inventory",
+        "en": "SSH Known Hosts Inventory",
+        "ar": "جرد خوادم SSH المعروفة",
+        "den": "Paste known_hosts lines. Hashed host names stay hashed. Nothing is contacted.",
+        "dar": "الصق أسطر known_hosts. تظل الأسماء المجزأة كما هي، ولا يُتّصل بأي خادم."
+      },
+      {
+        "id": "file-signature",
+        "en": "File Signature Identifier",
+        "ar": "التعرّف على نوع الملف من البصمة",
+        "den": "Choose a local file. Only its first bytes are read.",
+        "dar": "اختر ملفًا محليًا. تُقرأ البايتات الأولى فقط."
+      },
+      {
+        "id": "file-time-properties",
+        "en": "File Size and UTC Timestamps",
+        "ar": "حجم الملف وتوقيته بالتوقيت العالمي",
+        "den": "Choose a local file to see its byte size and filesystem timestamps.",
+        "dar": "اختر ملفًا محليًا لعرض حجمه وتواريخ نظام الملفات."
+      },
+      {
+        "id": "folder-inventory",
+        "en": "Folder Inventory Manifest",
+        "ar": "جرد ملفات المجلد",
+        "den": "Choose a folder. Produces relative file names, byte counts and UTC timestamps as JSON.",
+        "dar": "اختر مجلدًا. تُعرض أسماء الملفات النسبية وأحجامها وأوقاتها بصيغة JSON."
+      },
+      {
+        "id": "folder-manifest-diff",
+        "en": "Folder Manifest Comparison",
+        "ar": "مقارنة جرد مجلدين",
+        "den": "Paste two Folder Inventory JSON results separated by a line containing ---. Compares names and metadata, not contents.",
+        "dar": "الصق جردين بصيغة JSON تفصل بينهما علامة --- في سطر مستقل. يقارن الأسماء والبيانات لا المحتوى."
+      },
+      {
+        "id": "duplicate-file-finder",
+        "en": "Duplicate Files by Content",
+        "ar": "كشف الملفات المكررة بالمحتوى",
+        "den": "Choose a local folder. Reports equal SHA-256 among same-size files; nothing is deleted.",
+        "dar": "اختر مجلدًا محليًا. يبلّغ عن ملفات متساوية في الحجم والبصمة دون حذف شيء."
+      },
+      {
+        "id": "largest-files-report",
+        "en": "Largest Files Report",
+        "ar": "تقرير أكبر الملفات",
+        "den": "Choose a local folder. Lists the 50 largest files by byte count.",
+        "dar": "اختر مجلدًا محليًا. يعرض أكبر 50 ملفًا حسب الحجم."
+      },
+      {
+        "id": "zip-contents-inventory",
+        "en": "ZIP Contents Inventory",
+        "ar": "جرد محتويات ZIP",
+        "den": "Choose a ZIP (max 64 MiB). Lists archive entries without extracting or launching them.",
+        "dar": "اختر ZIP بحجم لا يتجاوز 64 MiB. تُعرض محتوياته دون استخراجها أو تشغيلها."
+      },
+      {
+        "id": "text-file-newlines",
+        "en": "Text File Encoding Mark & Line Endings",
+        "ar": "علامة ترميز الملف ونهايات السطور",
+        "den": "Choose a text file (max 1 MiB). Examines the BOM and counts CRLF, LF and CR; checks UTF-8 without a BOM.",
+        "dar": "اختر ملفًا نصيًا لا يتجاوز 1 MiB. يفحص علامة الترميز ويعد نهايات السطور ويتحقق من UTF-8 دون العلامة."
+      },
+      {
+        "id": "pe-file-architecture",
+        "en": "Windows Executable Architecture",
+        "ar": "معمارية ملف ويندوز التنفيذي",
+        "den": "Choose an EXE or DLL. Reads only the PE header; never runs the file or checks its signature.",
+        "dar": "اختر EXE أو DLL. تُقرأ ترويسة PE دون تشغيل الملف أو التحقق من توقيعه."
+      }
+    ]
+  }
+]
