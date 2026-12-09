@@ -1,29 +1,16 @@
 # Windows tool catalogue and guide progress
 
-The 2.5 Windows release registers 101 distinct tools. The Arabic and English web catalogue lists all 101. 46 tools have distinct, substantive web guides: the original 35 plus 11 bilingual worked examples. The other 55 have clearly labelled searchable cards, not indexed guide pages. This is a site change only; the Windows app and download version are unchanged.
+The 2.5 Windows release registers 101 distinct tools. The Arabic and English web catalogue lists all 101. 58 tools have distinct, substantive web guides: the original 35 plus 23 bilingual worked examples. The other 43 have clearly labelled searchable cards, not indexed guide pages. This is a site change only; the Windows app and download version are unchanged.
 
 Batch 1: IPv6 prefix planning, subnet overlap, DHCP range capacity, Windows Event XML, and public-key CSR/certificate matching.
 
 Batch 2: CIDR membership, exact CIDR aggregation, formatting JSON, CSV-to-JSON conversion, duplicate-file reporting, and aggregate DMARC XML. Examples are traced to the app core and its built-in examples. No remade screenshots or claims of new Windows binary testing.
 
-Next batch: consider DNS reverse name, VLAN list comparison, JSON comparison, CSV column profiling, folder inventory, certificate chain layout, and metadata comparison. Add a localized worked example, expected result, limits, and internal links before considering the guide complete.
+Batch 3: all remaining network-planning utilities. Examples are taken from the registered offline tool input/output contract; the model assumptions do not represent live measurements.
 
-## Exact backlog (55 unpublished guides)
+Next: remaining data, operations, files and certificates.
 
-### Network planning (12)
-
-- [ ] `dns-reverse-name` — Reverse DNS Name Builder / إنشاء اسم DNS العكسي
-- [ ] `vlan-normalize` — VLAN List Normalizer / تنظيم قائمة VLAN
-- [ ] `vlan-compare` — VLAN Config Comparison / مقارنة إعدادات VLAN
-- [ ] `mtu-payload-budget` — MTU Payload Budget / حساب الحمولة حسب MTU
-- [ ] `file-transfer-time` — Transfer Time Estimate / تقدير زمن نقل الملفات
-- [ ] `link-utilization` — Link Utilization from Counters / حساب استخدام الوصلة من العدادات
-- [ ] `poe-power-budget` — PoE Switch Budget / ميزانية طاقة PoE
-- [ ] `ethernet-packet-rate` — Ethernet Packet Rate / حساب معدل حزم Ethernet
-- [ ] `fiber-optic-budget` — Fiber Optic Link Budget / ميزانية وصلة الألياف الضوئية
-- [ ] `dscp-ecn-decode` — DSCP and ECN Decoder / فك ترميز DSCP وECN
-- [ ] `bandwidth-delay-product` — Bandwidth–Delay Product / حاصل ضرب عرض النطاق وزمن الوصول
-- [ ] `route-prefix-choice` — Longest Prefix Route Choice / تحديد المسار حسب أطول بادئة
+## Exact backlog (43 unpublished guides)
 
 ### Data & configuration (15)
 

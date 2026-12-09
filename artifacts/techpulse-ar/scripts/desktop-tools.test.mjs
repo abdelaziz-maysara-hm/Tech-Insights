@@ -7,7 +7,7 @@ import test from 'node:test';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const program = JSON.parse(readFileSync(join(root, 'src/content/desktop-program.json'), 'utf8'));
 const pages = JSON.parse(readFileSync(join(root, 'src/content/desktop-tool-pages.json'), 'utf8')).tools;
-const NEW_GUIDES = ["ipv6-prefix-plan", "cidr-overlap", "dhcp-pool-capacity", "cidr-contains", "cidr-aggregate", "windows-event-xml-summary", "dmarc-report-summary", "csr-certificate-match", "duplicate-file-finder", "json-format", "csv-json"];
+const NEW_GUIDES = ["ipv6-prefix-plan", "cidr-overlap", "dhcp-pool-capacity", "cidr-contains", "cidr-aggregate", "windows-event-xml-summary", "dmarc-report-summary", "csr-certificate-match", "duplicate-file-finder", "json-format", "csv-json", "dns-reverse-name", "vlan-normalize", "vlan-compare", "mtu-payload-budget", "file-transfer-time", "link-utilization", "poe-power-budget", "ethernet-packet-rate", "fiber-optic-budget", "dscp-ecn-decode", "bandwidth-delay-product", "route-prefix-choice"];
 const offline = JSON.parse(readFileSync(join(root, 'src/content/desktop-offline-catalogue.json'), 'utf8'));
 const EXPECTED = [
   'healthcheck', 'hashchecker', 'passwordcheck', 'wificheck', 'reputation', 'startup', 'wifiqr',
@@ -20,8 +20,9 @@ const ids = () => program.categories.flatMap((c) => c.tools.map((t) => t.id));
 
 test('desktop program lists each stable tool id once', () => {
   const list = ids();
-  assert.deepEqual(list, [...EXPECTED, ...NEW_GUIDES]);
-  assert.equal(new Set(list).size, 46);
+  assert.deepEqual(list.slice(0, EXPECTED.length), EXPECTED);
+  assert.deepEqual(list.slice(EXPECTED.length).sort(), [...NEW_GUIDES].sort());
+  assert.equal(new Set(list).size, 58);
   assert.ok(program.hashes?.x64 && program.hashes.x64.length === 64);
   assert.ok(program.hashes?.arm64 && program.hashes.arm64.length === 64);
 });
@@ -43,7 +44,7 @@ test('hub data: real sizes, versioned changelog, FAQ and per-tool SEO copy', () 
   assert.equal(program.version, '2.5.0');
   assert.equal(program.releaseTag, 'desktop-v2.5');
   assert.equal(program.toolCount, 101);
-  assert.equal(ids().length, 46);
+  assert.equal(ids().length, 58);
   assert.match(program.catalogUrl, /desktop-v2\.5\/desktop\/docs\/TOOL-CATALOG-2\.5\.md$/);
   assert.ok(Number.isInteger(program.sizes?.x64) && program.sizes.x64 > 10_000_000, 'x64 size in bytes');
   assert.ok(Number.isInteger(program.sizes?.arm64) && program.sizes.arm64 > 10_000_000, 'arm64 size in bytes');
