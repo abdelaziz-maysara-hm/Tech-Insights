@@ -1,6 +1,6 @@
 # Windows tool catalogue and guide progress
 
-The 2.5 Windows release registers 101 distinct tools. The Arabic and English web catalogue lists all 101. 58 tools have distinct, substantive web guides: the original 35 plus 23 bilingual worked examples. The other 43 have clearly labelled searchable cards, not indexed guide pages. This is a site change only; the Windows app and download version are unchanged.
+The 2.5 Windows release registers 101 distinct tools. The Arabic and English web catalogue lists all 101. 101 tools have distinct, substantive web guides: the original 35 plus 66 bilingual worked examples. This is a site change only; the Windows app and download version are unchanged.
 
 Batch 1: IPv6 prefix planning, subnet overlap, DHCP range capacity, Windows Event XML, and public-key CSR/certificate matching.
 
@@ -8,58 +8,12 @@ Batch 2: CIDR membership, exact CIDR aggregation, formatting JSON, CSV-to-JSON c
 
 Batch 3: all remaining network-planning utilities. Examples are taken from the registered offline tool input/output contract; the model assumptions do not represent live measurements.
 
-Next: remaining data, operations, files and certificates.
+Batch 4: all remaining data and configuration guides, from JSON comparison to the HTTP status reference.
 
-## Exact backlog (43 unpublished guides)
+Batch 5: the remaining logs and operations tools, including timezone-aware timelines and plain-text masking limits.
 
-### Data & configuration (15)
+Batch 6: the remaining certificate, file and archive tools. Worked examples name the registered sample or give its exact safe input; no screenshots or binary tests are implied.
 
-- [ ] `json-compare` — JSON Compare / مقارنة JSON
-- [ ] `csv-profile` — CSV Profile / إحصاءات أعمدة CSV
-- [ ] `tsv-columns` — TSV Column Selector / اختيار أعمدة TSV
-- [ ] `xml-format` — XML Format & Validate / تنسيق XML والتحقق منه
-- [ ] `ini-parser` — INI Section Parser / قارئ أقسام INI
-- [ ] `hosts-validator` — Windows Hosts File Validator / التحقق من ملف Hosts في ويندوز
-- [ ] `url-components` — URL Component Parser / تحليل مكونات الرابط
-- [ ] `line-cleanup` — Sort & Deduplicate Lines / ترتيب السطور وحذف التكرار
-- [ ] `list-diff` — Two-List Difference / الفرق بين قائمتين
-- [ ] `unicode-inspector` — Unicode Code Point Inspector / فحص محارف Unicode
-- [ ] `guid-batch` — GUID Batch Generator / توليد مجموعة معرفات GUID
-- [ ] `semver-compare` — Semantic Version Compare / مقارنة الإصدارات الدلالية
-- [ ] `byte-size` — Byte Size Converter / تحويل وحدات سعة البيانات
-- [ ] `http-header-fields` — HTTP Header Fields / تحليل حقول ترويسات HTTP
-- [ ] `http-status-reference` — HTTP Status Quick Reference / مرجع رموز حالة HTTP
+## Guide coverage
 
-### Logs & operations (15)
-
-- [ ] `smtp-enhanced-status` — SMTP enhanced status / حالة SMTP المفصّلة
-- [ ] `pasted-syslog-summary` — Pasted syslog summary / ملخص سجل Syslog
-- [ ] `iis-w3c-summary` — IIS W3C log summary / ملخص سجل IIS W3C
-- [ ] `ssh-auth-summary` — SSH authentication log summary / ملخص سجل مصادقة SSH
-- [ ] `jsonl-log-summary` — JSON Lines log summary / ملخص سجل JSON Lines
-- [ ] `key-value-log-inspector` — Key=value log inspector / فاحص سجل مفتاح وقيمة
-- [ ] `log-severity-tally` — Log severity tally / إحصاء مستويات خطورة السجل
-- [ ] `incident-report-scrubber` — Incident report scrubber / إخفاء بيانات تقرير الحادث
-- [ ] `maintenance-window-check` — Maintenance window overlap / تداخل نوافذ الصيانة
-- [ ] `slo-error-budget` — Uptime SLO error budget / ميزانية التوقف حسب هدف الإتاحة
-- [ ] `incident-availability` — Availability from downtime / الإتاحة من فترات الانقطاع
-- [ ] `latency-percentiles` — Latency percentiles / مئينات زمن الاستجابة
-- [ ] `event-rate-buckets` — Event Rate by Time Bucket / معدل الأحداث حسب الفترات
-- [ ] `log-storage-sizing` — Log storage sizing / تقدير سعة تخزين السجل
-- [ ] `event-timeline-sort` — Sort event timeline / ترتيب الخط الزمني للأحداث
-
-### Files & certificates (13)
-
-- [ ] `certificate-compare` — Certificate Comparison / مقارنة شهادتين
-- [ ] `pem-bundle-inventory` — PEM Certificate Bundle Inventory / جرد حزمة شهادات PEM
-- [ ] `certificate-chain-layout` — Certificate Chain Layout / ترتيب سلسلة الشهادات
-- [ ] `ssh-public-key-fingerprint` — SSH Public Key Fingerprint / بصمة مفتاح SSH العام
-- [ ] `known-hosts-inventory` — SSH Known Hosts Inventory / جرد خوادم SSH المعروفة
-- [ ] `file-signature` — File Signature Identifier / التعرّف على نوع الملف من البصمة
-- [ ] `file-time-properties` — File Size and UTC Timestamps / حجم الملف وتوقيته بالتوقيت العالمي
-- [ ] `folder-inventory` — Folder Inventory Manifest / جرد ملفات المجلد
-- [ ] `folder-manifest-diff` — Folder Manifest Comparison / مقارنة جرد مجلدين
-- [ ] `largest-files-report` — Largest Files Report / تقرير أكبر الملفات
-- [ ] `zip-contents-inventory` — ZIP Contents Inventory / جرد محتويات ZIP
-- [ ] `text-file-newlines` — Text File Encoding Mark & Line Endings / علامة ترميز الملف ونهايات السطور
-- [ ] `pe-file-architecture` — Windows Executable Architecture / معمارية ملف ويندوز التنفيذي
+All 101 tool IDs have a guide in Arabic and English. A website guide explains a Windows tool; it does not move it into the browser. Keep the registry, guides and both localized sitemap routes in sync when changing the app catalogue.

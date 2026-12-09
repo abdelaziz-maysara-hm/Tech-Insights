@@ -2196,6 +2196,1554 @@
           "ar": "أول قيمة: عنوان الوجهة. الباقي حتى 256 مسارًا بصيغة CIDR. يعتمد على طول البادئة فقط دون أوزان المسارات."
         }
       }
+    },
+    "json-compare": {
+      "topics": [],
+      "about": {
+        "en": "Find changed, added and removed values by path. Moving a key within an object is not itself a difference, while reordering an array can be.",
+        "ar": "اعثر على القيم المتغيرة أو المضافة أو المحذوفة حسب مسارها. تغيير موضع مفتاح في الكائن لا يُعد فرقًا، بينما قد يغيّر ترتيب المصفوفة النتيجة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → JSON Compare.",
+          "Paste two valid JSON documents separated by exactly one line containing three hyphens (---). Use unique keys.",
+          "Check the reported paths. Numeric spellings such as 1 and 1.0 are compared as written, not as equivalent numeric values."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← مقارنة JSON.",
+          "ألصق مستندي JSON صالحين يفصل بينهما سطر واحد يحتوي على ثلاث شرطات (---). استخدم مفاتيح فريدة.",
+          "راجع المسارات المعروضة. تُقارن الصيغ العددية مثل 1 و1.0 كما كُتبت، لا كقيم عددية متساوية."
+        ]
+      },
+      "example": {
+        "input": "{\"a\":1}\n---\n{\"a\":2}",
+        "explanation": {
+          "en": "The result reports /a: changed. Neither key order nor indentation caused the difference; the value under a did.",
+          "ar": "تُظهر النتيجة /a: changed. لم ينتج الفرق عن ترتيب المفاتيح أو المسافات، بل عن تغيّر قيمة a."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Compare two JSON documents offline",
+          "ar": "مقارنة مستندي JSON محليًا"
+        },
+        "description": {
+          "en": "Paste two JSON documents separated by a line containing ---; ignores object order, not array order or numeric spelling.",
+          "ar": "ألصق مستندي JSON وبينهما سطر ---؛ يتجاهل ترتيب المفاتيح لا ترتيب المصفوفات أو صيغة الأعداد."
+        }
+      }
+    },
+    "csv-profile": {
+      "topics": [],
+      "about": {
+        "en": "Identify columns that lack data or contain unexpectedly few distinct values before loading a CSV export elsewhere.",
+        "ar": "اعثر على الأعمدة الناقصة أو التي تحتوي على عدد قليل على غير المتوقع من القيم المختلفة قبل استيراد ملف CSV إلى نظام آخر."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → CSV Profile.",
+          "Paste comma-separated rows with a nonempty, unique header row. Keep the number of fields consistent across rows.",
+          "Read empty cells and distinct nonempty strings separately. Case differences and whitespace can make strings distinct."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← إحصاءات أعمدة CSV.",
+          "ألصق صفوفًا مفصولة بفواصل وتبدأ بعناوين غير فارغة وفريدة. حافظ على عدد الحقول نفسه في كل صف.",
+          "اقرأ عدد الخلايا الفارغة وعدد النصوص المختلفة غير الفارغة منفصلين. قد يغيّر اختلاف حالة الحروف أو المسافات تمييز النصوص."
+        ]
+      },
+      "example": {
+        "input": "host,site\nalpha,\nbeta,west",
+        "explanation": {
+          "en": "There are two rows. The site column has one empty field and one distinct nonempty value, west.",
+          "ar": "يوجد صفان. يحتوي العمود site على حقل فارغ واحد وقيمة غير فارغة فريدة واحدة هي west."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Profile empty and distinct CSV values",
+          "ar": "إحصاء قيم أعمدة CSV الفارغة والفريدة"
+        },
+        "description": {
+          "en": "Paste CSV with headers to count empty and distinct values by column.",
+          "ar": "ألصق CSV بعناوين الأعمدة لحساب القيم الفارغة والمختلفة."
+        }
+      }
+    },
+    "tsv-columns": {
+      "topics": [],
+      "about": {
+        "en": "Extract just the columns you need from a tab-separated table while keeping a header for the result.",
+        "ar": "استخرج الأعمدة التي تحتاجها فقط من جدول مفصول بعلامات تبويب، مع إبقاء سطر عناوين للناتج."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → TSV Column Selector.",
+          "Enter requested column names in the first line, separated by tabs. Paste the source TSV with its headers immediately below.",
+          "Use exact header spelling and real tabs rather than spaces; the selected columns follow the order you requested."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← اختيار أعمدة TSV.",
+          "أدخل أسماء الأعمدة المطلوبة في السطر الأول مفصولة بعلامات تبويب، ثم ألصق جدول TSV مع عناوينه تحته مباشرة.",
+          "استخدم الأسماء كما تظهر في العناوين وعلامات التبويب لا المسافات. تظهر الأعمدة حسب ترتيب طلبها."
+        ]
+      },
+      "example": {
+        "input": "port\nhost\tport\nexample.test\t443",
+        "explanation": {
+          "en": "The result is a one-column table with header port and value 443. Neither the host header nor its value is copied.",
+          "ar": "الناتج جدول بعمود واحد عنوانه port وقيمته 443. لا يُنسخ عنوان host أو قيمته."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Select named columns from TSV",
+          "ar": "اختيار أعمدة محددة من TSV"
+        },
+        "description": {
+          "en": "First line: desired column names, separated by tabs. Next lines: TSV starting with its headers.",
+          "ar": "السطر الأول: أسماء الأعمدة المطلوبة مفصولة بعلامات تبويب. السطور التالية: بيانات TSV تبدأ بالعناوين."
+        }
+      }
+    },
+    "xml-format": {
+      "topics": [],
+      "about": {
+        "en": "Make nested XML more readable and detect malformed markup without sending the document to a service.",
+        "ar": "سهّل قراءة XML المتداخل واكتشف أخطاء بناء المستند دون إرساله إلى خدمة خارجية."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → XML Format & Validate.",
+          "Paste a complete XML document with a single root element and run the formatter.",
+          "Use the result to check well-formedness, not schema compliance. DTD declarations are prohibited and external entities are not resolved."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← تنسيق XML والتحقق منه.",
+          "ألصق مستند XML كاملًا بعنصر جذر واحد، ثم شغّل أداة التنسيق.",
+          "استخدم الناتج للتحقق من سلامة البنية، لا من مطابقتها لمخطط. تعريفات DTD ممنوعة ولا تُحل الكيانات الخارجية."
+        ]
+      },
+      "example": {
+        "input": "<root><host>example.test</host></root>",
+        "explanation": {
+          "en": "The output places <host>example.test</host> on an indented line inside <root>. It does not contact example.test.",
+          "ar": "يظهر العنصر <host>example.test</host> مزاحًا إلى الداخل داخل <root>. لا تتصل الأداة بـexample.test."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Format and check pasted XML",
+          "ar": "تنسيق XML الملصق والتحقق منه"
+        },
+        "description": {
+          "en": "Paste XML. DTDs and external entities are prohibited.",
+          "ar": "ألصق XML. تعريفات DTD والكيانات الخارجية غير مسموح بها."
+        }
+      }
+    },
+    "ini-parser": {
+      "topics": [],
+      "about": {
+        "en": "Review section membership and repeated keys in an INI configuration by turning the pasted text into structured JSON.",
+        "ar": "راجع انتماء المفاتيح إلى أقسامها وتكرارها في إعدادات INI عبر تحويل النص الملصق إلى JSON منظم."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → INI Section Parser.",
+          "Paste section headers in square brackets and key=value assignments below them. Use the tool on configuration text, not an executable script.",
+          "Duplicate keys in a section are not silently overwritten, even if only the case differs. The parser does not apply any settings."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← قارئ أقسام INI.",
+          "ألصق عناوين الأقسام بين أقواس مربعة ثم أسطر مفتاح=قيمة. استخدم الأداة لنصوص الإعدادات، لا للبرامج النصية القابلة للتنفيذ.",
+          "لا يُستبدل المفتاح المكرر في القسم بصمت حتى إن اختلفت حالة الأحرف فقط. لا يطبق المحلل أي إعدادات."
+        ]
+      },
+      "example": {
+        "input": "[app]\nname=Atlas",
+        "explanation": {
+          "en": "The output shows an app section containing \"name\": \"Atlas\". Atlas stays a string.",
+          "ar": "يظهر قسم app وفيه \"name\": \"Atlas\". تظل Atlas نصًا."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Read INI sections and key values",
+          "ar": "قراءة أقسام INI ومفاتيحها وقيمها"
+        },
+        "description": {
+          "en": "Paste INI with section headers and key=value lines. Duplicate keys are rejected.",
+          "ar": "ألصق INI بعناوين أقسام وأسطر مفتاح=قيمة. تُرفض المفاتيح المكررة."
+        }
+      }
+    },
+    "hosts-validator": {
+      "topics": [],
+      "about": {
+        "en": "Review a proposed hosts-file edit for malformed address/name pairs and conflicting same-family assignments before changing the system file.",
+        "ar": "راجع تعديلًا مقترحًا لملف Hosts بحثًا عن عناوين أو أسماء غير صالحة وتعارضات في تعيينات النوع نفسه قبل تغيير ملف النظام."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → Windows Hosts File Validator.",
+          "Paste the file text, with an IP address followed by one or more names on each non-comment mapping line.",
+          "Review reported problems against the original file. No mappings are saved and no IP address or name is looked up."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← التحقق من ملف Hosts في ويندوز.",
+          "ألصق نص الملف بحيث يتبع عنوانَ IP اسمٌ واحد أو أكثر في كل سطر تعيين غير معلّق.",
+          "راجع المشكلات المعروضة بالرجوع للملف الأصلي. لا تُحفظ التعيينات ولا يُستعلَم عن عنوان IP أو اسم."
+        ]
+      },
+      "example": {
+        "input": "127.0.0.1 localhost\n::1 localhost",
+        "explanation": {
+          "en": "The tool reports two valid mappings. The IPv4 and IPv6 loopback entries for localhost can coexist.",
+          "ar": "تبلّغ الأداة عن تعيينين صالحين. يمكن أن يتعايش تعيينا الاسترجاع المحلي IPv4 وIPv6 للاسم localhost."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Check a Windows hosts file locally",
+          "ar": "التحقق محليًا من ملف Hosts في ويندوز"
+        },
+        "description": {
+          "en": "Paste hosts-file text. Checks IP syntax, DNS labels and conflicting assignments without saving or resolving anything.",
+          "ar": "ألصق نص ملف Hosts للتحقق من العناوين والأسماء والتعارضات؛ لا يكتب ملفات ولا يستعلم عن الشبكة."
+        }
+      }
+    },
+    "url-components": {
+      "topics": [],
+      "about": {
+        "en": "Split a web URL into its scheme, host, port, path, query and fragment so you can inspect the individual components.",
+        "ar": "قسّم رابط ويب إلى المخطط والمضيف والمنفذ والمسار والاستعلام والجزء المرجعي لفحص كل مكوّن بمفرده."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → URL Component Parser.",
+          "Paste one complete HTTP or HTTPS URL, including the scheme. This works offline without opening the link.",
+          "Credentials in the user-info part are hidden, but the query and path are still shown. Remove any private tokens before sharing output."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← تحليل مكونات الرابط.",
+          "ألصق رابط HTTP أو HTTPS كاملًا بما في ذلك المخطط. يعمل التحليل محليًا دون فتح الرابط.",
+          "تُخفى بيانات الدخول في جزء معلومات المستخدم لكن يظل الاستعلام والمسار ظاهرين. احذف الرموز الخاصة قبل مشاركة الناتج."
+        ]
+      },
+      "example": {
+        "input": "https://example.test:8443/a%20b?q=1#part",
+        "explanation": {
+          "en": "The host is example.test, port 8443, path /a%20b, query q=1 and fragment part. The encoded space remains visible in the path.",
+          "ar": "المضيف example.test والمنفذ 8443 والمسار ‎/a%20b والاستعلام q=1 والجزء part. تظل المسافة المرمّزة ظاهرة في المسار."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Parse HTTP and HTTPS URL components",
+          "ar": "تحليل مكوّنات رابط HTTP أو HTTPS"
+        },
+        "description": {
+          "en": "Paste one absolute HTTP or HTTPS URL. No request is sent.",
+          "ar": "ألصق رابط HTTP أو HTTPS كاملاً. لا تُرسل أي طلبات شبكة."
+        }
+      }
+    },
+    "line-cleanup": {
+      "topics": [],
+      "about": {
+        "en": "Normalize a pasted inventory or shortlist into sorted distinct lines before a comparison.",
+        "ar": "نظّم جردًا ملصقًا أو قائمة مختصرة في سطور مرتبة وغير مكررة قبل المقارنة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → Sort & Deduplicate Lines.",
+          "Paste the items one per line. Blank lines and leading or trailing whitespace are removed.",
+          "Do not use it if original order or indentation is meaningful. Sorting and deduplication are case-sensitive and culture-independent."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← ترتيب السطور وحذف التكرار.",
+          "ألصق كل عنصر في سطر. تُحذف السطور الفارغة والمسافات في بداية السطر ونهايته.",
+          "لا تستخدمها إن كان ترتيب السطور أو إزاحتها مهمًا. يراعي الترتيب وحذف التكرار حالة الأحرف ولا يعتمدان على اللغة المحلية."
+        ]
+      },
+      "example": {
+        "input": "beta\nalpha\nbeta",
+        "explanation": {
+          "en": "The output contains alpha followed by beta. The second beta is removed, but Beta would remain a distinct entry.",
+          "ar": "الناتج alpha ثم beta. تُحذف beta الثانية، لكن Beta تبقى عنصرًا مختلفًا."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Sort text lines and drop duplicates",
+          "ar": "ترتيب السطور النصية وحذف المكرر"
+        },
+        "description": {
+          "en": "Paste lines. Removes blank lines and surrounding whitespace, then sorts using case-sensitive ordinal order.",
+          "ar": "ألصق السطور. يحذف السطور الفارغة والمسافات الطرفية، ثم يرتبها مع مراعاة حالة الأحرف."
+        }
+      }
+    },
+    "list-diff": {
+      "topics": [],
+      "about": {
+        "en": "Compare two inventories as sets, separating entries found only on the left or right from the number they share.",
+        "ar": "قارن قائمتي جرد كمجموعتين، واعزل العناصر الخاصة بكل طرف عن عدد العناصر المشتركة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → Two-List Difference.",
+          "Paste one item per line and put exactly one line containing --- between the lists.",
+          "Blank lines and surrounding spaces are removed. Repeated entries collapse and case is preserved; this is not a line-by-line diff."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← الفرق بين قائمتين.",
+          "ألصق كل عنصر في سطر مستقل وضع سطرًا واحدًا يحتوي على --- بين القائمتين.",
+          "تُحذف السطور الفارغة والمسافات الطرفية، ويُدمج المكرر مع مراعاة حالة الأحرف. هذه ليست مقارنة سطرية."
+        ]
+      },
+      "example": {
+        "input": "alpha\nbeta\n---\nbeta\ngamma",
+        "explanation": {
+          "en": "Only A contains alpha; only B contains gamma; the shared count is 1 for beta.",
+          "ar": "تنفرد أ بـalpha وتنفرد ب بـgamma، وعدد المشترك 1 وهو beta."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Find differences between two lists",
+          "ar": "إيجاد الفروق بين قائمتين نصيتين"
+        },
+        "description": {
+          "en": "Paste two lists separated by a line containing ---. Compares nonblank trimmed lines, case-sensitively.",
+          "ar": "ألصق قائمتين بينهما سطر ---؛ يقارن السطور غير الفارغة بعد إزالة المسافات الطرفية ومع مراعاة حالة الأحرف."
+        }
+      }
+    },
+    "unicode-inspector": {
+      "topics": [],
+      "about": {
+        "en": "Distinguish look-alike characters and invisible separators by viewing exact Unicode values and categories rather than their rendered glyphs.",
+        "ar": "ميّز بين المحارف المتشابهة والفواصل غير المرئية باستخدام قيم Unicode الدقيقة وفئاتها بدلًا من شكلها المعروض."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → Unicode Code Point Inspector.",
+          "Paste a short text sample. The tool lists up to 256 code points, including their positions.",
+          "Remember that one displayed character can be built from several code points. Inspect the original input without normalizing it first."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← فحص محارف Unicode.",
+          "ألصق عينة نصية قصيرة. تعرض الأداة حتى 256 نقطة ترميز مع مواضعها.",
+          "تذكّر أن المحرف المرئي الواحد قد يتكوّن من عدة نقاط ترميز. افحص النص الأصلي دون توحيد ترميزه أولًا."
+        ]
+      },
+      "example": {
+        "input": "A é",
+        "explanation": {
+          "en": "A is U+0041, the space is U+0020, and precomposed é is U+00E9. An e plus combining accent would give a different sequence.",
+          "ar": "قيمة A هي U+0041، والمسافة U+0020، وé المركبة مسبقًا U+00E9. ينتج عن e مع علامة تشكيل منفصلة تسلسل مختلف."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Inspect Unicode code points in text",
+          "ar": "فحص نقاط ترميز Unicode في النص"
+        },
+        "description": {
+          "en": "Paste text to inspect Unicode code points, categories, offsets and invisible characters (up to 256 code points).",
+          "ar": "ألصق نصًا لفحص قيم المحارف وفئاتها ومواقعها والمحارف غير المرئية (حتى ٢٥٦ محرفًا)."
+        }
+      }
+    },
+    "guid-batch": {
+      "topics": [],
+      "about": {
+        "en": "Create a small batch of identifiers for sample fixtures or records that need separate IDs without preparing each one manually.",
+        "ar": "أنشئ مجموعة صغيرة من المعرّفات لبيانات اختبار أو سجلات تحتاج إلى معرّفات منفصلة بدل إعداد كل واحد يدويًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → GUID Batch Generator.",
+          "Enter an integer from 1 to 100. The output begins with a count and then provides one GUID per line.",
+          "Copy only the identifier lines into systems that expect raw GUIDs. Treat these as identifiers, not passwords or authentication tokens."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← توليد مجموعة معرفات GUID.",
+          "أدخل عددًا صحيحًا من 1 إلى 100. يبدأ الناتج بالعدد ثم يظهر معرّف GUID واحد لكل سطر.",
+          "انسخ أسطر المعرّفات فقط للأنظمة التي تتوقع GUID خامًا. استخدمها كمعرّفات لا ككلمات مرور أو رموز مصادقة."
+        ]
+      },
+      "example": {
+        "input": "3",
+        "explanation": {
+          "en": "The first line says 3 GUIDs and is followed by three hyphenated IDs; the specific values vary each run.",
+          "ar": "يُعرض 3 GUIDs في أول سطر ثم ثلاثة معرّفات مفصولة بشرطات. تتغيّر القيم المحددة عند كل تشغيل."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Generate a batch of random GUIDs",
+          "ar": "توليد مجموعة معرّفات GUID عشوائية"
+        },
+        "description": {
+          "en": "Enter how many random GUIDs to generate (1–100).",
+          "ar": "أدخل عدد معرّفات GUID العشوائية المطلوبة (١ إلى ١٠٠)."
+        }
+      }
+    },
+    "semver-compare": {
+      "topics": [],
+      "about": {
+        "en": "Check how two Semantic Versioning strings sort when one is a release candidate or contains build metadata.",
+        "ar": "تحقّق من ترتيب إصدارين وفق SemVer إذا كان أحدهما إصدارًا مرشحًا أو يتضمن بيانات بناء."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → Semantic Version Compare.",
+          "Enter one SemVer 2.0 version per line with major, minor and patch components. Do not add a v prefix.",
+          "Read the precedence comparison, not a compatibility verdict. Build metadata after + does not affect precedence."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← مقارنة الإصدارات الدلالية.",
+          "أدخل إصدارًا واحدًا بصيغة SemVer 2.0 في كل سطر مع أرقام الإصدار الرئيسي والفرعي والتصحيح. لا تضف البادئة v.",
+          "اقرأ ترتيب الأولوية لا حكم التوافق البرمجي. لا تغيّر بيانات البناء بعد + هذا الترتيب."
+        ]
+      },
+      "example": {
+        "input": "1.2.0-rc.1\n1.2.0",
+        "explanation": {
+          "en": "The result is 1.2.0-rc.1 < 1.2.0. A prerelease has lower precedence than the corresponding final release.",
+          "ar": "النتيجة 1.2.0-rc.1 < 1.2.0. الإصدار التجريبي أقل أولوية من الإصدار النهائي المناظر له."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Compare SemVer 2.0 precedence",
+          "ar": "مقارنة ترتيب الإصدارات وفق SemVer 2.0"
+        },
+        "description": {
+          "en": "Enter two SemVer 2.0 versions on separate lines; build metadata does not affect precedence.",
+          "ar": "أدخل إصدارين بنمط SemVer 2.0 في سطرين؛ معلومات البناء لا تؤثر على الترتيب."
+        }
+      }
+    },
+    "byte-size": {
+      "topics": [],
+      "about": {
+        "en": "Compare storage or download sizes without confusing powers of 1,000 with powers of 1,024.",
+        "ar": "قارن سعات التخزين أو أحجام التنزيل دون الخلط بين مضاعفات 1,000 ومضاعفات 1,024."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → Byte Size Converter.",
+          "Enter a nonnegative amount and a unit such as B, MB or MiB. Use a point for decimals.",
+          "Use the byte total as a common reference. Capitalization, decimal units and binary units are not interchangeable conventions."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← تحويل وحدات سعة البيانات.",
+          "أدخل قيمة غير سالبة ووحدة مثل B أو MB أو MiB. استخدم النقطة لتحديد الجزء العشري.",
+          "استخدم الإجمالي بالبايت مرجعًا موحّدًا. انتبه لاختلاف كتابة الوحدات العشرية والثنائية."
+        ]
+      },
+      "example": {
+        "input": "1 MiB",
+        "explanation": {
+          "en": "The byte total is 1048576. A decimal MB instead represents 1000000 bytes.",
+          "ar": "الإجمالي 1048576 بايت. أما MB العشرية فتمثّل 1000000 بايت."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Convert decimal and binary byte sizes",
+          "ar": "تحويل وحدات البايت العشرية والثنائية"
+        },
+        "description": {
+          "en": "Enter a nonnegative size, such as 1.5 GiB. Supports B, kB…TB and KiB…TiB.",
+          "ar": "أدخل سعة غير سالبة، مثل 1.5 GiB. يدعم B والوحدات العشرية والثنائية حتى تيرا."
+        }
+      }
+    },
+    "http-header-fields": {
+      "topics": [],
+      "about": {
+        "en": "Inspect a pasted request or response header block and review parsed header fields without sending a network request.",
+        "ar": "افحص ترويسات طلب أو استجابة ملصقة واقرأ الحقول بعد تحليلها دون إرسال طلب شبكة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → HTTP Header Fields.",
+          "Paste the HTTP headers without a message body. Include the request or status line when it is part of the copied block.",
+          "Authorization and cookie values are masked. Custom headers can still contain secrets, so review the output before sharing it."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← تحليل حقول ترويسات HTTP.",
+          "ألصق ترويسات HTTP دون جسم الرسالة. ضمّن سطر الطلب أو الحالة إذا كان موجودًا في النص المنسوخ.",
+          "تُخفى قيم المصادقة وملفات تعريف الارتباط. قد تحتوي ترويسات مخصصة على أسرار، لذا راجع الناتج قبل مشاركته."
+        ]
+      },
+      "example": {
+        "input": "HTTP/1.1 200 OK\nContent-Type: text/plain\nSet-Cookie: a=1",
+        "explanation": {
+          "en": "The output includes content-type: text/plain and set-cookie: [redacted]. The cookie value a=1 is not printed.",
+          "ar": "يتضمن الناتج content-type: text/plain وset-cookie: [redacted]. لا تظهر قيمة ملف الارتباط a=1."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Read HTTP header fields offline",
+          "ar": "قراءة حقول ترويسات HTTP محليًا"
+        },
+        "description": {
+          "en": "Paste an HTTP header block without its body. Authorization and cookie values are hidden.",
+          "ar": "ألصق ترويسات HTTP من دون جسم الرسالة. تُخفى قيم المصادقة وملفات تعريف الارتباط."
+        }
+      }
+    },
+    "http-status-reference": {
+      "topics": [],
+      "about": {
+        "en": "Identify the class and familiar name of a status code from a log or response without requesting the server again.",
+        "ar": "اعرف فئة رمز الحالة واسمه من سجل أو استجابة دون إعادة إرسال طلب إلى الخادم."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → HTTP Status Quick Reference.",
+          "Enter the three-digit code alone; do not paste the entire HTTP status line.",
+          "Use the name to orient the investigation, then review the surrounding log and response details. The code alone does not identify a root cause."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← مرجع رموز حالة HTTP.",
+          "أدخل الرمز المكوّن من ثلاثة أرقام فقط بدل سطر حالة HTTP كاملًا.",
+          "استخدم الاسم لتوجيه الفحص، ثم راجع تفاصيل السجل والاستجابة المحيطة. لا يحدد الرمز وحده السبب الجذري."
+        ]
+      },
+      "example": {
+        "input": "429",
+        "explanation": {
+          "en": "The reference shows Too Many Requests in the 4xx class. It does not tell you who applied the limit or how long it lasts.",
+          "ar": "يعرض المرجع Too Many Requests ضمن الفئة 4xx. لا يوضح الرمز وحده مَن طبّق الحد أو مدة استمراره."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Look up an HTTP status code offline",
+          "ar": "البحث محليًا عن معنى رمز حالة HTTP"
+        },
+        "description": {
+          "en": "Enter a three-digit HTTP status code to look up its registered name and status class.",
+          "ar": "أدخل رمز حالة HTTP مكونًا من ثلاثة أرقام لمعرفة الاسم المسجل والفئة."
+        }
+      }
+    },
+    "smtp-enhanced-status": {
+      "topics": [],
+      "about": {
+        "en": "Interpret the dotted SMTP status often attached to a delivery report rather than relying on the three-digit reply alone.",
+        "ar": "فسّر رمز SMTP المنقّط المرفق غالبًا بتقرير التسليم بدل الاكتفاء برمز الرد ذي الأرقام الثلاثة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → SMTP enhanced status.",
+          "Enter one enhanced status code, such as 5.1.1, without the surrounding bounce text.",
+          "Compare the generic result with the provider’s diagnostic message. The lookup does not check whether an address exists."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← حالة SMTP المفصّلة.",
+          "أدخل رمز حالة مفصلًا واحدًا مثل 5.1.1 دون نص رسالة الارتداد المحيط به.",
+          "قارن التفسير العام برسالة التشخيص من مزوّد البريد. لا تتحقق الأداة من وجود عنوان معين."
+        ]
+      },
+      "example": {
+        "input": "5.1.1",
+        "explanation": {
+          "en": "The code means Bad destination mailbox address. Check the recipient spelling; the code alone does not establish why the mailbox is unavailable.",
+          "ar": "يعني الرمز أن عنوان صندوق الوجهة غير صالح. راجع كتابة عنوان المستلِم؛ لا يوضح الرمز وحده سبب عدم توفر الصندوق."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Read an enhanced SMTP status code",
+          "ar": "قراءة رمز حالة SMTP مفصّل"
+        },
+        "description": {
+          "en": "Enter a single enhanced status code such as 5.1.1.",
+          "ar": "أدخل رمز حالة مفصّلًا مثل 5.1.1."
+        }
+      }
+    },
+    "pasted-syslog-summary": {
+      "topics": [],
+      "about": {
+        "en": "Count facility and severity directly from the priority prefix on raw syslog messages without sending or receiving live messages.",
+        "ar": "احسب فئة المصدر ومستوى الخطورة مباشرة من بادئة الأولوية في رسائل Syslog الخام دون إرسال رسائل حية أو استقبالها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Pasted syslog summary.",
+          "Paste authorized log lines with the numeric <PRI> at the very beginning. Inspect the ignored count if a collector strips that prefix.",
+          "Treat these counts as the sender’s markings, not a diagnosis or proof that every message was parsed."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ملخص سجل Syslog.",
+          "ألصق سطور السجل المصرّح بها مع <PRI> الرقمي في أول السطر. راجع العدد المتجاهل إذا كان المجمّع يزيل البادئة.",
+          "تعامل مع الأعداد كوسوم من المرسل لا كتشخيص أو دليل على تحليل كل الرسائل."
+        ]
+      },
+      "example": {
+        "input": "<34>Oct 11 22:14:15 router link down\n<13>1 2026-01-01T00:00:00Z host app - - - ready",
+        "explanation": {
+          "en": "The first line contributes one Critical event and the second contributes one Notice. These levels come from the priority numbers, not the message text.",
+          "ar": "يضيف السطر الأول حدثًا حرجًا والثاني إشعارًا. تُستخرج المستويات من أرقام الأولوية لا من نص الرسالة."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Summarize pasted syslog priorities",
+          "ar": "تلخيص أولويات رسائل Syslog الملصقة"
+        },
+        "description": {
+          "en": "Paste raw syslog lines beginning with their <PRI> numbers.",
+          "ar": "الصق أسطر Syslog التي تبدأ بالأولوية <PRI>."
+        }
+      }
+    },
+    "iis-w3c-summary": {
+      "topics": [],
+      "about": {
+        "en": "Count HTTP status codes and methods in an exported IIS W3C log. Column order comes from the log’s field declaration.",
+        "ar": "احسب رموز حالة HTTP والأساليب من سجل IIS W3C مصدّر. يُقرأ ترتيب الأعمدة من تعريف الحقول في السجل."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → IIS W3C log summary.",
+          "Include the #Fields declaration and retain sc-status. Include cs-method if method totals are useful.",
+          "Check skipped lines and the original record before explaining an error. The summary does not diagnose a request."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ملخص سجل IIS W3C.",
+          "ضمّن تعريف #Fields وأبقِ العمود sc-status. أضف cs-method إذا كنت تحتاج إلى إجمالي كل أسلوب.",
+          "راجع السطور المتخطاة والسجل الأصلي قبل تفسير الخطأ. لا يشخّص الملخص أسباب فشل الطلب."
+        ]
+      },
+      "example": {
+        "input": "#Fields: time cs-method cs-uri-stem sc-status\n12:00:00 GET / 200\n12:00:01 GET /missing 404",
+        "explanation": {
+          "en": "There are two requests, two GETs, one 200 and one 404. Use the original 404 line to see the requested path.",
+          "ar": "يوجد طلبان وكلاهما GET، وحالة 200 واحدة وحالة 404 واحدة. ارجع لسطر 404 الأصلي لمعرفة المسار المطلوب."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Summarize IIS W3C status codes",
+          "ar": "تلخيص رموز الحالة في سجل IIS W3C"
+        },
+        "description": {
+          "en": "Paste W3C logs including the #Fields header and sc-status column.",
+          "ar": "الصق سجل W3C مع ترويسة #Fields وعمود sc-status."
+        }
+      }
+    },
+    "ssh-auth-summary": {
+      "topics": [],
+      "about": {
+        "en": "Count recognized sshd messages for accepted and failed authentication or invalid usernames, for logs you are authorized to review.",
+        "ar": "احسب رسائل sshd المعروفة للمصادقة المقبولة أو الفاشلة أو أسماء المستخدمين غير الصالحة، في السجلات المصرّح لك بمراجعتها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → SSH authentication log summary.",
+          "Paste sshd lines that contain their original message wording. Recognized variants are counted and unmatched lines are reported as ignored.",
+          "Do not add invalid-user notifications to failures as if they were separate attempts. Summary totals omit source addresses."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ملخص سجل مصادقة SSH.",
+          "ألصق سطور sshd التي تحتوي على النص الأصلي للرسالة. تُحسب الصيغ المعروفة وتُعرض السطور غير المطابقة ضمن المتجاهلة.",
+          "لا تجمع إشعارات المستخدم غير الصالح مع حالات الفشل على أنها محاولات منفصلة. لا تعرض الإجماليات عناوين المصدر."
+        ]
+      },
+      "example": {
+        "input": "Jan 1 10:00:00 host sshd[123]: Failed password for demo from 192.0.2.1 port 45678 ssh2\nJan 1 10:00:01 host sshd[124]: Accepted publickey for demo from 192.0.2.2 port 45679 ssh2",
+        "explanation": {
+          "en": "Accepted: 1 and Failed: 1. No source address is printed in the results.",
+          "ar": "النتيجة محاولة مقبولة واحدة وأخرى فاشلة. لا تظهر عناوين المصدر في الناتج."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Summarize pasted SSH sign-in logs",
+          "ar": "تلخيص سجل تسجيل الدخول عبر SSH"
+        },
+        "description": {
+          "en": "Paste authorized sshd log lines. Source addresses are not displayed.",
+          "ar": "الصق أسطر sshd المصرّح بها. لا تُعرض عناوين المصدر."
+        }
+      }
+    },
+    "jsonl-log-summary": {
+      "topics": [],
+      "about": {
+        "en": "Separate parseable JSON objects from invalid/non-object lines and count their level or severity values without reproducing the log messages.",
+        "ar": "افصل كائنات JSON القابلة للتحليل عن السطور غير الصالحة أو غير الكائنية واحسب مستوياتها دون إعادة عرض نصوص الرسائل."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → JSON Lines log summary.",
+          "Enter one complete object per line rather than a pretty-printed JSON array. Use string level or severity fields when available.",
+          "Use the invalid/non-object tally to detect missing or malformed records before drawing conclusions."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ملخص سجل JSON Lines.",
+          "أدخل كائنًا كاملًا في كل سطر بدل مصفوفة JSON منسّقة. استخدم حقلي level أو severity النصيين إن وُجدا.",
+          "راجع عدد السطور غير الصالحة أو غير الكائنية لاكتشاف السجلات الناقصة أو المشوّهة قبل الاستنتاج."
+        ]
+      },
+      "example": {
+        "input": "{\"level\":\"info\",\"message\":\"ready\"}\n{\"level\":\"error\",\"message\":\"timeout\"}",
+        "explanation": {
+          "en": "The summary shows two objects: one info and one error. The timeout message text is not reproduced.",
+          "ar": "يظهر كائنان: مستوى info واحد وerror واحد. لا يكرر الملخص نص رسالة timeout."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Summarize JSON Lines logs by level",
+          "ar": "تلخيص سجل JSON Lines حسب المستوى"
+        },
+        "description": {
+          "en": "Paste one JSON object per line. Optional string field: level or severity.",
+          "ar": "الصق كائن JSON في كل سطر. حقل المستوى الاختياري: level أو severity."
+        }
+      }
+    },
+    "key-value-log-inspector": {
+      "topics": [],
+      "about": {
+        "en": "See how often each key appears across pasted structured text records without displaying their values in the summary.",
+        "ar": "اعرف معدل ظهور كل مفتاح في سجلات نصية منظّمة وملصقة دون إظهار قيمها في الملخص."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Key=value log inspector.",
+          "Paste one record per line with fields in key=value form. Put any value with spaces in double quotes.",
+          "A missing field is different from a field with a particular value. Inspect malformed records separately."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← فاحص سجل مفتاح وقيمة.",
+          "ألصق سجلًا واحدًا في السطر بحقول على صيغة مفتاح=قيمة. ضع القيمة التي تحتوي على مسافات بين علامتي اقتباس مزدوجتين.",
+          "يختلف غياب الحقل عن وجوده بقيمة معينة. راجع السجلات المشوّهة بصورة مستقلة."
+        ]
+      },
+      "example": {
+        "input": "level=info service=worker msg=\"Job ready\"\nlevel=warning service=worker",
+        "explanation": {
+          "en": "The level and service keys occur in two records each, but msg occurs in just one. Values such as Job ready are not listed.",
+          "ar": "يظهر المفتاحان level وservice في سجلين لكل منهما، لكن msg يظهر في سجل واحد فقط. لا تُعرض قيم مثل Job ready."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Inspect key=value fields in logs",
+          "ar": "فحص حقول مفتاح=قيمة في السجلات"
+        },
+        "description": {
+          "en": "Paste key=value logs with double quotes around values containing spaces.",
+          "ar": "الصق سجل key=value واستخدم علامات الاقتباس المزدوجة للقيم التي تحتوي على مسافات."
+        }
+      }
+    },
+    "log-severity-tally": {
+      "topics": [],
+      "about": {
+        "en": "Compare the mix of labelled severities in a pasted sample without searching message bodies for severity-like words.",
+        "ar": "قارن توزيع مستويات الخطورة في عينة ملصقة وموسومة دون البحث في نصوص الرسائل عن كلمات تشبه أسماء المستويات."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Log severity tally.",
+          "Enter one severity per line, followed by optional message text. Use labels such as INFO, WARN and ERROR.",
+          "Put the label first. The tool does not infer severity from unrestricted message text."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← إحصاء مستويات خطورة السجل.",
+          "أدخل مستوى خطورة واحدًا في كل سطر متبوعًا بنص اختياري. استخدم وسومًا مثل INFO وWARN وERROR.",
+          "ضع الوسم في البداية. لا تستنتج الأداة مستوى الخطورة من نص رسالة حر."
+        ]
+      },
+      "example": {
+        "input": "INFO job started\nWARN disk pressure\nERROR job failed",
+        "explanation": {
+          "en": "There is one Info, one Warning and one Error line. A word after the prefix does not set the severity.",
+          "ar": "يوجد سطر معلومات واحد وتحذير واحد وخطأ واحد. لا تحدد الكلمات بعد البادئة مستوى الخطورة."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Count log lines by severity",
+          "ar": "إحصاء سطور السجل حسب الخطورة"
+        },
+        "description": {
+          "en": "Enter a severity followed by optional text per line; e.g. WARN disk full.",
+          "ar": "أدخل مستوى خطورة يتبعه نص اختياري في كل سطر، مثل WARN disk full."
+        }
+      }
+    },
+    "incident-report-scrubber": {
+      "topics": [],
+      "about": {
+        "en": "Produce a first-pass masked copy of a plain-text incident note before manual review.",
+        "ar": "أنشئ نسخة أولية من ملاحظة حادث نصية مع إخفاء بعض البيانات قبل المراجعة اليدوية."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Incident report scrubber.",
+          "Paste a plain-text report. The tool replaces likely email and IP addresses, not every kind of sensitive value.",
+          "Check usernames, hostnames, paths, tokens and unusual identifiers manually. Do not share the output as fully anonymized."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← إخفاء بيانات تقرير الحادث.",
+          "ألصق تقريرًا نصيًا عاديًا. تستبدل الأداة عناوين البريد وIP المحتملة فقط ولا تغطي جميع القيم الحساسة.",
+          "راجع أسماء المستخدمين والمضيفين والمسارات والرموز والمعرّفات غير المعتادة يدويًا. لا تشارك الناتج باعتباره مجهول الهوية بالكامل."
+        ]
+      },
+      "example": {
+        "input": "Contact demo@example.test or connect from 192.0.2.1 and [2001:db8::1]:443.",
+        "explanation": {
+          "en": "The example email becomes [EMAIL] and IP address text is masked. A port or other contextual details can still remain visible.",
+          "ar": "يصبح البريد في المثال [EMAIL] وتُخفى نصوص عناوين IP. قد يظل المنفذ أو سياق آخر ظاهرًا."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Mask email and IP text before sharing",
+          "ar": "إخفاء البريد وعناوين IP في نص محلي"
+        },
+        "description": {
+          "en": "Paste plain text. Masks likely email and IP addresses only. Review before sharing.",
+          "ar": "الصق نصًا عاديًا. تُخفى عناوين البريد وIP المحتملة فقط. راجع الناتج قبل مشاركته."
+        }
+      }
+    },
+    "maintenance-window-check": {
+      "topics": [],
+      "about": {
+        "en": "Check whether two scheduled maintenance intervals coincide after converting their explicitly offset timestamps to UTC.",
+        "ar": "تحقّق مما إذا كانت فترتا صيانة تتقاطعان بعد تحويل التوقيتات ذات الإزاحات الصريحة إلى UTC."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Maintenance window overlap.",
+          "On each of two lines, enter the start and end as comma-separated ISO 8601 timestamps with Z or an offset.",
+          "Confirm you used the official offset for each event date. The result is elapsed overlap, not an approval or calendar edit."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← تداخل نوافذ الصيانة.",
+          "في كل سطر من سطرين، أدخل البداية والنهاية بصيغة ISO 8601 مفصولتين بفاصلة ومعهما Z أو إزاحة.",
+          "تأكد من استخدام الإزاحة الرسمية في تاريخ كل حدث. الناتج مدة التداخل لا موافقة أو تعديل للتقويم."
+        ]
+      },
+      "example": {
+        "input": "2026-01-01T10:00:00Z,2026-01-01T11:00:00Z\n2026-01-01T10:30:00Z,2026-01-01T11:30:00Z",
+        "explanation": {
+          "en": "Each window is 60 minutes; 10:30–11:00 UTC overlaps for 30 minutes.",
+          "ar": "تمتد كل نافذة 60 دقيقة، وتتداخلان لمدة 30 دقيقة بين 10:30 و11:00 بالتوقيت العالمي."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate maintenance-window overlap",
+          "ar": "حساب تداخل نافذتي صيانة"
+        },
+        "description": {
+          "en": "Enter two lines; each has start,end as ISO 8601 timestamps with a UTC offset.",
+          "ar": "أدخل سطرين، لكل منهما بداية ونهاية بفاصلة، بصيغة ISO 8601 مع إزاحة التوقيت."
+        }
+      }
+    },
+    "slo-error-budget": {
+      "topics": [],
+      "about": {
+        "en": "Translate a percentage uptime objective into minutes of allowed downtime over a time-based measurement period.",
+        "ar": "حوّل هدف إتاحة كنسبة مئوية إلى دقائق التوقف المسموح بها خلال فترة قياس زمنية."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Uptime SLO error budget.",
+          "Enter the target availability percentage on line one and the positive period in days on line two.",
+          "Apply your SLO’s measurement rules separately. This simple time budget does not count failed requests or measure downtime."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ميزانية التوقف حسب هدف الإتاحة.",
+          "أدخل النسبة المستهدفة للإتاحة في السطر الأول وفترة موجبة بالأيام في السطر الثاني.",
+          "طبّق قواعد قياس هدف الخدمة بصورة منفصلة. لا تحسب هذه الميزانية الزمنية الطلبات الفاشلة ولا تقيس الانقطاع."
+        ]
+      },
+      "example": {
+        "input": "99.9\n30",
+        "explanation": {
+          "en": "A 99.9% target over 30 days allows 43.2 minutes of downtime. That is the allowed amount, not the actual remaining balance.",
+          "ar": "هدف 99.9% على مدى 30 يومًا يسمح بـ43.2 دقيقة توقف. هذا هو المسموح لا الرصيد الفعلي المتبقي."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate a time-based uptime budget",
+          "ar": "حساب ميزانية توقف لهدف إتاحة زمني"
+        },
+        "description": {
+          "en": "Enter target availability (%) and period (days), one number per line.",
+          "ar": "أدخل هدف الإتاحة (%) ثم مدة القياس بالأيام، في سطرين."
+        }
+      }
+    },
+    "incident-availability": {
+      "topics": [],
+      "about": {
+        "en": "Measure time-based availability from supplied minutes of downtime inside a known observation window.",
+        "ar": "احسب الإتاحة الزمنية من دقائق التوقف المعطاة داخل فترة متابعة محددة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Availability from downtime.",
+          "Enter the total observation minutes first, then each non-overlapping downtime duration in minutes on a separate line.",
+          "Combine overlapping incidents before entry to avoid counting the same minute twice. This is not request success rate."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← الإتاحة من فترات الانقطاع.",
+          "أدخل إجمالي دقائق المتابعة أولًا ثم كل مدة انقطاع غير متداخلة بالدقائق في سطر مستقل.",
+          "ادمج الانقطاعات المتداخلة قبل الإدخال حتى لا تُحسب الدقيقة نفسها مرتين. الناتج ليس معدل نجاح الطلبات."
+        ]
+      },
+      "example": {
+        "input": "1440\n10\n20",
+        "explanation": {
+          "en": "Two distinct incidents total 30 minutes of downtime. In 1,440 minutes, availability is 97.9167%.",
+          "ar": "يبلغ إجمالي الانقطاعين المنفصلين 30 دقيقة. خلال 1440 دقيقة تبلغ الإتاحة 97.9167%."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate availability from downtime",
+          "ar": "حساب الإتاحة من مدد الانقطاع"
+        },
+        "description": {
+          "en": "First line: total observation minutes. Then enter non-overlapping downtime durations in minutes.",
+          "ar": "السطر الأول: إجمالي دقائق القياس. ثم أدخل مدة كل انقطاع غير متداخل بالدقائق."
+        }
+      }
+    },
+    "latency-percentiles": {
+      "topics": [],
+      "about": {
+        "en": "Compare median-like and tail behavior from a local latency sample using the nearest-rank convention.",
+        "ar": "قارن وسط توزيع زمن الاستجابة وذيله من عينة محلية باستخدام طريقة أقرب رتبة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Latency percentiles.",
+          "Enter one nonnegative value in milliseconds per line. Use a consistent measurement window and definition for all samples.",
+          "Check sample count and method before comparing dashboards. For small samples, high percentiles can equal the maximum."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← مئينات زمن الاستجابة.",
+          "أدخل قيمة غير سالبة بالمللي ثانية في كل سطر. استخدم فترة قياس وتعريفًا موحّدين لجميع العينات.",
+          "راجع عدد العينات وطريقة الحساب قبل مقارنة اللوحات. في العينات الصغيرة قد تساوي المئينات العليا القيمة القصوى."
+        ]
+      },
+      "example": {
+        "input": "10\n20\n30\n40\n50",
+        "explanation": {
+          "en": "P50 is 30 ms; P95 and P99 are both 50 ms with this five-sample nearest-rank calculation.",
+          "ar": "يبلغ P50 مقدار 30 مللي ثانية، ويبلغ كلّ من P95 وP99 مقدار 50 مللي ثانية بطريقة أقرب رتبة لهذه العينات الخمس."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate latency percentiles p50 p95 p99",
+          "ar": "حساب مئينات زمن الاستجابة p50 وp95 وp99"
+        },
+        "description": {
+          "en": "Enter one nonnegative latency sample in milliseconds per line.",
+          "ar": "أدخل عينة زمن استجابة غير سالبة بالمللي ثانية في كل سطر."
+        }
+      }
+    },
+    "event-rate-buckets": {
+      "topics": [],
+      "about": {
+        "en": "Find bursts by counting timestamped events in consistent UTC intervals even when input sources use different offsets.",
+        "ar": "أظهر دفعات الأحداث بحساب الأحداث المؤرخة في فترات UTC ثابتة حتى لو استخدمت المصادر إزاحات مختلفة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Event Rate by Time Bucket.",
+          "Enter a bucket width of 1–60 minutes on the first line and one ISO 8601 timestamp with an explicit offset per following line.",
+          "A bucket is labelled by its start time. Empty intervals are omitted; there is a 500 populated-bucket limit."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← معدل الأحداث حسب الفترات.",
+          "أدخل عرض الفترة من 1 إلى 60 دقيقة في السطر الأول ثم توقيت ISO 8601 بإزاحة صريحة في كل سطر لاحق.",
+          "تُسمّى الفترة بحسب وقت بدايتها، وتُحذف الفترات الفارغة. الحد الأقصى 500 فترة غير فارغة."
+        ]
+      },
+      "example": {
+        "input": "5\n2026-01-01T11:01:00Z\n2026-01-01T13:04:00+02:00\n2026-01-01T11:05:00Z",
+        "explanation": {
+          "en": "The 11:00 UTC bucket has two events; the one exactly at 11:05 starts the next bucket.",
+          "ar": "تضم فترة 11:00 UTC حدثين، أما الحدث الواقع عند 11:05 تمامًا فيبدأ الفترة التالية."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Group timestamps into UTC time buckets",
+          "ar": "تجميع التوقيتات في فترات حسب UTC"
+        },
+        "description": {
+          "en": "Enter a bucket size in minutes (1–60), then one ISO 8601 timestamp with offset per line.",
+          "ar": "أدخل مدة الفترة بالدقائق (1–60)، ثم توقيت ISO 8601 مع إزاحة في كل سطر."
+        }
+      }
+    },
+    "log-storage-sizing": {
+      "topics": [],
+      "about": {
+        "en": "Estimate uncompressed storage for a log stream based on a representative event rate and average record size.",
+        "ar": "قدّر سعة التخزين غير المضغوطة لتدفق سجلات من معدل أحداث وحجم سجل متوسطين وممثلين."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Log storage sizing.",
+          "Enter events per second, average bytes per event and retention days on three separate lines, in that order.",
+          "Add your own indexing, replication and headroom assumptions and account for compression separately. The tool estimates raw volume only."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← تقدير سعة تخزين السجل.",
+          "أدخل بالترتيب عدد الأحداث في الثانية ومتوسط بايتات الحدث وأيام الاحتفاظ في ثلاثة سطور.",
+          "أضف افتراضات الفهرسة والتكرار والهامش الاحتياطي واحسب الضغط بصورة مستقلة. تقدّر الأداة الحجم الأولي فقط."
+        ]
+      },
+      "example": {
+        "input": "100\n200\n30",
+        "explanation": {
+          "en": "100 events/s averaging 200 bytes over 30 days yield 51.84 decimal GB uncompressed, before storage-system overhead.",
+          "ar": "ينتج عن 100 حدث/ثانية بمتوسط 200 بايت على مدى 30 يومًا حجم غير مضغوط 51.84 GB عشرية قبل أعباء نظام التخزين."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Estimate raw log retention storage",
+          "ar": "تقدير سعة تخزين السجلات الأولية"
+        },
+        "description": {
+          "en": "Enter events per second, average bytes per event, and retention days, one value per line.",
+          "ar": "أدخل عدد الأحداث في الثانية، ومتوسط البايت لكل حدث، ومدة الاحتفاظ بالأيام، كل قيمة في سطر."
+        }
+      }
+    },
+    "event-timeline-sort": {
+      "topics": [],
+      "about": {
+        "en": "Put events from different time zones into a single chronological order while keeping their descriptive text.",
+        "ar": "رتّب أحداثًا من مناطق زمنية مختلفة في تسلسل زمني واحد مع الاحتفاظ بنصوصها الوصفية."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Sort event timeline.",
+          "Enter a timestamp with an explicit offset and then a space plus the event text on each line.",
+          "Check source clock accuracy and mask sensitive text before sharing. The tool orders the supplied times; it cannot repair clock drift."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ترتيب الخط الزمني للأحداث.",
+          "ضع توقيتًا بإزاحة صريحة ثم مسافة ونص الحدث في كل سطر.",
+          "تحقّق من دقة ساعات المصادر وأخفِ النصوص الحساسة قبل المشاركة. ترتب الأداة الأوقات المُدخلة ولا تصحح انحراف الساعة."
+        ]
+      },
+      "example": {
+        "input": "2026-01-01T13:10:00+02:00 restored\n2026-01-01T11:00:00Z first alert",
+        "explanation": {
+          "en": "The first alert comes first at 11:00 UTC; restored follows at 11:10 UTC, not 13:10 UTC.",
+          "ar": "يأتي التنبيه الأول عند 11:00 UTC ثم الاستعادة عند 11:10 UTC لا عند 13:10 UTC."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Sort incident timestamps in UTC",
+          "ar": "ترتيب الخط الزمني للحادث حسب UTC"
+        },
+        "description": {
+          "en": "Enter one ISO 8601 timestamp with a UTC offset then a space and event text per line.",
+          "ar": "أدخل وقت ISO 8601 مع إزاحة التوقيت، ثم مسافة ونص الحدث في كل سطر."
+        }
+      }
+    },
+    "certificate-compare": {
+      "topics": [],
+      "about": {
+        "en": "Distinguish exactly identical certificate bytes from reuse of the same public key, such as when a renewed certificate keeps its old key.",
+        "ar": "ميّز بين التطابق الكامل لبايتات الشهادتين وإعادة استخدام المفتاح العام نفسه، مثل تجديد شهادة مع إبقاء مفتاحها السابق."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Certificate Comparison.",
+          "Paste exactly two public certificates as PEM blocks. Do not include private key material.",
+          "Check identity and key equality separately. A match does not verify trust, hostname, validity or the correctness of a server’s configuration."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← مقارنة شهادتين.",
+          "ألصق شهادتين عامتين بالضبط في كتل PEM، دون أي مواد لمفتاح خاص.",
+          "افحص التطابق الكامل وتطابق المفتاح بشكل منفصل. لا يثبت التطابق الثقة أو اسم المضيف أو الصلاحية أو سلامة إعداد الخادم."
+        ]
+      },
+      "example": {
+        "input": "Built-in example: the same generated public certificate twice.",
+        "explanation": {
+          "en": "The example yields Identical certificate: yes and Same public key: yes. Separately issued certificates can share a key without being identical.",
+          "ar": "يعطي المثال تطابقًا للشهادة وتطابقًا للمفتاح العام. يمكن لشهادتين صادرتين على نحو مستقل أن تتشاركا مفتاحًا دون التطابق الكامل."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Compare two public PEM certificates",
+          "ar": "مقارنة شهادتين عامتين بصيغة PEM"
+        },
+        "description": {
+          "en": "Paste two public PEM certificates.",
+          "ar": "الصق شهادتين عامتين بصيغة PEM."
+        }
+      }
+    },
+    "pem-bundle-inventory": {
+      "topics": [],
+      "about": {
+        "en": "Identify the subject, serial and expiration for each public certificate in a bundle, including one that is not first in the file.",
+        "ar": "اعرف الموضوع والرقم التسلسلي وتاريخ الانتهاء لكل شهادة عامة في الحزمة، بما فيها الشهادات التي لا تظهر أولًا في الملف."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → PEM Certificate Bundle Inventory.",
+          "Paste up to 30 public certificate blocks in PEM format. Exclude private keys and other PEM block types.",
+          "The list is an inventory of what you supplied, not a chain order or a check of which certificate a server presents."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← جرد حزمة شهادات PEM.",
+          "ألصق حتى 30 كتلة شهادة عامة بصيغة PEM. استبعد المفاتيح الخاصة وأنواع كتل PEM الأخرى.",
+          "القائمة جرد لما أدخلته، وليست ترتيبًا للسلسلة أو تحققًا من الشهادة التي يعرضها خادم."
+        ]
+      },
+      "example": {
+        "input": "Built-in example: one generated public PEM certificate.",
+        "explanation": {
+          "en": "Certificates: 1 is followed by one subject, serial and expiration. The values belong to the freshly generated sample.",
+          "ar": "تظهر Certificates: 1 ثم بيانات موضوع ورقم تسلسلي وانتهاء لشهادة واحدة. تخص هذه القيم العينة التي أُنشئت للتو."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "List public certificates in a PEM bundle",
+          "ar": "جرد الشهادات العامة في حزمة PEM"
+        },
+        "description": {
+          "en": "Paste a PEM bundle containing up to 30 public certificates; do not paste private keys.",
+          "ar": "الصق حزمة PEM تحتوي على 30 شهادة عامة بحد أقصى. لا تلصق مفاتيح خاصة."
+        }
+      }
+    },
+    "certificate-chain-layout": {
+      "topics": [],
+      "about": {
+        "en": "Sketch possible relationships among pasted certificates by comparing the subject name of one with the issuer name of another.",
+        "ar": "ارسم العلاقات المحتملة بين شهادات ملصقة بمقارنة اسم موضوع شهادة باسم مصدر أخرى."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Certificate Chain Layout.",
+          "Paste the public PEM certificates you want to compare. Do not provide keys or a server URL.",
+          "Read the links as name matches only. Signatures and trust are not verified; a self-issued name does not by itself prove that a certificate is trusted."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← ترتيب سلسلة الشهادات.",
+          "ألصق شهادات PEM العامة التي تريد مقارنتها. لا تدخل مفاتيح أو رابط خادم.",
+          "اقرأ الروابط كمطابقة للأسماء فقط. لا تُتحقق التواقيع أو الثقة، ولا يثبت تطابق اسم الموضوع والمصدر أن الشهادة موثوقة."
+        ]
+      },
+      "example": {
+        "input": "Built-in example: one generated certificate with the same subject and issuer name.",
+        "explanation": {
+          "en": "The output labels the sample Self-issued name. This is a name comparison, not chain or signature validation.",
+          "ar": "يصف الناتج العينة بأنها Self-issued name. يدل ذلك على تطابق الأسماء لا صحة السلسلة أو التوقيع."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Map certificate subject and issuer names",
+          "ar": "رسم روابط أسماء موضوعات ومصدري الشهادات"
+        },
+        "description": {
+          "en": "Paste public PEM certificates. Matches issuer names only; this is not trust validation.",
+          "ar": "الصق الشهادات العامة بصيغة PEM. تُطابق أسماء المُصدرين فقط، دون تحقق من الثقة."
+        }
+      }
+    },
+    "ssh-public-key-fingerprint": {
+      "topics": [],
+      "about": {
+        "en": "Produce a SHA-256 identifier from a copied OpenSSH public key before comparing it with an independently trusted fingerprint.",
+        "ar": "احسب بصمة SHA-256 لمفتاح OpenSSH عام منسوخ قبل مقارنته ببصمة موثوقة حصلت عليها من مصدر مستقل."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → SSH Public Key Fingerprint.",
+          "Paste one OpenSSH public key line, including its key type and encoded data. Do not paste a private key.",
+          "Compare the whole SHA256 fingerprint, not the optional comment. This proves nothing about a live server or ownership by itself."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← بصمة مفتاح SSH العام.",
+          "ألصق سطرًا واحدًا لمفتاح OpenSSH عام مع نوع المفتاح وبياناته المرمّزة. لا تلصق مفتاحًا خاصًا.",
+          "قارن بصمة SHA256 كاملة، لا التعليق الاختياري. لا تثبت البصمة بمفردها شيئًا عن خادم حي أو ملكيته."
+        ]
+      },
+      "example": {
+        "input": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f sample",
+        "explanation": {
+          "en": "The result consists of ssh-ed25519 and a SHA256: fingerprint. Changing only the trailing sample comment leaves it unchanged.",
+          "ar": "يتكوّن الناتج من ssh-ed25519 وبصمة تبدأ بـSHA256:. لا يغيّر تعديل التعليق الأخير sample وحده البصمة."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate an SSH public key fingerprint",
+          "ar": "حساب بصمة مفتاح SSH العام"
+        },
+        "description": {
+          "en": "Paste one OpenSSH public key line. Private keys are not accepted.",
+          "ar": "الصق سطر مفتاح OpenSSH عام. لا تُقبل المفاتيح الخاصة."
+        }
+      }
+    },
+    "known-hosts-inventory": {
+      "topics": [],
+      "about": {
+        "en": "Review saved host-key entries and their fingerprints without contacting the machines named by the file.",
+        "ar": "راجع مفاتيح المضيف المحفوظة وبصماتها دون الاتصال بالأجهزة المذكورة في الملف."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → SSH Known Hosts Inventory.",
+          "Paste authorized known_hosts lines. Use a public sample first if the production file contains hostnames you cannot share.",
+          "Names already hashed stay hashed. This inventory does not determine whether a key still belongs to its recorded host."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← جرد خوادم SSH المعروفة.",
+          "ألصق سطور known_hosts المصرّح لك بها. ابدأ بعينة عامة إذا كان الملف يحتوي على أسماء مضيفين لا يمكنك مشاركتها.",
+          "تظل الأسماء المجزأة بالفعل على حالها. لا يحدد الجرد ما إذا كان المفتاح لا يزال يخص المضيف المسجّل."
+        ]
+      },
+      "example": {
+        "input": "lab.example ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f sample",
+        "explanation": {
+          "en": "The report has one entry for lab.example with its saved key type and fingerprint. It does not resolve or connect to that hostname.",
+          "ar": "يعرض التقرير إدخالًا واحدًا لـlab.example مع نوع المفتاح المحفوظ وبصمته. لا تحل الأداة الاسم ولا تتصل به."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Inventory saved OpenSSH host entries",
+          "ar": "جرد إدخالات مضيفي OpenSSH المحفوظة"
+        },
+        "description": {
+          "en": "Paste known_hosts lines. Hashed host names stay hashed. Nothing is contacted.",
+          "ar": "الصق أسطر known_hosts. تظل الأسماء المجزأة كما هي، ولا يُتّصل بأي خادم."
+        }
+      }
+    },
+    "file-signature": {
+      "topics": [],
+      "about": {
+        "en": "Check whether a file’s opening bytes resemble a known format even if its extension is missing or misleading.",
+        "ar": "تحقّق مما إذا كانت بداية الملف تشبه صيغة معروفة حتى لو كان الامتداد مفقودًا أو مضلّلًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → File Signature Identifier.",
+          "Select a local file. The tool reads a small prefix and displays the bytes and any recognized signature.",
+          "Never treat a recognizable prefix as integrity, malware or full format validation. It may match even if the rest of the file is corrupt."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← التعرّف على نوع الملف من البصمة.",
+          "اختر ملفًا محليًا. تقرأ الأداة جزءًا صغيرًا من بدايته وتعرض البايتات والبصمة المعروفة إن وُجدت.",
+          "لا تعتبر البادئة المعروفة تحققًا من سلامة الملف أو خلوه من البرمجيات الضارة أو صحة الصيغة الكاملة. قد تتطابق رغم تلف بقية الملف."
+        ]
+      },
+      "example": {
+        "input": "Built-in sample.bin starts 89 50 4E 47 0D 0A 1A 0A.",
+        "explanation": {
+          "en": "The result identifies a PNG signature despite the .bin suffix. That alone does not make sample.bin a complete image.",
+          "ar": "تُعرف بصمة PNG رغم امتداد ‎.bin. لا يجعل ذلك الملف sample.bin صورة مكتملة."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Identify a file by its starting bytes",
+          "ar": "التعرّف على نوع ملف من بايتاته الأولى"
+        },
+        "description": {
+          "en": "Choose a local file. Only its first bytes are read.",
+          "ar": "اختر ملفًا محليًا. تُقرأ البايتات الأولى فقط."
+        }
+      }
+    },
+    "file-time-properties": {
+      "topics": [],
+      "about": {
+        "en": "Read the file’s byte size, attributes and filesystem timestamps in one place to assemble a consistent local inventory.",
+        "ar": "اقرأ حجم الملف بالبايت وسماته وتوقيتاته في مكان واحد لإعداد جرد محلي موحّد."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → File Size and UTC Timestamps.",
+          "Choose a local file. Interpret created, modified and accessed values as filesystem metadata expressed in UTC.",
+          "Copying a file and filesystem policies can affect timestamps. Do not treat a single timestamp as proof of authorship or activity."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← حجم الملف وتوقيته بالتوقيت العالمي.",
+          "اختر ملفًا محليًا. اقرأ قيم الإنشاء والتعديل والوصول كبيانات لنظام الملفات معروضة حسب UTC.",
+          "قد يؤثر نسخ الملف وسياسات نظام الملفات على التوقيتات. لا تعتبر توقيتًا واحدًا دليلًا على التأليف أو النشاط."
+        ]
+      },
+      "example": {
+        "input": "Built-in sample.txt contains three bytes: A, B and C.",
+        "explanation": {
+          "en": "The report shows Bytes: 3 plus the timestamps and attributes of the generated sample. Times vary with the environment.",
+          "ar": "يعرض التقرير Bytes: 3 وتوقيتات العينة المُنشأة وسماتها. تختلف الأوقات حسب بيئة التشغيل."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Read file size and timestamps in UTC",
+          "ar": "قراءة حجم الملف وتوقيته حسب UTC"
+        },
+        "description": {
+          "en": "Choose a local file to see its byte size and filesystem timestamps.",
+          "ar": "اختر ملفًا محليًا لعرض حجمه وتواريخ نظام الملفات."
+        }
+      }
+    },
+    "folder-inventory": {
+      "topics": [],
+      "about": {
+        "en": "Capture relative paths, byte counts and UTC modification times as a lightweight folder snapshot for later comparison.",
+        "ar": "سجّل المسارات النسبية وعدد البايتات وتوقيتات التعديل حسب UTC كلقطة خفيفة للمجلد للمقارنة لاحقًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Folder Inventory Manifest.",
+          "Select the local folder at the root of the inventory. Save the resulting JSON separately when comparing snapshots.",
+          "The manifest stores metadata, not file contents or hashes. Filenames may still be sensitive and should be reviewed before sharing."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← جرد ملفات المجلد.",
+          "حدد المجلد المحلي الذي يمثل جذر الجرد. احفظ JSON الناتج بشكل مستقل عند مقارنة اللقطات.",
+          "يحتوي الجرد على البيانات الوصفية لا محتويات الملفات أو بصماتها. قد تكون الأسماء حساسة وتحتاج للمراجعة قبل المشاركة."
+        ]
+      },
+      "example": {
+        "input": "Built-in example: a temporary folder with sample.txt and copy.txt, both three bytes.",
+        "explanation": {
+          "en": "The JSON lists relative paths for both files with Bytes: 3 and modification timestamps. It neither merges the entries nor copies their bytes into the JSON.",
+          "ar": "يعرض JSON المسار النسبي للملفين وحجم 3 بايت وتوقيت التعديل. لا يدمج الإدخالين ولا ينسخ محتوى الملفين داخل JSON."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Create a JSON inventory of a folder",
+          "ar": "إنشاء جرد مجلد بصيغة JSON"
+        },
+        "description": {
+          "en": "Choose a folder. Produces relative file names, byte counts and UTC timestamps as JSON.",
+          "ar": "اختر مجلدًا. تُعرض أسماء الملفات النسبية وأحجامها وأوقاتها بصيغة JSON."
+        }
+      }
+    },
+    "folder-manifest-diff": {
+      "topics": [],
+      "about": {
+        "en": "Compare two stored snapshots by relative path, size and last-modified time to spot changes without rereading the files.",
+        "ar": "قارن لقطتين محفوظتين حسب المسار النسبي والحجم وتوقيت آخر تعديل لرصد التغييرات دون قراءة الملفات مجددًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Folder Manifest Comparison.",
+          "Paste both outputs from Folder Inventory with a single line containing --- between them. Put the baseline first.",
+          "This compares metadata only. A rename can appear as an addition and a removal, and equal metadata does not confirm equal content."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← مقارنة جرد مجلدين.",
+          "ألصق ناتجي جرد ملفات المجلد وبينهما سطر واحد يحتوي على ---، وضع الجرد الأساسي أولًا.",
+          "هذه مقارنة بيانات وصفية فقط. قد تظهر إعادة التسمية كإضافة وحذف، ولا يؤكد تطابق بيانات الوصف تطابق المحتوى."
+        ]
+      },
+      "example": {
+        "input": "[{\"Path\":\"old.txt\",\"Bytes\":1,\"ModifiedUtc\":\"2026-01-01T00:00:00Z\"}]\n---\n[{\"Path\":\"new.txt\",\"Bytes\":2,\"ModifiedUtc\":\"2026-01-01T00:00:00Z\"}]",
+        "explanation": {
+          "en": "The report shows Added: new.txt and Removed: old.txt. It cannot tell whether the same file was renamed.",
+          "ar": "يعرض التقرير إضافة new.txt وحذف old.txt. لا يستطيع تحديد ما إذا تمت إعادة تسمية الملف نفسه."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Compare two JSON folder inventories",
+          "ar": "مقارنة جردين لمجلدات بصيغة JSON"
+        },
+        "description": {
+          "en": "Paste two Folder Inventory JSON results separated by a line containing ---. Compares names and metadata, not contents.",
+          "ar": "الصق جردين بصيغة JSON تفصل بينهما علامة --- في سطر مستقل. يقارن الأسماء والبيانات لا المحتوى."
+        }
+      }
+    },
+    "largest-files-report": {
+      "topics": [],
+      "about": {
+        "en": "Prioritize a storage review by ranking files under a folder by byte count, without opening or deleting them.",
+        "ar": "رتّب أولويات مراجعة التخزين بعرض الملفات داخل مجلد حسب عدد البايتات، دون فتح محتوياتها أو حذفها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Largest Files Report.",
+          "Select a local folder. The report ranks up to 50 files and shows their relative paths.",
+          "Use the list for inspection, not as a cleanup instruction. File size is not necessarily the same as actual disk space occupied."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← تقرير أكبر الملفات.",
+          "حدد مجلدًا محليًا. يرتّب التقرير حتى 50 ملفًا ويعرض مساراتها النسبية.",
+          "استخدم القائمة للفحص لا كتعليمات حذف. لا يساوي حجم الملف بالضرورة المساحة الفعلية المشغولة على القرص."
+        ]
+      },
+      "example": {
+        "input": "Built-in example: sample.txt and copy.txt are both three-byte files in a temporary folder.",
+        "explanation": {
+          "en": "Both sample files appear with 3 B. Equal byte count does not prove equal contents.",
+          "ar": "يظهر كلا الملفين بحجم 3 بايت. تساوي الحجم لا يثبت تطابق المحتوى."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Find largest files in a local folder",
+          "ar": "عرض أكبر الملفات داخل مجلد محلي"
+        },
+        "description": {
+          "en": "Choose a local folder. Lists the 50 largest files by byte count.",
+          "ar": "اختر مجلدًا محليًا. يعرض أكبر 50 ملفًا حسب الحجم."
+        }
+      }
+    },
+    "zip-contents-inventory": {
+      "topics": [],
+      "about": {
+        "en": "Inspect entry names and their advertised uncompressed and compressed sizes without unpacking a selected ZIP.",
+        "ar": "افحص أسماء إدخالات ZIP وأحجامها المعلنة قبل الضغط وبعده دون فك محتوى الملف المختار."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → ZIP Contents Inventory.",
+          "Choose a local ZIP no larger than 64 MiB. Read the entry list rather than extracting it first.",
+          "Treat the list as an inventory only. Filenames and sizes may be misleading; this is not a safety, content or integrity check."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← جرد محتويات ZIP.",
+          "اختر ملف ZIP محليًا لا يتجاوز 64 MiB. اقرأ قائمة الإدخالات دون استخراجها أولًا.",
+          "تعامل مع القائمة كجرد فقط. قد تكون الأسماء والأحجام مضللة؛ لا تتحقق الأداة من السلامة أو المحتوى أو التكامل."
+        ]
+      },
+      "example": {
+        "input": "Built-in sample.zip contains one empty archive entry named sample.txt.",
+        "explanation": {
+          "en": "The result shows one entry for sample.txt with uncompressed size 0 B. No copy was extracted or started.",
+          "ar": "يعرض الناتج إدخالًا واحدًا لـsample.txt بحجم غير مضغوط قدره 0 بايت. لم تُستخرج أو تُشغّل أي نسخة."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "List ZIP contents without extracting",
+          "ar": "جرد محتويات ZIP دون فك الضغط"
+        },
+        "description": {
+          "en": "Choose a ZIP (max 64 MiB). Lists archive entries without extracting or launching them.",
+          "ar": "اختر ZIP بحجم لا يتجاوز 64 MiB. تُعرض محتوياته دون استخراجها أو تشغيلها."
+        }
+      }
+    },
+    "text-file-newlines": {
+      "topics": [],
+      "about": {
+        "en": "Identify mixed newline conventions or a byte-order mark when investigating why two editors process a local text file differently.",
+        "ar": "اعرف اختلاف نهايات السطور أو وجود علامة ترتيب بايتات عند فحص اختلاف معالجة محررين لملف نصي محلي."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Text File Encoding Mark & Line Endings.",
+          "Select a local text file at most 1 MiB. Read the reported BOM and separate counters for CRLF, LF and CR.",
+          "The tool counts and reports but does not convert the file. Without a BOM it checks UTF-8; it does not guess legacy encodings."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← علامة ترميز الملف ونهايات السطور.",
+          "اختر ملفًا نصيًا محليًا لا يتجاوز 1 MiB. اقرأ علامة BOM التي تعرضها الأداة والأعداد المنفصلة لكل من CRLF وLF وCR.",
+          "تعد الأداة السطور وتعرضها دون تحويل الملف. إذا غابت علامة BOM تتحقق من UTF-8 ولا تخمّن الترميزات القديمة."
+        ]
+      },
+      "example": {
+        "input": "Built-in UTF-8 file: first\\r\\nsecond\\n (no BOM).",
+        "explanation": {
+          "en": "The report shows CRLF: 1, LF: 1, CR: 0 and no BOM (valid UTF-8). CRLF is counted once, not as two separate markers.",
+          "ar": "يعرض التقرير CRLF: 1 وLF: 1 وCR: 0 دون BOM مع UTF-8 صالح. تُحسب CRLF مرة واحدة لا علامتين منفصلتين."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Inspect a text file BOM and line endings",
+          "ar": "فحص علامة ترميز ملف نصي ونهايات سطوره"
+        },
+        "description": {
+          "en": "Choose a text file (max 1 MiB). Examines the BOM and counts CRLF, LF and CR; checks UTF-8 without a BOM.",
+          "ar": "اختر ملفًا نصيًا لا يتجاوز 1 MiB. يفحص علامة الترميز ويعد نهايات السطور ويتحقق من UTF-8 دون العلامة."
+        }
+      }
+    },
+    "pe-file-architecture": {
+      "topics": [],
+      "about": {
+        "en": "Read the machine field in a Windows PE header to distinguish a file’s declared architecture without executing it.",
+        "ar": "اقرأ حقل نوع المعالج في ترويسة Windows PE للتمييز بين معماريات الملفات المُعلنة دون تشغيلها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Windows Executable Architecture.",
+          "Select a local EXE or DLL. Review the architecture found in the PE header or the format error returned for invalid data.",
+          "A matching machine code does not establish supported Windows versions, runtime compatibility, signature validity or safety."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← معمارية ملف ويندوز التنفيذي.",
+          "اختر ملف EXE أو DLL محليًا. راجع المعمارية المقروءة من ترويسة PE أو رسالة الخطأ للبيانات غير الصالحة.",
+          "لا يحدد رمز المعمارية وحده إصدارات ويندوز المدعومة أو توافق بيئة التشغيل أو صحة التوقيع أو السلامة."
+        ]
+      },
+      "example": {
+        "input": "Built-in sample.exe: a synthetic PE header declaring machine type 0x8664.",
+        "explanation": {
+          "en": "The tool reports x64 from the header. The synthetic example is not an application to run.",
+          "ar": "تعرض الأداة x64 من الترويسة. المثال الاصطناعي ليس تطبيقًا قابلًا للتشغيل."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Read EXE or DLL architecture offline",
+          "ar": "قراءة معمارية EXE أو DLL محليًا"
+        },
+        "description": {
+          "en": "Choose an EXE or DLL. Reads only the PE header; never runs the file or checks its signature.",
+          "ar": "اختر EXE أو DLL. تُقرأ ترويسة PE دون تشغيل الملف أو التحقق من توقيعه."
+        }
+      }
     }
   }
 }
