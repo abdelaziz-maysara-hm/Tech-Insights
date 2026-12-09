@@ -341,6 +341,90 @@
           "ar": "دمج بادئات CIDR",
           "den": "Paste up to 256 IPv4/IPv6 CIDRs separated by spaces, lines or commas. Exact coverage; never adds addresses.",
           "dar": "ألصق حتى 256 بادئة IPv4/IPv6 بمسافات أو أسطر أو فواصل. الدمج لا يضيف عناوين خارج المجموعة."
+        },
+        {
+          "id": "dns-reverse-name",
+          "en": "Reverse DNS Name Builder",
+          "ar": "إنشاء اسم DNS العكسي",
+          "den": "One IPv4 or IPv6 address. Converts locally; does not look up DNS.",
+          "dar": "عنوان IPv4 أو IPv6 واحد. التحويل محلي من دون استعلام DNS."
+        },
+        {
+          "id": "vlan-normalize",
+          "en": "VLAN List Normalizer",
+          "ar": "تنظيم قائمة VLAN",
+          "den": "Paste VLAN numbers and ranges (1–4094), separated by commas or spaces.",
+          "dar": "ألصق أرقام VLAN ونطاقاتها (1–4094) مفصولة بمسافات أو فواصل."
+        },
+        {
+          "id": "vlan-compare",
+          "en": "VLAN Config Comparison",
+          "ar": "مقارنة إعدادات VLAN",
+          "den": "Two lines: permitted VLANs on side A and side B. Supports ranges.",
+          "dar": "سطران: شبكات VLAN المسموح بها على الطرف أ ثم الطرف ب. النطاقات مدعومة."
+        },
+        {
+          "id": "mtu-payload-budget",
+          "en": "MTU Payload Budget",
+          "ar": "حساب الحمولة حسب MTU",
+          "den": "Path IP MTU, outer/tunnel overhead, inner IP header and transport header, in bytes.",
+          "dar": "قيمة MTU ثم حمل النفق والرأس الداخلي لـIP ورأس النقل، بالبايت."
+        },
+        {
+          "id": "file-transfer-time",
+          "en": "Transfer Time Estimate",
+          "ar": "تقدير زمن نقل الملفات",
+          "den": "File size in GiB, link speed in Mbit/s and usable efficiency as a percentage.",
+          "dar": "حجم الملف بـGiB وسرعة الوصلة بـMbit/s والكفاءة الفعلية كنسبة مئوية."
+        },
+        {
+          "id": "link-utilization",
+          "en": "Link Utilization from Counters",
+          "ar": "حساب استخدام الوصلة من العدادات",
+          "den": "Two byte counters and elapsed seconds, then the rated link speed in Mbit/s.",
+          "dar": "قراءة عداد البايت أولًا وثانيًا ثم المدة بالثواني وسرعة الوصلة بـMbit/s."
+        },
+        {
+          "id": "poe-power-budget",
+          "en": "PoE Switch Budget",
+          "ar": "ميزانية طاقة PoE",
+          "den": "First line: available PoE watts. Next lines: device count and allocated watts per device.",
+          "dar": "السطر الأول: القدرة المتاحة بالواط. بعدها سطر لكل مجموعة: العدد والقدرة لكل جهاز."
+        },
+        {
+          "id": "ethernet-packet-rate",
+          "en": "Ethernet Packet Rate",
+          "ar": "حساب معدل حزم Ethernet",
+          "den": "Line speed in Mbit/s and Ethernet frame size in bytes including FCS. Adds 20 bytes for preamble and inter-frame gap.",
+          "dar": "سرعة الوصلة بـMbit/s ثم حجم إطار Ethernet بالبايت شاملًا FCS. تُضاف 20 بايت للمقدمة والفاصل."
+        },
+        {
+          "id": "fiber-optic-budget",
+          "en": "Fiber Optic Link Budget",
+          "ar": "ميزانية وصلة الألياف الضوئية",
+          "den": "Transmit dBm, receiver sensitivity dBm, length km, dB/km, total connector/splice loss dB, and required reserve dB.",
+          "dar": "قدرة الإرسال وحساسية الاستقبال بـdBm، الطول بالكيلومتر، الفقد لكل كم، فقد الوصلات، والهامش المطلوب بـdB."
+        },
+        {
+          "id": "dscp-ecn-decode",
+          "en": "DSCP and ECN Decoder",
+          "ar": "فك ترميز DSCP وECN",
+          "den": "IP traffic class byte (0–255 decimal or 0x00–0xFF hex).",
+          "dar": "بايت فئة حركة IP، قيمة عشرية 0–255 أو سداسية 0x00–0xFF."
+        },
+        {
+          "id": "bandwidth-delay-product",
+          "en": "Bandwidth–Delay Product",
+          "ar": "حاصل ضرب عرض النطاق وزمن الوصول",
+          "den": "Line rate in Mbit/s and round-trip latency in milliseconds. Estimates bytes in flight.",
+          "dar": "سرعة الوصلة بـMbit/s وزمن الذهاب والعودة بالمللي ثانية. يحسب عدد البايتات قيد النقل."
+        },
+        {
+          "id": "route-prefix-choice",
+          "en": "Longest Prefix Route Choice",
+          "ar": "تحديد المسار حسب أطول بادئة",
+          "den": "First token: destination IP. Remaining tokens: up to 256 candidate routes in CIDR. Models prefix length only, not route metrics.",
+          "dar": "أول قيمة: عنوان الوجهة. الباقي حتى 256 مسارًا بصيغة CIDR. يعتمد على طول البادئة فقط دون أوزان المسارات."
         }
       ]
     },
