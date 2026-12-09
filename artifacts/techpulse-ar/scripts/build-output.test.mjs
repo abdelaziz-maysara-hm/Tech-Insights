@@ -74,7 +74,18 @@ test('localized program catalogue links to six distinct app pages with correct m
         assert.match(html, lang === 'ar' ? /نوع النظام/ : /System type/);
       }
     }
-    assert.match(hub, lang === 'ar' ? /ابحث في شروحات الأدوات/ : /Search tool guides/);
+    assert.match(hub, lang === 'ar' ? /ابحث في الأدوات/ : /Search tools/);
+    assert.match(hub, lang === 'ar' ? /الشروحات المنشورة فقط/ : /Published guides only/);
+    const { toolCount, categories } = JSON.parse(readFileSync(new URL('../src/content/desktop-program.json', import.meta.url), 'utf8'));
+    const guides = categories.reduce((sum, category) => sum + category.tools.length, 0);
+    const catalogue = hub.match(/<section id="all-tools"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.ok(catalogue, `${lang} catalogue must be prerendered`);
+    assert.ok(catalogue.includes(lang === 'ar' ? `فهرس الأدوات (${toolCount})` : `Tool catalogue (${toolCount})`));
+    assert.ok(catalogue.includes(lang === 'ar' ? `منها ${guides} أداة لها شرح منشور` : `${guides} have published web guides`));
+    const guideLinks = [...catalogue.matchAll(new RegExp(`href="/${lang}/tools/[^"]+"`, 'g'))];
+    assert.equal(guideLinks.length, guides, `${lang} rendered guide links`);
+    const marker = lang === 'ar' ? 'لا يوجد شرح منشور بعد' : 'no web guide yet';
+    assert.equal(catalogue.split(marker).length - 1, toolCount - guides, `${lang} distinctly labelled app-only tool cards`);
   }
 });
 
