@@ -1764,6 +1764,438 @@
           "ar": "اختر مجلدًا محليًا. يبلّغ عن ملفات متساوية في الحجم والبصمة دون حذف شيء."
         }
       }
+    },
+    "dns-reverse-name": {
+      "topics": [],
+      "about": {
+        "en": "Generate the DNS owner name you would use for a PTR record. IPv4 reverses the octets; IPv6 expands the address and reverses individual hexadecimal digits.",
+        "ar": "أنشئ اسم DNS الذي يُستخدم مع سجل PTR. ينعكس ترتيب مقاطع عنوان IPv4، بينما يُوسّع عنوان IPv6 ثم ينعكس ترتيب خاناته السداسية منفردة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Reverse DNS Name Builder.",
+          "Enter one IPv4 or IPv6 address, without a prefix length or interface zone identifier.",
+          "Keep the trailing dot when you need a fully qualified name. The result does not prove a PTR record exists; the tool sends no DNS queries."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← إنشاء اسم DNS العكسي.",
+          "أدخل عنوان IPv4 أو IPv6 واحدًا دون طول بادئة أو معرّف نطاق الواجهة.",
+          "أبقِ النقطة الأخيرة عندما تحتاج اسمًا مؤهلًا بالكامل. لا تثبت النتيجة وجود سجل PTR؛ فالأداة لا ترسل استعلامات DNS."
+        ]
+      },
+      "example": {
+        "input": "192.0.2.42",
+        "explanation": {
+          "en": "The result is 42.2.0.192.in-addr.arpa. The 42 octet moves to the start; it is not reversed into 24.",
+          "ar": "النتيجة 42.2.0.192.in-addr.arpa. ينتقل المقطع 42 إلى أول الاسم ولا يُقلب إلى 24."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Build a reverse DNS name",
+          "ar": "إنشاء اسم DNS العكسي"
+        },
+        "description": {
+          "en": "One IPv4 or IPv6 address. Converts locally; does not look up DNS.",
+          "ar": "عنوان IPv4 أو IPv6 واحد. التحويل محلي من دون استعلام DNS."
+        }
+      }
+    },
+    "vlan-normalize": {
+      "topics": [],
+      "about": {
+        "en": "Turn a list with duplicate IDs and overlapping ranges into compact ascending ranges before comparing exported configurations.",
+        "ar": "حوّل قائمة فيها معرّفات مكررة ونطاقات متداخلة إلى نطاقات مرتبة ومختصرة قبل مقارنة إعدادات مصدّرة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → VLAN List Normalizer.",
+          "Paste numeric VLAN IDs or inclusive ranges, separated by spaces or commas. IDs must be 1–4094; provide at most 256 entries.",
+          "Review the normalized numbers. Use only the numeric list, not a vendor command or a port configuration."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← تنظيم قائمة VLAN.",
+          "ألصق أرقام VLAN أو نطاقاتها الشاملة للطرفين مفصولة بفواصل أو مسافات. الأرقام من 1 إلى 4094، والحد الأقصى 256 عنصرًا.",
+          "راجع الأرقام المنظّمة. أدخل القائمة الرقمية فقط، لا أمر الشركة المصنّعة أو إعداد المنفذ كاملًا."
+        ]
+      },
+      "example": {
+        "input": "10,12,11,102-104,103",
+        "explanation": {
+          "en": "The result is 10-12,102-104. The extra 103 does not create a new entry because 102-104 already includes it.",
+          "ar": "النتيجة 10-12,102-104. لا يضيف الرقم 103 عنصرًا جديدًا لأنه مشمول بالفعل في النطاق 102-104."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Normalize a VLAN list",
+          "ar": "تنظيم قائمة أرقام VLAN"
+        },
+        "description": {
+          "en": "Paste VLAN numbers and ranges (1–4094), separated by commas or spaces.",
+          "ar": "ألصق أرقام VLAN ونطاقاتها (1–4094) مفصولة بمسافات أو فواصل."
+        }
+      }
+    },
+    "vlan-compare": {
+      "topics": [],
+      "about": {
+        "en": "Compare two permitted-ID lists to see what is unique to each side and what both sides share.",
+        "ar": "قارن قائمتين لمعرّفات VLAN المسموح بها لمعرفة ما ينفرد به كل طرف وما يشترك فيه الطرفان."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → VLAN Config Comparison.",
+          "Paste the numeric list for side A on line one and the list for side B on line two. Commas, spaces and inclusive ranges are accepted.",
+          "Inspect both one-sided lists as well as the overlap. This compares only the pasted IDs, not the native VLAN, tagging mode or active switch state."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← مقارنة إعدادات VLAN.",
+          "ألصق القائمة الرقمية للطرف أ في السطر الأول وقائمة الطرف ب في السطر الثاني. تُقبل الفواصل والمسافات والنطاقات الشاملة للطرفين.",
+          "راجع القائمتين الأحاديّتين والتقاطع بينهما. تقارن الأداة المعرّفات الملصقة فقط، ولا تفحص VLAN الأصلية أو الوسم أو حالة المبدّل."
+        ]
+      },
+      "example": {
+        "input": "10-12,20\n11-12,30",
+        "explanation": {
+          "en": "Only A: 10,20. Only B: 30. Both: 11-12. If both sides are meant to match, the one-sided entries are what to review.",
+          "ar": "للطرف أ وحده 10,20، وللطرف ب وحده 30، والمشترك 11-12. إذا كان المطلوب التطابق، فراجع العناصر الموجودة في طرف واحد."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Compare permitted VLAN lists",
+          "ar": "مقارنة قوائم VLAN المسموح بها"
+        },
+        "description": {
+          "en": "Two lines: permitted VLANs on side A and side B. Supports ranges.",
+          "ar": "سطران: شبكات VLAN المسموح بها على الطرف أ ثم الطرف ب. النطاقات مدعومة."
+        }
+      }
+    },
+    "mtu-payload-budget": {
+      "topics": [],
+      "about": {
+        "en": "Estimate how many payload bytes remain after network and transport headers consume space in a path IP MTU.",
+        "ar": "قدّر عدد بايتات الحمولة المتبقية بعدما تشغل رؤوس الشبكة والنقل جزءًا من MTU لمسار IP."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → MTU Payload Budget.",
+          "Enter, in bytes, the path IP MTU, outer/tunnel overhead, inner IP header and transport header, in that order.",
+          "Use actual header sizes, including any relevant options. The calculator does not discover the path MTU or test a tunnel."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← حساب الحمولة حسب MTU.",
+          "أدخل بالبايت وبالترتيب: MTU لمسار IP، وحمل التغليف الخارجي أو النفق، وحجم رأس IP الداخلي، وحجم رأس النقل.",
+          "استخدم أحجام الرؤوس الفعلية بما فيها الخيارات ذات الصلة. لا تكتشف الحاسبة MTU للمسار ولا تختبر النفق."
+        ]
+      },
+      "example": {
+        "input": "1500 50 20 20",
+        "explanation": {
+          "en": "The payload is 1410 B: subtract 50 + 20 + 20 from 1500. If the headers exceed the MTU, the tool rejects the input.",
+          "ar": "الحمولة 1410 بايت بعد طرح 50 + 20 + 20 من 1500. إذا تجاوز مجموع الرؤوس MTU ترفض الأداة المُدخلات."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate the MTU payload budget",
+          "ar": "حساب الحمولة المتاحة حسب MTU"
+        },
+        "description": {
+          "en": "Path IP MTU, outer/tunnel overhead, inner IP header and transport header, in bytes.",
+          "ar": "قيمة MTU ثم حمل النفق والرأس الداخلي لـIP ورأس النقل، بالبايت."
+        }
+      }
+    },
+    "file-transfer-time": {
+      "topics": [],
+      "about": {
+        "en": "Compare planning estimates when a file size is measured in GiB but advertised link capacity is measured in decimal Mbit/s.",
+        "ar": "قارن تقديرات مدة النقل عندما يُقاس حجم الملف بـGiB بينما تُقاس سرعة الوصلة المُعلنة بـMbit/s العشرية."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Transfer Time Estimate.",
+          "Enter file size in GiB, link speed in Mbit/s and effective efficiency as a percentage. Use a decimal point where needed.",
+          "Use a measured efficiency for a comparable transfer when possible. Disk, server, protocol and shared-link limits can change real transfer time."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← تقدير زمن نقل الملفات.",
+          "أدخل حجم الملف بـGiB، وسرعة الوصلة بـMbit/s، والكفاءة الفعلية كنسبة مئوية. استخدم نقطة للكسور عند الحاجة.",
+          "استخدم كفاءة مقيسة لنقل مماثل إن أمكن. قد تغيّر قيود القرص أو الخادم أو البروتوكول أو مشاركة الوصلة المدة الفعلية."
+        ]
+      },
+      "example": {
+        "input": "1 100 80",
+        "explanation": {
+          "en": "The estimate is 107.374182 seconds: 1 GiB at an effective 80 Mbit/s. Reducing the efficiency makes the same transfer take longer.",
+          "ar": "المدة المقدّرة 107.374182 ثانية لنقل 1 GiB بسرعة فعلية 80 Mbit/s. انخفاض الكفاءة يزيد مدة نقل الملف نفسه."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Estimate file transfer time",
+          "ar": "تقدير زمن نقل ملف"
+        },
+        "description": {
+          "en": "File size in GiB, link speed in Mbit/s and usable efficiency as a percentage.",
+          "ar": "حجم الملف بـGiB وسرعة الوصلة بـMbit/s والكفاءة الفعلية كنسبة مئوية."
+        }
+      }
+    },
+    "link-utilization": {
+      "topics": [],
+      "about": {
+        "en": "Use two samples of the same byte counter to estimate the average rate and its percentage of nominal link speed over a recorded interval.",
+        "ar": "استخدم قراءتين من عداد البايت نفسه لتقدير معدل النقل المتوسط ونسبته إلى سرعة الوصلة الاسمية خلال مدة معلومة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Link Utilization from Counters.",
+          "Enter the earlier and later whole-byte counts, elapsed seconds, then nominal speed in Mbit/s. Use one interface and one direction.",
+          "Avoid samples that cross a counter reset or rollover; the tool rejects a falling counter. Averages do not reveal short traffic bursts."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← حساب استخدام الوصلة من العدادات.",
+          "أدخل قراءتي عداد البايت الصحيحتين، الأولى ثم الثانية، فالزمن بالثواني، ثم السرعة الاسمية بـMbit/s. استخدم واجهة واتجاهًا واحدًا.",
+          "تجنب عينتين بينهما تصفير أو التفاف للعداد؛ ترفض الأداة القراءة المتناقصة. لا يكشف المتوسط دفعات الحركة القصيرة."
+        ]
+      },
+      "example": {
+        "input": "0 12500000 10 100",
+        "explanation": {
+          "en": "The observed rate is 10 Mbit/s and utilization is 10% of a 100 Mbit/s link. The result covers only the supplied 10-second interval.",
+          "ar": "المعدل المقاس 10 Mbit/s والاستخدام 10% من وصلة سرعتها 100 Mbit/s. تخص النتيجة فترة العشر ثواني المُدخلة فقط."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate link use from byte counters",
+          "ar": "حساب استخدام الوصلة من عدادات البايت"
+        },
+        "description": {
+          "en": "Two byte counters and elapsed seconds, then the rated link speed in Mbit/s.",
+          "ar": "قراءة عداد البايت أولًا وثانيًا ثم المدة بالثواني وسرعة الوصلة بـMbit/s."
+        }
+      }
+    },
+    "poe-power-budget": {
+      "topics": [],
+      "about": {
+        "en": "Sum the power allocated to device groups and compare it with the total PoE watts available on a switch.",
+        "ar": "اجمع القدرة المخصصة لمجموعات الأجهزة وقارنها بإجمالي القدرة المتاحة عبر PoE في المبدّل."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → PoE Switch Budget.",
+          "Enter the available PoE watts on line one. For each device group, enter its count and allocated watts per device on a separate line.",
+          "Use allocation rather than typical draw for a conservative budget. The total does not confirm each port can supply its device’s required power."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← ميزانية طاقة PoE.",
+          "أدخل قدرة PoE المتاحة بالواط في السطر الأول. لكل مجموعة أجهزة، أدخل عددها والواط المخصص لكل جهاز في سطر مستقل.",
+          "استخدم القدرة المخصصة بدلًا من الاستهلاك المعتاد لحساب احتياطي. لا يثبت الإجمالي قدرة كل منفذ على تغذية جهازه."
+        ]
+      },
+      "example": {
+        "input": "120\n4 15.4\n2 30",
+        "explanation": {
+          "en": "The allocation is 121.6 W and the remaining budget is −1.6 W. This is a deficit, not spare capacity.",
+          "ar": "القدرة المخصصة 121.6 واط والمتبقي سالب 1.6 واط. تشير الإشارة السالبة إلى عجز لا إلى احتياطي."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Check a PoE switch power budget",
+          "ar": "حساب ميزانية قدرة مبدّل PoE"
+        },
+        "description": {
+          "en": "First line: available PoE watts. Next lines: device count and allocated watts per device.",
+          "ar": "السطر الأول: القدرة المتاحة بالواط. بعدها سطر لكل مجموعة: العدد والقدرة لكل جهاز."
+        }
+      }
+    },
+    "ethernet-packet-rate": {
+      "topics": [],
+      "about": {
+        "en": "Translate line speed and frame size into a theoretical on-wire packet rate for fixed-size Ethernet frames.",
+        "ar": "حوّل سرعة الوصلة وحجم الإطار إلى معدل نظري للحزم على وصلة Ethernet عند ثبات حجم الإطار."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Ethernet Packet Rate.",
+          "Enter link speed in Mbit/s and Ethernet frame bytes including FCS. The tool adds 20 bytes for the preamble and inter-frame gap.",
+          "Do not add those overhead bytes a second time. The result is a theoretical rate, not measured switch throughput or application throughput."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← حساب معدل حزم Ethernet.",
+          "أدخل سرعة الوصلة بـMbit/s وحجم إطار Ethernet بالبايت شاملًا FCS. تضيف الأداة 20 بايت للمقدمة والفاصل بين الإطارات.",
+          "لا تضف بايتات الحمل الزائد نفسها مرة ثانية. الناتج معدل نظري، وليس قياسًا لإنتاجية المبدّل أو التطبيق."
+        ]
+      },
+      "example": {
+        "input": "1000 64",
+        "explanation": {
+          "en": "At 1 Gbit/s with 64-byte frames, the result is 1488095.238095 packets/s. Each frame consumes 84 byte-times on the wire in this model.",
+          "ar": "عند 1 Gbit/s وإطار حجمه 64 بايت، المعدل 1488095.238095 حزمة/ثانية. يشغل كل إطار زمن إرسال 84 بايت في هذا النموذج."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate Ethernet packets per second",
+          "ar": "حساب معدل حزم Ethernet في الثانية"
+        },
+        "description": {
+          "en": "Line speed in Mbit/s and Ethernet frame size in bytes including FCS. Adds 20 bytes for preamble and inter-frame gap.",
+          "ar": "سرعة الوصلة بـMbit/s ثم حجم إطار Ethernet بالبايت شاملًا FCS. تُضاف 20 بايت للمقدمة والفاصل."
+        }
+      }
+    },
+    "fiber-optic-budget": {
+      "topics": [],
+      "about": {
+        "en": "Estimate the received power and remaining margin so you can review an optical design before testing the installed link.",
+        "ar": "قدّر قدرة الاستقبال والهامش المتبقي لمراجعة تصميم وصلة ضوئية قبل قياس الوصلة المركّبة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Fiber Optic Link Budget.",
+          "Enter transmitter power and receiver sensitivity in dBm, then km, loss in dB/km, connector and splice loss in dB, and reserve in dB.",
+          "Use values for the actual wavelength and optics. A positive margin is not a measurement and this check does not test receiver overload."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← ميزانية وصلة الألياف الضوئية.",
+          "أدخل قدرة الإرسال وحساسية الاستقبال بـdBm، ثم الطول بالكيلومتر، وفقد dB/km، وفقد الموصلات واللحامات بـdB، والاحتياطي بـdB.",
+          "استخدم قيم الطول الموجي والوحدات الضوئية الفعلية. الهامش الموجب ليس قياسًا ولا تختبر الأداة تجاوز حد قدرة الاستقبال."
+        ]
+      },
+      "example": {
+        "input": "-3 -20 10 0.4 3 3",
+        "explanation": {
+          "en": "Estimated receive power is −10 dBm and margin after reserve is 7 dB. Total path loss is 7 dB; the separate design reserve is 3 dB.",
+          "ar": "قدرة الاستقبال المقدرة سالب 10 dBm والهامش بعد الاحتياطي 7 dB. فقد المسار 7 dB أما احتياطي التصميم الإضافي فهو 3 dB."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate an optical link margin",
+          "ar": "حساب هامش وصلة الألياف الضوئية"
+        },
+        "description": {
+          "en": "Transmit dBm, receiver sensitivity dBm, length km, dB/km, total connector/splice loss dB, and required reserve dB.",
+          "ar": "قدرة الإرسال وحساسية الاستقبال بـdBm، الطول بالكيلومتر، الفقد لكل كم، فقد الوصلات، والهامش المطلوب بـdB."
+        }
+      }
+    },
+    "dscp-ecn-decode": {
+      "topics": [],
+      "about": {
+        "en": "Split an IP traffic-class byte into its six-bit DSCP and two-bit ECN fields when reviewing a captured or documented field value.",
+        "ar": "قسّم بايت فئة الحركة في IP إلى ست بتات لـDSCP وبتّين لـECN عند مراجعة قيمة موثقة أو مستخرجة من التقاط."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → DSCP and ECN Decoder.",
+          "Enter the full byte as decimal 0–255 or hexadecimal with prefix 0x. Do not enter only the six-bit DSCP number.",
+          "Read both outputs. The tool decodes the input; it does not predict whether a router preserves the marking or gives it priority."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← فك ترميز DSCP وECN.",
+          "أدخل البايت الكامل بالعشرية من 0 إلى 255 أو بالصيغة السداسية مع البادئة 0x. لا تدخل قيمة DSCP المكوّنة من ست بتات فقط.",
+          "اقرأ الناتجين. تفك الأداة ترميز المُدخل ولا تتوقع ما إذا كان الموجّه سيحافظ على الوسم أو يعطيه أولوية."
+        ]
+      },
+      "example": {
+        "input": "0xBA",
+        "explanation": {
+          "en": "The decoded values are DSCP 46 (EF) and ECN 2 (ECT(0)). The six high bits and two low bits can carry different meanings.",
+          "ar": "النتيجة DSCP 46 ‏(EF) وECN 2 ‏(ECT(0)). لأعلى ست بتات وأدنى بتّين وظيفتان مختلفتان."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Decode DSCP and ECN from one byte",
+          "ar": "فك ترميز DSCP وECN من بايت واحد"
+        },
+        "description": {
+          "en": "IP traffic class byte (0–255 decimal or 0x00–0xFF hex).",
+          "ar": "بايت فئة حركة IP، قيمة عشرية 0–255 أو سداسية 0x00–0xFF."
+        }
+      }
+    },
+    "bandwidth-delay-product": {
+      "topics": [],
+      "about": {
+        "en": "Estimate the data in flight at the selected rate over one round trip, as a planning reference for a transport flow.",
+        "ar": "قدّر حجم البيانات قيد النقل بالمعدل المحدد خلال دورة ذهاب وعودة، لاستخدامه كمرجع لتخطيط تدفق النقل."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Bandwidth–Delay Product.",
+          "Enter the line rate in Mbit/s followed by round-trip delay in milliseconds. Use RTT, not one-way delay.",
+          "Interpret the result as bytes at the assumed rate, not a guarantee of TCP throughput or an exact buffer setting."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← حاصل ضرب عرض النطاق وزمن الوصول.",
+          "أدخل سرعة الوصلة بـMbit/s ثم زمن الذهاب والعودة بالمللي ثانية. لا تستخدم تأخير اتجاه واحد.",
+          "فسّر الناتج على أنه عدد بايتات عند المعدل المفترض، وليس ضمانًا لمعدل TCP أو ضبطًا دقيقًا لحجم المخزن."
+        ]
+      },
+      "example": {
+        "input": "100 40",
+        "explanation": {
+          "en": "The result is 500000 B, or 0.5 decimal MB. A slow application or a congested path can deliver less than the configured link rate.",
+          "ar": "الناتج 500000 بايت، أي 0.5 MB عشرية. قد يكون النقل الفعلي أبطأ من سرعة الوصلة بسبب التطبيق أو ازدحام المسار."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate bandwidth–delay product",
+          "ar": "حساب حاصل ضرب عرض النطاق والتأخير"
+        },
+        "description": {
+          "en": "Line rate in Mbit/s and round-trip latency in milliseconds. Estimates bytes in flight.",
+          "ar": "سرعة الوصلة بـMbit/s وزمن الذهاب والعودة بالمللي ثانية. يحسب عدد البايتات قيد النقل."
+        }
+      }
+    },
+    "route-prefix-choice": {
+      "topics": [],
+      "about": {
+        "en": "Explain which candidate route is most specific for a destination without reading or changing a routing table.",
+        "ar": "اعرف أي مسار مرشح هو الأكثر تخصيصًا لوجهة معيّنة دون قراءة جدول التوجيه أو تغييره."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Longest Prefix Route Choice.",
+          "Enter the destination IP first, then 1–256 CIDR routes. Separate entries with newlines, spaces or commas.",
+          "Check the chosen prefix and compare it with the real router separately. Metrics and policy routing are not modeled."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← تحديد المسار حسب أطول بادئة.",
+          "أدخل عنوان IP للوجهة أولًا ثم من مسار واحد إلى 256 مسارًا بصيغة CIDR. افصل بينها بأسطر أو مسافات أو فواصل.",
+          "راجع البادئة المختارة وقارنها بالموجّه الفعلي بشكل مستقل. لا تحاكي الأداة مقاييس المسارات أو التوجيه بالسياسات."
+        ]
+      },
+      "example": {
+        "input": "192.0.2.42\n0.0.0.0/0\n192.0.2.0/24\n192.0.2.32/27",
+        "explanation": {
+          "en": "192.0.2.32/27 wins. The /24 and default route also cover the address, but have shorter prefixes.",
+          "ar": "يفوز 192.0.2.32/27. يشمل المسار ‎/24 والمسار الافتراضي الوجهة أيضًا، لكن بادئتيهما أقصر."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Choose the longest matching route prefix",
+          "ar": "اختيار أطول بادئة مسار مطابقة"
+        },
+        "description": {
+          "en": "First token: destination IP. Remaining tokens: up to 256 candidate routes in CIDR. Models prefix length only, not route metrics.",
+          "ar": "أول قيمة: عنوان الوجهة. الباقي حتى 256 مسارًا بصيغة CIDR. يعتمد على طول البادئة فقط دون أوزان المسارات."
+        }
+      }
     }
   }
 }
