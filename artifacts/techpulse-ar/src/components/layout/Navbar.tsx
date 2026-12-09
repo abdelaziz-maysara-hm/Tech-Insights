@@ -1,6 +1,6 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Search, Menu, X, Moon, Sun, Globe } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent, type KeyboardEvent } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useAllArticles } from '@/hooks/useAllArticles';
@@ -15,18 +15,53 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [pathname, navigateLocalized] = useLocation();
+  const query = searchQuery.trim();
+  const searchPath = '/search?' + new URLSearchParams({ q: query }).toString();
+  const suggestionsOpen = isSearchFocused && Boolean(query);
+
+  const submitSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!query) return;
+    setIsSearchFocused(false);
+    setIsMenuOpen(false);
+    navigateLocalized(searchPath);
+  };
+
+  // Keep real links and move actual focus so Enter, Tab and modified clicks stay native.
+  const handleSearchKeys = (e: KeyboardEvent<HTMLFormElement>) => {
+    if (e.nativeEvent.isComposing || !query) return;
+    const input = e.currentTarget.querySelector('input');
+    if (e.key === 'Escape' && suggestionsOpen) {
+      e.preventDefault();
+      input?.focus();
+      setIsSearchFocused(false);
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!suggestionsOpen) {
+        setIsSearchFocused(true);
+        return;
+      }
+      const links = [...e.currentTarget.querySelectorAll<HTMLAnchorElement>('a')];
+      const index = links.findIndex(link => link === e.target);
+      const next = e.key === 'ArrowDown' ? index + 1 : index - 1;
+      if (e.key === 'ArrowUp' && index === 0) input?.focus();
+      else links[index === -1 && e.key === 'ArrowUp' ? links.length - 1 : Math.min(next, links.length - 1)]?.focus();
+    }
+  };
   
-  const searchResults = searchQuery.trim() 
+  const searchResults = query
     ? allArticles.filter(a => 
-        a.title[language].toLowerCase().includes(searchQuery.toLowerCase()) || 
-        (a.tags ?? []).some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
+        a.title[language].toLowerCase().includes(query.toLowerCase()) ||
+        (a.tags ?? []).some(tag => tag.toLowerCase().includes(query.toLowerCase()))
       ).slice(0, 5)
     : [];
 
   // Close mobile menu when route changes or language changes
   useEffect(() => {
     setIsMenuOpen(false);
-  }, [language]);
+    setIsSearchFocused(false);
+  }, [language, pathname]);
 
   const toggleLanguage = () => {
     const nextLanguage = language === 'ar' ? 'en' : 'ar';
@@ -65,48 +100,54 @@ export function Navbar() {
 
         {/* Search Bar (Desktop) */}
         <div className="hidden md:flex flex-1 max-w-md mx-8 relative group">
-          <div className="relative w-full">
-            <input 
-              type="text" 
+          <form
+            role="search"
+            className="relative w-full"
+            onSubmit={submitSearch}
+            onKeyDown={handleSearchKeys}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setIsSearchFocused(false);
+            }}
+          >
+            <input
+              type="search"
+              aria-label={t('searchArticles')}
               placeholder={t('searchPlaceholder')}
-              className="w-full bg-muted/50 border border-border rounded-full py-2 px-4 pl-10 pr-10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+              className="w-full bg-muted/50 border border-border rounded-full py-2 px-10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setIsSearchFocused(true);
+              }}
               onFocus={() => setIsSearchFocused(true)}
-              onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             />
-            <Search className={`absolute ${language === 'ar' ? 'right-3' : 'left-3'} top-2.5 h-4 w-4 text-muted-foreground`} />
-            
-            {/* Search Dropdown */}
-            {isSearchFocused && searchQuery && (
+            <button type="submit" aria-label={t('searchArticles')} className="absolute end-2 top-1 rounded-full p-1.5 text-muted-foreground hover:text-primary focus-visible:outline-primary">
+              <Search className="h-4 w-4" aria-hidden />
+            </button>
+
+            {suggestionsOpen && (
               <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden z-50">
-                {searchResults.length > 0 ? (
-                  <ul>
-                    {searchResults.map(article => (
-                      <li key={article.id}>
-                        <Link href={`/article/${article.slug}`} className="flex items-center gap-3 p-3 hover:bg-muted transition-colors">
-                          <img src={sizedHero(article.heroImage, 96, 96)} alt="" className="w-12 h-12 object-cover rounded" width={48} height={48} loading="lazy" decoding="async" />
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium truncate">{article.title[language]}</p>
-                            <p className="text-xs text-muted-foreground truncate">{t(article.categoryId)}</p>
-                          </div>
-                        </Link>
-                      </li>
-                    ))}
-                    <li>
-                      <Link href={`/search?q=${searchQuery}`} className="block p-3 text-center text-sm text-primary hover:bg-muted font-medium border-t border-border">
-                        {language === 'ar' ? `عرض كل نتائج "${searchQuery}"` : `View all results for "${searchQuery}"`}
+                <ul>
+                  {searchResults.map(article => (
+                    <li key={article.id}>
+                      <Link href={`/article/${article.slug}`} className="flex items-center gap-3 p-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors">
+                        <img src={sizedHero(article.heroImage, 96, 96)} alt="" className="w-12 h-12 object-cover rounded" width={48} height={48} loading="lazy" decoding="async" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium truncate">{article.title[language]}</p>
+                          <p className="text-xs text-muted-foreground truncate">{t(article.categoryId)}</p>
+                        </div>
                       </Link>
                     </li>
-                  </ul>
-                ) : (
-                  <div className="p-4 text-center text-sm text-muted-foreground">
-                    {t('noResults')}
-                  </div>
-                )}
+                  ))}
+                  <li>
+                    <Link href={searchPath} onClick={() => setIsSearchFocused(false)} className="block p-3 text-center text-sm text-primary hover:bg-muted focus-visible:bg-muted focus-visible:outline-none font-medium border-t border-border">
+                      {language === 'ar' ? `عرض كل نتائج "${query}"` : `View all results for "${query}"`}
+                    </Link>
+                  </li>
+                </ul>
               </div>
             )}
-          </div>
+          </form>
         </div>
 
         {/* Actions */}
@@ -143,23 +184,19 @@ export function Navbar() {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden border-t border-border bg-background p-4 flex flex-col gap-4 animate-in slide-in-from-top-4">
-          <div className="relative">
-            <input 
-              type="text" 
+          <form role="search" onSubmit={submitSearch} className="flex gap-2">
+            <input
+              type="search"
+              aria-label={t('searchArticles')}
               placeholder={t('searchPlaceholder')}
-              className="w-full bg-muted border border-border rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
+              className="min-w-0 flex-1 bg-muted border border-border rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            {searchQuery && (
-              <Link 
-                href={`/search?q=${searchQuery}`}
-                className="absolute top-2 right-4 text-primary text-sm font-medium"
-              >
-                {t('search')}
-              </Link>
-            )}
-          </div>
+            <button type="submit" disabled={!query} className="rounded-full bg-primary px-4 text-primary-foreground text-sm font-medium disabled:opacity-50">
+              {t('search')}
+            </button>
+          </form>
           <nav className="flex flex-col gap-2">
             <Link href="/" className="px-4 py-2 rounded-md hover:bg-muted">{t('home')}</Link>
             <Link href="/articles" className="px-4 py-2 rounded-md hover:bg-muted">{t('articles')}</Link>

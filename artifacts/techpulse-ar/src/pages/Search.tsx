@@ -1,5 +1,6 @@
 import { useLanguage } from '@/context/LanguageContext';
 import { ArticleCard } from '@/components/ArticleCard';
+import { useLocation, useSearch } from 'wouter';
 import { useEffect, useMemo, useState } from 'react';
 import { useSEO } from '@/hooks/useSEO';
 import { useAllArticles } from '@/hooks/useAllArticles';
@@ -13,16 +14,18 @@ const CATEGORIES: Category[] = ACTIVE_CATEGORIES;
 export default function Search() {
   const { language, t } = useLanguage();
   const { allArticles } = useAllArticles();
+  const [, navigate] = useLocation();
+  const search = useSearch();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('all');
 
   useSEO({ title: t('search'), path: '/search' });
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(search);
     setQuery(params.get('q') || '');
     setCategory(params.get('cat') || 'all');
-  }, []);
+  }, [search]);
 
   const updateUrl = (q: string, cat: string) => {
     const params = new URLSearchParams();
@@ -30,7 +33,7 @@ export default function Search() {
     if (cat !== 'all') params.set('cat', cat);
     const qs = params.toString();
     const next = qs ? `/search?${qs}` : '/search';
-    window.history.replaceState(null, '', next);
+    navigate(next, { replace: true });
   };
 
   const results = useMemo(() => {
@@ -56,6 +59,7 @@ export default function Search() {
             />
             <input
               type="search"
+              aria-label={t('searchArticles')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('searchPlaceholder')}
