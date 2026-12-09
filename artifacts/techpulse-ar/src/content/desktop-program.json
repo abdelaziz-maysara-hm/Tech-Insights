@@ -327,6 +327,20 @@
           "ar": "حساب سعة نطاق DHCP",
           "den": "IPv4 subnet CIDR, first pool address, last pool address, and reserved address count. /31 and /32 are not conventional DHCP pools.",
           "dar": "شبكة IPv4 بصيغة CIDR، ثم أول وآخر عنوان بالنطاق وعدد العناوين المحجوزة. لا يدعم نطاق DHCP المعتاد /31 أو /32."
+        },
+        {
+          "id": "cidr-contains",
+          "en": "CIDR Membership",
+          "ar": "التحقق من انتماء عنوان إلى شبكة",
+          "den": "One IPv4 or IPv6 CIDR, then one address of the same family.",
+          "dar": "شبكة IPv4 أو IPv6 بصيغة CIDR ثم عنوان من النوع نفسه."
+        },
+        {
+          "id": "cidr-aggregate",
+          "en": "CIDR Set Aggregation",
+          "ar": "دمج بادئات CIDR",
+          "den": "Paste up to 256 IPv4/IPv6 CIDRs separated by spaces, lines or commas. Exact coverage; never adds addresses.",
+          "dar": "ألصق حتى 256 بادئة IPv4/IPv6 بمسافات أو أسطر أو فواصل. الدمج لا يضيف عناوين خارج المجموعة."
         }
       ]
     },
@@ -343,6 +357,13 @@
           "ar": "ملخص أحداث ويندوز XML",
           "den": "Paste an Event or Events XML export.",
           "dar": "الصق حدثًا أو مجموعة أحداث مُصدّرة بصيغة XML."
+        },
+        {
+          "id": "dmarc-report-summary",
+          "en": "DMARC aggregate report",
+          "ar": "ملخص تقرير DMARC",
+          "den": "Paste a DMARC aggregate XML report, not a ZIP file.",
+          "dar": "الصق تقرير DMARC بصيغة XML بعد فك الضغط."
         }
       ]
     },
@@ -359,6 +380,36 @@
           "ar": "مطابقة مفتاح طلب التوقيع والشهادة",
           "den": "Paste a PEM certificate and a PEM CSR. Supports RSA PKCS#1 and ECDSA request signatures, no private keys.",
           "dar": "الصق شهادة وطلب توقيع بصيغة PEM. يدعم توقيعي RSA PKCS#1 وECDSA ولا يقبل مفاتيح خاصة."
+        },
+        {
+          "id": "duplicate-file-finder",
+          "en": "Duplicate Files by Content",
+          "ar": "كشف الملفات المكررة بالمحتوى",
+          "den": "Choose a local folder. Reports equal SHA-256 among same-size files; nothing is deleted.",
+          "dar": "اختر مجلدًا محليًا. يبلّغ عن ملفات متساوية في الحجم والبصمة دون حذف شيء."
+        }
+      ]
+    },
+    {
+      "id": "local-data",
+      "title": {
+        "en": "Data & configuration",
+        "ar": "البيانات والإعدادات"
+      },
+      "tools": [
+        {
+          "id": "json-format",
+          "en": "JSON Format & Validate",
+          "ar": "تنسيق JSON والتحقق منه",
+          "den": "Paste one JSON document (up to 32 levels deep).",
+          "dar": "ألصق مستند JSON واحدًا (حتى ٣٢ مستوى)."
+        },
+        {
+          "id": "csv-json",
+          "en": "CSV to JSON",
+          "ar": "تحويل CSV إلى JSON",
+          "den": "Paste comma-separated values with unique column headers. Values remain strings.",
+          "dar": "ألصق CSV بعناوين أعمدة فريدة. تبقى القيم نصوصًا."
         }
       ]
     }

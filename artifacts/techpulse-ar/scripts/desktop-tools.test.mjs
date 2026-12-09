@@ -7,7 +7,7 @@ import test from 'node:test';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const program = JSON.parse(readFileSync(join(root, 'src/content/desktop-program.json'), 'utf8'));
 const pages = JSON.parse(readFileSync(join(root, 'src/content/desktop-tool-pages.json'), 'utf8')).tools;
-const NEW_GUIDES = ['ipv6-prefix-plan', 'cidr-overlap', 'dhcp-pool-capacity', 'windows-event-xml-summary', 'csr-certificate-match'];
+const NEW_GUIDES = ["ipv6-prefix-plan", "cidr-overlap", "dhcp-pool-capacity", "cidr-contains", "cidr-aggregate", "windows-event-xml-summary", "dmarc-report-summary", "csr-certificate-match", "duplicate-file-finder", "json-format", "csv-json"];
 const offline = JSON.parse(readFileSync(join(root, 'src/content/desktop-offline-catalogue.json'), 'utf8'));
 const EXPECTED = [
   'healthcheck', 'hashchecker', 'passwordcheck', 'wificheck', 'reputation', 'startup', 'wifiqr',
@@ -21,7 +21,7 @@ const ids = () => program.categories.flatMap((c) => c.tools.map((t) => t.id));
 test('desktop program lists each stable tool id once', () => {
   const list = ids();
   assert.deepEqual(list, [...EXPECTED, ...NEW_GUIDES]);
-  assert.equal(new Set(list).size, 40);
+  assert.equal(new Set(list).size, 46);
   assert.ok(program.hashes?.x64 && program.hashes.x64.length === 64);
   assert.ok(program.hashes?.arm64 && program.hashes.arm64.length === 64);
 });
@@ -43,7 +43,7 @@ test('hub data: real sizes, versioned changelog, FAQ and per-tool SEO copy', () 
   assert.equal(program.version, '2.5.0');
   assert.equal(program.releaseTag, 'desktop-v2.5');
   assert.equal(program.toolCount, 101);
-  assert.equal(ids().length, 40);
+  assert.equal(ids().length, 46);
   assert.match(program.catalogUrl, /desktop-v2\.5\/desktop\/docs\/TOOL-CATALOG-2\.5\.md$/);
   assert.ok(Number.isInteger(program.sizes?.x64) && program.sizes.x64 > 10_000_000, 'x64 size in bytes');
   assert.ok(Number.isInteger(program.sizes?.arm64) && program.sizes.arm64 > 10_000_000, 'arm64 size in bytes');
@@ -72,6 +72,8 @@ test('all app tools are present but only substantive guides are web routes', () 
     const guide = pages[id];
     assert.ok(guide.example?.input && guide.example.explanation.en && guide.example.explanation.ar);
     assert.ok(guide.howto.en.length >= 3 && guide.howto.ar.length >= 3);
+    assert.ok(guide.seo.title.en.length <= 55 && guide.seo.title.ar.length <= 55, id);
+    assert.ok(guide.seo.description.en.length <= 170 && guide.seo.description.ar.length <= 175, id);
     assert.equal(guide.screenshot, undefined, 'do not claim a screenshot that does not exist');
   }
 });
