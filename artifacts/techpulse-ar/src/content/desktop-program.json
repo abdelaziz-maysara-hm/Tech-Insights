@@ -299,6 +299,68 @@
           "den": "Try a regular expression against text, with groups, offline."
         }
       ]
+    },
+    {
+      "id": "local-network",
+      "title": {
+        "en": "Network planning",
+        "ar": "تخطيط الشبكات"
+      },
+      "tools": [
+        {
+          "id": "ipv6-prefix-plan",
+          "en": "IPv6 Prefix Planner",
+          "ar": "مخطط بادئات IPv6",
+          "den": "IPv6 CIDR and proposed child prefix length (first and last subnets, no enumeration).",
+          "dar": "بادئة IPv6 بصيغة CIDR وطول البادئة الفرعية (أول وآخر شبكة دون تعداد)."
+        },
+        {
+          "id": "cidr-overlap",
+          "en": "Subnet Overlap Check",
+          "ar": "فحص تداخل الشبكات الفرعية",
+          "den": "Two same-family IPv4 or IPv6 CIDRs.",
+          "dar": "شبكتان من النوع نفسه بصيغة CIDR."
+        },
+        {
+          "id": "dhcp-pool-capacity",
+          "en": "DHCP Pool Capacity",
+          "ar": "حساب سعة نطاق DHCP",
+          "den": "IPv4 subnet CIDR, first pool address, last pool address, and reserved address count. /31 and /32 are not conventional DHCP pools.",
+          "dar": "شبكة IPv4 بصيغة CIDR، ثم أول وآخر عنوان بالنطاق وعدد العناوين المحجوزة. لا يدعم نطاق DHCP المعتاد /31 أو /32."
+        }
+      ]
+    },
+    {
+      "id": "local-ops",
+      "title": {
+        "en": "Logs & operations",
+        "ar": "السجلات والتشغيل"
+      },
+      "tools": [
+        {
+          "id": "windows-event-xml-summary",
+          "en": "Windows Event XML summary",
+          "ar": "ملخص أحداث ويندوز XML",
+          "den": "Paste an Event or Events XML export.",
+          "dar": "الصق حدثًا أو مجموعة أحداث مُصدّرة بصيغة XML."
+        }
+      ]
+    },
+    {
+      "id": "local-files",
+      "title": {
+        "en": "Files & certificates",
+        "ar": "الملفات والشهادات"
+      },
+      "tools": [
+        {
+          "id": "csr-certificate-match",
+          "en": "CSR and Certificate Key Match",
+          "ar": "مطابقة مفتاح طلب التوقيع والشهادة",
+          "den": "Paste a PEM certificate and a PEM CSR. Supports RSA PKCS#1 and ECDSA request signatures, no private keys.",
+          "dar": "الصق شهادة وطلب توقيع بصيغة PEM. يدعم توقيعي RSA PKCS#1 وECDSA ولا يقبل مفاتيح خاصة."
+        }
+      ]
     }
   ],
   "hashes": {

@@ -1345,6 +1345,199 @@
           "ar": "اعرف معنى أحداث الأمان في ويندوز مثل 4624 و4625 و4740 و4769، والصق الحدث لفك نوع الدخول وسبب الفشل ورموز Kerberos. أداة مجانية تعمل دون إنترنت."
         }
       }
+    },
+    "ipv6-prefix-plan": {
+      "topics": [
+        "routing-switching",
+        "dhcp-ipam"
+      ],
+      "about": {
+        "en": "Use this planner before allocating an IPv6 block across a campus or branch network. It counts equal-length child prefixes, then shows the first and last. It does not enumerate the intervening prefixes or reserve any address space.",
+        "ar": "استخدم المخطط قبل توزيع كتلة IPv6 على مواقع أو شبكات فرعية. يحسب عدد البادئات الفرعية المتساوية في الطول ويعرض أولها وآخرها، دون سردها جميعًا أو حجز عناوين."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → IPv6 Prefix Planner.",
+          "Enter the parent IPv6 CIDR followed by the proposed child length. The child length must be at least the parent length and at most 128.",
+          "Check that the first and last values match the allocation plan; paste a different child length to compare."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← مخطط بادئات IPv6.",
+          "أدخل بادئة IPv6 ثم طول البادئة الفرعية المقترح. الطول الفرعي لا يقل عن طول الأصل ولا يتجاوز 128.",
+          "راجع أول وآخر بادئة مع خطة التوزيع، وجرّب طولًا مختلفًا للمقارنة."
+        ]
+      },
+      "example": {
+        "input": "2001:db8::/48 64",
+        "explanation": {
+          "en": "The planner reports 65,536 /64 subnets: first 2001:db8::/64, last 2001:db8:0:ffff::/64. The /64 adds 16 subnet bits to the /48, so 2¹⁶ child prefixes fit. This is planning, not a reachability or routing test.",
+          "ar": "النتيجة 65,536 شبكة /64: الأولى 2001:db8::/64 والأخيرة 2001:db8:0:ffff::/64. الفرق بين /48 و/64 هو 16 بت، أي 2¹⁶ بادئة فرعية. الحساب لا يختبر التوجيه أو الوصول."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Plan IPv6 subnets from a parent prefix",
+          "ar": "تخطيط شبكات IPv6 من بادئة رئيسية"
+        },
+        "description": {
+          "en": "IPv6 CIDR and proposed child prefix length (first and last subnets, no enumeration).",
+          "ar": "بادئة IPv6 بصيغة CIDR وطول البادئة الفرعية (أول وآخر شبكة دون تعداد)."
+        }
+      }
+    },
+    "cidr-overlap": {
+      "topics": [
+        "routing-switching",
+        "dhcp-ipam"
+      ],
+      "about": {
+        "en": "Compare two planned networks before combining address inventories or moving a VLAN. The tool treats a CIDR as a range, so host bits in an entered address are normalized to the network boundary. It reports the shared CIDR and number of shared addresses, or confirms they are disjoint.",
+        "ar": "قارن شبكتين قبل دمج جرد العناوين أو نقل VLAN. تتعامل الأداة مع CIDR كنطاق وترد العنوان إلى بداية شبكته. تعرض البادئة المشتركة وعدد العناوين المشتركة أو تخبرك بعدم وجود تداخل."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → Subnet Overlap Check.",
+          "Enter two network prefixes of the same family; mixed IPv4 and IPv6 are rejected.",
+          "For a non-overlapping comparison, change the first test prefix to 192.0.2.0/25. The two /25s are adjacent, not overlapping."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← فحص تداخل الشبكات الفرعية.",
+          "أدخل بادئتين من العائلة نفسها؛ لا يمكن خلط IPv4 وIPv6.",
+          "للمقارنة، غيّر البادئة الأولى في المثال إلى 192.0.2.0/25. النطاقان متجاوران ولا يتداخلان."
+        ]
+      },
+      "example": {
+        "input": "192.0.2.0/24 192.0.2.128/25",
+        "explanation": {
+          "en": "Intersection: 192.0.2.128/25, with 128 shared addresses. The /25 is contained in the /24. This is address-space arithmetic, not a count of devices or usable DHCP leases.",
+          "ar": "التقاطع 192.0.2.128/25 وفيه 128 عنوانًا. الشبكة /25 بالكامل داخل /24. هذا حساب للعناوين لا للأجهزة ولا للإيجارات المتاحة في DHCP."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Check IPv4 or IPv6 subnet overlap",
+          "ar": "فحص تداخل شبكات IPv4 أو IPv6"
+        },
+        "description": {
+          "en": "Two same-family IPv4 or IPv6 CIDRs.",
+          "ar": "شبكتان من النوع نفسه بصيغة CIDR."
+        }
+      }
+    },
+    "dhcp-pool-capacity": {
+      "topics": [
+        "dhcp-ipam"
+      ],
+      "about": {
+        "en": "The subnet size is not the lease pool size. This calculator counts addresses between the configured start and end, inclusive, then subtracts the number you supply for reserved addresses inside that interval. It does not inspect a live DHCP server, discover reservations, or report active leases.",
+        "ar": "سعة الشبكة ليست بالضرورة سعة نطاق التأجير. تحسب الأداة العناوين من أول النطاق إلى آخره شاملًا، ثم تطرح عدد العناوين المحجوزة الذي تدخله داخل النطاق. لا تتصل بخادم DHCP ولا تكتشف الحجوزات أو الإيجارات النشطة تلقائيًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → DHCP Pool Capacity.",
+          "Enter IPv4 CIDR, first pool address, last pool address and reserved count, in that order. Use 0 if there are no reservations to subtract.",
+          "Keep both endpoints inside the usable host interval; network, broadcast, reversed ranges, /31 and /32 are rejected."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← حساب سعة نطاق DHCP.",
+          "أدخل CIDR ثم أول عنوان وآخر عنوان وعدد المحجوزات بالترتيب. استخدم 0 إذا لم توجد محجوزات تطرحها.",
+          "يجب أن يكون الطرفان ضمن عناوين المضيف؛ تُرفض عناوين الشبكة والبث والنطاقات المعكوسة و/31 و/32."
+        ]
+      },
+      "example": {
+        "input": "192.0.2.0/24 192.0.2.100 192.0.2.199 5",
+        "explanation": {
+          "en": "Pool addresses: 100. Available leases: 95. Counting includes both .100 and .199. Use the count of unavailable addresses inside that interval only, with no double-counting.",
+          "ar": "عناوين النطاق: 100. العناوين القابلة للتأجير: 95. يشمل العد ‎.100 و‎.199. لا تطرح العناوين خارج النطاق أو تحسب نفس الاستبعاد مرتين."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Calculate IPv4 DHCP pool capacity",
+          "ar": "حساب سعة نطاق DHCP في IPv4"
+        },
+        "description": {
+          "en": "IPv4 subnet CIDR, first pool address, last pool address, and reserved address count. /31 and /32 are not conventional DHCP pools.",
+          "ar": "شبكة IPv4 بصيغة CIDR، ثم أول وآخر عنوان بالنطاق وعدد العناوين المحجوزة. لا يدعم نطاق DHCP المعتاد /31 أو /32."
+        }
+      }
+    },
+    "windows-event-xml-summary": {
+      "topics": [
+        "windows-server",
+        "siem-soc"
+      ],
+      "about": {
+        "en": "Use this when you have an authorized Event Viewer XML export and want to see the most common provider/event-ID combinations. Identical IDs can belong to different providers, so the summary groups by both. Treat frequencies as a starting point, not a diagnosis.",
+        "ar": "استخدمه مع تصدير XML مصرح به من عارض الأحداث لمعرفة أكثر مجموعات المزود ورقم الحدث تكرارًا. قد يتكرر رقم الحدث لدى مزودين مختلفين، لذا تُجمع الأعداد حسب الاثنين معًا. التكرار نقطة بداية وليس تشخيصًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → Windows Event XML summary.",
+          "Paste one Event element or an Events document exported as XML, not a binary .evtx file.",
+          "Select Run and compare the counters. You can use the built-in example without exposing any production log data."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ملخص أحداث ويندوز XML.",
+          "ألصق عنصر Event واحدًا أو مستند Events بصيغة XML، لا ملف ‎.evtx الثنائي.",
+          "شغّل الأداة وقارن العدادات. تستطيع تجربة المثال المدمج دون إدخال سجلات حقيقية."
+        ]
+      },
+      "example": {
+        "input": "<Events xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><Event><System><Provider Name=\"Example\"/><EventID>42</EventID><Level>4</Level></System></Event></Events>",
+        "explanation": {
+          "en": "The sample includes one event under Example / 42. Reopen the corresponding events in Event Viewer to read their full context. Never paste confidential logs into an online form; this workflow runs in the Windows app.",
+          "ar": "يعرض المثال حدثًا واحدًا ضمن Example / 42. بعد تحديد المجموعة ارجع إلى الأحداث في عارض الأحداث لقراءة تفاصيلها. لا تلصق سجلات سرية في نموذج على الإنترنت؛ الأداة تعمل داخل برنامج ويندوز."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Summarize Windows Event Viewer XML offline",
+          "ar": "تلخيص أحداث Event Viewer من XML دون رفع"
+        },
+        "description": {
+          "en": "Paste an Event or Events XML export.",
+          "ar": "الصق حدثًا أو مجموعة أحداث مُصدّرة بصيغة XML."
+        }
+      }
+    },
+    "csr-certificate-match": {
+      "topics": [
+        "pki-certificates"
+      ],
+      "about": {
+        "en": "Use this when several certificate requests were submitted and you need to identify the request corresponding to a returned certificate. It compares the public key of exactly one PEM certificate with the public key in a PEM certificate signing request. A matching subject name alone is not enough.",
+        "ar": "استخدمها إذا أرسلت عدة طلبات توقيع وتريد تحديد الطلب الذي تقابله الشهادة المستلمة. تقارن المفتاح العام في شهادة PEM واحدة بالمفتاح العام داخل طلب توقيع PEM؛ تشابه اسم الجهة وحده لا يكفي."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → CSR and Certificate Key Match.",
+          "Paste the public certificate PEM and its CSR PEM together. Do not include a private key or an entire chain.",
+          "Run the check. If the keys do not match, find the corresponding CSR in your authorized records before deploying the certificate."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← مطابقة مفتاح طلب التوقيع والشهادة.",
+          "ألصق الشهادة العامة وطلب التوقيع بصيغة PEM معًا. لا تضف مفتاحًا خاصًا أو سلسلة شهادات كاملة.",
+          "شغّل التحقق. إذا لم يتطابق المفتاحان، ابحث في سجلاتك المصرح بها عن الطلب المقابل قبل تثبيت الشهادة."
+        ]
+      },
+      "example": {
+        "input": "Use Try a sample to generate a temporary matching certificate and CSR. / استخدم «جرّب مثالًا» لإنشاء شهادة وطلب توقيع متطابقين مؤقتًا.",
+        "explanation": {
+          "en": "Public keys match: yes for the built-in sample. This verifies key correspondence, not certificate trust, validity dates, hostname coverage or possession of the private key. The app supports RSA PKCS#1 and ECDSA request signatures.",
+          "ar": "يعرض المثال المدمج Public keys match: yes. هذا تطابق للمفتاح وليس إثباتًا للثقة أو الصلاحية الزمنية أو مطابقة اسم الخادم أو امتلاك المفتاح الخاص. تُدعم تواقيع طلبات RSA PKCS#1 وECDSA."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Check whether a certificate matches its CSR",
+          "ar": "التحقق من تطابق الشهادة مع طلب CSR"
+        },
+        "description": {
+          "en": "Paste a PEM certificate and a PEM CSR. Supports RSA PKCS#1 and ECDSA request signatures, no private keys.",
+          "ar": "الصق شهادة وطلب توقيع بصيغة PEM. يدعم توقيعي RSA PKCS#1 وECDSA ولا يقبل مفاتيح خاصة."
+        }
+      }
     }
   }
 }
