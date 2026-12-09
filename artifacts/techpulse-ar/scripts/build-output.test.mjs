@@ -272,3 +272,17 @@ test('localized Postman/Insomnia comparison focuses on REST testing and collecti
     assert.doesNotMatch(textOf(html), /Noticeably lighter and quicker/);
   }
 });
+
+test('article directory keeps all canonical links in static HTML behind a native disclosure', () => {
+  for (const lang of ['ar', 'en']) {
+    const html = read(`${lang}/articles.html`);
+    const results = html.match(/<section aria-labelledby="article-results"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(results, `${lang}: article results are missing`);
+    const links = (source) => [...source.matchAll(new RegExp(`href="(/${lang}/article/[a-z0-9-]+)"`, 'g'))].map(([, path]) => path);
+    const disclosure = results.match(/<details(?![^>]*\bopen\b)[^>]*><summary\b[\s\S]*?<\/details>/)?.[0];
+    assert.ok(disclosure, `${lang}: remaining articles should initially be collapsed`);
+    assert.equal(links(results.slice(0, results.indexOf(disclosure))).length, 24);
+    const articleUrls = [...read('sitemap.xml').matchAll(new RegExp(`<loc>https://netsecatlas.com(/${lang}/article/[a-z0-9-]+)</loc>`, 'g'))].map(([, path]) => path);
+    assert.deepEqual(links(results).sort(), articleUrls.sort(), `${lang}: every canonical article must remain linked exactly once`);
+  }
+});

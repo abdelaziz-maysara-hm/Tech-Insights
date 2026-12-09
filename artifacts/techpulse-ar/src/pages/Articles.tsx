@@ -10,6 +10,8 @@ import { ACTIVE_CATEGORIES } from '@/lib/activeCategories';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { breadcrumbTrailFor } from '@/lib/breadcrumbs';
 
+const FIRST_ARTICLE_BATCH = 24;
+
 export default function Articles() {
   const { language, t } = useLanguage();
   const { allArticles } = useAllArticles();
@@ -33,13 +35,19 @@ export default function Articles() {
     setActiveSubTab('all');
   }, [activeTab]);
 
+  const query = search.trim().toLowerCase();
   const filteredArticles = allArticles.filter(article => {
     const matchesCat = activeTab === 'all' || article.categoryId === activeTab;
     const matchesSubCat = activeSubTab === 'all' || article.subcategoryId === activeSubTab;
-    const matchesSearch = article.title[language].toLowerCase().includes(search.toLowerCase()) || 
-                          (article.tags ?? []).some(tag => tag.toLowerCase().includes(search.toLowerCase()));
+    const matchesSearch = article.title[language].toLowerCase().includes(query) ||
+                          (article.tags ?? []).some(tag => tag.toLowerCase().includes(query));
     return matchesCat && matchesSubCat && matchesSearch;
   });
+
+  const primaryResults = filteredArticles.slice(0, FIRST_ARTICLE_BATCH);
+  const moreResults = filteredArticles.slice(FIRST_ARTICLE_BATCH);
+  const grid = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8';
+  const number = new Intl.NumberFormat(language);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -50,7 +58,8 @@ export default function Articles() {
         {/* Search */}
         <div className="relative max-w-xl mx-auto mb-8">
           <input 
-            type="text" 
+            type="search"
+            aria-label={language === 'ar' ? 'البحث في دليل المقالات' : 'Search the article directory'}
             placeholder={t('searchPlaceholder')}
             className="w-full bg-card border border-border rounded-full py-3 px-6 pl-12 pr-12 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
             value={search}
@@ -64,6 +73,7 @@ export default function Articles() {
           {categories.map(cat => (
             <button
               key={cat}
+              aria-pressed={activeTab === cat}
               onClick={() => setActiveTab(cat)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 activeTab === cat 
@@ -80,6 +90,7 @@ export default function Articles() {
         {subcategories.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             <button
+              aria-pressed={activeSubTab === 'all'}
               onClick={() => setActiveSubTab('all')}
               className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                 activeSubTab === 'all'
@@ -92,6 +103,7 @@ export default function Articles() {
             {subcategories.map(sub => (
               <button
                 key={sub.id}
+                aria-pressed={activeSubTab === sub.id}
                 onClick={() => setActiveSubTab(sub.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                   activeSubTab === sub.id
@@ -108,17 +120,37 @@ export default function Articles() {
 
       <ArticleTopicLinks articles={allArticles} lang={language === 'ar' ? 'ar' : 'en'} />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-        {filteredArticles.length > 0 ? (
-          filteredArticles.map(article => (
+      <section aria-labelledby="article-results">
+        <h2 id="article-results" className="text-xl font-bold mb-2">
+          {language === 'ar' ? 'نتائج دليل المقالات' : 'Article directory results'}
+        </h2>
+        <p aria-live="polite" className="mb-6 text-sm text-muted-foreground">
+          {language === 'ar' ? `عدد المقالات: ${number.format(filteredArticles.length)}` : `Articles: ${number.format(filteredArticles.length)}`}
+        </p>
+        <div className={grid}>
+          {primaryResults.length ? primaryResults.map(article => (
             <ArticleCard key={article.id} article={article} />
-          ))
-        ) : (
-          <div className="col-span-full py-20 text-center text-muted-foreground">
-            <p className="text-xl mb-2">{t('noResults')}</p>
-          </div>
+          )) : (
+            <div className="col-span-full py-20 text-center text-muted-foreground">
+              <p className="text-xl mb-2">{t('noResults')}</p>
+            </div>
+          )}
+        </div>
+        {moreResults.length > 0 && (
+          <details key={JSON.stringify([activeTab, activeSubTab, query])} className="mt-8">
+            <summary className="cursor-pointer w-fit rounded-xl border border-border bg-card px-5 py-3 font-medium text-primary hover:bg-muted">
+              {language === 'ar'
+                ? `المقالات الإضافية (${number.format(moreResults.length)})`
+                : `More articles (${number.format(moreResults.length)})`}
+            </summary>
+            <div className={`mt-6 ${grid}`}>
+              {moreResults.map(article => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          </details>
         )}
-      </div>
+      </section>
     </div>
   );
 }
