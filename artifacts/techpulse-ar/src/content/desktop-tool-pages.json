@@ -1538,6 +1538,232 @@
           "ar": "الصق شهادة وطلب توقيع بصيغة PEM. يدعم توقيعي RSA PKCS#1 وECDSA ولا يقبل مفاتيح خاصة."
         }
       }
+    },
+    "cidr-contains": {
+      "topics": [
+        "routing-switching",
+        "dhcp-ipam"
+      ],
+      "about": {
+        "en": "Use CIDR Membership when comparing one address with a configured subnet or an approved address range. The tool checks address-space membership only; it does not inspect a host, test connectivity, or evaluate a firewall rule.",
+        "ar": "استخدم أداة الانتماء إلى CIDR لمقارنة عنوان واحد بشبكة فرعية مهيأة أو نطاق عناوين معتمد. تفحص الأداة الانتماء الحسابي فقط؛ لا تتصل بالمضيف ولا تختبر الاتصال ولا تقيّم قواعد الجدار الناري."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → CIDR Membership.",
+          "Enter the CIDR first and then the single address to check. Both must use the same family: IPv4 or IPv6.",
+          "Read the membership symbol. An included address is not necessarily usable or assigned; IPv4 network and broadcast addresses are within the range as well."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← التحقق من انتماء عنوان إلى شبكة.",
+          "أدخل بادئة CIDR أولًا ثم عنوانًا واحدًا. يجب أن ينتميا إلى العائلة نفسها: IPv4 أو IPv6.",
+          "اقرأ رمز الانتماء. وجود العنوان ضمن النطاق لا يعني أنه صالح للتخصيص؛ عناوين الشبكة والبث في IPv4 تقع ضمن النطاق أيضًا."
+        ]
+      },
+      "example": {
+        "input": "192.0.2.0/24 192.0.2.42",
+        "explanation": {
+          "en": "192.0.2.42 ∈ 192.0.2.0/24. The symbol ∈ means the address is in the range. Replace the address with 192.0.3.42 and the symbol becomes ∉, meaning outside this range.",
+          "ar": "النتيجة 192.0.2.42 ∈ 192.0.2.0/24. الرمز ∈ يعني أن العنوان داخل النطاق. إذا استبدلت العنوان بـ 192.0.3.42 فسترى ∉، أي أن العنوان خارج النطاق."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Check if an IP address belongs to a CIDR",
+          "ar": "تحقّق من انتماء عنوان IP إلى نطاق CIDR"
+        },
+        "description": {
+          "en": "One IPv4 or IPv6 CIDR, then one address of the same family.",
+          "ar": "شبكة IPv4 أو IPv6 بصيغة CIDR ثم عنوان من النوع نفسه."
+        }
+      }
+    },
+    "cidr-aggregate": {
+      "topics": [
+        "routing-switching",
+        "dhcp-ipam"
+      ],
+      "about": {
+        "en": "Use this when an address inventory has adjacent, overlapping, or redundant CIDR ranges. The output covers precisely the same addresses as the input; it never rounds across an unlisted gap. IPv4 and IPv6 are handled separately.",
+        "ar": "استخدمها إذا كان جرد العناوين يحتوي على نطاقات CIDR متجاورة أو متداخلة أو متكررة. تغطي النتيجة العناوين نفسها تمامًا ولا توسّع النطاق لملء فجوة غير مدخلة. تُعالَج IPv4 وIPv6 كلٌّ على حدة."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Network planning → CIDR Set Aggregation.",
+          "Paste up to 256 CIDRs, separated by spaces, commas or newlines.",
+          "Review the merged prefixes against the original scope. Only consolidate policy objects if the rules or routes have the same purpose and behavior."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← تخطيط الشبكات ← دمج بادئات CIDR.",
+          "ألصق حتى 256 بادئة مفصولة بمسافات أو فواصل أو أسطر.",
+          "راجع البادئات الناتجة مع النطاق الأصلي. لا تدمج كائنات سياسات مختلفة إلا إذا كانت قواعدها أو مساراتها تؤدي الغرض نفسه وبالسلوك نفسه."
+        ]
+      },
+      "example": {
+        "input": "10.0.0.0/25\n10.0.0.128/25",
+        "explanation": {
+          "en": "The result is 10.0.0.0/24. The two /25 ranges fill both halves of a /24 without a gap. The compact output describes address coverage; it does not preserve rule order, different actions, or route next hops.",
+          "ar": "النتيجة 10.0.0.0/24؛ الشبكتان /25 تملآن نصفي /24 بلا فجوة. النتيجة تصف تغطية العناوين فقط؛ لا تحتفظ بترتيب القواعد أو قراراتها أو مسارات التوجيه."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Merge CIDR ranges without adding addresses",
+          "ar": "دمج نطاقات CIDR دون إضافة عناوين"
+        },
+        "description": {
+          "en": "Paste up to 256 IPv4/IPv6 CIDRs separated by spaces, lines or commas. Exact coverage; never adds addresses.",
+          "ar": "ألصق حتى 256 بادئة IPv4/IPv6 بمسافات أو أسطر أو فواصل. الدمج لا يضيف عناوين خارج المجموعة."
+        }
+      }
+    },
+    "json-format": {
+      "topics": [],
+      "about": {
+        "en": "This tool reformats one JSON document so you can inspect nested keys and values. It parses JSON locally and rejects invalid syntax, including a trailing comma. It does not validate a schema, sort keys, or strip secrets.",
+        "ar": "تُعيد الأداة تنسيق مستند JSON واحد لتسهيل قراءة المفاتيح والقيم المتداخلة. تتحقق من الصيغة محليًا وترفض أخطاء مثل الفاصلة الزائدة. لا تطابق مخططًا ولا ترتب المفاتيح ولا تحذف الأسرار."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → JSON Format & Validate.",
+          "Paste one document and select Run. The parser allows up to 32 nested levels.",
+          "If the parser rejects the document, check punctuation and quoting at the indicated position. Review the content before copying it elsewhere."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← تنسيق JSON والتحقق منه.",
+          "ألصق مستندًا واحدًا واضغط «تشغيل». يدعم المحلل حتى 32 مستوى متداخلًا.",
+          "إذا رُفض المستند فراجع علامات الترقيم والاقتباس في الموضع المشار إليه. افحص المحتوى قبل نسخه إلى مكان آخر."
+        ]
+      },
+      "example": {
+        "input": "{\"name\":\"atlas\"}",
+        "explanation": {
+          "en": "The output is the same object, with \"name\": \"atlas\" indented on its own line. Try {\"name\":\"atlas\",} to see a syntax rejection, not a corrective rewrite.",
+          "ar": "الناتج هو الكائن نفسه، ويظهر \"name\": \"atlas\" في سطر مستقل بمسافة بادئة. جرّب {\"name\":\"atlas\",} لترى رفض الصيغة بدل إصلاحها تلقائيًا."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Format and validate a JSON document offline",
+          "ar": "تنسيق مستند JSON والتحقق منه محليًا"
+        },
+        "description": {
+          "en": "Paste one JSON document (up to 32 levels deep).",
+          "ar": "ألصق مستند JSON واحدًا (حتى ٣٢ مستوى)."
+        }
+      }
+    },
+    "csv-json": {
+      "topics": [],
+      "about": {
+        "en": "Convert a comma-separated table for a workflow that expects a JSON array. The header becomes the property names and each subsequent row becomes an object. Values remain strings: identifiers like 0012 keep their leading zeroes, and 443 is not silently promoted to a number.",
+        "ar": "حوّل جدولًا مفصولًا بفواصل إلى مصفوفة JSON. تصبح عناوين الأعمدة أسماء الخصائص، ويصبح كل صف لاحق كائنًا. تظل القيم نصوصًا؛ تحتفظ قيمة مثل 0012 بالأصفار الأولى ولا تتحوّل 443 إلى رقم تلقائيًا."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Data & configuration → CSV to JSON.",
+          "Include a header row with unique, nonempty names and use a comma delimiter. Fields containing commas must be quoted.",
+          "Make the number of fields match the header in every row. Review the converted strings before sending them to another system."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← البيانات والإعدادات ← تحويل CSV إلى JSON.",
+          "ابدأ بسطر عناوين غير فارغة وغير مكررة، واستخدم الفاصلة للفصل. ضع الحقل الذي يحتوي على فاصلة داخل علامتي اقتباس.",
+          "طابق عدد الحقول في كل صف بعدد العناوين. راجع القيم النصية بعد التحويل وقبل إرسالها لنظام آخر."
+        ]
+      },
+      "example": {
+        "input": "host,port\nexample.test,443",
+        "explanation": {
+          "en": "The array contains one object with \"host\": \"example.test\" and \"port\": \"443\". Check the quotes around \"443\" if the receiving system expects a numeric property.",
+          "ar": "تحتوي المصفوفة على كائن واحد فيه \"host\": \"example.test\" و\"port\": \"443\". انتبه إلى علامتي الاقتباس حول \"443\" إذا كان النظام المستقبِل يتوقع حقلًا رقميًا."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Convert CSV rows to JSON objects offline",
+          "ar": "تحويل صفوف CSV إلى كائنات JSON محليًا"
+        },
+        "description": {
+          "en": "Paste comma-separated values with unique column headers. Values remain strings.",
+          "ar": "ألصق CSV بعناوين أعمدة فريدة. تبقى القيم نصوصًا."
+        }
+      }
+    },
+    "dmarc-report-summary": {
+      "topics": [
+        "email-security"
+      ],
+      "about": {
+        "en": "Use this to read one aggregate report received for a domain you administer. The app totals the reported message counts by disposition and classifies reported alignment using the policy-evaluated DKIM and SPF values. It neither queries DNS nor retests a message or its sender.",
+        "ar": "استخدمها لقراءة تقرير تجميعي لنطاق تديره. تجمع الأداة أعداد الرسائل حسب الإجراء المسجل وتلخص المحاذاة وفق قيم DKIM وSPF التي قيّمها مزود التقرير. لا تستعلم عن DNS ولا تعيد اختبار الرسائل أو مرسليها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Logs & operations → DMARC aggregate report.",
+          "Extract the XML attachment yourself if it arrived compressed, then paste one authorized XML report into the Windows app. The app does not open a ZIP here.",
+          "Start with the built-in example before using production data, and review the complete report before modifying any mail policy."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← السجلات والتشغيل ← ملخص تقرير DMARC.",
+          "فكّ ضغط مرفق XML بنفسك إن وصلك مضغوطًا، ثم ألصق تقريرًا مصرحًا به داخل تطبيق ويندوز. الأداة لا تفتح ZIP في هذه الخطوة.",
+          "ابدأ بالمثال المدمج قبل استخدام بيانات حقيقية، وراجع التقرير الكامل قبل تعديل سياسة البريد."
+        ]
+      },
+      "example": {
+        "input": "<feedback><policy_published><domain>example.test</domain></policy_published><record><row><source_ip>192.0.2.10</source_ip><count>3</count><policy_evaluated><disposition>none</disposition><dkim>pass</dkim><spf>fail</spf></policy_evaluated></row></record></feedback>",
+        "explanation": {
+          "en": "The synthetic report returns one record, 3 messages, 3 aligned passes and “none: 3”. The DKIM pass is enough for alignment in this example despite the SPF failure. The disposition counts describe what the reporting receiver recorded, not a recommended policy.",
+          "ar": "يعرض التقرير الاصطناعي صفًا واحدًا و3 رسائل و3 حالات محاذاة ناجحة و“none: 3”. نجاح DKIM يكفي للمحاذاة في هذا المثال رغم فشل SPF. تمثل الإجراءات ما سجله المستقبِل المبلِّغ ولا تعني توصية بتغيير السياسة."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Summarize a DMARC aggregate XML report",
+          "ar": "تلخيص تقرير DMARC التجميعي بصيغة XML"
+        },
+        "description": {
+          "en": "Paste a DMARC aggregate XML report, not a ZIP file.",
+          "ar": "الصق تقرير DMARC بصيغة XML بعد فك الضغط."
+        }
+      }
+    },
+    "duplicate-file-finder": {
+      "topics": [
+        "storage"
+      ],
+      "about": {
+        "en": "Choose an authorized local folder to identify duplicate contents, even if filenames differ. The app groups equal-size files and computes SHA-256 only for candidates, then lists equal hashes with relative paths. It does not delete or modify the folder.",
+        "ar": "اختر مجلدًا محليًا مصرحًا به للعثور على المحتوى المكرر حتى لو اختلفت الأسماء. تجمع الأداة الملفات متساوية الحجم وتحسب SHA-256 للمرشحة، ثم تعرض المتطابقة بالمسارات النسبية. لا تحذف ملفات المجلد أو تعدلها."
+      },
+      "howto": {
+        "en": [
+          "Open NetSec Atlas Tools → Files & certificates → Duplicate Files by Content.",
+          "Select a local folder with Browse; use Try a sample to see how the report reads without selecting a real folder.",
+          "The app skips reparse points and caps the scan at 2,000 entries and 512 MiB of candidate data to hash. Choose a smaller folder if it reaches those limits."
+        ],
+        "ar": [
+          "افتح NetSec Atlas Tools ← الملفات والشهادات ← كشف الملفات المكررة بالمحتوى.",
+          "استخدم «استعراض» لاختيار مجلد محلي أو «جرّب مثالًا» لتتعرّف على التقرير دون اختيار مجلد حقيقي.",
+          "تتخطى الأداة نقاط إعادة التحليل، وتحد الفحص بـ 2,000 عنصر و512 MiB لحساب بصمات البيانات المرشحة. اختر مجلدًا أصغر إن بلغت الحد."
+        ]
+      },
+      "example": {
+        "input": "Try a sample / جرّب مثالًا: sample.txt and copy.txt",
+        "explanation": {
+          "en": "The built-in example creates two equal three-byte files in a temporary folder. The result is “Duplicate groups: 1” with “copy.txt = sample.txt”. Use the report to review duplicates, not as permission to remove either copy.",
+          "ar": "ينشئ المثال ملفين متطابقين من ثلاثة بايتات في مجلد مؤقت. يُظهر “Duplicate groups: 1” و“copy.txt = sample.txt”. استخدم التقرير للمراجعة، لا لاتخاذ قرار حذف أي نسخة تلقائيًا."
+        }
+      },
+      "seo": {
+        "title": {
+          "en": "Find duplicate files with SHA-256 on Windows",
+          "ar": "البحث عن الملفات المكررة ببصمة SHA-256"
+        },
+        "description": {
+          "en": "Choose a local folder. Reports equal SHA-256 among same-size files; nothing is deleted.",
+          "ar": "اختر مجلدًا محليًا. يبلّغ عن ملفات متساوية في الحجم والبصمة دون حذف شيء."
+        }
+      }
     }
   }
 }
