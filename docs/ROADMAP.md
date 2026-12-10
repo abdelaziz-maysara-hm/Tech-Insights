@@ -7,6 +7,8 @@ This is the forward plan. Completed work is listed in the README and changelog.
 
 ---
 
+**Current website work (10 December 2026):** [Maintain existing pages only](WEBSITE-MAINTENANCE-2026-12-10.md#next-checks). The December 6 phase below is historical; do not use it as publication approval.
+
 <a id="phase-indexing-dec6"></a>
 
 ## المرحلة الحالية / Current phase (6 ديسمبر 2026): مراجعة الفهرسة وCTR

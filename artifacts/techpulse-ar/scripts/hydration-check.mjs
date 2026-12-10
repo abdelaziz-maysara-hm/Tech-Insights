@@ -318,6 +318,34 @@ async function visit(cdp, origin, pathname) {
   return { pathname, url, issues, info };
 }
 
+async function checkSkipLink(cdp, origin, lang) {
+  await visit(cdp, origin, `/${lang}/guides`);
+  const press = async (key, code) => {
+    for (const type of ['keyDown', 'keyUp']) {
+      await cdp.send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: code });
+    }
+  };
+  await press('Tab', 9);
+  const link = await cdp.send('Runtime.evaluate', {
+    expression: '({ href: document.activeElement.getAttribute("href"), label: document.activeElement.textContent.trim() })',
+    returnByValue: true,
+  });
+  assert.deepEqual(link.result.value, { href: '#main-content', label: lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content' });
+  await press('Enter', 13);
+  const target = await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      const main = document.getElementById('main-content');
+      return {
+        hash: location.hash,
+        focused: document.activeElement === main,
+        unobscured: main.getBoundingClientRect().top >= document.querySelector('header').getBoundingClientRect().bottom - 1,
+      };
+    })()`,
+    returnByValue: true,
+  });
+  assert.deepEqual(target.result.value, { hash: '#main-content', focused: true, unobscured: true });
+}
+
 async function checkToolsAnchor(cdp, origin, lang, source, anchor) {
   await visit(cdp, origin, `/${lang}/${source}`);
   const href = `/${lang}/tools#${anchor}`;
@@ -425,6 +453,7 @@ test('prerendered sample pages hydrate without mismatches or console errors', as
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width, height: 820, deviceScaleFactor: 1, mobile: false,
       });
+      await checkSkipLink(cdp, origin, lang);
       await checkToolsAnchor(cdp, origin, lang, 'tools/netsec-atlas-tools', 'all-tools');
       await checkToolsAnchor(cdp, origin, lang, 'guides', 'manual');
       console.log(`[hydration] anchor navigation ok ${lang} at ${width}px`);

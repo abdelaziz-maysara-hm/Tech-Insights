@@ -2,7 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { LanguageProvider, type Language } from '@/context/LanguageContext';
+import { LanguageProvider, useLanguage, type Language } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { useSEO } from '@/hooks/useSEO';
 import { useLocalizedLocation } from '@/hooks/useLocalizedLocation';
@@ -161,6 +161,7 @@ function GlobalSEO() {
 }
 
 function Router() {
+  const { language } = useLanguage();
   return (
     <div className="min-h-[100dvh] flex flex-col font-sans">
       <ScrollOnRouteChange />
@@ -171,10 +172,10 @@ function Router() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
-        Skip to content / تخطَّ إلى المحتوى
+        {language === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
       </a>
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-20 focus:outline-none">
         <Suspense fallback={<RouteFallback />}>
           <Switch>
             <Route path="/" component={Home} />
