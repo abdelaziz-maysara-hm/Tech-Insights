@@ -7,6 +7,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { buildVideoSitemapXml } from './sitemap-core.mjs';
+import { originalVideoDate, videoObjectJsonLd } from '../src/lib/videoLibrary.ts';
 
 const readJson = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
 const articles = readJson('../src/content/articles.json');
@@ -106,6 +108,20 @@ test('on-page SEO: unique titles/excerpts and no repetitive "complete guide" tit
   assert.deepEqual(repetitive.map((a) => a.slug), []);
 });
 
+test('video publication data uses only a valid original publisher date in both languages', () => {
+  const video = { ...videos[0], date: '2026-11-19' };
+  for (const uploadDate of [undefined, 'not-a-date', '2024-02-30', '2024-02-29garbage', '2024-02-29']) {
+    const expected = uploadDate === '2024-02-29' ? uploadDate : undefined;
+    video.uploadDate = uploadDate;
+    const xml = buildVideoSitemapXml([video]);
+    const actual = [...xml.matchAll(/<video:publication_date>([^<]+)<\/video:publication_date>/g)].map((m) => m[1]);
+    assert.deepEqual(actual, expected ? [expected, expected] : []);
+    for (const lang of ['ar', 'en']) {
+      assert.equal(videoObjectJsonLd(video, lang, 'https://netsecatlas.com').uploadDate, expected);
+    }
+  }
+});
+
 test('dist: video pages, playlists, video sitemap and redirect stubs', { skip: !existsSync(dist) }, () => {
   const read = (rel) => readFileSync(join(dist, rel), 'utf8');
   const v = videos[0];
@@ -117,6 +133,19 @@ test('dist: video pages, playlists, video sitemap and redirect stubs', { skip: !
   assert.match(playlistHtml, /"@type":"ItemList"/);
   const sitemap = read('video-sitemap.xml');
   assert.equal((sitemap.match(/<video:video>/g) || []).length, videos.length * 2);
+  for (const lang of ['ar', 'en']) {
+    for (const video of videos) {
+      const url = `https://netsecatlas.com/${lang}/video/${video.slug}`;
+      const entry = sitemap.split('<url>').find((row) => row.includes(`<loc>${url}</loc>`));
+      assert.ok(entry, url);
+      const html = read(`${lang}/video/${video.slug}.html`);
+      const schema = JSON.parse(html.match(/<script[^>]*id="jsonld-video"[^>]*>(.*?)<\/script>/s)?.[1]);
+      const date = originalVideoDate(video.uploadDate);
+      assert.equal(schema.uploadDate, date, url);
+      assert.equal(entry.match(/<video:publication_date>([^<]+)<\/video:publication_date>/)?.[1], date, url);
+      assert.doesNotMatch(html, /<iframe\b[^>]*youtube(?:-nocookie)?\.com/i, url);
+    }
+  }
   assert.match(read('robots.txt'), /video-sitemap\.xml/);
   for (const prefix of ['ar/', 'en/', '']) {
     const stub = read(`${prefix}article/iphone-16-vs-galaxy-s25/index.html`.replace('article/iphone', 'comparison/iphone'));

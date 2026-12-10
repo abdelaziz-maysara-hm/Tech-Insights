@@ -11,6 +11,8 @@ import { useAllArticles } from '@/hooks/useAllArticles';
 import { filterByVendor } from '@/lib/contentDiscovery';
 import { ArticleCard } from '@/components/ArticleCard';
 import { taxonomySeoText } from '@/lib/taxonomySeo';
+import { vendorQuickReferences } from '@/data/vendorQuickReferences';
+import { cmsComparisons } from '@/data/comparisons';
 
 export default function VendorDetail() {
   const [, params] = useRoute('/vendors/:vendor');
@@ -60,6 +62,9 @@ export default function VendorDetail() {
     siteCatalogs(),
     4,
   );
+  const reference = vendorQuickReferences[vendor.id];
+  const comparisons = (reference?.comparisons ?? []).flatMap((slug) => cmsComparisons.filter((c) => c.slug === slug));
+  const featuredComparisonSlugs = new Set(comparisons.map((c) => c.slug));
   const crumbs = breadcrumbTrailFor(`/vendors/${vendor.id}`, { lang, title: name });
 
   return (
@@ -89,7 +94,32 @@ export default function VendorDetail() {
         </ul>
       </section>
 
-      <section>
+      {reference && (
+        <section className="mb-12 max-w-3xl">
+          <h2 className="text-xl font-bold mb-4">{lang === 'ar' ? 'نقطة البداية' : 'Where to start'}</h2>
+          <p className="mb-3">{reference.text[lang]}</p>
+          <a href={reference.source} className="text-primary underline" rel="noopener noreferrer">
+            {lang === 'ar' ? 'دليل المنتج الرسمي' : 'Official product documentation'}
+          </a>
+        </section>
+      )}
+
+      {comparisons.length > 0 && (
+        <section className="mb-12">
+          <h2 className="text-xl font-bold mb-4">{lang === 'ar' ? 'مقارنات مرتبطة' : 'Related comparisons'}</h2>
+          <ul className="space-y-3">
+            {comparisons.map((comparison) => (
+              <li key={comparison.slug}>
+                <Link href={`/comparison/${comparison.slug}`} className="text-primary underline">
+                  {comparison.title[lang]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(!reference || related.length > 0) && <section>
         <h2 className="text-xl font-bold mb-4">
           {language === 'ar' ? 'محتوى مرتبط' : 'Related content'}
         </h2>
@@ -106,7 +136,7 @@ export default function VendorDetail() {
               : 'No matching content from existing articles yet. We do not fabricate filler pages.'}
           </div>
         )}
-      </section>
+      </section>}
 
       {(previous || next) && (
         <nav
@@ -128,7 +158,7 @@ export default function VendorDetail() {
         </nav>
       )}
 
-      <RelatedLinks groups={crossRelated} language={lang} />
+      <RelatedLinks groups={{ ...crossRelated, comparisons: crossRelated.comparisons.filter((c) => !featuredComparisonSlugs.has(c.slug ?? '')) }} language={lang} />
     </div>
   );
 }

@@ -5,6 +5,14 @@
  * scripts/phase7/build-videos.mjs from oEmbed-verified YouTube IDs only.
  */
 
+/** The original publisher's calendar date, never a NetSec Atlas listing date. */
+export function originalVideoDate(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
+  const date = new Date(value + 'T00:00:00Z');
+  if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value) return;
+  return value;
+}
+
 export type Lang = 'ar' | 'en';
 export type Bilingual = { ar: string; en: string };
 
@@ -122,7 +130,8 @@ export function videoObjectJsonLd(
     sameAs: youtubeWatchUrl(video.youtubeId),
   };
   if (video.duration) data.duration = video.duration;
-  if (video.uploadDate) data.uploadDate = video.uploadDate;
+  const publicationDate = originalVideoDate(video.uploadDate);
+  if (publicationDate) data.uploadDate = publicationDate;
   return data;
 }
 
