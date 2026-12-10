@@ -3,6 +3,7 @@
     "id": "vid-fortigate-firewall-policy-internet-access",
     "slug": "fortigate-firewall-policy-internet-access",
     "youtubeId": "36wU22YqrGw",
+    "uploadDate": "2023-09-21",
     "title": {
       "ar": "إنشاء Firewall Policy على FortiGate للسماح بالوصول للإنترنت",
       "en": "Creating a FortiGate firewall policy for internet access"
@@ -42,6 +43,7 @@
     "id": "vid-fortigate-static-route-setup",
     "slug": "fortigate-static-route-setup",
     "youtubeId": "bSVqTERvTeY",
+    "uploadDate": "2020-10-27",
     "title": {
       "ar": "إعداد Static Route على FortiGate",
       "en": "Setting up a static route on FortiGate"
@@ -81,6 +83,7 @@
     "id": "vid-fortigate-ssl-vpn-full-tunnel",
     "slug": "fortigate-ssl-vpn-full-tunnel",
     "youtubeId": "L4nP3TiDHoo",
+    "uploadDate": "2023-04-03",
     "title": {
       "ar": "إعداد SSL VPN بوضع Full Tunnel للمستخدمين عن بُعد",
       "en": "SSL VPN full-tunnel setup for remote users"
@@ -120,6 +123,7 @@
     "id": "vid-fortigate-ipsec-vpn-fortios-7-2",
     "slug": "fortigate-ipsec-vpn-fortios-7-2",
     "youtubeId": "1pMQGhSbAis",
+    "uploadDate": "2023-04-03",
     "title": {
       "ar": "إعداد IPsec VPN في FortiOS 7.2",
       "en": "Setting up IPsec VPN in FortiOS 7.2"
@@ -159,6 +163,7 @@
     "id": "vid-fortigate-ssl-vpn-to-ipsec-migration",
     "slug": "fortigate-ssl-vpn-to-ipsec-migration",
     "youtubeId": "U2gX3ff0jnE",
+    "uploadDate": "2026-11-05",
     "title": {
       "ar": "الانتقال من SSL VPN إلى IPsec VPN عند الترقية من FortiOS 7.4 إلى 7.6",
       "en": "Migrating from SSL VPN to IPsec VPN when moving from FortiOS 7.4 to 7.6"
@@ -198,6 +203,7 @@
     "id": "vid-fortinet-ztna-overview",
     "slug": "fortinet-ztna-overview",
     "youtubeId": "xqL2LqDP0gw",
+    "uploadDate": "2024-04-01",
     "title": {
       "ar": "نظرة عامة على ZTNA من Fortinet",
       "en": "Fortinet ZTNA overview"
@@ -237,6 +243,7 @@
     "id": "vid-fortinet-ztna-getting-started",
     "slug": "fortinet-ztna-getting-started",
     "youtubeId": "LldfWVbC17w",
+    "uploadDate": "2024-04-01",
     "title": {
       "ar": "البدء مع ZTNA على FortiGate",
       "en": "Getting started with ZTNA on FortiGate"
@@ -276,6 +283,7 @@
     "id": "vid-palo-alto-nat-tutorial",
     "slug": "palo-alto-nat-tutorial",
     "youtubeId": "zLqsSuOVzzU",
+    "uploadDate": "2016-10-12",
     "title": {
       "ar": "شرح NAT في جدار Palo Alto",
       "en": "NAT on Palo Alto firewalls explained"
@@ -315,6 +323,7 @@
     "id": "vid-palo-alto-nat-security-policy",
     "slug": "palo-alto-nat-security-policy",
     "youtubeId": "Ahrao6kBg8w",
+    "uploadDate": "2017-11-08",
     "title": {
       "ar": "فهم العلاقة بين NAT وSecurity Policy في Palo Alto",
       "en": "Understanding NAT and security policy together on Palo Alto"
@@ -354,6 +363,7 @@
     "id": "vid-palo-alto-u-turn-nat",
     "slug": "palo-alto-u-turn-nat",
     "youtubeId": "Bdbn1pbe74o",
+    "uploadDate": "2015-11-30",
     "title": {
       "ar": "إعداد U-Turn NAT في Palo Alto",
       "en": "Configuring U-turn NAT on Palo Alto"
@@ -393,6 +403,7 @@
     "id": "vid-fortigate-arabic-full-course",
     "slug": "fortigate-arabic-full-course",
     "youtubeId": "3ycUby-VCoY",
+    "uploadDate": "2024-02-25",
     "title": {
       "ar": "شرح FortiGate بالعربي (دورة كاملة)",
       "en": "FortiGate firewall full course in Arabic"
@@ -432,6 +443,7 @@
     "id": "vid-palo-alto-arabic-introduction",
     "slug": "palo-alto-arabic-introduction",
     "youtubeId": "hvIatX1UpBw",
+    "uploadDate": "2023-10-23",
     "title": {
       "ar": "مقدمة Palo Alto Firewall بالعربي",
       "en": "Palo Alto firewall introduction in Arabic"
@@ -471,6 +483,7 @@
     "id": "vid-computer-networks-crash-course",
     "slug": "computer-networks-crash-course",
     "youtubeId": "3QhU9jd03a0",
+    "uploadDate": "2017-09-13",
     "title": {
       "ar": "كيف تعمل شبكات الحاسوب (Crash Course)",
       "en": "How computer networks work (Crash Course)"
@@ -510,6 +523,7 @@
     "id": "vid-osi-model-network-plus",
     "slug": "osi-model-network-plus",
     "youtubeId": "AYgXr1dynKU",
+    "uploadDate": "2024-06-18",
     "title": {
       "ar": "فهم نموذج OSI (Network+ N10-009)",
       "en": "Understanding the OSI model (Network+ N10-009)"
@@ -549,6 +563,7 @@
     "id": "vid-what-are-vlans",
     "slug": "what-are-vlans",
     "youtubeId": "MmwF1oHOvmg",
+    "uploadDate": "2019-11-10",
     "title": {
       "ar": "ما هي VLAN؟ أبسط شرح",
       "en": "What are VLANs? The simplest explanation"
@@ -588,6 +603,7 @@
     "id": "vid-native-vlan-explained",
     "slug": "native-vlan-explained",
     "youtubeId": "Fmq1E1Qr2W4",
+    "uploadDate": "2018-09-07",
     "title": {
       "ar": "شرح Native VLAN بالرسم",
       "en": "The native VLAN, illustrated"
@@ -627,6 +643,7 @@
     "id": "vid-ccna-vlans-part-1",
     "slug": "ccna-vlans-part-1",
     "youtubeId": "cjFzOnm6u1g",
+    "uploadDate": "2020-03-30",
     "title": {
       "ar": "VLAN في منهج CCNA 200-301 (الجزء الأول)",
       "en": "VLANs in the CCNA 200-301 course (part 1)"
@@ -666,6 +683,7 @@
     "id": "vid-vlan-arabic-explained",
     "slug": "vlan-arabic-explained",
     "youtubeId": "acsfdeJQ3Cs",
+    "uploadDate": "2023-10-19",
     "title": {
       "ar": "شرح VLAN وأهميتها بالعربي",
       "en": "VLANs and why they matter (Arabic)"
@@ -705,6 +723,7 @@
     "id": "vid-how-8021x-works",
     "slug": "how-8021x-works",
     "youtubeId": "SdC3ppnanAE",
+    "uploadDate": "2026-01-05",
     "title": {
       "ar": "كيف يعمل 802.1X",
       "en": "How 802.1X works"
@@ -744,6 +763,7 @@
     "id": "vid-wireshark-beginners-tutorial",
     "slug": "wireshark-beginners-tutorial",
     "youtubeId": "OU-A2EmVrKQ",
+    "uploadDate": "2021-02-24",
     "title": {
       "ar": "تعلّم Wireshark للمبتدئين",
       "en": "Learn Wireshark for beginners"
@@ -783,6 +803,7 @@
     "id": "vid-wireshark-arabic-explained",
     "slug": "wireshark-arabic-explained",
     "youtubeId": "UOsm5fPCPSs",
+    "uploadDate": "2024-09-04",
     "title": {
       "ar": "شرح Wireshark بالعربي",
       "en": "Wireshark explained in Arabic"
@@ -822,6 +843,7 @@
     "id": "vid-nmap-tutorial-vulnerabilities",
     "slug": "nmap-tutorial-vulnerabilities",
     "youtubeId": "4t4kBkMsDbQ",
+    "uploadDate": "2020-07-09",
     "title": {
       "ar": "استخدام Nmap لاكتشاف الثغرات في الشبكة",
       "en": "Using Nmap to find network vulnerabilities"
@@ -861,6 +883,7 @@
     "id": "vid-how-nmap-really-works",
     "slug": "how-nmap-really-works",
     "youtubeId": "F2PXe_o7KqM",
+    "uploadDate": "2022-03-11",
     "title": {
       "ar": "كيف يعمل Nmap فعليًا وكيف تكتشفه",
       "en": "How Nmap really works and how to catch it"
@@ -900,6 +923,7 @@
     "id": "vid-wireshark-4-introduction-gerald-combs",
     "slug": "wireshark-4-introduction-gerald-combs",
     "youtubeId": "3HdKhen0Gqw",
+    "uploadDate": "2022-10-03",
     "title": {
       "ar": "مقدمة Wireshark 4.0 مع مؤسس المشروع Gerald Combs",
       "en": "Introduction to Wireshark 4.0 with founder Gerald Combs"
@@ -943,6 +967,7 @@
     "id": "vid-google-what-is-dns",
     "slug": "google-what-is-dns",
     "youtubeId": "X-pgKykKHfs",
+    "uploadDate": "2021-04-06",
     "title": {
       "ar": "ما هو DNS؟ درس من شهادة Google لدعم تقنية المعلومات",
       "en": "What is DNS? A lesson from the Google IT Support Certificate"
@@ -988,6 +1013,7 @@
     "id": "vid-soc-explained-arabic",
     "slug": "soc-explained-arabic",
     "youtubeId": "vu2w1_-SjYQ",
+    "uploadDate": "2024-02-19",
     "title": {
       "ar": "شرح مركز العمليات الأمنية SOC بالعربي",
       "en": "Security Operations Center (SOC) explained in Arabic"
@@ -1027,6 +1053,7 @@
     "id": "vid-wazuh-free-security-tool",
     "slug": "wazuh-free-security-tool",
     "youtubeId": "3CaG2GI1kn0",
+    "uploadDate": "2023-07-19",
     "title": {
       "ar": "Wazuh: أداة أمن مجانية من NetworkChuck",
       "en": "Wazuh: a free security tool (NetworkChuck)"
@@ -1066,6 +1093,7 @@
     "id": "vid-wazuh-visibility-john-hammond",
     "slug": "wazuh-visibility-john-hammond",
     "youtubeId": "7Gn1GY5CIxg",
+    "uploadDate": "2025-11-24",
     "title": {
       "ar": "الرؤية الكاملة مع Wazuh (John Hammond)",
       "en": "Full visibility with Wazuh (John Hammond)"
@@ -1105,6 +1133,7 @@
     "id": "vid-learning-sysmon-what-is-sysmon",
     "slug": "learning-sysmon-what-is-sysmon",
     "youtubeId": "kESndPO5Fig",
+    "uploadDate": "2023-02-20",
     "title": {
       "ar": "ما هو Sysmon؟ (سلسلة TrustedSec)",
       "en": "What is Sysmon? (TrustedSec series)"
@@ -1144,6 +1173,7 @@
     "id": "vid-learning-sysmon-installation",
     "slug": "learning-sysmon-installation",
     "youtubeId": "MlGc44dfFBg",
+    "uploadDate": "2023-02-27",
     "title": {
       "ar": "تثبيت Sysmon وإعداده",
       "en": "Installing and configuring Sysmon"
@@ -1183,6 +1213,7 @@
     "id": "vid-windows-logon-events-4624",
     "slug": "windows-logon-events-4624",
     "youtubeId": "EXsKJ9kIc6s",
+    "uploadDate": "2024-02-26",
     "title": {
       "ar": "أين الحدث 4624؟ أحداث الدخول مقابل التحقق من الحساب",
       "en": "Where is 4624? Logon events vs account logon events"
@@ -1222,6 +1253,7 @@
     "id": "vid-mitre-attack-framework-official",
     "slug": "mitre-attack-framework-official",
     "youtubeId": "Yxv1suJYMI8",
+    "uploadDate": "2021-01-25",
     "title": {
       "ar": "إطار MITRE ATT&CK (الفيديو الرسمي)",
       "en": "The MITRE ATT&CK framework (official)"
@@ -1261,6 +1293,7 @@
     "id": "vid-mitre-attack-introduction-hackersploit",
     "slug": "mitre-attack-introduction-hackersploit",
     "youtubeId": "LCec9K0aAkM",
+    "uploadDate": "2024-07-17",
     "title": {
       "ar": "مقدمة مفصلة في MITRE ATT&CK",
       "en": "A detailed introduction to MITRE ATT&CK"
@@ -1300,6 +1333,7 @@
     "id": "vid-sans-handling-ransomware-incidents",
     "slug": "sans-handling-ransomware-incidents",
     "youtubeId": "0M55onu7mVI",
+    "uploadDate": "2023-06-12",
     "title": {
       "ar": "التعامل مع حوادث الفدية (SANS)",
       "en": "Handling ransomware incidents (SANS)"
@@ -1339,6 +1373,7 @@
     "id": "vid-first-ransomware-incident-response-story",
     "slug": "first-ransomware-incident-response-story",
     "youtubeId": "7MFGVyco1yM",
+    "uploadDate": "2022-08-19",
     "title": {
       "ar": "قصة حقيقية للاستجابة لهجوم فدية (FIRST)",
       "en": "A real-world ransomware response story (FIRST)"
@@ -1378,6 +1413,7 @@
     "id": "vid-windows-server-active-directory-arabic",
     "slug": "windows-server-active-directory-arabic",
     "youtubeId": "VT0BPy2XGvk",
+    "uploadDate": "2026-10-13",
     "title": {
       "ar": "شرح Windows Server وActive Directory من الصفر بالعربي",
       "en": "Windows Server and Active Directory from scratch (Arabic)"
@@ -1417,6 +1453,7 @@
     "id": "vid-kerberos-authentication-deep-dive",
     "slug": "kerberos-authentication-deep-dive",
     "youtubeId": "5N242XcKAsM",
+    "uploadDate": "2020-04-10",
     "title": {
       "ar": "شرح مصادقة Kerberos بالتفصيل",
       "en": "Kerberos authentication, a deep dive"
@@ -1456,6 +1493,7 @@
     "id": "vid-learn-kerberoasting",
     "slug": "learn-kerberoasting",
     "youtubeId": "tRCvagjqx3c",
+    "uploadDate": "2023-09-04",
     "title": {
       "ar": "شرح هجوم Kerberoasting",
       "en": "Learning the Kerberoasting attack"
@@ -1495,6 +1533,7 @@
     "id": "vid-active-directory-tiering",
     "slug": "active-directory-tiering",
     "youtubeId": "OPwR2UFDYR0",
+    "uploadDate": "2022-03-22",
     "title": {
       "ar": "تأمين Active Directory بنموذج الطبقات (Tiering)",
       "en": "Securing Active Directory with tiering"
@@ -1534,6 +1573,7 @@
     "id": "vid-what-is-conditional-access",
     "slug": "what-is-conditional-access",
     "youtubeId": "ffMAw2IVO7A",
+    "uploadDate": "2019-04-15",
     "title": {
       "ar": "ما هو Conditional Access في Microsoft Entra ID؟",
       "en": "What is Conditional Access in Microsoft Entra ID?"
@@ -1573,6 +1613,7 @@
     "id": "vid-conditional-access-policy-plans",
     "slug": "conditional-access-policy-plans",
     "youtubeId": "BUI5LZPoHAs",
+    "uploadDate": "2026-10-28",
     "title": {
       "ar": "خطط سياسات Conditional Access الجديدة في Microsoft Entra",
       "en": "New Conditional Access policy plans in Microsoft Entra"
@@ -1612,6 +1653,7 @@
     "id": "vid-conditional-access-beginner-guide",
     "slug": "conditional-access-beginner-guide",
     "youtubeId": "W8U1Ihi0l54",
+    "uploadDate": "2026-10-06",
     "title": {
       "ar": "Conditional Access للمبتدئين (Andy Malone)",
       "en": "Conditional Access for beginners (Andy Malone)"
@@ -1651,6 +1693,7 @@
     "id": "vid-windows-laps-enhancements-roadmap",
     "slug": "windows-laps-enhancements-roadmap",
     "youtubeId": "0SlHW0oVJfQ",
+    "uploadDate": "2023-11-29",
     "title": {
       "ar": "تحسينات Windows LAPS وخارطة الطريق (Windows At Work)",
       "en": "Windows LAPS enhancements and roadmap (Windows At Work)"
@@ -1694,6 +1737,7 @@
     "id": "vid-windows-laps-smart-card-policy",
     "slug": "windows-laps-smart-card-policy",
     "youtubeId": "fSLOspp8CHs",
+    "uploadDate": "2023-11-28",
     "title": {
       "ar": "دمج Windows LAPS مع سياسة البطاقات الذكية فقط",
       "en": "Windows LAPS integration with a smart-card-only policy"
@@ -1737,6 +1781,7 @@
     "id": "vid-computerphile-how-passkeys-work",
     "slug": "computerphile-how-passkeys-work",
     "youtubeId": "xYfiOnufBSk",
+    "uploadDate": "2025-12-22",
     "title": {
       "ar": "كيف تعمل مفاتيح المرور Passkeys (Computerphile)",
       "en": "How passkeys work (Computerphile)"
@@ -1781,6 +1826,7 @@
     "id": "vid-microsoft-defender-for-endpoint-overview",
     "slug": "microsoft-defender-for-endpoint-overview",
     "youtubeId": "YFPyTPDfZeY",
+    "uploadDate": "2022-05-02",
     "title": {
       "ar": "نظرة عامة على Microsoft Defender for Endpoint",
       "en": "Microsoft Defender for Endpoint overview"
@@ -1820,6 +1866,7 @@
     "id": "vid-kaspersky-security-center-install-part-1",
     "slug": "kaspersky-security-center-install-part-1",
     "youtubeId": "EtKWayHXMIE",
+    "uploadDate": "2020-04-14",
     "title": {
       "ar": "تثبيت Kaspersky Security Center (الجزء الأول)",
       "en": "Installing Kaspersky Security Center (part 1)"
@@ -1859,6 +1906,7 @@
     "id": "vid-kaspersky-security-center-install-arabic",
     "slug": "kaspersky-security-center-install-arabic",
     "youtubeId": "AKqBH-3dVW4",
+    "uploadDate": "2024-12-18",
     "title": {
       "ar": "تنصيب Kaspersky Security Center خطوة بخطوة بالعربي",
       "en": "Installing Kaspersky Security Center step by step (Arabic)"
@@ -1898,6 +1946,7 @@
     "id": "vid-certmike-explains-cvss",
     "slug": "certmike-explains-cvss",
     "youtubeId": "2zIQSzf7hQk",
+    "uploadDate": "2024-03-01",
     "title": {
       "ar": "شرح CVSS (CertMike)",
       "en": "CVSS explained (CertMike)"
@@ -1937,6 +1986,7 @@
     "id": "vid-red-hat-cve-and-cvss",
     "slug": "red-hat-cve-and-cvss",
     "youtubeId": "oSyEGkX6sX0",
+    "uploadDate": "2023-03-21",
     "title": {
       "ar": "الفرق بين CVE وCVSS (Red Hat)",
       "en": "CVE vs CVSS (Red Hat)"
@@ -1976,6 +2026,7 @@
     "id": "vid-nessus-essentials-running-scans",
     "slug": "nessus-essentials-running-scans",
     "youtubeId": "kXecHO6ESqY",
+    "uploadDate": "2024-04-21",
     "title": {
       "ar": "تشغيل أول فحص بـ Nessus Essentials",
       "en": "Running your first scans with Nessus Essentials"
@@ -2015,6 +2066,7 @@
     "id": "vid-nessus-vulnerability-management-tutorial",
     "slug": "nessus-vulnerability-management-tutorial",
     "youtubeId": "lT6Px9zJM3s",
+    "uploadDate": "2021-10-28",
     "title": {
       "ar": "إدارة الثغرات بـ Nessus: دورة عملية للمبتدئين",
       "en": "Vulnerability management with Nessus for beginners"
@@ -2054,6 +2106,7 @@
     "id": "vid-certmike-dmarc-dkim-spf",
     "slug": "certmike-dmarc-dkim-spf",
     "youtubeId": "Q8NUW3CZRvw",
+    "uploadDate": "2024-08-15",
     "title": {
       "ar": "شرح SPF وDKIM وDMARC (CertMike)",
       "en": "SPF, DKIM and DMARC explained (CertMike)"
@@ -2093,6 +2146,7 @@
     "id": "vid-spf-dkim-dmarc-christian-lempa",
     "slug": "spf-dkim-dmarc-christian-lempa",
     "youtubeId": "Yg3QL8To6uQ",
+    "uploadDate": "2024-02-13",
     "title": {
       "ar": "SPF وDKIM وDMARC بشكل عملي (Christian Lempa)",
       "en": "SPF, DKIM and DMARC in practice (Christian Lempa)"
@@ -2132,6 +2186,7 @@
     "id": "vid-dmarc-policy-none-quarantine-reject",
     "slug": "dmarc-policy-none-quarantine-reject",
     "youtubeId": "RzHxR72Rpk4",
+    "uploadDate": "2025-09-30",
     "title": {
       "ar": "سياسات DMARC: none وquarantine وreject",
       "en": "DMARC policies: none, quarantine and reject"
@@ -2171,6 +2226,7 @@
     "id": "vid-microsoft-365-spf-dkim-dmarc",
     "slug": "microsoft-365-spf-dkim-dmarc",
     "youtubeId": "sJ-5URX19d4",
+    "uploadDate": "2023-11-17",
     "title": {
       "ar": "إعداد SPF وDKIM وDMARC في Microsoft 365",
       "en": "SPF, DKIM and DMARC in Microsoft 365"
@@ -2210,6 +2266,7 @@
     "id": "vid-phishing-email-header-analysis-soc",
     "slug": "phishing-email-header-analysis-soc",
     "youtubeId": "AzE0K_T1niw",
+    "uploadDate": "2025-07-31",
     "title": {
       "ar": "تحليل ترويسة البريد ونتائج SPF وDKIM وDMARC لمحلل SOC",
       "en": "Email header analysis and SPF/DKIM/DMARC results for SOC analysts"
@@ -2248,6 +2305,7 @@
     "id": "vid-owasp-top-10-2021-overview",
     "slug": "owasp-top-10-2021-overview",
     "youtubeId": "hryt-rCLJUA",
+    "uploadDate": "2021-11-23",
     "title": {
       "ar": "قائمة OWASP Top 10 2021 وكيف تستخدمها",
       "en": "OWASP Top 10 2021 and how to use it"
@@ -2287,6 +2345,7 @@
     "id": "vid-ccna-day-0-what-is-a-network",
     "slug": "ccna-day-0-what-is-a-network",
     "youtubeId": "S7MNX_UD7vY",
+    "uploadDate": "2020-07-03",
     "title": {
       "ar": "CCNA مجانًا: ما هي الشبكة؟ (اليوم 0)",
       "en": "Free CCNA: what is a network? (day 0)"
@@ -2326,6 +2385,7 @@
     "id": "vid-ccna-osi-model-episode",
     "slug": "ccna-osi-model-episode",
     "youtubeId": "oIRkXulqJA4",
+    "uploadDate": "2020-08-26",
     "title": {
       "ar": "نموذج OSI: طبقتا التطبيق والنقل (CCNA)",
       "en": "The OSI model: application and transport layers (CCNA)"
@@ -2365,6 +2425,7 @@
     "id": "vid-security-plus-sy0-701-security-controls",
     "slug": "security-plus-sy0-701-security-controls",
     "youtubeId": "STM3EUvL7wg",
+    "uploadDate": "2023-11-01",
     "title": {
       "ar": "الضوابط الأمنية (Security+ SY0-701)",
       "en": "Security controls (Security+ SY0-701)"
@@ -2404,6 +2465,7 @@
     "id": "vid-security-plus-sy0-701-cia-triad",
     "slug": "security-plus-sy0-701-cia-triad",
     "youtubeId": "SBcDGb9l6yo",
+    "uploadDate": "2023-11-01",
     "title": {
       "ar": "ثالوث CIA: السرية والسلامة والإتاحة (Security+)",
       "en": "The CIA triad (Security+ SY0-701)"
@@ -2443,6 +2505,7 @@
     "id": "vid-netriders-security-plus-sy0-601-intro-arabic",
     "slug": "netriders-security-plus-sy0-601-intro-arabic",
     "youtubeId": "dyKg_bQOXfU",
+    "uploadDate": "2022-02-19",
     "title": {
       "ar": "مقدمة دورة Security+ بالعربي (Netriders)",
       "en": "Security+ course introduction in Arabic (Netriders)"
@@ -2482,6 +2545,7 @@
     "id": "vid-linux-full-course-beginners",
     "slug": "linux-full-course-beginners",
     "youtubeId": "sWbUDq4S6Y8",
+    "uploadDate": "2023-02-23",
     "title": {
       "ar": "مقدمة في Linux: دورة كاملة للمبتدئين",
       "en": "Introduction to Linux: full course for beginners"
@@ -2521,6 +2585,7 @@
     "id": "vid-practical-ethical-hacking-full-course",
     "slug": "practical-ethical-hacking-full-course",
     "youtubeId": "fNzpcB7ODxQ",
+    "uploadDate": "2022-01-03",
     "title": {
       "ar": "دورة الاختراق الأخلاقي (12 ساعة)",
       "en": "Ethical hacking full course (12 hours)"
@@ -2560,6 +2625,7 @@
     "id": "vid-cisco-what-is-wifi-6",
     "slug": "cisco-what-is-wifi-6",
     "youtubeId": "mscDQc3eCRY",
+    "uploadDate": "2022-10-06",
     "title": {
       "ar": "ما هو Wi-Fi 6؟ (Cisco Tech Talk)",
       "en": "What is Wi-Fi 6? (Cisco Tech Talk)"
@@ -2603,6 +2669,7 @@
     "id": "vid-cisco-wifi-6e-explained",
     "slug": "cisco-wifi-6e-explained",
     "youtubeId": "1WZeP_jdl4Y",
+    "uploadDate": "2022-02-01",
     "title": {
       "ar": "شرح Wi-Fi 6E من خبراء Cisco",
       "en": "Wi-Fi 6E explained by Cisco experts"
@@ -2646,6 +2713,7 @@
     "id": "vid-cisco-ise-guest-access-basics",
     "slug": "cisco-ise-guest-access-basics",
     "youtubeId": "MOIpRLpfGvo",
+    "uploadDate": "2023-01-17",
     "title": {
       "ar": "أساسيات وصول الضيوف في Cisco ISE (الجزء الأول)",
       "en": "Cisco ISE guest access basics, part I"
@@ -2690,6 +2758,7 @@
     "id": "vid-professor-messer-wireless-security-settings",
     "slug": "professor-messer-wireless-security-settings",
     "youtubeId": "KaqKoKNEKnE",
+    "uploadDate": "2023-12-01",
     "title": {
       "ar": "إعدادات أمان الشبكات اللاسلكية (Security+ SY0-701)",
       "en": "Wireless security settings (Security+ SY0-701)"
@@ -2734,6 +2803,7 @@
     "id": "vid-professor-messer-wireless-attacks",
     "slug": "professor-messer-wireless-attacks",
     "youtubeId": "tSLqrKhUvts",
+    "uploadDate": "2023-11-20",
     "title": {
       "ar": "هجمات الشبكات اللاسلكية (Security+ SY0-701)",
       "en": "Wireless attacks (Security+ SY0-701)"
@@ -2778,6 +2848,7 @@
     "id": "vid-computerphile-tls-introduction",
     "slug": "computerphile-tls-introduction",
     "youtubeId": "0TLDTodL7Lc",
+    "uploadDate": "2020-10-23",
     "title": {
       "ar": "مقدمة في أمان طبقة النقل TLS (Computerphile)",
       "en": "Transport Layer Security (TLS) explained (Computerphile)"
@@ -2821,6 +2892,7 @@
     "id": "vid-computerphile-tls-handshake",
     "slug": "computerphile-tls-handshake",
     "youtubeId": "86cQJ0MMses",
+    "uploadDate": "2020-11-06",
     "title": {
       "ar": "شرح مصافحة TLS (Computerphile)",
       "en": "The TLS handshake explained (Computerphile)"
@@ -2865,6 +2937,7 @@
     "id": "vid-computerphile-public-key-cryptography",
     "slug": "computerphile-public-key-cryptography",
     "youtubeId": "GSIDS_lvRv4",
+    "uploadDate": "2014-07-22",
     "title": {
       "ar": "التشفير بالمفتاح العام (Computerphile)",
       "en": "Public key cryptography (Computerphile)"
@@ -2908,6 +2981,7 @@
     "id": "vid-computerphile-tls-private-key-mistake",
     "slug": "computerphile-tls-private-key-mistake",
     "youtubeId": "NDgS__J1U-M",
+    "uploadDate": "2026-10-30",
     "title": {
       "ar": "خطأ المفتاح الخاص في TLS (Computerphile)",
       "en": "The TLS private key mistake (Computerphile)"
@@ -2952,6 +3026,7 @@
     "id": "vid-professor-messer-certificates",
     "slug": "professor-messer-certificates",
     "youtubeId": "cLa94BZH_9s",
+    "uploadDate": "2023-11-02",
     "title": {
       "ar": "الشهادات الرقمية (Security+ SY0-701)",
       "en": "Digital certificates (Security+ SY0-701)"
@@ -2997,6 +3072,7 @@
     "id": "vid-subnetting-mastery-part-1-what-is-subnetting",
     "slug": "subnetting-mastery-part-1-what-is-subnetting",
     "youtubeId": "BWZ-MHIhqjM",
+    "uploadDate": "2018-05-22",
     "title": {
       "ar": "ما هو تقسيم الشبكات؟ (الجزء 1 من 7)",
       "en": "What is subnetting? (part 1 of 7)"
@@ -3040,6 +3116,7 @@
     "id": "vid-subnetting-mastery-part-2-cheat-sheet",
     "slug": "subnetting-mastery-part-2-cheat-sheet",
     "youtubeId": "ljS07YTEJ2I",
+    "uploadDate": "2018-05-24",
     "title": {
       "ar": "رسم ورقة الغش لتقسيم الشبكات (الجزء 2 من 7)",
       "en": "Drawing the subnetting cheat sheet (part 2 of 7)"
@@ -3083,6 +3160,7 @@
     "id": "vid-subnetting-mastery-part-3-solve-any-problem",
     "slug": "subnetting-mastery-part-3-solve-any-problem",
     "youtubeId": "5-wlfAdcmFQ",
+    "uploadDate": "2018-05-24",
     "title": {
       "ar": "حل مسائل التقسيم بسرعة (الجزء 3 من 7)",
       "en": "Solve subnetting problems quickly (part 3 of 7)"
@@ -3127,6 +3205,7 @@
     "id": "vid-subnetting-mastery-part-4-practice",
     "slug": "subnetting-mastery-part-4-practice",
     "youtubeId": "SM0kdVfhxZ0",
+    "uploadDate": "2018-05-24",
     "title": {
       "ar": "أمثلة تدريبية على التقسيم (الجزء 4 من 7)",
       "en": "Subnetting practice examples (part 4 of 7)"
@@ -3171,6 +3250,7 @@
     "id": "vid-subnetting-mastery-part-5-time-saving-tricks",
     "slug": "subnetting-mastery-part-5-time-saving-tricks",
     "youtubeId": "Pj_ubhpi0WQ",
+    "uploadDate": "2018-05-24",
     "title": {
       "ar": "حِيَل لتسريع حساب التقسيم (الجزء 5 من 7)",
       "en": "Time-saving subnetting tricks (part 5 of 7)"
@@ -3214,6 +3294,7 @@
     "id": "vid-subnetting-mastery-part-6-slash-17-to-24",
     "slug": "subnetting-mastery-part-6-slash-17-to-24",
     "youtubeId": "p-6BVEbb9q0",
+    "uploadDate": "2018-07-30",
     "title": {
       "ar": "التقسيم في النطاق /17 إلى /24 (الجزء 6 من 7)",
       "en": "Subnetting in the /17–/24 range (part 6 of 7)"
@@ -3258,6 +3339,7 @@
     "id": "vid-subnetting-mastery-part-7-slash-1-to-16",
     "slug": "subnetting-mastery-part-7-slash-1-to-16",
     "youtubeId": "OQ-r_IfeB8c",
+    "uploadDate": "2018-08-02",
     "title": {
       "ar": "التقسيم في النطاق /1 إلى /16 (الجزء 7 من 7)",
       "en": "Subnetting in the /1–/16 range (part 7 of 7)"

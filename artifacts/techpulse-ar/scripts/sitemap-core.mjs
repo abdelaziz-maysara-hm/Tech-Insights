@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { indexableTopicIds } from '../src/lib/topicContent.ts';
+import { originalVideoDate } from '../src/lib/videoLibrary.ts';
 
 export const SITE = 'https://netsecatlas.com';
 export const INDEXNOW_KEY = '13a10f8dd925f0cae8bb47017b2b8ba2';
@@ -591,7 +592,7 @@ export function buildVideoSitemapXml(videos) {
     .filter((v) => v?.slug && /^[\w-]{11}$/.test(v.youtubeId || ''))
     .flatMap((v) => {
       const lastmod = itemLastmod(v, 'src/content/videos.json', videoGit);
-      const pub = parseIsoDate(v.date);
+      const pub = originalVideoDate(v.uploadDate);
       return ['ar', 'en'].map((language) => {
         const loc = localizedUrl(`/video/${v.slug}`, language);
         const seconds = isoSeconds(v.durationText);
