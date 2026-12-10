@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased: catalogue and setup anchor navigation
+## Unreleased: keyboard skip link
+
+- The first keyboard link now uses the page's language. It lands on the existing main content below the sticky header without changing the route or indexing policy.
+
+## 10 December 2026: video metadata and vendor references
+
+- [#95](https://github.com/abdelaziz-maysara-hm/Tech-Insights/pull/95): original publisher dates verified for 86 videos (172 localized entries), and six existing Broadcom, Trellix, and Splunk pages improved. No routes or embeds changed. See [website maintenance handoff](docs/WEBSITE-MAINTENANCE-2026-12-10.md).
+
+## 10 December 2026: catalogue and setup anchor navigation
 
 - The existing links from the Windows download page and Guides open the intended tool catalogue or setup section in Arabic and English, even when the destination loads after the click. Keyboard focus follows those two links. No routes, sitemap membership or downloads changed.
 - The tools page now explains how to check download sources and SHA-256 hashes instead of advising visitors to bypass SmartScreen warnings.
