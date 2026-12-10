@@ -888,7 +888,7 @@
       },
       {
         "q": "Why does Windows show \"Windows protected your PC\"?",
-        "a": "The program is not code-signed yet, so SmartScreen does not recognize it. Check that the SHA-256 of the file matches the hash on this page, then choose More info and Run anyway."
+        "a": "The current download is not code-signed and may trigger a SmartScreen warning. Verify the source and compare the SHA-256 value published here. Do not run a file that fails verification or that Windows blocks. For managed devices, contact your IT administrator."
       },
       {
         "q": "Does it send my data anywhere?",
@@ -922,7 +922,7 @@
       },
       {
         "q": "لماذا يظهر تحذير «Windows protected your PC»؟",
-        "a": "لأن البرنامج غير موقّع رقميًا بعد، فلا يتعرف عليه SmartScreen. تأكد أن بصمة SHA-256 للملف تطابق البصمة في هذه الصفحة، ثم اضغط More info ثم Run anyway."
+        "a": "النسخة الحالية غير موقّعة رقميًا وقد يظهر تحذير SmartScreen. تحقّق من مصدر الملف وطابق بصمة SHA-256 مع البصمة المنشورة هنا. لا تشغّل الملف إذا لم تتطابق البصمة أو حظره ويندوز. على جهاز العمل، راجع مسؤول التقنية."
       },
       {
         "q": "هل يرسل البرنامج بياناتي إلى أي مكان؟",

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: catalogue and setup anchor navigation
+
+- The existing links from the Windows download page and Guides open the intended tool catalogue or setup section in Arabic and English, even when the destination loads after the click. Keyboard focus follows those two links. No routes, sitemap membership or downloads changed.
+- The tools page now explains how to check download sources and SHA-256 hashes instead of advising visitors to bypass SmartScreen warnings.
+
 ## 6 December 2026 (Cairo): Waraq PDF 0.7.1 published
 
 Owner feedback (4 December): PDF conversion was not as good as iLovePDF, and the edit-text box opened too small.

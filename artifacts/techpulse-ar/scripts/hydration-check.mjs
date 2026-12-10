@@ -318,6 +318,41 @@ async function visit(cdp, origin, pathname) {
   return { pathname, url, issues, info };
 }
 
+async function checkToolsAnchor(cdp, origin, lang, source, anchor) {
+  await visit(cdp, origin, `/${lang}/${source}`);
+  const href = `/${lang}/tools#${anchor}`;
+  const click = await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      const link = [...document.querySelectorAll('main a')].find((link) => link.getAttribute('href') === ${JSON.stringify(href)});
+      if (!link) return false;
+      link.focus();
+      link.click();
+      return true;
+    })()`,
+    returnByValue: true,
+  });
+  assert.equal(click.result.value, true, `missing link to ${href} on ${source}`);
+  const snapshot = await cdp.send('Runtime.evaluate', {
+    expression: `new Promise((resolve) => {
+      const end = Date.now() + 3500;
+      const check = () => {
+        const anchor = document.getElementById(${JSON.stringify(anchor)});
+        const top = anchor?.getBoundingClientRect().top;
+        const state = { path: location.pathname + location.hash, top, focused: document.activeElement === anchor };
+        if ((state.focused && top >= 50 && top <= 170) || Date.now() > end) resolve(state);
+        else requestAnimationFrame(check);
+      };
+      check();
+    })`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  const { path, top, focused } = snapshot.result.value;
+  assert.equal(path, href);
+  assert.ok(top >= 50 && top <= 170, `anchor ${href} did not land below the header (top: ${top})`);
+  assert.equal(focused, true, `anchor ${href} did not receive keyboard focus`);
+}
+
 test('prerendered sample pages hydrate without mismatches or console errors', async (t) => {
   assert.ok(existsSync(join(distPublic, 'index.html')), 'dist/public is missing — run `pnpm run build` first');
   assert.ok(
@@ -384,6 +419,15 @@ test('prerendered sample pages hydrate without mismatches or console errors', as
       } else {
         console.log(`[hydration] ok ${pathname} — “${result.info.h1}”`);
       }
+    }
+
+    for (const [lang, width] of [['ar', 390], ['en', 1280]]) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width, height: 820, deviceScaleFactor: 1, mobile: false,
+      });
+      await checkToolsAnchor(cdp, origin, lang, 'tools/netsec-atlas-tools', 'all-tools');
+      await checkToolsAnchor(cdp, origin, lang, 'guides', 'manual');
+      console.log(`[hydration] anchor navigation ok ${lang} at ${width}px`);
     }
   } finally {
     if (cdp) cdp.close();

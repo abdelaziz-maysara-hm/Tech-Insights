@@ -201,8 +201,8 @@ export default function Tools() {
               <div className="mt-3 space-y-3 text-xs leading-relaxed text-muted-foreground">
                 <p>
                   {ar
-                    ? 'البرنامج غير موقّع رقميًا بعد، فقد يظهر تحذير "Windows protected your PC". قارن البصمة أولًا، ثم اضغط More info ثم Run anyway.'
-                    : 'The program is not code-signed yet, so Windows may show "Windows protected your PC". Compare the hash first, then choose More info, then Run anyway.'}
+                    ? 'البرنامج غير موقّع رقميًا بعد، وقد يظهر تحذير من ويندوز. تحقّق من مصدر التحميل وطابق بصمة SHA-256 قبل فتح الملف.'
+                    : 'The program is not code-signed yet, so Windows may show a warning. Verify the source and compare the SHA-256 hash before opening the file.'}
                 </p>
                 <p className="font-mono break-all" dir="ltr">
                   {'Get-FileHash .\\NetSecAtlasTools.exe -Algorithm SHA256'}
@@ -261,7 +261,7 @@ export default function Tools() {
       </div>
 
       {/* Tool browser */}
-      <section id="all-tools" aria-labelledby="all-tools-title" className="mt-12 scroll-mt-24">
+      <section id="all-tools" tabIndex={-1} aria-labelledby="all-tools-title" className="mt-12 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="all-tools-title" className="text-2xl font-bold">
@@ -409,7 +409,7 @@ export default function Tools() {
         </div>
       </section>
 
-      <section id="manual" className="mt-16 max-w-3xl scroll-mt-24">
+      <section id="manual" tabIndex={-1} className="mt-16 max-w-3xl scroll-mt-24">
         <h2 className="text-2xl font-bold">{ar ? 'دليل الإعداد والاستخدام' : 'Setup and usage'}</h2>
 
         <h3 className="mt-8 text-lg font-semibold">{ar ? '١. التثبيت (مرة واحدة)' : '1. Setup (once)'}</h3>
@@ -423,17 +423,21 @@ export default function Tools() {
           </li>
           <li>
             {ar
-              ? 'مفيش Python ولا Setup.bat. SmartScreen: More info ثم Run anyway.'
-              : 'No Python and no Setup.bat. SmartScreen: More info, then Run anyway.'}
+              ? 'لا تحتاج تطبيقات ZIP إلى Python أو ملف Setup.bat.'
+              : 'The ZIP apps do not require Python or a Setup.bat file.'}
           </li>
         </ol>
 
         <h3 className="mt-8 text-lg font-semibold">{ar ? '٢. ويندوز SmartScreen' : '2. Windows SmartScreen'}</h3>
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
           {ar
-            ? 'ويندوز ممكن يقول \"Windows protected your PC\". اضغط More info ثم Run anyway. البرنامج Portable ومش محتاج صلاحيات أدمن.'
-            : 'Windows may say “Windows protected your PC”. Click More info, then Run anyway. The app is portable and does not need admin rights.'}
+            ? 'لو ظهر تحذير من SmartScreen، ما تتجاهلوش. راجع مصدر التحميل وطابق بصمة الملف المنشورة. لو الملف محظور أو المصدر غير واضح، ما تشغّلوش واستشر مسؤول التقنية على أجهزة العمل.'
+            : 'Take SmartScreen warnings seriously. Check the download source and compare its published file hash. If Windows blocks the file or you cannot confirm its source, do not run it. On a managed device, ask your IT administrator.'}
         </p>
+
+        <a className="mt-2 inline-block text-sm text-primary underline" href="https://learn.microsoft.com/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/">
+          {ar ? 'شرح Microsoft لتحذيرات SmartScreen' : 'Microsoft’s guide to SmartScreen warnings'}
+        </a>
 
         <h3 className="mt-8 text-lg font-semibold">{ar ? '٣. الاستخدام' : '3. How to use each app'}</h3>
         <div className="mt-4 space-y-4 text-sm leading-relaxed">
@@ -498,8 +502,8 @@ export default function Tools() {
         <ul className="mt-3 list-disc space-y-2 ps-5 text-sm text-muted-foreground leading-relaxed">
           <li>
             {ar
-              ? 'exe مش بيشتغل: فك الضغط كامل، وسيب مجلد _internal جنب الملف. SmartScreen: Run anyway.'
-              : 'exe will not start: extract the whole folder and keep _internal next to the exe. SmartScreen: Run anyway.'}
+              ? 'لو ملف EXE ما اشتغلش، فك الضغط كامل وسيب مجلد _internal جنبه. لو ويندوز حظر الملف، ما تتجاوزش الحظر.'
+              : 'If the EXE will not start, extract the full folder and keep _internal next to it. If Windows blocks the file, do not bypass the block.'}
           </li>
           <li>
             {ar

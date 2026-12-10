@@ -82,10 +82,48 @@ function ContentRedirect() {
   return null;
 }
 
-function ScrollToTop() {
+function ScrollOnRouteChange() {
   const [pathname] = useLocation();
   useEffect(() => {
+    const { hash } = window.location;
+    if (!hash || hash === '#') {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // A malformed fragment can still be a literal ID.
+    }
+
+    // Wouter updates history without performing the browser's native anchor jump.
+    // A lazy route may commit its section after this effect has run.
+    const scrollToAnchor = () => {
+      if (window.location.hash !== hash) return true;
+      const target = document.getElementById(id);
+      if (!target) return false;
+      target.scrollIntoView({ block: 'start' });
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
+      return true;
+    };
+
+    if (scrollToAnchor()) return;
+
     window.scrollTo(0, 0);
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    const observer = new MutationObserver(() => {
+      if (scrollToAnchor()) observer.disconnect();
+    });
+    observer.observe(main, { childList: true, subtree: true });
+    const timer = window.setTimeout(() => observer.disconnect(), 10_000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
   }, [pathname]);
   return null;
 }
@@ -125,7 +163,7 @@ function GlobalSEO() {
 function Router() {
   return (
     <div className="min-h-[100dvh] flex flex-col font-sans">
-      <ScrollToTop />
+      <ScrollOnRouteChange />
       <ContentRedirect />
       <GlobalSEO />
       <AnalyticsPageViews />
