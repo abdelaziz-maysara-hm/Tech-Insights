@@ -1,5 +1,9 @@
 # NetSec Atlas Master Roadmap
 
+## Windows desktop programs (12 December 2026)
+
+The active plan for general-purpose Windows software is **[docs/TOP-100-WINDOWS-PROGRAMS-ROADMAP.md](docs/TOP-100-WINDOWS-PROGRAMS-ROADMAP.md)**: 100 tools in eight C# WPF suites, one SEO page per tool on `netsecatlas.com`, with Waraq PDF and NetSec Atlas Tools kept as the existing flagships. **Batch 1 is Atlas Media Studio** ([abdelaziz-maysara-hm/atlas-media-studio](https://github.com/abdelaziz-maysara-hm/atlas-media-studio)): ten video, audio, and image tools in v1.0. A developer who has not seen the conversation that opened this work should start there. The phases below are the earlier site roadmap. They are not the instruction to build the 100 tools, and they do not authorize new site routes for those tools.
+
 ## Project identity
 
 - **Project:** NetSec Atlas
