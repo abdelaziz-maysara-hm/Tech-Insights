@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: top 100 Windows programs plan
+
+- Planning only. [docs/TOP-100-WINDOWS-PROGRAMS-ROADMAP.md](docs/TOP-100-WINDOWS-PROGRAMS-ROADMAP.md) is the catalog of 100 general Windows tools in eight C# suites, plus the existing flagships Waraq PDF and NetSec Atlas Tools. Batch 1 is Atlas Media Studio (`abdelaziz-maysara-hm/atlas-media-studio`, ten video, audio, and image tools in v1.0). No routes, downloads, or binaries changed. README and both roadmap files point at it.
+
 ## Unreleased: keyboard skip link
 
 - The first keyboard link now uses the page's language. It lands on the existing main content below the sticky header without changing the route or indexing policy.

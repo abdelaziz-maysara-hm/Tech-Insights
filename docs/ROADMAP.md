@@ -1,6 +1,6 @@
 # خارطة طريق NetSec Atlas / Roadmap
 
-آخر تحديث: 6 ديسمبر 2026 (توقيت القاهرة، UTC+2).  
+آخر تحديث: 12 ديسمبر 2026 (مسار برامج ويندوز العامة). سجل الموقع السابق في هذا الملف مؤرَّخ 6 ديسمبر 2026 (توقيت القاهرة، UTC+2).  
 هذا ملف الخطة. سجل ما تم إنجازه موجود في [README.md](../README.md) و[CHANGELOG.md](../CHANGELOG.md).
 
 This is the forward plan. Completed work is listed in the README and changelog.
@@ -8,6 +8,14 @@ This is the forward plan. Completed work is listed in the README and changelog.
 ---
 
 **Current website work (10 December 2026):** [Maintain existing pages only](WEBSITE-MAINTENANCE-2026-12-10.md#next-checks). The December 6 phase below is historical; do not use it as publication approval.
+
+<a id="phase-top-100-windows"></a>
+
+## برامج ويندوز العامة / General Windows programs (12 ديسمبر 2026)
+
+الخطة الكاملة: **[TOP-100-WINDOWS-PROGRAMS-ROADMAP.md](TOP-100-WINDOWS-PROGRAMS-ROADMAP.md)**. مئة أداة عامة في ثماني حزم بدل مئة مستودع، وصفحة `/ar/tools/<slug>` و`/en/tools/<slug>` لكل أداة عندما يُنشر البرنامج. ورق PDF وNetSec Atlas Tools لا يُعاد بناؤهما. الدفعة 1 هي **Atlas Media Studio** (عشر أدوات فيديو وصوت وصور في 1.0) في [abdelaziz-maysara-hm/atlas-media-studio](https://github.com/abdelaziz-maysara-hm/atlas-media-studio). لا صفحات ولا ملفات تنفيذية في هذا المستودع قبل اجتياز اختبار ويندوز x64 الموصوف هناك. صيانة الموقع أعلاه تبقى كما هي؛ هذا مسار البرامج وليس إذنًا بنشر مقالات.
+
+The catalog, licenses, and the Batch 1 handoff are in [TOP-100-WINDOWS-PROGRAMS-ROADMAP.md](TOP-100-WINDOWS-PROGRAMS-ROADMAP.md). Start in [atlas-media-studio](https://github.com/abdelaziz-maysara-hm/atlas-media-studio). Do not add site pages for those tools until the Windows x64 gate in that document has passed.
 
 <a id="phase-indexing-dec6"></a>
 
