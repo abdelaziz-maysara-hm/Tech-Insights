@@ -2821,11 +2821,11 @@
     "slug": "postman-vs-insomnia",
     "title": {
       "ar": "Postman مقابل Insomnia لاختبار واجهات REST",
-      "en": "Postman vs Insomnia: REST API Testing Compared"
+      "en": "Postman vs Insomnia: Which API Client Should You Use?"
     },
     "excerpt": {
       "ar": "قارن بين Postman وInsomnia لاختبار واجهات REST: تنظيم الطلبات في مجموعات، والمراقبة المجدولة، وما يجب التحقق منه عند استيراد مجموعة Postman.",
-      "en": "Compare Postman and Insomnia for REST API testing: request collections, scheduled monitoring, and what to verify when importing a Postman collection into Insomnia."
+      "en": "Keep Postman for shared workspaces and scheduled REST API checks. Try Insomnia for saved requests and Inso CLI runs. See what to verify before migrating."
     },
     "device1Name": "Postman",
     "device2Name": "Insomnia",
@@ -2891,7 +2891,7 @@
     },
     "verdict": {
       "ar": "اختَر Postman لو فريقك بيعتمد على مساحات العمل المشتركة ومراقبة مجموعات الطلبات بجدول. جرّب Insomnia لو شغلك الأساسي إرسال وتنظيم طلبات REST أو تشغيل المجموعات من سطر الأوامر عبر Inso CLI. قبل النقل، استورد مجموعة واحدة وجرّب طلبًا عاديًا، وطلبًا فيه مصادقة أو متغيرات بيئة، وأي طلب فيه سكربت تعتمد عليه. اتأكد من النتائج قبل نقل باقي شغل الفريق؛ استيراد مجموعة لا ينقل مساحة العمل ومراقبيها.",
-      "en": "Keep Postman if your team already relies on shared workspaces and scheduled collection monitors. Try Insomnia if your main job is sending and organizing REST requests or you want to run collections with Inso CLI. Before migrating, import one representative Postman collection into Insomnia and test a basic request, one that uses authentication or environment variables, and any request with a script you rely on. Confirm the responses before switching the whole team; importing a collection is not the same as moving a workspace and its monitors."
+      "en": "Keep Postman if your team already relies on shared workspaces and scheduled collection monitors. Try Insomnia if your main job is sending and organizing REST requests or you want to run collections with Inso CLI. Before migrating, import one representative Postman collection into Insomnia and test a basic request, one that uses authentication or environment variables, and any request with a script you rely on. Compare status codes and response bodies against the original before switching the whole team. Importing requests does not replace migrating your workspace or scheduled monitors."
     },
     "englishEdition": "independent"
   },

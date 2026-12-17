@@ -267,8 +267,9 @@ test('localized Postman/Insomnia comparison focuses on REST testing and collecti
   for (const lang of ['ar', 'en']) {
     const html = read(`${lang}/comparison/postman-vs-insomnia.html`);
     assert.ok(html.includes(`rel="canonical" href="https://netsecatlas.com/${lang}/comparison/postman-vs-insomnia"`));
-    assert.match(html, lang === 'ar' ? /اختبار واجهات REST/ : /REST API Testing Compared/);
+    assert.match(html, lang === 'ar' ? /اختبار واجهات REST/ : /Which API Client Should You Use/);
     assert.match(textOf(html), /Inso CLI/);
+    if (lang === "en") assert.match(textOf(html), /Keep Postman for shared workspaces and scheduled REST API checks/);
     assert.doesNotMatch(textOf(html), /Noticeably lighter and quicker/);
   }
 });
@@ -285,4 +286,12 @@ test('article directory keeps all canonical links in static HTML behind a native
     const articleUrls = [...read('sitemap.xml').matchAll(new RegExp(`<loc>https://netsecatlas.com(/${lang}/article/[a-z0-9-]+)</loc>`, 'g'))].map(([, path]) => path);
     assert.deepEqual(links(results).sort(), articleUrls.sort(), `${lang}: every canonical article must remain linked exactly once`);
   }
+});
+
+test('English curl/wget/Insomnia guide leads with the tool choice and preserves its canonical', () => {
+  const html = read('en/article/curl-wget-vs-insomnia-api-testing.html');
+  assert.match(html, /curl vs wget vs Insomnia: API Requests or Downloads/);
+  assert.match(html, /rel="canonical" href="https:\/\/netsecatlas\.com\/en\/article\/curl-wget-vs-insomnia-api-testing"/);
+  assert.match(textOf(html), /Use curl for a one-off HTTP request.*Use Insomnia.*Use wget to download or resume a file/);
+  assert.match(html, /insomnia\/import-export\//);
 });

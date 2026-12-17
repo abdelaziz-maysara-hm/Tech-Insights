@@ -1,4 +1,4 @@
-If you test or debug HTTP APIs, you will end up choosing between a command-line tool and a graphical client. curl and wget are on almost every Linux server and on current Windows releases; Insomnia is a desktop API client from Kong. They overlap less than people think. This guide compares them by the jobs engineers actually do, and shows how to move requests between them.
+**Use curl** for a one-off HTTP request, JSON POST, or script. **Use Insomnia** when you want a visual client with saved requests and environment variables. **Use wget** to download or resume a file, not as your default API testing tool. If you already have a working curl command, import it into Insomnia instead of rebuilding the request by hand.
 
 ## Three tools, three different jobs
 
@@ -21,7 +21,7 @@ If you test or debug HTTP APIs, you will end up choosing between a command-line 
 | Run tests in CI | Scripts | Scripts | Inso CLI |
 | Share a request with a colleague | Command line | Command line | Export collection, or Git sync |
 
-## curl patterns worth memorising
+## Try a JSON request in curl, then in Insomnia
 
 ```bash
 # GET with a bearer token, show response headers
@@ -33,6 +33,8 @@ curl -sS --json '{"name":"switch-01"}' https://api.example.com/v1/devices
 # Where does the time go? DNS, connect, TLS, first byte
 curl -o /dev/null -sS -w 'dns=%{time_namelookup} tls=%{time_appconnect} ttfb=%{time_starttransfer}\n' https://api.example.com/health
 ```
+
+The JSON example uses a placeholder hostname: replace it with a test API you control. In Insomnia, import the curl command, verify the POST method and JSON body, then compare the response status and body to the curl result.
 
 The `-w` timing breakdown is often the fastest way to tell a slow API from a slow network. Keep tokens in environment variables, never inline in commands that end up in shell history; see [API key management](/article/api-key-management-best-practices).
 
@@ -47,7 +49,7 @@ For anything beyond simple downloads, use curl.
 
 ## Moving between curl and Insomnia
 
-Paste a curl command into Insomnia's URL bar and it is imported as a request, headers and body included. In the other direction, any request can be copied as a curl command. A practical workflow many teams use:
+In Insomnia, use the cURL import option and paste the command. Verify the method, headers, and body before sending; set any shell variables in your Insomnia environment instead of assuming they transferred. In the other direction, any request can be copied as a curl command. A practical workflow many teams use:
 
 1. Explore and build the request in Insomnia with environment variables.
 2. Copy it as curl for tickets, runbooks or a quick check from a server.
@@ -82,5 +84,6 @@ Storage options and account requirements have changed between versions, includin
 - [curl manual page](https://curl.se/docs/manpage.html)
 - [Everything curl: posting JSON](https://everything.curl.dev/http/post/json.html)
 - [GNU Wget manual](https://www.gnu.org/software/wget/manual/wget.html)
-- [Insomnia documentation (Kong)](https://developer.konghq.com/insomnia/)
+- [Insomnia import and export reference (Kong)](https://developer.konghq.com/insomnia/import-export/)
+- [Insomnia collections (Kong)](https://developer.konghq.com/insomnia/collections/)
 - [Insomnia source code on GitHub](https://github.com/Kong/insomnia)
