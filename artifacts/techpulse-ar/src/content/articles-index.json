@@ -868,11 +868,11 @@
     "slug": "curl-wget-vs-insomnia-api-testing",
     "title": {
       "ar": "curl وwget أم Insomnia؟ متى تستخدم كل أداة لاختبار واجهات API",
-      "en": "curl and wget vs Insomnia: Picking the Right Tool for API Testing"
+      "en": "curl vs wget vs Insomnia: API Requests or Downloads?"
     },
     "excerpt": {
       "ar": "مقارنة عملية بين curl وwget وبرنامج Insomnia: ما تتميز به كل أداة، وأوامر curl المفيدة لقياس زمن الطلب، وكيف تنقل الطلبات بين سطر الأوامر والواجهة.",
-      "en": "Where wget, curl and Insomnia each fit when testing HTTP APIs, curl timing and JSON patterns worth knowing, and moving requests between CLI and GUI."
+      "en": "Use curl for scripted HTTP requests, Insomnia for saved API requests, and wget for downloads. See a JSON example and how to move it between curl and Insomnia."
     },
     "categoryId": "technology",
     "subcategoryId": "guides-tips",
