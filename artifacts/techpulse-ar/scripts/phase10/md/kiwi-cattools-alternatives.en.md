@@ -1,10 +1,10 @@
-Kiwi CatTools has been the quiet workhorse of many small network teams: a Windows application that logs in to switches and routers on a schedule, saves their configurations, and emails a report when something changed. It still works, and SolarWinds still maintains it. People search for alternatives for other reasons: they want backups in Git, a Linux or container deployment, an API, or a tool that scales past a few hundred devices without a Windows server in the middle.
+**Start with Oxidized** if you need a free Kiwi CatTools replacement for scheduled configuration backups and Git history. **Consider RANCID** if you already run it and want to retain its backup and diff workflow. These tools are free to use, but you still provide hosting and maintain them.
 
-This guide starts with what you would lose and gain by moving, then compares the realistic options with working examples.
+**Shortlisting SolarWinds Network Configuration Manager (NCM)?** Compare it with CatTools when you need backups plus centrally managed changes and compliance checks. If scheduled backups and email reports are all you need, test that workflow before replacing CatTools or buying a more complex product.
 
 ## Is moving necessary at all?
 
-Not always. SolarWinds ships two lines: the legacy KCT 3.12.x branch (3.12.7 was released in April 2026) and a newer "Kiwi CatTools NG" line with a refreshed interface (NG 2026.2.1 is listed as the latest release). SolarWinds also publishes end-of-engineering and end-of-life dates for each legacy version, so check the date for the version you run. If your only pain is an old version, upgrading inside the product is the cheapest path.
+Not always. Check the support and end-of-life dates for your installed CatTools version before deciding to upgrade or replace it. If your only pain is an old version, upgrading inside the product is the cheapest path.
 
 Moving makes sense when you need things CatTools was not built for: version history in Git, multi-user web access, API integration with ticketing or IPAM, or running on Linux.
 
@@ -18,7 +18,7 @@ Moving makes sense when you need things CatTools was not built for: version hist
 
 Write down which of these you actually use. Most teams use the first two heavily and the third occasionally.
 
-## Options compared
+## Free options and managed replacements compared
 
 | Option | Runs on | Backups in Git | Push changes | Effort to run |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ for d in devices:
 
 This replaces simple CatTools activities. For anything bigger, frameworks such as Nornir or Ansible add inventory, parallelism and error handling; our [Ansible vs PowerShell DSC comparison](/comparison/ansible-vs-powershell-dsc) covers the trade-offs of each approach.
 
-## Migration tips
+## Migration checklist
 
 1. Export the CatTools device list and recreate it as a CSV or inventory file.
 2. Move credentials into a vault rather than a plain file, and rotate them during the move.
@@ -99,3 +99,5 @@ Yes. Oxidized, RANCID, Unimus and Netmiko all support many vendors, including Ju
 - [Netmiko on GitHub](https://github.com/ktbyers/netmiko)
 - [Nornir documentation](https://nornir.readthedocs.io/)
 - [RANCID project page](https://shrubbery.net/rancid/)
+
+- [SolarWinds Network Configuration Manager](https://www.solarwinds.com/network-configuration-manager)
