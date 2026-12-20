@@ -622,11 +622,11 @@
     "slug": "kiwi-cattools-alternatives",
     "title": {
       "ar": "بدائل Kiwi CatTools: نسخ إعدادات الشبكة في Git وأتمتة الأوامر",
-      "en": "Kiwi CatTools Alternatives: Config Backups in Git and Scripted Changes"
+      "en": "Kiwi CatTools Alternatives: Free Config Backups vs NCM"
     },
     "excerpt": {
       "ar": "متى يكفي تحديث CatTools ومتى يستحق الانتقال؟ مقارنة Oxidized وRANCID وrConfig وUnimus وNetmiko مع مثال Python لتنفيذ الأوامر وخطوات انتقال آمنة.",
-      "en": "When upgrading CatTools is enough and when to move: Oxidized, RANCID, rConfig, Unimus and Python/Netmiko compared, with a Git-backed backup example."
+      "en": "Replacing Kiwi CatTools? Compare free Oxidized and RANCID for backups with SolarWinds NCM for managed change workflows, plus a migration checklist."
     },
     "categoryId": "cybersecurity",
     "subcategoryId": "guides-tips",

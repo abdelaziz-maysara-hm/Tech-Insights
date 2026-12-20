@@ -295,3 +295,11 @@ test('English curl/wget/Insomnia guide leads with the tool choice and preserves 
   assert.match(textOf(html), /Use curl for a one-off HTTP request.*Use Insomnia.*Use wget to download or resume a file/);
   assert.match(html, /insomnia\/import-export\//);
 });
+
+test('English Kiwi CatTools article distinguishes free backups from SolarWinds NCM', () => {
+  const html = read('en/article/kiwi-cattools-alternatives.html');
+  assert.match(html, /Kiwi CatTools Alternatives: Free Config Backups vs NCM/);
+  assert.match(textOf(html), /Start with Oxidized.*Shortlisting SolarWinds Network Configuration Manager/);
+  assert.ok(html.includes('href="https://www.solarwinds.com/network-configuration-manager"'));
+  assert.ok(html.includes('rel="canonical" href="https://netsecatlas.com/en/article/kiwi-cattools-alternatives"'));
+});
