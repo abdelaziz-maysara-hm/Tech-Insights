@@ -303,3 +303,29 @@ test('English Kiwi CatTools article distinguishes free backups from SolarWinds N
   assert.ok(html.includes('href="https://www.solarwinds.com/network-configuration-manager"'));
   assert.ok(html.includes('rel="canonical" href="https://netsecatlas.com/en/article/kiwi-cattools-alternatives"'));
 });
+
+test('vendor pages previously classified as soft 404 publish useful bilingual guidance in raw HTML', () => {
+  const checks = {
+    splunk: ['/article/how-siem-actually-works', '/article/log-retention-siem-basics'],
+    trellix: ['/article/endpoint-vulnerability-management-guide', '/article/how-edr-actually-works'],
+    broadcom: ['/article/data-loss-prevention-dlp-guide', '/comparison/microsoft-purview-vs-traditional-dlp-tools'],
+  };
+  const sitemap = read('sitemap.xml');
+  for (const [vendor, paths] of Object.entries(checks)) {
+    for (const lang of ['ar', 'en']) {
+      const path = `/${lang}/vendors/${vendor}`;
+      const html = read(`${path.slice(1)}.html`);
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+      assert.match(main, lang === 'ar' ? /خطوات التقييم العملي/ : /Practical evaluation checklist/);
+      assert.ok(main.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 150, path);
+      assert.match(html, /<meta name="robots" content="index, follow"/);
+      assert.ok(html.includes(`rel="canonical" href="https://netsecatlas.com${path}"`), path);
+      assert.ok(sitemap.includes(`<loc>https://netsecatlas.com${path}</loc>`));
+      for (const target of paths) {
+        const localized = `/${lang}${target}`;
+        assert.ok(main.includes(`href="${localized}"`), localized);
+        assert.ok(sitemap.includes(`<loc>https://netsecatlas.com${localized}</loc>`), localized);
+      }
+    }
+  }
+});

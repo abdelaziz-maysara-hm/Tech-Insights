@@ -106,6 +106,7 @@ export const VENDORS: VendorDef[] = [
   {
     id: 'splunk',
     label: { ar: 'Splunk', en: 'Splunk' },
+    description: { ar: 'دليل Splunk Enterprise للشبكات وفرق SOC: تجميع السجلات والفهرسة والبحث والاحتفاظ ومقارنة البدائل.', en: 'Splunk Enterprise for network and SOC teams: log collection, indexing, search, retention and comparisons with alternatives.' },
     matchKeywords: ['splunk'],
     products: [
       { id: 'splunk-enterprise', vendorId: 'splunk', label: { ar: 'Splunk Enterprise', en: 'Splunk Enterprise' } },
@@ -114,6 +115,7 @@ export const VENDORS: VendorDef[] = [
   {
     id: 'broadcom',
     label: { ar: 'Broadcom', en: 'Broadcom' },
+    description: { ar: 'دليل عملي لتقييم Symantec DLP من Broadcom: تغطية القنوات والبيانات الحساسة واختبار السياسات ومراجعة التنبيهات.', en: 'A practical Broadcom Symantec DLP guide: channel coverage, sensitive data, policy pilot testing and incident review.' },
     matchKeywords: ['broadcom', 'symantec'],
     products: [
       { id: 'symantec-dlp', vendorId: 'broadcom', label: { ar: 'Symantec DLP', en: 'Symantec DLP' } },
@@ -122,6 +124,7 @@ export const VENDORS: VendorDef[] = [
   {
     id: 'trellix',
     label: { ar: 'Trellix', en: 'Trellix' },
+    description: { ar: 'دليل تقييم Trellix Endpoint Security: الوحدات وإدارة السياسات عبر ePO والتحقق من تطبيقها قبل التعميم.', en: 'Evaluate Trellix Endpoint Security modules, ePO policy management and endpoint health before rolling out changes.' },
     matchKeywords: ['trellix', 'mcafee'],
     products: [
       { id: 'trellix-endpoint', vendorId: 'trellix', label: { ar: 'Endpoint Security', en: 'Endpoint Security' } },

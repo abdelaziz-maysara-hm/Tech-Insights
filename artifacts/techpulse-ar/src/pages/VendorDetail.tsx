@@ -98,9 +98,27 @@ export default function VendorDetail() {
         <section className="mb-12 max-w-3xl">
           <h2 className="text-xl font-bold mb-4">{lang === 'ar' ? 'نقطة البداية' : 'Where to start'}</h2>
           <p className="mb-3">{reference.text[lang]}</p>
+          {reference.checklist?.length ? (
+            <>
+              <h3 className="text-lg font-semibold mt-6 mb-3">{lang === 'ar' ? 'خطوات التقييم العملي' : 'Practical evaluation checklist'}</h3>
+              <ol className="list-decimal ps-6 space-y-3 mb-4">
+                {reference.checklist.map((item, index) => <li key={index}>{item[lang]}</li>)}
+              </ol>
+            </>
+          ) : null}
           <a href={reference.source} className="text-primary underline" rel="noopener noreferrer">
             {lang === 'ar' ? 'دليل المنتج الرسمي' : 'Official product documentation'}
           </a>
+          {reference.links?.length ? (
+            <>
+              <h3 className="text-lg font-semibold mt-6 mb-3">{lang === 'ar' ? 'أدلة للخطوة التالية' : 'Guides for your next step'}</h3>
+              <ul className="space-y-2">
+                {reference.links.map((link) => (
+                  <li key={link.path}><Link href={link.path} className="text-primary underline">{link.label[lang]}</Link></li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </section>
       )}
 
